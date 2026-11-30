@@ -1,0 +1,64 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.1), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §4, §11.2). Les nombres de 21 à 99 qui ne sont pas des
+# dizaines se forment, avec un trait d'union (« forty-two ») ; leurs ordinaux ne changent que le dernier mot
+# (« twenty-first ») : la règle des deux sources, vérifiée de 1 à 100 contre le Wiktionnaire
+# (scripts/anglais/verifier_nombres_calendrier.py). Jamais zéro (zero, nought ou oh selon les usages : un fait discuté).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/nombres --par "…"
+description: 'Les noms des nombres en anglais (britannique) : de 1 à 20, les dizaines jusqu’à 90, et 100 ; le cardinal et
+  l’ordinal. Les autres nombres jusqu’à 100 se forment (forty-two, twenty-first).'
+sources:
+  programme:
+    nom: 'Programme de langues vivantes du cycle 2 (annexe 1, BO n° 12 du 19 mars 2026) : « 1, 2, buckle my shoe », « fifty-four
+      plus nine equals... », « Today is Monday, the third of December », « the 25th of April »'
+    url: https://www.education.gouv.fr/sites/default/files/document/Bulletin%20officiel%20n%C2%B0%2012%20du%2019%20mars%202026-481193.pdf
+    consulte: '2026-11-25'
+  wikt_en:
+    nom: Wiktionary, « Appendix:English numerals » (le cardinal et l’ordinal de 0 à 19, des dizaines et de hundred ; « twenty-first
+      (not twentieth first) » ; « forty-two », avec un trait d’union)
+    url: https://en.wiktionary.org/wiki/Appendix:English_numerals
+    consulte: '2026-11-30'
+    licence: CC BY-SA 4.0
+  wiktionnaire:
+    nom: Wiktionnaire, « Annexe:Nombres en anglais » (de 0 à 99 ; « les nombres cardinaux […] composés de deux mots sont systématiquement
+      séparés par un trait d’union »)
+    url: https://fr.wiktionary.org/wiki/Annexe:Nombres_en_anglais
+    consulte: '2026-11-30'
+    licence: CC BY-SA 4.0
+proprietes:
+  nombre: nombre
+  cardinal: texte
+  ordinal: texte
+  transparent:
+  - oui
+  - non
+cle:
+- nombre
+lignes:
+- {nombre: 1, cardinal: one, ordinal: first, transparent: non, source: wikt_en}
+- {nombre: 2, cardinal: two, ordinal: second, transparent: non, source: wikt_en}
+- {nombre: 3, cardinal: three, ordinal: third, transparent: non, source: wikt_en}
+- {nombre: 4, cardinal: four, ordinal: fourth, transparent: non, source: wikt_en}
+- {nombre: 5, cardinal: five, ordinal: fifth, transparent: non, source: wikt_en}
+- {nombre: 6, cardinal: six, ordinal: sixth, transparent: oui, source: wikt_en, note: '« six » s''écrit comme en français : jamais demandé seul'}
+- {nombre: 7, cardinal: seven, ordinal: seventh, transparent: non, source: wikt_en}
+- {nombre: 8, cardinal: eight, ordinal: eighth, transparent: non, source: wikt_en}
+- {nombre: 9, cardinal: nine, ordinal: ninth, transparent: non, source: wikt_en}
+- {nombre: 10, cardinal: ten, ordinal: tenth, transparent: non, source: wikt_en}
+- {nombre: 11, cardinal: eleven, ordinal: eleventh, transparent: non, source: wikt_en}
+- {nombre: 12, cardinal: twelve, ordinal: twelfth, transparent: non, source: wikt_en}
+- {nombre: 13, cardinal: thirteen, ordinal: thirteenth, transparent: non, source: wikt_en}
+- {nombre: 14, cardinal: fourteen, ordinal: fourteenth, transparent: non, source: wikt_en}
+- {nombre: 15, cardinal: fifteen, ordinal: fifteenth, transparent: non, source: wikt_en}
+- {nombre: 16, cardinal: sixteen, ordinal: sixteenth, transparent: non, source: wikt_en}
+- {nombre: 17, cardinal: seventeen, ordinal: seventeenth, transparent: non, source: wikt_en}
+- {nombre: 18, cardinal: eighteen, ordinal: eighteenth, transparent: non, source: wikt_en}
+- {nombre: 19, cardinal: nineteen, ordinal: nineteenth, transparent: non, source: wikt_en}
+- {nombre: 20, cardinal: twenty, ordinal: twentieth, transparent: non, source: wikt_en}
+- {nombre: 30, cardinal: thirty, ordinal: thirtieth, transparent: non, source: wikt_en}
+- {nombre: 40, cardinal: forty, ordinal: fortieth, transparent: non, source: wikt_en}
+- {nombre: 50, cardinal: fifty, ordinal: fiftieth, transparent: non, source: wikt_en}
+- {nombre: 60, cardinal: sixty, ordinal: sixtieth, transparent: non, source: wikt_en}
+- {nombre: 70, cardinal: seventy, ordinal: seventieth, transparent: non, source: wikt_en}
+- {nombre: 80, cardinal: eighty, ordinal: eightieth, transparent: non, source: wikt_en}
+- {nombre: 90, cardinal: ninety, ordinal: ninetieth, transparent: non, source: wikt_en}
+- {nombre: 100, cardinal: one hundred, ordinal: one hundredth, transparent: non, source: wikt_en, note: '« one hundred » ; « a hundred » est juste aussi : jamais en mauvaise réponse'}

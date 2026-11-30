@@ -18,10 +18,13 @@ servent qu'ici.
 | `verifier_mot_pour_mot_c2.py` | les libellés du cycle 2 (et les titres des thèmes de 2026) retrouvés tels quels dans le texte officiel | `pyyaml` |
 | `extraire_objectifs_2026.py` | les programmes de 2026 du cycle 2 : sciences et technologie, histoire-géographie ; chaque morceau de texte rangé dans sa colonne par sa position sur la page | `pypdf` |
 | `construire_referentiel_2026.py` | `sciences-et-technologie-cp.yaml`…, `histoire-geo-cp.yaml`… (identifiants, champ « qcm », colonne d'origine) | `pyyaml` |
+| `extraire_objectifs_lv.py` | le programme de langues vivantes de 2026 du cycle 2 (lot 3) : les attendus de fin d'année et les objectifs d'apprentissage, rangés par position comme en 2026 ; le niveau du CECRL de chaque libellé lu dans la couleur du texte, confronté aux marques « (A1) » | `pypdf` |
+| `construire_referentiel_lv.py` | `anglais-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` (identifiants, code de la compétence, champ « qcm », colonne d'origine, niveau du CECRL) | `pyyaml` |
 
 Méthode : `docs/etapes/etape-E2-programmes.md` (6e, 5e) ; `docs/Generateur-Procedural/cycle-2-cp-ce1-ce2.md` §11.4
 (français du cycle 2) ; `docs/Generateur-Procedural/lot-2-questionner-le-monde.md` §11.1 (sciences et
-histoire-géographie du cycle 2). (`docs/` est à côté du dépôt, non versionné.)
+histoire-géographie du cycle 2) ; `docs/Generateur-Procedural/lot-3-anglais.md` §11.1 (langues vivantes du cycle 2).
+(`docs/` est à côté du dépôt, non versionné.)
 
 Les programmes de 2026, de bout en bout (les PDF téléchargés à part, dans un dossier vide) :
 
@@ -30,6 +33,14 @@ python -I scripts/programmes/extraire_objectifs_2026.py sciences bo24.pdf 4 15 >
 python -I scripts/programmes/extraire_objectifs_2026.py histoire-geo annexe-3-hg-c2.pdf 1 8 > histoire-geo.json
 python -I scripts/programmes/construire_referentiel_2026.py sciences.json histoire-geo.json generateur/programmes
 python -I scripts/programmes/verifier_mot_pour_mot_c2.py <texte officiel.txt> generateur/programmes/histoire-geo-cp.yaml
+```
+
+Le programme de langues vivantes (le PDF du BO n° 12 du 19 mars 2026, annexe 1 : pages 14 à 47) :
+
+```bash
+python -I scripts/programmes/extraire_objectifs_lv.py bo12.pdf 14 47 > anglais.json
+python -I scripts/programmes/construire_referentiel_lv.py anglais.json generateur/programmes
+python -I scripts/programmes/verifier_mot_pour_mot_c2.py <texte officiel.txt> generateur/programmes/anglais-cp.yaml
 ```
 
 ## `conjugaison/` : les tables de conjugaison (`generateur/procedural/donnees/francais/`)
@@ -94,6 +105,17 @@ Wiktionnaire) : `docs/Generateur-Procedural/lot-2-questionner-le-monde.md` §11.
 Les tables sont écrites à la main, chaque ligne avec sa source (le programme, sinon la page Wikipédia ou Wiktionnaire
 lue) : `docs/Generateur-Procedural/lot-2-questionner-le-monde.md` §11.3 (le vivant), §11.4 (le corps, la matière et
 les objets).
+
+## `anglais/` : les tables de l'anglais (`generateur/procedural/donnees/anglais/`)
+
+| Script | Rôle | Demande |
+|---|---|---|
+| `verifier_nombres_calendrier.py` | le second contrôle des tables `nombres` et `calendrier` : chaque ligne, et chaque nombre de 1 à 99 formé par le générateur, confrontés au wikitexte des pages sources (Wiktionary, Wiktionnaire), téléchargé à part par l'API de Wikimedia | `pyyaml` |
+| `page_relecture_nombres.py` | la page de relecture des tables `nombres` et `calendrier`, avec leurs sources, des questions tirées et ce qui n'est jamais demandé | `pyyaml` |
+
+Les tables sont écrites à la main (petites, chaque ligne avec sa source : les exemples du programme d'abord, puis le
+Wiktionary pour la graphie britannique et le Wiktionnaire pour le sens en français) :
+`docs/Generateur-Procedural/lot-3-anglais.md` §11.2.
 
 ## `lexique/` : la liste des mots de Lexique 3.83 (`generateur/moteur/validation/lexique/`)
 

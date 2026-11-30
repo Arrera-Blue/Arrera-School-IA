@@ -1,0 +1,58 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.1), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §4, §11.2). L'anglais prend une majuscule aux jours et aux
+# mois, le français non. « transparent » : le mot anglais commence par les trois mêmes lettres que le mot français
+# (January, janvier) ; la question se répondrait sans savoir l'anglais (règle 13) : un mois transparent n'est jamais
+# demandé seul, seulement dans une date (où la question porte sur le jour). Jamais le premier jour de la semaine.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/calendrier --par "…"
+description: Les jours de la semaine et les mois de l’année en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« Monday » : « Lundi. » ; « May » : « Mois de
+      mai. »…), pour le sens en français'
+    url: https://fr.wiktionary.org/wiki/Monday
+    consulte: '2026-11-30'
+    licence: CC BY-SA 4.0
+  wikt_jours:
+    nom: Wiktionary, « Appendix:Days of the week », ligne « English » (la graphie, avec la majuscule)
+    url: https://en.wiktionary.org/wiki/Appendix:Days_of_the_week
+    consulte: '2026-11-30'
+    licence: CC BY-SA 4.0
+  wikt_mois:
+    nom: Wiktionary, « Appendix:Months of the year », ligne « English » (la graphie, avec la majuscule)
+    url: https://en.wiktionary.org/wiki/Appendix:Months_of_the_year
+    consulte: '2026-11-30'
+    licence: CC BY-SA 4.0
+proprietes:
+  suite:
+  - jour
+  - mois
+  rang: nombre
+  anglais: texte
+  francais: texte
+  transparent:
+  - oui
+  - non
+cle:
+- suite
+- rang
+lignes:
+- {suite: jour, rang: 1, anglais: Monday, francais: lundi, transparent: non, source: wiktionnaire, note: 'dans le programme : « Today is Monday »'}
+- {suite: jour, rang: 2, anglais: Tuesday, francais: mardi, transparent: non, source: wiktionnaire}
+- {suite: jour, rang: 3, anglais: Wednesday, francais: mercredi, transparent: non, source: wiktionnaire}
+- {suite: jour, rang: 4, anglais: Thursday, francais: jeudi, transparent: non, source: wiktionnaire, note: 'dans le programme : « Today is Thursday »'}
+- {suite: jour, rang: 5, anglais: Friday, francais: vendredi, transparent: non, source: wiktionnaire}
+- {suite: jour, rang: 6, anglais: Saturday, francais: samedi, transparent: non, source: wiktionnaire}
+- {suite: jour, rang: 7, anglais: Sunday, francais: dimanche, transparent: non, source: wiktionnaire}
+- {suite: mois, rang: 1, anglais: January, francais: janvier, transparent: oui, source: wiktionnaire, note: 'commence comme en français : jamais demandé seul (seulement dans une date)'}
+- {suite: mois, rang: 2, anglais: February, francais: février, transparent: non, source: wiktionnaire}
+- {suite: mois, rang: 3, anglais: March, francais: mars, transparent: oui, source: wiktionnaire, note: 'commence comme en français : jamais demandé seul (seulement dans une date)'}
+- {suite: mois, rang: 4, anglais: April, francais: avril, transparent: non, source: wiktionnaire, note: 'dans le programme : « the 25th of April »'}
+- {suite: mois, rang: 5, anglais: May, francais: mai, transparent: non, source: wiktionnaire}
+- {suite: mois, rang: 6, anglais: June, francais: juin, transparent: non, source: wiktionnaire}
+- {suite: mois, rang: 7, anglais: July, francais: juillet, transparent: non, source: wiktionnaire}
+- {suite: mois, rang: 8, anglais: August, francais: août, transparent: non, source: wiktionnaire}
+- {suite: mois, rang: 9, anglais: September, francais: septembre, transparent: oui, source: wiktionnaire, note: 'commence comme en français : jamais demandé seul (seulement dans une date)'}
+- {suite: mois, rang: 10, anglais: October, francais: octobre, transparent: oui, source: wiktionnaire, note: 'commence comme en français : jamais demandé seul (seulement dans une date)'}
+- {suite: mois, rang: 11, anglais: November, francais: novembre, transparent: oui, source: wiktionnaire, note: 'commence comme en français : jamais demandé seul (seulement dans une date)'}
+- {suite: mois, rang: 12, anglais: December, francais: décembre, transparent: oui, source: wiktionnaire, note: 'dans le programme : « the third of December » ; commence comme en français : jamais demandé
+    seul (seulement dans une date)'}
