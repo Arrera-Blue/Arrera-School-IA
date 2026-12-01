@@ -85,7 +85,8 @@ def formules(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     explication = (f"« {en} » veut dire {ligne['francais']}" + _quand(ligne)
                    + f". Attention : « {piege['anglais']} » veut dire {piege['francais']}.")
     return Squelette(genre=f"{NOM}.formules", enonce=enonce, reponse=reponse, distracteurs=faux,
-                     explication=explication, cle=("formules", sens, en), sujet=("formules", en))
+                     explication=explication, cle=("formules", sens, en), sujet=("formules", en),
+                     propositions_en_anglais=sens == "dire")
 
 
 def reponses(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
@@ -100,7 +101,8 @@ def reponses(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     faux = distracteurs(ligne["reponse"], [l["reponse"] for l in candidats])
     return Squelette(genre=f"{NOM}.reponses", enonce=f"On te demande « {ligne['question']} ». Que réponds-tu ?",
                      reponse=ligne["reponse"], distracteurs=faux, explication=explication,
-                     cle=("reponses", ligne["question"]), sujet=("questions", ligne["question"]))
+                     cle=("reponses", ligne["question"]), sujet=("questions", ligne["question"]),
+                     propositions_en_anglais=True)
 
 
 def questions(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
@@ -114,8 +116,9 @@ def questions(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
                    f"Attention : « {piege['question']} » veut dire {piege['francais']}")
     faux = distracteurs(ligne["question"], [l["question"] for l in candidats])
     enonce = f"On te répond « {ligne['reponse']} ». Quelle était la question ?"
-    return Squelette(genre=f"{NOM}.questions", enonce=enonce, reponse=ligne["question"], distracteurs=faux, explication=explication,
-                     cle=("questions", ligne["question"]), sujet=("questions", ligne["question"]))
+    return Squelette(genre=f"{NOM}.questions", enonce=enonce, reponse=ligne["question"], distracteurs=faux,
+                     explication=explication, cle=("questions", ligne["question"]), sujet=("questions", ligne["question"]),
+                     propositions_en_anglais=True)
 
 
 GENRES = (formules, reponses, questions)

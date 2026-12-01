@@ -10,7 +10,8 @@
 // les animations, dans les deux styles : la vague (6e) et le balayage (collège) entre deux questions, l'écran de fin.
 // La synthèse vocale est remplacée par une fausse, qui note ce qu'on lui fait lire ; une voix en ligne n'est jamais
 // utilisée. Puis la page avec la voix de Piper rangée dedans (si elle est installée) : les morceaux joués dans
-// l'ordre affiché, et un vrai morceau MP3 décodé par Chrome (CSP media-src data:). Aucune erreur JavaScript ni
+// l'ordre affiché, et un vrai morceau MP3 décodé par Chrome (CSP media-src data:). Un exercice d'anglais du
+// générateur (lot 3, étape 3.4) : l'anglais marqué dans la page, lu par une voix anglaise. Aucune erreur JavaScript ni
 // violation de CSP. Code de sortie : 0 si tous les contrôles passent, 1 sinon.
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, existsSync, readFileSync, statSync } from "node:fs";
@@ -50,9 +51,24 @@ const EXERCICE_CP = {
       explication: "Le verbe avoir s'apprend par cœur : nous avons.", index_correct: 1 },
   ],
 };
+// l'anglais (lot 3, étape 3.4) : un exercice du générateur, l'anglais entre guillemets ; la question 2 a ses
+// propositions en anglais
+const EXERCICE_ANGLAIS = {
+  type: "qcm", titre: "Les nombres et le temps en anglais", matiere: "anglais", niveau: "CE2",
+  notion: "les nombres et le temps en anglais",
+  questions: [
+    { enonce: "Que veut dire « Tuesday » ?", propositions: ["mardi", "jeudi", "lundi", "samedi"],
+      explication: "« Tuesday » veut dire mardi. Attention : « Thursday », c'est jeudi.", index_correct: 0 },
+    { enonce: "Comment dit-on mardi en anglais ?", propositions: ["Tuesday", "Thursday", "Monday", "Friday"],
+      explication: "« Tuesday » veut dire mardi.", index_correct: 0 },
+  ],
+  meta: { origine: "procedural", generateur: "nombres",
+    questions: [{ genre: "nombres.jour" }, { genre: "nombres.jour", propositions_en_anglais: true }] },
+};
 function rendre(nom, niveau, ...options) {
   const json = join(dossier, `${nom}.json`);
-  writeFileSync(json, JSON.stringify(niveau === "CP" ? EXERCICE_CP : { ...EXERCICE, niveau }));
+  writeFileSync(json, JSON.stringify(niveau === "CP" ? EXERCICE_CP : niveau === "anglais" ? EXERCICE_ANGLAIS
+    : { ...EXERCICE, niveau }));
   const rendu = spawnSync(python, ["-m", "generateur.moteur.rendu", json, "--sortie", join(dossier, `${nom}.html`), ...options],
     { encoding: "utf-8" });
   if (rendu.status !== 0) { console.error(rendu.stderr); process.exit(1); }
@@ -63,6 +79,7 @@ const URL_ENFANT = rendre("enfant", "6e", "--sans-voix");
 const URL_VOIX_RANGEE = rendre("voix", "5e");                // la voix de Piper, si elle est installée
 const URL_CP = rendre("cp", "CP", "--sans-voix");             // l'écran « Commencer », la lecture d'office
 const URL_CP_VOIX = rendre("cp-voix", "CP");
+const URL_ANGLAIS = rendre("anglais", "anglais", "--sans-voix");  // la voix du navigateur, l'anglais en anglais
 const AVEC_PIPER = readFileSync(join(dossier, "voix.html"), "utf-8").includes('id="voix-rangee"');
 
 const chrome = spawn(CHROMES.find(existsSync), ["--headless=new", `--remote-debugging-port=${DEBOGAGE}`,
@@ -325,6 +342,35 @@ try {
   await appuyer("l");
   verifier("sans synthèse vocale : boutons « Écouter » cachés, L sans erreur",
     await js(`[...document.querySelectorAll(".ecouter")].every((b) => b.hidden)`) && (await texte("#annonce")) === "");
+
+  // l'anglais (lot 3, étape 3.4) : ce qui est en anglais est lu par une voix anglaise de l'ordinateur
+  const dits = () => js(`window.__lu.map((x) => [x.voix, x.texte])`);
+  const proposees = (n) => js(`[...document.querySelectorAll(".question")[${n}].querySelectorAll(".reponse .texte")].map((t) => t.textContent)`);
+  await ouvrir(URL_ANGLAIS);
+  verifier("anglais : la page marque l'anglais (lang=\"en-GB\"), le texte affiché ne change pas",
+    await js(`document.body.dataset.anglais === "guillemets" && document.querySelector("#enonce-1 [lang='en-GB']").textContent === "Tuesday"`) &&
+    (await texte("#enonce-1")) === "Que veut dire « Tuesday » ?");
+  await appuyer("l");
+  let props = await proposees(0);
+  verifier("anglais : « Tuesday » lu par la voix anglaise (Daniel), le reste par la voix française (Thomas)",
+    JSON.stringify(await dits()) === JSON.stringify([["Thomas", "Question 1 sur 2. Que veut dire"], ["Daniel", "Tuesday"],
+      ["Thomas", props.map((p, i) => `${"ABCD"[i]} : ${p}.`).join(" ")]]));
+  await appuyer("abcd"[props.indexOf("mardi")]);
+  await appuyer("Enter");
+  verifier("anglais : l'explication affichée marque l'anglais", await js(`document.querySelector("#verdict [lang='en-GB']")?.textContent === "Tuesday"`) &&
+    (await js(`document.querySelector("#verdict p").textContent`)) === "« Tuesday » veut dire mardi. Attention : « Thursday », c'est jeudi.");
+  await appuyer("Enter");
+  await js(`window.__lu = []`);
+  await appuyer("l");
+  props = await proposees(1);
+  const attendus = [["Thomas", "Question 2 sur 2. Comment dit-on mardi en anglais ? A :"]];
+  props.forEach((p, i) => { if (i) attendus.push(["Thomas", `${"ABCD"[i]} :`]); attendus.push(["Daniel", p]); });
+  verifier("anglais : des propositions en anglais, chacune lue par la voix anglaise", await visible() === 1 &&
+    JSON.stringify(await dits()) === JSON.stringify(attendus));
+  await ouvrir(URL_ANGLAIS, { voix: VOIX.filter((v) => v.name !== "Daniel") });
+  await appuyer("l");
+  verifier("anglais, sans voix anglaise sur l'ordinateur : la voix française lit tout",
+    (await dits()).every(([v]) => v === "Thomas") && (await dits()).map(([, t]) => t).join(" ").includes("Que veut dire Tuesday"));
 
   if (!AVEC_PIPER) {
     console.log("⚠ voix de Piper absente (config.yaml, section lecture) : contrôles de la voix rangée sautés");

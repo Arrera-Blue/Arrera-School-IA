@@ -22,6 +22,7 @@ def sans_voix(monkeypatch):
     """Les pages se rendent sans la voix de Piper (pas de modèle de voix à charger, rien d'écrit dans cache/) ;
     test_lecture.py essaie la voix à part."""
     monkeypatch.setattr(lecture, "voix", lambda: None)
+    monkeypatch.setattr(lecture, "voix_anglaise", lambda: None)
 
 
 @pytest.fixture(autouse=True)

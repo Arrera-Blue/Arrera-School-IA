@@ -8,8 +8,16 @@ affiché.
 Sans Piper ou sans voix (réglage `lecture.voix` vide, fichier absent), la page se rend sans audio et retombe sur
 la voix du navigateur (gabarit). La voix ne fait jamais échouer un rendu.
 
+L'anglais (lot 3, étape 3.4) : dans un exercice d'anglais du générateur procédural, ce qui est entre guillemets
+(« Que veut dire « Tuesday » ? ») et les propositions entièrement en anglais (`meta.questions[i]
+.propositions_en_anglais`) sont lus par une voix anglaise (réglage `lecture.anglais`), le reste par la voix
+française ; un morceau colle les deux voix. Sans voix anglaise, une telle page retombe sur la voix du navigateur,
+qui prend une voix anglaise de l'ordinateur pour ces morceaux. Les exercices d'anglais du modèle seul ne marquent
+rien : ils sont lus comme avant, par la voix française.
+
 Essai à l'oreille :
     python -m generateur.moteur.lecture "Quelle fraction est égale à 3/4 ?" --sortie essai.mp3
+    python -m generateur.moteur.lecture "Que veut dire « Tuesday » ?" --anglais --sortie essai.mp3
 """
 
 import argparse
@@ -29,6 +37,10 @@ from generateur.moteur import config
 LETTRES = "ABCD"
 # compression MP3 de libsndfile (0 à 1, 1 refusé) : 0,8 ≈ 4,5 Ko par seconde de voix, sans perte audible
 COMPRESSION = 0.8
+# le silence entre la voix française et la voix anglaise, dans un même morceau
+PAUSE_S = 0.15
+# l'anglais d'un exercice d'anglais du générateur : entre guillemets (« Que veut dire « Tuesday » ? »)
+GUILLEMETS = re.compile(r"«(\s*)(.+?)(\s*)»")
 
 
 def phrases_fixes(nb_lettres: int = len(LETTRES)) -> dict[str, str]:
@@ -79,6 +91,44 @@ class Voix:
     """Une voix chargée. `signature` change avec la voix et ses réglages : elle invalide le cache des morceaux."""
     signature: str
     synthetiser: object  # texte → MP3 (bytes)
+    son: object = None   # texte → (le son brut, sa fréquence) : pour coller deux voix dans un même morceau
+
+
+def parties(texte: str, guillemets: bool = False, tout_en_anglais: bool = False) -> list[tuple[str, str]]:
+    """Les morceaux d'un texte et leur langue, « fr » ou « en » : « Que veut dire « Tuesday » ? » → [(fr, « Que veut
+    dire »), (en, « Tuesday »)] quand l'anglais est entre guillemets (`guillemets`) ; une proposition entièrement en
+    anglais (`tout_en_anglais`) → [(en, …)] ; sinon, tout en français. Une ponctuation seule (« ? », « », c'est »)
+    ne fait pas un morceau : elle est retirée du début d'un morceau français."""
+    if tout_en_anglais:
+        return [("en", texte.strip())]
+    if not guillemets or not GUILLEMETS.search(texte):
+        return [("fr", texte)]
+    resultat = []
+    for i, morceau in enumerate(GUILLEMETS.split(texte)):
+        if i % 4 == 2:  # le texte entre les guillemets (split rend aussi les espaces autour)
+            resultat.append(("en", morceau))
+        elif i % 4 == 0:
+            morceau = re.sub(r"^[\s.,;:!?]+", "", morceau).strip()
+            if re.search(r"\w", morceau):
+                resultat.append(("fr", morceau))
+    return resultat
+
+
+def anglais_entre_guillemets(instance: dict) -> bool:
+    """Un exercice d'anglais du générateur procédural : l'anglais y est toujours entre guillemets (règle 11 du lot 3).
+    Un exercice d'anglais du modèle seul ne le garantit pas : il est lu par la voix française, comme avant."""
+    meta = instance.get("meta") or {}
+    return instance.get("matiere") == "anglais" and meta.get("origine") == "procedural"
+
+
+def propositions_en_anglais(instance: dict) -> list[bool]:
+    """Pour chaque question : ses propositions sont-elles en anglais ? (le générateur le dit, `meta.questions` ; hors
+    d'un exercice d'anglais du générateur, jamais)"""
+    if not anglais_entre_guillemets(instance):
+        return [False] * len(instance["questions"])
+    par_question = (instance.get("meta") or {}).get("questions") or []
+    drapeaux = [bool(q.get("propositions_en_anglais")) if isinstance(q, dict) else False for q in par_question]
+    return (drapeaux + [False] * len(instance["questions"]))[:len(instance["questions"])]
 
 
 def _avertir(message: str) -> None:
@@ -88,7 +138,20 @@ def _avertir(message: str) -> None:
 @cache
 def voix() -> Voix | None:
     """La voix du réglage `lecture`, chargée une fois par processus ; None si elle n'est pas utilisable."""
-    reglage = config.charger().get("lecture") or {}
+    return _charger(config.charger().get("lecture") or {})
+
+
+@cache
+def voix_anglaise() -> Voix | None:
+    """La voix anglaise du réglage `lecture.anglais` (lot 3, étape 3.4) ; None si elle n'est pas utilisable."""
+    reglage = (config.charger().get("lecture") or {}).get("anglais") or {}
+    if not reglage.get("voix"):
+        _avertir("pas de voix anglaise pour un exercice d'anglais (réglage lecture.anglais)")
+        return None
+    return _charger(reglage)
+
+
+def _charger(reglage: dict) -> Voix | None:
     if not reglage.get("voix"):
         return None
     fichier = config.RACINE / reglage["voix"]
@@ -97,7 +160,7 @@ def voix() -> Voix | None:
         return None
     try:
         import numpy as np
-        import soundfile
+        import soundfile  # noqa: F401  (l'encodage MP3, _mp3) : présent, ou la page passe à la voix du navigateur
         from piper import PiperVoice, SynthesisConfig
     except ImportError as e:
         _avertir(f"Piper n'est pas installé ({e.name})")
@@ -115,24 +178,64 @@ def voix() -> Voix | None:
     reglages = SynthesisConfig(speaker_id=numero, length_scale=lenteur)
     verrou = threading.Lock()  # une seule synthèse à la fois : l'interface sert plusieurs requêtes en parallèle
 
-    def synthetiser(texte: str) -> bytes:
+    def son(texte: str) -> tuple[object, int]:
         with verrou:
             morceaux = list(modele.synthesize(texte, syn_config=reglages))
-        audio = np.concatenate([m.audio_int16_array for m in morceaux])
-        sortie = io.BytesIO()
-        soundfile.write(sortie, audio, morceaux[0].sample_rate, format="MP3", compression_level=COMPRESSION)
-        return sortie.getvalue()
+        return np.concatenate([m.audio_int16_array for m in morceaux]), morceaux[0].sample_rate
 
-    return Voix(f"{fichier.name}|{locuteur}|{lenteur}|{COMPRESSION}", synthetiser)
+    def synthetiser(texte: str) -> bytes:
+        return _mp3(*son(texte))
+
+    return Voix(f"{fichier.name}|{locuteur}|{lenteur}|{COMPRESSION}", synthetiser, son)
+
+
+def _mp3(audio, frequence: int) -> bytes:
+    import soundfile
+    sortie = io.BytesIO()
+    soundfile.write(sortie, audio, frequence, format="MP3", compression_level=COMPRESSION)
+    return sortie.getvalue()
+
+
+def _coller(sons: list[tuple[object, int]]) -> bytes:
+    """Les sons de deux voix, l'un après l'autre, séparés d'un court silence, en un seul MP3 (à la fréquence du
+    premier ; un autre est rééchantillonné)."""
+    import numpy as np
+    frequence, pistes = sons[0][1], []
+    for audio, f in sons:
+        if f != frequence:
+            audio = np.interp(np.arange(0, len(audio), f / frequence), np.arange(len(audio)), audio).astype(np.int16)
+        if pistes:
+            pistes.append(np.zeros(int(frequence * PAUSE_S), dtype=np.int16))
+        pistes.append(audio)
+    return _mp3(np.concatenate(pistes), frequence)
 
 
 def _morceau(v: Voix, texte: str) -> tuple[str, bytes]:
     """Le MP3 d'un texte, gardé sur disque : un aperçu refait ne refait pas la voix."""
-    cle = hashlib.sha256(f"{v.signature}\n{texte}".encode()).hexdigest()[:24]
+    return _en_cache(v.signature, texte, lambda: v.synthetiser(texte))
+
+
+def _morceau_bilingue(fr: Voix, en: Voix, morceaux: list[tuple[str, str]]) -> tuple[str, bytes]:
+    """Le MP3 d'un texte en deux langues : chaque morceau lu par sa voix (le français rendu prononçable), collés."""
+    dits = [(langue, prononcable(texte) if langue == "fr" else texte) for langue, texte in morceaux]
+    return _en_cache(f"{fr.signature}+{en.signature}", repr(dits),
+                     lambda: _coller([(en if langue == "en" else fr).son(texte) for langue, texte in dits]))
+
+
+def _lu(texte: str, guillemets: bool = False, tout_en_anglais: bool = False) -> tuple[str, bytes]:
+    """Le morceau d'un texte, par la voix française, ou par les deux voix s'il contient de l'anglais."""
+    morceaux = parties(texte, guillemets, tout_en_anglais)
+    if all(langue == "fr" for langue, _ in morceaux):
+        return _morceau(voix(), prononcable(texte))
+    return _morceau_bilingue(voix(), voix_anglaise(), morceaux)
+
+
+def _en_cache(signature: str, texte: str, fabriquer) -> tuple[str, bytes]:
+    cle = hashlib.sha256(f"{signature}\n{texte}".encode()).hexdigest()[:24]
     fichier = config.chemin("lecture") / f"{cle}.mp3"
     if fichier.exists():
         return cle, fichier.read_bytes()
-    son = v.synthetiser(texte)
+    son = fabriquer()
     fichier.parent.mkdir(parents=True, exist_ok=True)
     temporaire = fichier.with_name(f".{cle}.{os.getpid()}.{threading.get_ident()}.tmp")
     temporaire.write_bytes(son)
@@ -147,20 +250,23 @@ def pour_la_page(instance: dict, explications: bool = True) -> dict | None:
      "clips": {clé: MP3 en base64}} : les questions et les phrases fixes désignent les morceaux par leur clé, un
     texte répété n'est rangé qu'une fois. Sans `explications` (page du serveur de classe), les explications restent
     au serveur : elles diraient la bonne réponse (`morceau_base64`, après la vérification)."""
-    v = voix()
-    if v is None:
+    if voix() is None:
         return None
+    guillemets = anglais_entre_guillemets(instance)
+    if guillemets and voix_anglaise() is None:
+        return None  # la voix du navigateur lira l'anglais avec une voix anglaise de l'ordinateur
+    en_anglais = propositions_en_anglais(instance)
     clips: dict[str, str] = {}
 
-    def morceau(texte: str) -> str:
-        cle, son = _morceau(v, prononcable(texte))
+    def morceau(texte: str, tout_en_anglais: bool = False) -> str:
+        cle, son = _lu(texte, guillemets, tout_en_anglais)
         clips.setdefault(cle, base64.b64encode(son).decode("ascii"))
         return cle
 
     try:
         n = len(instance["questions"])
         questions = [{"titre": morceau(f"Question {i} sur {n}."), "enonce": morceau(q["enonce"]),
-                      "propositions": [morceau(p) for p in q["propositions"]],
+                      "propositions": [morceau(p, en_anglais[i - 1]) for p in q["propositions"]],
                       **({"explication": morceau(q["explication"])} if explications else {})}
                      for i, q in enumerate(instance["questions"], start=1)]
         nb_lettres = max(len(q["propositions"]) for q in instance["questions"])
@@ -171,13 +277,13 @@ def pour_la_page(instance: dict, explications: bool = True) -> dict | None:
     return {"questions": questions, "fixes": fixes, "clips": clips}
 
 
-def morceau_base64(texte: str) -> str | None:
-    """Le MP3 d'un seul texte, en base64 (l'explication envoyée par le serveur de classe après la vérification)."""
-    v = voix()
-    if v is None:
+def morceau_base64(texte: str, guillemets: bool = False) -> str | None:
+    """Le MP3 d'un seul texte, en base64 (l'explication envoyée par le serveur de classe après la vérification) ;
+    `guillemets` : un exercice d'anglais du générateur, l'anglais entre guillemets lu par la voix anglaise."""
+    if voix() is None or (guillemets and voix_anglaise() is None):
         return None
     try:
-        return base64.b64encode(_morceau(v, prononcable(texte))[1]).decode("ascii")
+        return base64.b64encode(_lu(texte, guillemets)[1]).decode("ascii")
     except Exception as e:  # la voix ne fait jamais échouer une réponse
         _avertir(f"synthèse impossible ({type(e).__name__} : {e})")
         return None
@@ -186,12 +292,13 @@ def morceau_base64(texte: str) -> str | None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lire un texte avec la voix du réglage `lecture` (essai à l'oreille).")
     parser.add_argument("texte")
+    parser.add_argument("--anglais", action="store_true",
+                        help="comme dans un exercice d'anglais : ce qui est entre guillemets, par la voix anglaise")
     parser.add_argument("--sortie", type=Path, default=Path("essai-voix.mp3"))
     args = parser.parse_args()
-    v = voix()
-    if v is None:
+    if voix() is None or (args.anglais and voix_anglaise() is None):
         sys.exit("aucune voix utilisable : voir la section `lecture` de config.yaml")
-    args.sortie.write_bytes(v.synthetiser(prononcable(args.texte)))
+    args.sortie.write_bytes(_lu(args.texte, guillemets=args.anglais)[1])
     print(f"voix écrite : {args.sortie}")
 
 

@@ -660,7 +660,7 @@ def generer_procedural(demande: dict, notion: str, fournisseur, graine: int | No
         "origine": "procedural",
         "generateur": notion,
         "graine": graine,
-        "questions": [{"genre": s.genre, **h} for s, h in zip(squelettes, par_question)],
+        "questions": [{"genre": s.genre, **h, **_langue(s)} for s, h in zip(squelettes, par_question)],
         "appels": appels,
         "validation": {"n1": True, "n2": True, "n3": True, **bilan_n4},
         "avertissements": avertissements,
@@ -679,6 +679,11 @@ def generer_procedural(demande: dict, notion: str, fournisseur, graine: int | No
         instance["meta"]["programme"] = programme
     _signaler(suivi, etape="valide", message="Exercice validé : N2 → N4 passés")
     return instance
+
+
+def _langue(squelette: procedural.Squelette) -> dict:
+    """Ce que la voix doit savoir d'une question : ses propositions sont en anglais (lot 3, étape 3.4)."""
+    return {"propositions_en_anglais": True} if squelette.propositions_en_anglais else {}
 
 
 def _demande_d_origine(instance: dict) -> dict:
@@ -826,7 +831,8 @@ def _retirer_question(instance: dict, numero: int, meta: dict, valider_fond: Cal
             continue
         meta["questions"] = list(origines)
         if numero <= len(origines):
-            meta["questions"][numero - 1] = {"genre": squelette.genre, "habillage": "gabarit", "regeneree": True}
+            meta["questions"][numero - 1] = {"genre": squelette.genre, "habillage": "gabarit", "regeneree": True,
+                                             **_langue(squelette)}
         return nouvelle, {"origine": "procedural", "graine": graine}
     raise ErreurValidation(derniere.niveau if derniere else "N3",
                            [f"la question {numero} n'a pas pu être tirée à nouveau"] + (derniere.erreurs if derniere

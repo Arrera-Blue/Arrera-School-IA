@@ -11,6 +11,7 @@ from functools import cache
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup, escape
 
 from generateur.moteur import config, lecture, registre
 
@@ -23,6 +24,16 @@ def polices(dossier: Path) -> dict[str, str]:
     if not rangement.is_dir():
         return {}
     return {f.stem: base64.b64encode(f.read_bytes()).decode("ascii") for f in sorted(rangement.glob("*.woff2"))}
+
+
+def marquer_l_anglais(texte: str, actif: bool) -> Markup | str:
+    """Dans un exercice d'anglais du générateur (`actif`), ce qui est entre guillemets dans une balise
+    `<span lang="en-GB">` : un lecteur d'écran le lit en anglais, la voix du navigateur aussi (lot 3, étape 3.4).
+    Le texte affiché ne change pas ; tout est échappé avant."""
+    if not actif:
+        return texte
+    return Markup(lecture.GUILLEMETS.sub(lambda m: f'«{m[1]}<span lang="en-GB">{m[2]}</span>{m[3]}»',
+                                         str(escape(texte))))
 
 
 def rendre(instance: dict, type_: str, variante: str = "gabarit", voix: bool = True, mode: str = "fichier") -> str:
@@ -40,12 +51,16 @@ def rendre(instance: dict, type_: str, variante: str = "gabarit", voix: bool = T
         autoescape=True,
         undefined=StrictUndefined,
     )
+    env.filters["anglais"] = marquer_l_anglais
     # les champs optionnels absents valent None plutôt que de faire échouer StrictUndefined
     champs = {cle: None for cle in type_exo.schema.get("properties", {})}
     champs.update(instance)
     # la voix fabriquée par Piper (E5), rangée dans la page ; None : la page utilisera la voix du navigateur
     champs["audio"] = lecture.pour_la_page(instance, explications=mode == "fichier") if voix else None
     champs["classe"] = mode == "classe"
+    # l'anglais d'un exercice d'anglais du générateur : marqué dans la page (lang="en-GB"), lu par une voix anglaise
+    champs["anglais"] = lecture.anglais_entre_guillemets(instance)
+    champs["propositions_en_anglais"] = lecture.propositions_en_anglais(instance)
     champs["exercice_id"] = (instance.get("meta") or {}).get("id")
     champs["polices"] = polices(type_exo.dossier)
     return env.get_template(f"{variante}.html").render(**champs)

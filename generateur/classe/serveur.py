@@ -243,7 +243,8 @@ def creer_application(base: Base | None = None, cle: bytes | None = None, r: dic
         except classes.ClasseInvalide as e:
             raise HTTPException(422, str(e)) from None
         explication = instance["questions"][corps.question - 1]["explication"]
-        return {**verdict, "explication": explication, "voix": lecture.morceau_base64(explication)}
+        voix = lecture.morceau_base64(explication, lecture.anglais_entre_guillemets(instance))
+        return {**verdict, "explication": explication, "voix": voix}
 
     return app
 

@@ -55,6 +55,9 @@ class Squelette:
     # tant que c'est possible, chacune est la bonne réponse d'autant de questions, à une près (« un fleuve » 5 fois sur
     # 5, « herbivore » jamais : critère de fin du lot 2)
     equilibre: tuple[str, tuple[str, ...]] | None = None
+    # les propositions sont en anglais (« Comment dit-on mardi en anglais ? » → Tuesday, Thursday…) : la voix anglaise
+    # les lit (lot 3, étape 3.4) ; dans l'énoncé et l'explication, l'anglais est entre guillemets (moteur/lecture.py)
+    propositions_en_anglais: bool = False
 
 
 @dataclass(frozen=True)
