@@ -63,7 +63,8 @@ def _mot(rng: random.Random, theme: str) -> Squelette:
         faux, sens = distracteurs(en, [l["anglais"] for l in candidats]), "dire"
     explication = f"« {en} » veut dire {fr}. Attention : « {piege['anglais']} », c'est {piege['francais']}."
     return Squelette(genre=f"{NOM}.{theme}", enonce=enonce, reponse=reponse, distracteurs=faux,
-                     explication=explication, cle=(theme, sens, en), sujet=(theme, en))
+                     explication=explication, cle=(theme, sens, en), sujet=(theme, en),
+                     propositions_en_anglais=sens == "dire")
 
 
 # --- les genres : un par thème ---------------------------------------------------------------------------------

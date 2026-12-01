@@ -148,7 +148,8 @@ def nombre(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
         faux = distracteurs(reponse, [en_lettres(x) for x in autres if not recoupe(mot, en_lettres(x))])
         sens = "ecrire"
     return Squelette(genre=f"{NOM}.nombre", enonce=enonce, reponse=reponse, distracteurs=faux,
-                     explication=_explication_nombre(n), cle=("nombre", sens, n), sujet=("nombre", n))
+                     explication=_explication_nombre(n), cle=("nombre", sens, n), sujet=("nombre", n),
+                     propositions_en_anglais=sens == "ecrire")
 
 
 def _mot_du_calendrier(rng: random.Random, suite: str) -> Squelette:
@@ -174,7 +175,8 @@ def _mot_du_calendrier(rng: random.Random, suite: str) -> Squelette:
         explication += f" Attention : « {piege['anglais']} », c'est {piege['francais']}."
     explication += f" En anglais, les {'jours' if suite == 'jour' else 'mois'} prennent une majuscule."
     return Squelette(genre=f"{NOM}.{suite}", enonce=enonce, reponse=reponse, distracteurs=faux,
-                     explication=explication, cle=(suite, sens, ligne["rang"]), sujet=(suite, ligne["rang"]))
+                     explication=explication, cle=(suite, sens, ligne["rang"]), sujet=(suite, ligne["rang"]),
+                     propositions_en_anglais=sens == "dire")
 
 
 def jour(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
@@ -234,7 +236,7 @@ def heure(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     explication = (f"« {anglais} » veut dire : {_il_est(h)[0].lower()}{_il_est(h)[1:-1]}. « {en_lettres(h)} », "
                    f"c'est {h} ; « o'clock » se dit pour une heure pile.")
     return Squelette(genre=f"{NOM}.heure", enonce=enonce, reponse=reponse, distracteurs=faux, explication=explication,
-                     cle=("heure", sens, h), sujet=("heure", h))
+                     cle=("heure", sens, h), sujet=("heure", h), propositions_en_anglais=sens == "dire")
 
 
 GENRES = (nombre, jour, mois, date, heure)

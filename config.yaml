@@ -64,6 +64,10 @@ lecture:                         # E5 : la voix des exercices, fabriquée ici pa
   # voix: "modeles/piper/fr_FR-upmc-medium.onnx" # l'autre voix retenue : Pierre (homme, CC BY-SA 4.0), avec
   locuteur: null                  #   locuteur: "pierre" (cette voix en a deux : jessica, pierre)
   lenteur: 1.1                    # 1 : le débit de la voix ; 1,1 : un peu plus lent, pour des élèves de collège
+  anglais:                        # lot 3, étape 3.4 : la voix anglaise (britannique) des exercices d'anglais du
+    voix: "modeles/piper/en_GB-cori-medium.onnx"  # générateur, pour ce qui est en anglais ; vide : la voix du navigateur
+    locuteur: null                # cori : femme, licence CC BY 4.0 ; provisoire, à choisir à l'oreille (lot 3 §11.5)
+    lenteur: 1.1
 classe:                           # E8 : le serveur de classe (python -m generateur.classe), la porte des élèves
   adresse: "127.0.0.1"            # l'adresse IP du PC enseignant sur le réseau de la salle ; 127.0.0.1 : essai sur ce PC
   port: 8001                      # jamais 0.0.0.0 par défaut (toutes les interfaces : refusé sans option)

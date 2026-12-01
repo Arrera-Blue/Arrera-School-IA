@@ -245,7 +245,7 @@
     @media print { .rideau, .outils { display: none !important; } }
   </style>
 </head>
-<body data-style="{{ 'enfant' if enfant else 'college' }}"{% if classe %} data-mode="classe"{% endif %}>
+<body data-style="{{ 'enfant' if enfant else 'college' }}"{% if classe %} data-mode="classe"{% endif %}{% if anglais %} data-anglais="guillemets"{% endif %}>
   <svg width="0" height="0" class="cache" aria-hidden="true"><defs>
     <symbol id="etoile" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 2.6l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.6l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
     <symbol id="haut-parleur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
@@ -345,18 +345,19 @@
       <div id="contenu">
       {% if consigne %}<p class="numero">{{ consigne }}</p>{% endif %}
       {% for q in questions %}
+        {% set en_anglais = propositions_en_anglais[loop.index0] %}
         <section class="question" id="question-{{ loop.index }}"{% if not classe %} data-correct="{{ q.index_correct }}"{% endif %} aria-labelledby="enonce-{{ loop.index }}" hidden>
           <p class="numero">Question {{ loop.index }} sur {{ questions|length }}</p>
           <div class="question-tete">
-            <h2 class="enonce" id="enonce-{{ loop.index }}" tabindex="-1">{{ q.enonce }}</h2>
+            <h2 class="enonce" id="enonce-{{ loop.index }}" tabindex="-1">{{ q.enonce|anglais(anglais) }}</h2>
             <button type="button" class="bouton-rond ecouter" hidden title="Écouter (L)" aria-pressed="false"><svg aria-hidden="true"><use href="#haut-parleur"/></svg><span class="cache">Écouter la question</span></button>
           </div>
           <ul class="reponses">
           {% for p in q.propositions %}
-            <li><button type="button" class="reponse" data-index="{{ loop.index0 }}" aria-pressed="false"><span class="lettre" aria-hidden="true"></span><span class="texte">{{ p }}</span><span class="marque"></span></button></li>
+            <li><button type="button" class="reponse" data-index="{{ loop.index0 }}" aria-pressed="false"><span class="lettre" aria-hidden="true"></span><span class="texte"{% if en_anglais %} lang="en-GB"{% endif %}>{{ p|anglais(anglais) }}</span><span class="marque"></span></button></li>
           {% endfor %}
           </ul>
-          {% if not classe %}<p class="explication">{{ q.explication }}</p>{% endif %}
+          {% if not classe %}<p class="explication">{{ q.explication|anglais(anglais) }}</p>{% endif %}
         </section>
       {% endfor %}
         <div class="verdict" id="verdict" role="status" hidden></div>
@@ -398,6 +399,9 @@
     var $ = function (s) { return document.querySelector(s); };
     var ENFANT = document.body.dataset.style === "enfant";
     var CLASSE = document.body.dataset.mode === "classe";
+    // un exercice d'anglais du générateur : l'anglais est entre guillemets (lot 3, étape 3.4)
+    var ANGLAIS = document.body.dataset.anglais === "guillemets";
+    var GUILLEMETS = /«(\s*)(.+?)(\s*)»/g;
     var SERVEUR = CLASSE ? JSON.parse(document.getElementById("serveur").textContent) : null;
     var CALME = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var LETTRES = "ABCD";
@@ -537,7 +541,7 @@
         etat.tentative = x.d.tentative;
         var p = document.createElement("p");
         p.className = "explication";
-        p.textContent = x.d.explication;
+        ecrire(p, x.d.explication);
         q.append(p);
         if (x.d.voix && rangee) {
           rangee.clips["explication-" + etat.rang] = x.d.voix;
@@ -581,7 +585,7 @@
       var titre = document.createElement("strong");
       titre.textContent = juste ? "✓ Juste !" : "✗ À revoir";
       var texte = document.createElement("p");
-      texte.textContent = explication;
+      ecrire(texte, explication);
       v.append(titre, texte);
       v.hidden = false;
       $("#indice").hidden = true;
@@ -778,6 +782,50 @@
       return deFrance[0] || francaises[0] || null;
     }
 
+    // l'anglais d'un exercice d'anglais : une voix britannique de l'ordinateur, sinon une autre voix anglaise ; aucune :
+    // la voix française le lit
+    function voixAnglaise() {
+      var anglaises = synthese.getVoices().filter(function (v) { return v.localService && /^en([-_]|$)/i.test(v.lang); });
+      var britanniques = anglaises.filter(function (v) { return /^en[-_]GB$/i.test(v.lang); });
+      return britanniques[0] || anglaises[0] || null;
+    }
+
+    // les morceaux d'un texte et leur langue : « Que veut dire « Tuesday » ? » → Que veut dire (fr), Tuesday (en) ;
+    // une ponctuation seule ne fait pas un morceau (comme moteur/lecture.py)
+    function parties(texte, toutEnAnglais) {
+      if (toutEnAnglais) return [{ en: true, texte: texte.trim() }];
+      if (!ANGLAIS) return [{ en: false, texte: texte }];
+      var resultat = [], dernier = 0, m;
+      function francais(t) {
+        t = t.replace(/^[\s.,;:!?]+/, "").trim();
+        if (/[0-9A-Za-zÀ-ÿœ]/.test(t)) resultat.push({ en: false, texte: t });
+      }
+      GUILLEMETS.lastIndex = 0;
+      while ((m = GUILLEMETS.exec(texte))) {
+        francais(texte.slice(dernier, m.index));
+        resultat.push({ en: true, texte: m[2] });
+        dernier = GUILLEMETS.lastIndex;
+      }
+      francais(texte.slice(dernier));
+      return resultat;
+    }
+
+    // un texte reçu (l'explication), l'anglais marqué comme dans la page rendue : lang="en-GB"
+    function ecrire(element, texte) {
+      element.replaceChildren();
+      if (!ANGLAIS) { element.textContent = texte; return; }
+      var dernier = 0, m;
+      GUILLEMETS.lastIndex = 0;
+      while ((m = GUILLEMETS.exec(texte))) {
+        var s = document.createElement("span");
+        s.lang = "en-GB";
+        s.textContent = m[2];
+        element.append(texte.slice(dernier, m.index) + "«" + m[1], s, m[3] + "»");
+        dernier = GUILLEMETS.lastIndex;
+      }
+      element.append(texte.slice(dernier));
+    }
+
     // les écritures que la synthèse lit mal : les maths ; une terminaison s'épelle (« -ent » : e, n, t ; lue, elle
     // ferait « an »), un préfixe se lit sans son tiret (« in- ») ; la flèche d'une règle (« -al → -aux »)
     // l'histoire (lot 2) : « av. J.-C. », un siècle en chiffres romains (« XIVe »), deux années (« 10000 / 9000 »)
@@ -811,19 +859,35 @@
       return { choisi: liste.indexOf(q.querySelector('.reponse[aria-pressed="true"]')), bon: liste.indexOf(q.querySelector(".reponse.juste")) };
     }
 
-    // `correction` : seulement le verdict et l'explication (lus d'office après « Vérifier », au CP et au CE1)
+    // `correction` : seulement le verdict et l'explication (lus d'office après « Vérifier », au CP et au CE1). Les
+    // morceaux à dire, chacun dans sa langue : le français d'un seul tenant, l'anglais à part (lot 3, étape 3.4)
     function texteALire(q, correction) {
       var rang = questions.indexOf(q), morceaux = [];
+      function dire(texte, en) {
+        var dernier = morceaux[morceaux.length - 1];
+        if (dernier && dernier.en === en) dernier.texte += " " + texte;
+        else morceaux.push({ en: en, texte: texte });
+      }
+      function lire(texte, toutEnAnglais, fin) {
+        var p = parties(texte, toutEnAnglais);
+        p.forEach(function (x, i) { dire(x.en ? x.texte : prononcable(x.texte) + (i === p.length - 1 ? fin : ""), x.en); });
+      }
       if (!correction) {
-        morceaux.push("Question " + (rang + 1) + " sur " + questions.length + ".", prononcable(q.querySelector(".enonce").textContent));
-        boutons(q).forEach(function (b, i) { morceaux.push(LETTRES.charAt(i) + " : " + prononcable(b.querySelector(".texte").textContent) + "."); });
+        dire("Question " + (rang + 1) + " sur " + questions.length + ".", false);
+        lire(q.querySelector(".enonce").textContent, false, "");
+        boutons(q).forEach(function (b, i) {
+          var t = b.querySelector(".texte");
+          dire(LETTRES.charAt(i) + " :", false);
+          lire(t.textContent, t.getAttribute("lang") === "en-GB", ".");
+        });
       }
       if (etat.verifie) {
         var r = choisieEtBonne(q);
-        morceaux.push(r.choisi === r.bon ? "Ta réponse est juste." : "Ta réponse : " + LETTRES.charAt(r.choisi) + ". La bonne réponse est " + LETTRES.charAt(r.bon) + ".");
-        morceaux.push("Explication : " + prononcable(q.querySelector(".explication").textContent));
+        dire(r.choisi === r.bon ? "Ta réponse est juste." : "Ta réponse : " + LETTRES.charAt(r.choisi) + ". La bonne réponse est " + LETTRES.charAt(r.bon) + ".", false);
+        dire("Explication :", false);
+        lire(q.querySelector(".explication").textContent, false, "");
       }
-      return morceaux.join(" ").replace(/\s+/g, " ");
+      return morceaux.map(function (m) { return { en: m.en, texte: m.texte.replace(/\s+/g, " ").trim() }; });
     }
 
     // les morceaux à enchaîner, dans l'ordre affiché des propositions
@@ -904,13 +968,16 @@
       }
       var voix = voixLocale();
       if (!voix) { annonce.textContent = "Lecture impossible : aucune voix française n'est installée sur cet ordinateur."; return; }
-      var phrase = new SpeechSynthesisUtterance(texteALire(q, correction));
-      phrase.voice = voix;
-      phrase.lang = voix.lang;
-      phrase.rate = 0.9;
-      phrase.onend = phrase.onerror = function () { if (enLecture === q) marquer(null); };
+      var anglaise = voixAnglaise(), morceaux = texteALire(q, correction);
       marquer(q);
-      synthese.speak(phrase);
+      morceaux.forEach(function (m, i) {
+        var phrase = new SpeechSynthesisUtterance(m.texte), v = m.en && anglaise ? anglaise : voix;
+        phrase.voice = v;
+        phrase.lang = v.lang;
+        phrase.rate = 0.9;
+        if (i === morceaux.length - 1) phrase.onend = phrase.onerror = function () { if (enLecture === q) marquer(null); };
+        synthese.speak(phrase);
+      });
     }
 
     // --- carte de touches ---
