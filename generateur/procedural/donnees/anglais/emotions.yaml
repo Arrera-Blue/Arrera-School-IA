@@ -1,0 +1,36 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : surprised et confident (transparents) ; afraid (synonyme de scared : un mot par sens) ; bored (« ennuyé »
+#   n'a pas ce sens en français).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/emotions --par "…"
+description: Les émotions et l’humeur en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« happy » : « Heureux, content. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/happy
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+  wiktionary:
+    nom: 'Wiktionary, l’entrée du mot anglais et ses traductions en français (le Wiktionnaire n’a que le verbe « to scare »)'
+    url: https://en.wiktionary.org/wiki/scared
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: happy, francais: heureux, source: wiktionnaire, note: 'programme (p. 19, CP) : « Happy face »'}
+- {anglais: sad, francais: triste, source: wiktionnaire, note: 'programme (p. 19, CP) : « Sad face »'}
+- {anglais: angry, francais: fâché, source: wiktionnaire, note: 'le Wiktionnaire : « En colère, fâché, furieux. » ; « fâché », un seul mot : « Comment dit-on fâché en anglais ? » se lit sans guillemets'}
+- {anglais: tired, francais: fatigué, source: wiktionnaire, note: 'programme (p. 32, CP) : « No, I’m tired. »'}
+- {anglais: scared, francais: effrayé, source: wiktionary, note: 'programme (p. 37, CE2) : « No, I’m scared. » ; le Wiktionary : « effrayé, avoir peur »'}
+- {anglais: shy, francais: timide, source: wiktionnaire, note: 'programme (p. 24, CE2) : « I can also feel shy. »'}
+- {anglais: worried, francais: inquiet, source: wiktionnaire}

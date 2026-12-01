@@ -1,0 +1,36 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : boot, T-shirt, pyjamas (transparents) ; sweater (« surtout américain » pour le Wiktionary, et « sweater » existe en
+#   français ; pourtant au programme, p. 40) ; jumper (le pull au Royaume-Uni, une robe aux États-Unis) ; trousers et
+#   pants (le sens change d'un pays à l'autre) ; jacket (« veste », que le Wiktionnaire donne aussi pour coat) ; cap
+#   (le Wiktionnaire lui donne aussi « bonnet » et « toque »).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/vetements --par "…"
+description: Les vêtements en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« scarf » : « Écharpe, foulard. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/scarf
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: scarf, francais: écharpe, source: wiktionnaire, note: 'programme (p. 40, CE2) : « a scarf, mittens and two pairs of socks »'}
+- {anglais: mitten, francais: moufle, source: wiktionnaire, note: 'programme (p. 40, CE2) : « a scarf, mittens and two pairs of socks »'}
+- {anglais: sock, francais: chaussette, source: wiktionnaire, note: 'programme (p. 40, CE2) : « a scarf, mittens and two pairs of socks »'}
+- {anglais: hat, francais: chapeau, source: wiktionnaire}
+- {anglais: shoe, francais: chaussure, source: wiktionnaire, note: 'programme (p. 18, CP) : « 1, 2, buckle my shoe »'}
+- {anglais: coat, francais: manteau, source: wiktionnaire}
+- {anglais: dress, francais: robe, source: wiktionnaire}
+- {anglais: skirt, francais: jupe, source: wiktionnaire}
+- {anglais: shirt, francais: chemise, source: wiktionnaire, note: 'programme (p. 42, CE2) : « I am wearing a blue shirt. »'}
+- {anglais: glove, francais: gant, source: wiktionnaire}

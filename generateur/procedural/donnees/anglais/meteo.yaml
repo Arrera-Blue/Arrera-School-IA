@@ -1,0 +1,30 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : les phrases (« It's raining », « How's the weather? ») : le dialogue, étape 3.3.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/meteo --par "…"
+description: Le temps qu’il fait en anglais, avec son sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« sunny » : « Ensoleillé. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/sunny
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: sunny, francais: ensoleillé, source: wiktionnaire, note: 'programme (p. 20, CE1) : « How’s the weather? It’s sunny. »'}
+- {anglais: rainy, francais: pluvieux, source: wiktionnaire, note: 'programme (p. 20, CE1) : « How’s the weather? It’s rainy. »'}
+- {anglais: windy, francais: venteux, source: wiktionnaire, note: 'programme (p. 20, CE1) : « How’s the weather? It’s windy. »'}
+- {anglais: cloudy, francais: nuageux, source: wiktionnaire, note: 'programme (p. 20, CE1) : « How’s the weather? It’s cloudy. »'}
+- {anglais: snowy, francais: neigeux, source: wiktionnaire, note: 'programme (p. 20, CE1) : « How’s the weather? It’s snowy. »'}
+- {anglais: hot, francais: chaud, source: wiktionnaire}
+- {anglais: cold, francais: froid, source: wiktionnaire, note: 'programme (p. 40, CE2) : « Wednesday is cold. »'}

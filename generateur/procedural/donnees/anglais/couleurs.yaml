@@ -1,0 +1,32 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : orange (transparent) ; blue et grey (à la limite : la moitié des lettres changent, « blue » s'écrit avec les
+#   lettres de « bleu »).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/couleurs --par "…"
+description: Les couleurs en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« red » : « Rouge, roux. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/red
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: red, francais: rouge, source: wiktionnaire, note: 'programme (p. 21, CE1) : « I see a red bird looking at me. »'}
+- {anglais: green, francais: vert, source: wiktionnaire, note: 'programme (p. 26, CP) : « My favourite colour is green. »'}
+- {anglais: yellow, francais: jaune, source: wiktionnaire}
+- {anglais: black, francais: noir, source: wiktionnaire, note: 'programme (p. 34, CE1) : « Give me the black pen please! »'}
+- {anglais: white, francais: blanc, source: wiktionnaire, note: 'programme (p. 25, CP, repères phonologiques) : « white »'}
+- {anglais: pink, francais: rose, source: wiktionnaire, note: 'programme (p. 40, CE2) : « Five pink pigs. »'}
+- {anglais: purple, francais: violet, source: wiktionnaire, note: 'programme (p. 26, CP) : « My favourite colour is purple. »'}
+- {anglais: brown, francais: marron, source: wiktionnaire, note: 'programme (p. 21, CE1) : « Brown bear, brown bear, what do you see? » ; le Wiktionnaire : « Brun, marron. »'}

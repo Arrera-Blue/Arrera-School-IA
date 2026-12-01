@@ -1,0 +1,42 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : cat, hamster, tiger, lion, elephant, turtle (transparents) ; chicken (la poule ou le poulet) ; owl (le hibou ou la
+#   chouette) ; penguin (le manchot, que l'usage appelle aussi pingouin).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/animaux --par "…"
+description: Les animaux en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« dog » : « Chien. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/dog
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: dog, francais: chien, source: wiktionnaire, note: 'programme (p. 26, CP) : « I’ve got a pet, it’s a dog. »'}
+- {anglais: rabbit, francais: lapin, source: wiktionnaire}
+- {anglais: bird, francais: oiseau, source: wiktionnaire, note: 'programme (p. 21, CE1) : « I see a red bird looking at me. »'}
+- {anglais: fish, francais: poisson, source: wiktionnaire, note: 'programme (p. 30, CE2) : « A boy is in the water with a fish in his hand. »'}
+- {anglais: cow, francais: vache, source: wiktionnaire, note: 'programme (p. 28, CE1) : « And on his farm he had a cow »'}
+- {anglais: pig, francais: cochon, source: wiktionnaire, note: 'programme (p. 40, CE2) : « Five pink pigs. » ; le Wiktionnaire : « Cochon, porc. » (après le sanglier, au sens large)'}
+- {anglais: horse, francais: cheval, source: wiktionnaire, note: 'programme (p. 44, CE1) : « Here is the baby horse. »'}
+- {anglais: sheep, francais: mouton, source: wiktionnaire}
+- {anglais: duck, francais: canard, source: wiktionnaire, note: 'programme (p. 43, CE1) : le jeu « Duck, Duck, Goose »'}
+- {anglais: hen, francais: poule, source: wiktionnaire}
+- {anglais: mouse, francais: souris, source: wiktionnaire, note: 'programme (p. 20, CE1) : « So the mouse ran on. »'}
+- {anglais: bear, francais: ours, source: wiktionnaire, note: 'programme (p. 19, CP) : « Oooh! A big bear! »'}
+- {anglais: frog, francais: grenouille, source: wiktionnaire}
+- {anglais: monkey, francais: singe, source: wiktionnaire}
+- {anglais: snake, francais: serpent, source: wiktionnaire, note: 'programme (p. 40, CE2) : « kangaroos, koalas, snakes and crocodiles »'}
+- {anglais: goat, francais: chèvre, source: wiktionnaire}
+- {anglais: fox, francais: renard, source: wiktionnaire}
+- {anglais: wolf, francais: loup, source: wiktionnaire, note: 'programme (p. 23, CE2) : « What’s the time, Mr Wolf? »'}

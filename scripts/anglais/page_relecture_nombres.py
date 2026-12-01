@@ -64,8 +64,9 @@ t += ["> Questions : « Que veut dire « Tuesday » ? » → mardi ; « Comment 
       "> « Que veut dire « the third of December » ? » → le 3 décembre ; l'heure ronde, « Que veut dire « It's eight",
       "> o'clock » ? » → Il est 8 heures. Les mauvaises réponses : Tuesday et Thursday, Saturday et Sunday, June et",
       "> July, March et May ; third et thirteenth, thirtieth, twenty-third. **Jamais** : un mois « transparent » seul",
-      "> (il commence comme en français : janvier, mars, septembre à décembre ; il ne sert que dans une date, où la",
-      "> question porte sur le jour) ; le premier jour de la semaine ; la date à l'américaine (« December 3rd ») ;",
+      "> (il se devine du français, règle 13 : janvier, mars, avril, mai, septembre à décembre ; il ne sert que dans",
+      "> une date, où la question porte sur le jour ; à la limite, février, juin et août sont demandés) ; le premier",
+      "> jour de la semaine ; la date à l'américaine (« December 3rd ») ;",
       "> « twelve o'clock » (midi ou minuit) ; 20 heures pour « eight o'clock » ; un jour qui n'existe pas (le 31 avril,",
       "> le 29 février).", "",
       "| Suite | Rang | Anglais | Français | Transparent | Source | Note |", "|---|---|---|---|---|---|---|"]

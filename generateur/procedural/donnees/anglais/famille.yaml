@@ -1,0 +1,30 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : grandmother et grandfather (« grand- » se devine) ; uncle, cousin, baby, parents (transparents) ; mum, mummy,
+#   dad (un mot par sens ; mum et mom : la variante américaine) ; son (« son » est aussi un mot français) ;
+#   daughter (« fille » a deux sens : girl et daughter).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/famille --par "…"
+description: Les membres de la famille en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« mother » : « Mère. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/mother
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: mother, francais: mère, source: wiktionnaire, note: 'programme (p. 44, CE1) : « Here is the baby horse. Here is the mother. »'}
+- {anglais: father, francais: père, source: wiktionnaire, note: 'programme (p. 32, CP) : « Pick a card, give me the father, please… »'}
+- {anglais: sister, francais: sœur, source: wiktionnaire, note: 'programme (p. 24, CE2) : « I’ve got one sister and two brothers. »'}
+- {anglais: brother, francais: frère, source: wiktionnaire, note: 'programme (p. 24, CE2) : « I’ve got one sister and two brothers. »'}
+- {anglais: aunt, francais: tante, source: wiktionnaire}

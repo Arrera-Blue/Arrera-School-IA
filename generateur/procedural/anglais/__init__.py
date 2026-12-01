@@ -16,23 +16,56 @@ Un générateur dont une table n'est pas relue n'est jamais proposé (procedural
 
 import re
 
+from generateur.procedural import sans_accents
+
 MATIERE = "anglais"
 CYCLE_2 = ("CP", "CE1", "CE2")
 A_L_ECRIT = ("CE2",)  # les classes où l'anglais se lit (le CP et le CE1 : à l'écoute, étape 3.5)
 
 # les notions de l'anglais qu'aucun générateur ne couvre encore (sans accents, en début de mot) : une demande qui en
-# cite une part au modèle. Le vocabulaire (étape 3.2) et le dialogue (étape 3.3) ; ce qui n'est pas un QCM (la
-# prononciation, épeler, chanter) ; les repères culturels (décision 6) ; la grammaire du collège.
-AUTRES_NOTIONS = re.compile(r"\b(?:couleurs?\b|animaux|animal\b|corps\b|famille|nourriture|aliments?\b|fruits?\b|"
-                            r"legumes?\b|repas\b|ecole\b|fournitures?|vetements?|habits?\b|meteo|temps qu'il fait|"
-                            r"emotions?|sentiments?|humeur|saluer|salutations?|bonjour|au revoir|politesse|remercier|"
-                            r"dialogue|se presenter|alphabet|epel|verbes?\b|grammaire|preterit|"
+# cite une part au modèle. Le dialogue (étape 3.3) ; les thèmes sans table (les fruits seuls, les légumes, les repas,
+# les jouets, la maison, les sports) ; ce qui n'est pas un QCM (la prononciation, épeler, chanter) ; les repères
+# culturels (décision 6) ; la grammaire du collège.
+AUTRES_NOTIONS = re.compile(r"\b(?:fruits?\b|legumes?\b|repas\b|jouets?\b|toys?\b|maison\b|sports?\b|loisirs?|gouts?\b|"
+                            r"saluer|salutations?|bonjour|au revoir|politesse|remercier|dialogue|se presenter|"
+                            r"greetings?\b|consignes?|imperatif|alphabet|epel|verbes?\b|grammaire|preterit|"
                             r"present perfect|pronoms?\b|prononc|chansons?\b|comptines?|fetes?\b|noel\b|halloween|"
-                            r"pays\b|drapeaux?\b|vocabulaire|mots? familiers?|consignes?|imperatif|gouts?\b|sports?\b|"
-                            r"loisirs?|maison\b|colors?\b|animals\b|family\b|food\b|weather\b|clothes\b|greetings?\b)")
+                            r"pays\b|drapeaux?\b)")
+
+
+def _distance(a: str, b: str) -> int:
+    """La distance d'édition : le nombre de lettres à ajouter, à retirer ou à changer pour passer de a à b."""
+    ligne = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        diagonale, ligne[0] = ligne[0], i
+        for j, y in enumerate(b, 1):
+            diagonale, ligne[j] = ligne[j], min(ligne[j] + 1, ligne[j - 1] + 1, diagonale + (x != y))
+    return ligne[-1]
+
+
+def ecart(a: str, b: str) -> float:
+    """La part des lettres à changer pour passer d'un mot à l'autre (sans accents ni majuscules) : 0 pour le même mot,
+    1 pour deux mots sans rien de commun à la même place (« dog » et « chien »)."""
+    a, b = sans_accents(a), sans_accents(b)
+    return _distance(a, b) / max(len(a), len(b), 1)
+
+
+def se_devine(anglais: str, francais: str) -> bool:
+    """Règle 13 : le mot anglais se devine du mot français, la question se répondrait sans savoir l'anglais. Les trois
+    mêmes premières lettres (« January » et « janvier », « grandmother » et « grand-mère ») ; ou moins de la moitié
+    des lettres à changer (« April » et « avril », « cat » et « chat »). À la limite (la moitié : « blue » et
+    « bleu », « June » et « juin »), la table décide, et le dit."""
+    a, f = sans_accents(anglais), sans_accents(francais)
+    return a[:3] == f[:3] or ecart(a, f) < 0.5
+
+
+def se_recoupent(a: str, b: str) -> bool:
+    """« pencil » et « pencil case » : l'un est un mot entier de l'autre ; N3 le signalerait (bonne_reponse_contenue)."""
+    court, long = sorted((a.lower(), b.lower()), key=len)
+    return a.lower() != b.lower() and bool(re.search(rf"(?<!\w){re.escape(court)}(?!\w)", long))
 
 
 def generateurs() -> tuple:
     """Les modules de la matière. Import local : le paquet reste léger à charger."""
-    from generateur.procedural.anglais import nombres
-    return (nombres,)
+    from generateur.procedural.anglais import mots, nombres
+    return (nombres, mots)

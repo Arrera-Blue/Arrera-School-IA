@@ -31,7 +31,7 @@ JOURS = {"Monday": "lundi", "Tuesday": "mardi", "Wednesday": "mercredi", "Thursd
 MOIS = {"January": "janvier", "February": "février", "March": "mars", "April": "avril", "May": "mai", "June": "juin",
         "July": "juillet", "August": "août", "September": "septembre", "October": "octobre", "November": "novembre",
         "December": "décembre"}
-TRANSPARENTS = {"January", "March", "September", "October", "November", "December"}
+TRANSPARENTS = {"January", "March", "April", "May", "September", "October", "November", "December"}
 ANGLAIS = set(UNITES + DIX_A_DIX_NEUF + DIZAINES + ORDINAUX + list(JOURS) + list(MOIS)) | {
     "the", "of", "It's", "o'clock", "one", "hundred", "twentieth", "thirtieth", "hello"}
 
@@ -211,7 +211,7 @@ def test_heure():
     ({"attendu": "anglais.ce2.mots-ecrits.05", "matiere": "anglais", "niveau": "CE2"}, "nombres"),
     ({"attendu": "anglais.ce2.mots-familiers.01", "matiere": "anglais", "niveau": "CE2"}, "nombres"),
     # ce que le générateur ne fait pas : au modèle
-    ({"notion": "les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, None),  # étape 3.2
+    ({"notion": "les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, "mots"),  # le vocabulaire : étape 3.2
     ({"notion": "les nombres et les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
     ({"attendu": "anglais.ce2.conversation.01", "matiere": "anglais", "niveau": "CE2"}, None),  # étape 3.3
     # le CP et le CE1 : à l'écoute, à l'étape 3.5 ; le collège : rien

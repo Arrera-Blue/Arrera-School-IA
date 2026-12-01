@@ -1,8 +1,10 @@
 # Table de référence (générateur procédural de l'anglais, lot 3, étape 3.1), écrite par Claude ; chaque ligne cite
 # sa source (docs/Generateur-Procedural/lot-3-anglais.md §4, §11.2). L'anglais prend une majuscule aux jours et aux
-# mois, le français non. « transparent » : le mot anglais commence par les trois mêmes lettres que le mot français
-# (January, janvier) ; la question se répondrait sans savoir l'anglais (règle 13) : un mois transparent n'est jamais
-# demandé seul, seulement dans une date (où la question porte sur le jour). Jamais le premier jour de la semaine.
+# mois, le français non. « transparent » : le mot anglais se devine du mot français (règle 13, la même pour toutes les
+# tables de l'anglais : les trois mêmes premières lettres, January et janvier ; ou moins de la moitié des lettres à
+# changer, April et avril) ; la question se répondrait sans savoir l'anglais : un mois transparent n'est jamais
+# demandé seul, seulement dans une date (où la question porte sur le jour). À la limite (la moitié des lettres
+# changent : February, June, August), demandés. Jamais le premier jour de la semaine.
 # À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/calendrier --par "…"
 description: Les jours de la semaine et les mois de l’année en anglais, avec leur sens en français.
 sources:
@@ -46,8 +48,8 @@ lignes:
 - {suite: mois, rang: 1, anglais: January, francais: janvier, transparent: oui, source: wiktionnaire, note: 'commence comme en français : jamais demandé seul (seulement dans une date)'}
 - {suite: mois, rang: 2, anglais: February, francais: février, transparent: non, source: wiktionnaire}
 - {suite: mois, rang: 3, anglais: March, francais: mars, transparent: oui, source: wiktionnaire, note: 'commence comme en français : jamais demandé seul (seulement dans une date)'}
-- {suite: mois, rang: 4, anglais: April, francais: avril, transparent: non, source: wiktionnaire, note: 'dans le programme : « the 25th of April »'}
-- {suite: mois, rang: 5, anglais: May, francais: mai, transparent: non, source: wiktionnaire}
+- {suite: mois, rang: 4, anglais: April, francais: avril, transparent: oui, source: wiktionnaire, note: 'dans le programme : « the 25th of April » ; se devine (une lettre change) : jamais demandé seul (seulement dans une date)'}
+- {suite: mois, rang: 5, anglais: May, francais: mai, transparent: oui, source: wiktionnaire, note: 'se devine (une lettre change) : jamais demandé seul (seulement dans une date)'}
 - {suite: mois, rang: 6, anglais: June, francais: juin, transparent: non, source: wiktionnaire}
 - {suite: mois, rang: 7, anglais: July, francais: juillet, transparent: non, source: wiktionnaire}
 - {suite: mois, rang: 8, anglais: August, francais: août, transparent: non, source: wiktionnaire}

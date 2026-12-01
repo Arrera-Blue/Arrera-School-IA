@@ -1,0 +1,42 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : banana, chocolate, tomato, carrot, soup, peach, rice (transparents) ; orange ; chicken (la poule ou le poulet) ;
+#   potato (« patate ») ; ice cream (« glace » a deux sens) ; biscuit et cookie, sweets et candy (le mot change d'un
+#   pays à l'autre) ; grapes (pluriel en anglais, « raisin » au singulier) ; ham (le Wiktionnaire le marque américain).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/nourriture --par "…"
+description: Les aliments en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« apple » : « Pomme, fruit du pommier. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/apple
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: apple, francais: pomme, source: wiktionnaire, note: 'programme (p. 18, CP) : « In my lunch box, I have an apple. »'}
+- {anglais: pear, francais: poire, source: wiktionnaire, note: 'programme (p. 24, CE2) : « On Tuesday, he ate through two pears »'}
+- {anglais: strawberry, francais: fraise, source: wiktionnaire}
+- {anglais: cherry, francais: cerise, source: wiktionnaire}
+- {anglais: plum, francais: prune, source: wiktionnaire, note: 'programme (p. 24, CE2) : « On Wednesday, he ate through three plums »'}
+- {anglais: pineapple, francais: ananas, source: wiktionnaire, note: 'programme (p. 19, CP) : « Take 1 pineapple. »'}
+- {anglais: lemon, francais: citron, source: wiktionnaire}
+- {anglais: bread, francais: pain, source: wiktionnaire}
+- {anglais: milk, francais: lait, source: wiktionnaire, note: 'programme (p. 22, CE1) : « You need flour, eggs and milk. »'}
+- {anglais: cheese, francais: fromage, source: wiktionnaire}
+- {anglais: egg, francais: œuf, source: wiktionnaire, note: 'programme (p. 22, CE1) : « You need flour, eggs and milk. »'}
+- {anglais: cake, francais: gâteau, source: wiktionnaire, note: 'programme (p. 38, CE2) : « This Victoria Sponge cake is good! »'}
+- {anglais: water, francais: eau, source: wiktionnaire, note: 'programme (p. 37, CE2) : « Can you jump in the water? »'}
+- {anglais: butter, francais: beurre, source: wiktionnaire, note: 'programme (p. 46, CE2) : « you measure the butter »'}
+- {anglais: honey, francais: miel, source: wiktionnaire}
+- {anglais: meat, francais: viande, source: wiktionnaire}
+- {anglais: jam, francais: confiture, source: wiktionnaire, note: 'le Wiktionnaire le marque britannique ; le Wiktionary : « less common in the US »'}

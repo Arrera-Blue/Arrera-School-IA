@@ -1,0 +1,39 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : rubber (la gomme au Royaume-Uni, autre chose aux États-Unis ; pourtant au programme, p. 25) et eraser
+#   (américain) ; scissors (« ciseaux », au pluriel, trahirait la réponse) ; chair, canteen, paper (transparents) ;
+#   classroom (« class » se devine) ; desk (le bureau ou le pupitre) ; teacher (le maître, la maîtresse ou le
+#   professeur) ; school (il s'écrit dans « schoolbag »).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/ecole --par "…"
+description: Le matériel et les lieux de l’école en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« pen » : « Stylo. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/pen
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+  wiktionary:
+    nom: 'Wiktionary, l’entrée du mot anglais et ses traductions en français (le Wiktionnaire n’a pas d’entrée pour ces mots)'
+    url: https://en.wiktionary.org/wiki/pencil_case
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: pen, francais: stylo, source: wiktionnaire, note: 'programme (p. 23, CE2) : « Open your book. Take a pen. »'}
+- {anglais: pencil, francais: crayon, source: wiktionnaire, note: 'programme (p. 25, CP) : « pencil, rubber, ruler, schoolbag »'}
+- {anglais: ruler, francais: règle, source: wiktionnaire, note: 'programme (p. 25, CP) : « pencil, rubber, ruler, schoolbag »'}
+- {anglais: book, francais: livre, source: wiktionnaire, note: 'programme (p. 23, CE2) : « Open your book. Take a pen. »'}
+- {anglais: schoolbag, francais: cartable, source: wiktionary, note: 'programme (p. 25, CP) : « pencil, rubber, ruler, schoolbag » ; le Wiktionary : « cartable, sac d’école »'}
+- {anglais: pencil case, francais: trousse, source: wiktionary, note: 'programme (p. 34, CE1) : « Let’s see what we have in the pencil case. » ; le Wiktionary : « trousse, plumier »'}
+- {anglais: glue stick, francais: bâton de colle, source: wiktionary, note: 'programme (p. 18, CP) : « Take your glue stick, please! » ; le Wiktionary : « bâton de colle »'}
+- {anglais: playground, francais: cour de récréation, source: wiktionnaire, note: 'programme (p. 28, CE1) : « Here is the playground. »'}

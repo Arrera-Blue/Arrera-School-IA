@@ -112,10 +112,17 @@ les objets).
 |---|---|---|
 | `verifier_nombres_calendrier.py` | le second contrôle des tables `nombres` et `calendrier` : chaque ligne, et chaque nombre de 1 à 99 formé par le générateur, confrontés au wikitexte des pages sources (Wiktionary, Wiktionnaire), téléchargé à part par l'API de Wikimedia | `pyyaml` |
 | `page_relecture_nombres.py` | la page de relecture des tables `nombres` et `calendrier`, avec leurs sources, des questions tirées et ce qui n'est jamais demandé | `pyyaml` |
+| `verifier_mots.py` | le second contrôle des 9 tables du vocabulaire (`couleurs`, `corps`… `vetements`) : le sens de chaque mot confronté à son entrée du Wiktionnaire (ou du Wiktionary), et chaque citation du programme retrouvée à sa page, dans sa classe | `pyyaml`, `pypdf` ; le wikitexte des entrées et le PDF du BO n° 12, téléchargés à part |
+| `page_relecture_mots.py` | la page de relecture des 9 tables du vocabulaire : la règle 13 et ses cas limites, puis chaque table, ses sources, ses mots écartés et des questions tirées | `pyyaml` |
 
 Les tables sont écrites à la main (petites, chaque ligne avec sa source : les exemples du programme d'abord, puis le
 Wiktionary pour la graphie britannique et le Wiktionnaire pour le sens en français) :
-`docs/Generateur-Procedural/lot-3-anglais.md` §11.2.
+`docs/Generateur-Procedural/lot-3-anglais.md` §11.2 et §11.3.
+
+```bash
+python -I scripts/anglais/verifier_mots.py <dossier des wikitextes> bo12.pdf   # fr/<mot>.txt, en/<mot>.txt
+python -I scripts/anglais/page_relecture_mots.py ../docs/Generateur-Procedural/relecture/anglais-mots.md
+```
 
 ## `lexique/` : la liste des mots de Lexique 3.83 (`generateur/moteur/validation/lexique/`)
 
