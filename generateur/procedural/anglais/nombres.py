@@ -9,7 +9,7 @@ sont les confusions typiques (-teen et -ty : fourteen et forty ; les chiffres in
 Thursday ; third et thirteenth), jamais une forme inventée.
 
 Ce qui n'est jamais demandé (§3) : zéro (zero, nought ou oh selon les usages) ; « a hundred » en mauvaise réponse
-(« one hundred » et « a hundred » sont justes tous les deux) ; un mot transparent seul (« six », janvier, septembre) ;
+(« one hundred » et « a hundred » sont justes tous les deux) ; un mot transparent seul (« six », janvier, avril) ;
 la date à l'américaine (« December 3rd ») ; « twelve o'clock » (midi ou minuit) ; une heure de l'après-midi en mauvaise
 réponse (« eight o'clock », c'est 8 heures ou 20 heures) ; le premier jour de la semaine.
 """
@@ -183,7 +183,7 @@ def jour(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
 
 
 def mois(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
-    """Les mois qui ne se devinent pas (février, avril, mai, juin, juillet, août), dans les deux sens."""
+    """Les mois qui ne se devinent pas (février, juin, juillet, août), dans les deux sens."""
     return _mot_du_calendrier(rng, "mois")
 
 

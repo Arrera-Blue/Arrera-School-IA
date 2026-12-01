@@ -1,0 +1,38 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.2), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §5, §11.3).
+# Les mots du programme d'abord (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), puis d'autres mots familiers du thème ; le sens en français, celui du Wiktionnaire. Un mot par sens et un
+# sens par mot (règle 12) ; aucun mot qui se devine du français (règle 13 : les trois mêmes premières lettres, ou
+# moins de la moitié des lettres à changer) ; aucun mot dont le sens change d'un pays à l'autre ; l'anglais
+# britannique (décision 4). Sans article, comme dans un imagier ; le nom au singulier, l'adjectif au masculin.
+# Écartés : hair (« cheveux », au pluriel, trahirait la réponse) ; back (deux sens : le dos, en arrière).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/corps --par "…"
+description: Les parties du corps en anglais, avec leur sens en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque mot anglais, section « Anglais » (« head » : « Tête. »…), pour le sens
+      en français'
+    url: https://fr.wiktionary.org/wiki/head
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+cle:
+- anglais
+lignes:
+- {anglais: head, francais: tête, source: wiktionnaire, note: 'programme (p. 19, CP) : « Head, shoulders, knees and toes »'}
+- {anglais: shoulder, francais: épaule, source: wiktionnaire, note: 'programme (p. 19, CP) : « Head, shoulders, knees and toes »'}
+- {anglais: knee, francais: genou, source: wiktionnaire, note: 'programme (p. 19, CP) : « Head, shoulders, knees and toes »'}
+- {anglais: toe, francais: orteil, source: wiktionnaire, note: 'programme (p. 19, CP) : « Head, shoulders, knees and toes » ; le Wiktionnaire : « Doigt de pied, orteil. »'}
+- {anglais: eye, francais: œil, source: wiktionnaire, note: 'programme (p. 19, CP) : « And eyes and ears and mouth and nose »'}
+- {anglais: ear, francais: oreille, source: wiktionnaire, note: 'programme (p. 19, CP) : « And eyes and ears and mouth and nose »'}
+- {anglais: mouth, francais: bouche, source: wiktionnaire, note: 'programme (p. 19, CP) : « And eyes and ears and mouth and nose » ; à la limite de la règle 13 (la moitié des lettres changent), gardé : « bouche » ne se devine pas'}
+- {anglais: nose, francais: nez, source: wiktionnaire, note: 'programme (p. 19, CP) : « Simon says: Touch your nose. »'}
+- {anglais: hand, francais: main, source: wiktionnaire, note: 'programme (p. 19, CP) : « Simon says: Clap your hands. »'}
+- {anglais: foot, francais: pied, source: wiktionnaire, note: 'programme (p. 30, CE2) : « Who came to school on foot today? »'}
+- {anglais: arm, francais: bras, source: wiktionnaire}
+- {anglais: leg, francais: jambe, source: wiktionnaire}
+- {anglais: finger, francais: doigt, source: wiktionnaire, note: 'programme (p. 22, CE1) : « Don’t count on your fingers! »'}
+- {anglais: neck, francais: cou, source: wiktionnaire, note: 'programme (p. 20, CE1) : « … the giraffe, with the long, long neck. »'}
+- {anglais: tooth, francais: dent, source: wiktionnaire}
