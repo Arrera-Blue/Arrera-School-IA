@@ -174,7 +174,7 @@ def test_chaque_genre(theme):
     ({"notion": "les nombres et les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
     ({"notion": "les fruits en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
     ({"notion": "les animaux et les fêtes en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
-    ({"notion": "saluer en anglais", "matiere": "anglais", "niveau": "CE2"}, None),  # étape 3.3
+    ({"notion": "saluer en anglais", "matiere": "anglais", "niveau": "CE2"}, "dialogue"),  # le dialogue : étape 3.3
     # le CP et le CE1 : à l'écoute, à l'étape 3.5 ; le collège : rien
     ({"notion": "les couleurs en anglais", "matiere": "anglais", "niveau": "CP"}, None),
     ({"notion": "les animaux en anglais", "matiere": "anglais", "niveau": "CE1"}, None),

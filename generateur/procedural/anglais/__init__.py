@@ -23,12 +23,11 @@ CYCLE_2 = ("CP", "CE1", "CE2")
 A_L_ECRIT = ("CE2",)  # les classes où l'anglais se lit (le CP et le CE1 : à l'écoute, étape 3.5)
 
 # les notions de l'anglais qu'aucun générateur ne couvre encore (sans accents, en début de mot) : une demande qui en
-# cite une part au modèle. Le dialogue (étape 3.3) ; les thèmes sans table (les fruits seuls, les légumes, les repas,
-# les jouets, la maison, les sports) ; ce qui n'est pas un QCM (la prononciation, épeler, chanter) ; les repères
+# cite une part au modèle. Les thèmes sans table (les fruits seuls, les légumes, les repas, les jouets, la maison, les
+# sports, les goûts) ; les consignes ; ce qui n'est pas un QCM (la prononciation, épeler, chanter) ; les repères
 # culturels (décision 6) ; la grammaire du collège.
 AUTRES_NOTIONS = re.compile(r"\b(?:fruits?\b|legumes?\b|repas\b|jouets?\b|toys?\b|maison\b|sports?\b|loisirs?|gouts?\b|"
-                            r"saluer|salutations?|bonjour|au revoir|politesse|remercier|dialogue|se presenter|"
-                            r"greetings?\b|consignes?|imperatif|alphabet|epel|verbes?\b|grammaire|preterit|"
+                            r"consignes?|imperatif|alphabet|epel|verbes?\b|grammaire|preterit|"
                             r"present perfect|pronoms?\b|prononc|chansons?\b|comptines?|fetes?\b|noel\b|halloween|"
                             r"pays\b|drapeaux?\b)")
 
@@ -67,5 +66,5 @@ def se_recoupent(a: str, b: str) -> bool:
 
 def generateurs() -> tuple:
     """Les modules de la matière. Import local : le paquet reste léger à charger."""
-    from generateur.procedural.anglais import mots, nombres
-    return (nombres, mots)
+    from generateur.procedural.anglais import dialogue, mots, nombres
+    return (nombres, mots, dialogue)

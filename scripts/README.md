@@ -114,14 +114,18 @@ les objets).
 | `page_relecture_nombres.py` | la page de relecture des tables `nombres` et `calendrier`, avec leurs sources, des questions tirées et ce qui n'est jamais demandé | `pyyaml` |
 | `verifier_mots.py` | le second contrôle des 9 tables du vocabulaire (`couleurs`, `corps`… `vetements`) : le sens de chaque mot confronté à son entrée du Wiktionnaire (ou du Wiktionary), et chaque citation du programme retrouvée à sa page, dans sa classe | `pyyaml`, `pypdf` ; le wikitexte des entrées et le PDF du BO n° 12, téléchargés à part |
 | `page_relecture_mots.py` | la page de relecture des 9 tables du vocabulaire : la règle 13 et ses cas limites, puis chaque table, ses sources, ses mots écartés et des questions tirées | `pyyaml` |
+| `verifier_dialogue.py` | le second contrôle des 2 tables du dialogue (`formules`, `questions`) : le sens de chaque formule et chaque question en français confrontés à leur entrée du Wiktionnaire (ou du Wiktionary), et chaque citation du programme retrouvée à sa page, dans sa classe | `pyyaml`, `pypdf` ; le wikitexte des entrées et le PDF du BO n° 12, téléchargés à part |
+| `page_relecture_dialogue.py` | la page de relecture des 2 tables du dialogue : les moments des formules, puis chaque table, ses sources, ce qui est écarté et des questions tirées | `pyyaml` |
 
 Les tables sont écrites à la main (petites, chaque ligne avec sa source : les exemples du programme d'abord, puis le
 Wiktionary pour la graphie britannique et le Wiktionnaire pour le sens en français) :
-`docs/Generateur-Procedural/lot-3-anglais.md` §11.2 et §11.3.
+`docs/Generateur-Procedural/lot-3-anglais.md` §11.2 à §11.4.
 
 ```bash
 python -I scripts/anglais/verifier_mots.py <dossier des wikitextes> bo12.pdf   # fr/<mot>.txt, en/<mot>.txt
 python -I scripts/anglais/page_relecture_mots.py ../docs/Generateur-Procedural/relecture/anglais-mots.md
+python -I scripts/anglais/verifier_dialogue.py <dossier des wikitextes> bo12.pdf   # fr/<titre>.txt, en/<titre>.txt
+python -I scripts/anglais/page_relecture_dialogue.py ../docs/Generateur-Procedural/relecture/anglais-dialogue.md
 ```
 
 ## `lexique/` : la liste des mots de Lexique 3.83 (`generateur/moteur/validation/lexique/`)

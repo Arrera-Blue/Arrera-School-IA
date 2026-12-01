@@ -1,0 +1,51 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.3), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §6, §11.4).
+# Les formules du programme (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du BO et
+# classe), sans point d'exclamation ; le sens en français, celui du Wiktionnaire (le Wiktionary pour 2 formules) ; la
+# situation où on la dit, qui fait l'énoncé (« En anglais, que dit-on pour remercier ? »). Une formule par sens
+# (règle 12) ; l'anglais britannique (décision 4).
+# « quand » : les formules d'un même moment ne sont jamais proposées ensemble, l'une pourrait convenir à la place de
+# l'autre (Hello et Good morning en arrivant ; Thank you et You're welcome, car « thank YOU » répond aussi à un
+# merci ; Thank you et Please, qui acceptent tous deux une offre). Good morning et Good afternoon se disent aussi,
+# plus rarement, en partant (le Wiktionary) : jamais proposés pour dire au revoir.
+# Écartés : Bye et Bye-bye (Goodbye gardé : deux formules pour « au revoir ») ; Thanks a lot et Thank you so much
+#   (Thank you gardé) ; Good job, Very good et Great (Well done gardé : le même sens) ; OK (il se devine) ; Excuse me
+#   (« pardon » ou « excusez-moi » ; en Amérique du Nord, aussi pour faire répéter : son sens change d'un pays à
+#   l'autre) ; Come in et Sit down (des consignes, pas des formules) ; Nice to see you (A1) : au même moment que
+#   Hello et Welcome, et sans entrée dans les deux dictionnaires.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/formules --par "…"
+description: Les formules pour saluer, prendre congé, remercier, féliciter, avec leur sens et la situation où on les dit.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de chaque formule anglaise, section « Anglais » (« thank you » : « Merci. »…), pour le
+      sens en français'
+    url: https://fr.wiktionary.org/wiki/thank_you
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+  wiktionary:
+    nom: 'Wiktionary, l’entrée de la formule et ses traductions en français (le Wiktionnaire n’a pas « see you
+      tomorrow », et donne « au revoir » pour « see you soon »)'
+    url: https://en.wiktionary.org/wiki/see_you_tomorrow
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  anglais: texte
+  francais: texte
+  situation: texte
+  quand: [en arrivant, en arrivant ou en partant, en partant, par politesse, pour féliciter, pour souhaiter]
+cle:
+- anglais
+lignes:
+- {anglais: Hello, francais: bonjour, situation: pour dire bonjour, quand: en arrivant, source: wiktionnaire, note: 'programme (p. 17, CP) : « Hello! Goodbye! Thank you! »'}
+- {anglais: Good morning, francais: bonjour, situation: pour dire bonjour le matin, quand: en arrivant ou en partant, source: wiktionnaire, note: 'programme (p. 33, CP) : « Hello! Good morning! » ; le Wiktionnaire : « Bonjour (uniquement le matin) »'}
+- {anglais: Good afternoon, francais: bonjour, situation: pour dire bonjour l'après-midi, quand: en arrivant ou en partant, source: wiktionnaire, note: 'programme (p. 20, CE1) : « Hello! Welcome! Good morning!/Good afternoon! » ; le Wiktionnaire : « Bonjour (après-midi) »'}
+- {anglais: Welcome, francais: bienvenue, situation: pour accueillir quelqu'un, quand: en arrivant, source: wiktionnaire, note: 'programme (p. 17, CP) : « Welcome! Come in! »'}
+- {anglais: Goodbye, francais: au revoir, situation: pour dire au revoir, quand: en partant, source: wiktionnaire, note: 'programme (p. 17, CP) : « Hello! Goodbye! Thank you! »'}
+- {anglais: See you tomorrow, francais: à demain, situation: pour dire à demain, quand: en partant, source: wiktionary, note: 'programme (p. 20, CE1) : « Goodbye!/See you tomorrow! »'}
+- {anglais: See you soon, francais: à bientôt, situation: pour dire à bientôt, quand: en partant, source: wiktionary, note: 'programme (p. 33, CP) : « Good bye! See you soon! »'}
+- {anglais: Good night, francais: bonne nuit, situation: pour dire bonne nuit, quand: en partant, source: wiktionnaire, note: 'programme (p. 21, CE1, A1) : « say good night! »'}
+- {anglais: Please, francais: s'il te plaît, situation: pour demander poliment, quand: par politesse, source: wiktionnaire, note: 'programme (p. 18, CP) : « Take your glue stick, please! »'}
+- {anglais: Thank you, francais: merci, situation: pour remercier, quand: par politesse, source: wiktionnaire, note: 'programme (p. 17, CP) : « Hello! Goodbye! Thank you! »'}
+- {anglais: You're welcome, francais: de rien, situation: quand on te remercie, quand: par politesse, source: wiktionnaire, note: 'programme (p. 33, CP) : « You’re welcome! » ; le Wiktionnaire : « (Royaume-Uni) De rien ! »'}
+- {anglais: Well done, francais: bien joué, situation: pour féliciter, quand: pour féliciter, source: wiktionnaire, note: 'programme (p. 23, CE2, A1) : « Good job! (A1) Well done! »'}
+- {anglais: Happy birthday, francais: joyeux anniversaire, situation: pour souhaiter un bon anniversaire, quand: pour souhaiter, source: wiktionnaire, note: 'programme (p. 26, CP) : « Happy birthday! »'}

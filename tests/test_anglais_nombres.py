@@ -213,7 +213,7 @@ def test_heure():
     # ce que le générateur ne fait pas : au modèle
     ({"notion": "les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, "mots"),  # le vocabulaire : étape 3.2
     ({"notion": "les nombres et les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
-    ({"attendu": "anglais.ce2.conversation.01", "matiere": "anglais", "niveau": "CE2"}, None),  # étape 3.3
+    ({"attendu": "anglais.ce2.conversation.01", "matiere": "anglais", "niveau": "CE2"}, "dialogue"),  # étape 3.3
     # le CP et le CE1 : à l'écoute, à l'étape 3.5 ; le collège : rien
     ({"notion": "les nombres en anglais", "matiere": "anglais", "niveau": "CP"}, None),
     ({"notion": "les jours de la semaine en anglais", "matiere": "anglais", "niveau": "CE1"}, None),

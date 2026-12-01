@@ -1,0 +1,40 @@
+# Table de référence (générateur procédural de l'anglais, lot 3, étape 3.3), écrite par Claude ; chaque ligne cite
+# sa source (docs/Generateur-Procedural/lot-3-anglais.md §6, §11.4).
+# Les questions ritualisées du programme (langues vivantes de 2026, BO n° 12 du 19 mars 2026 : la note dit où, page du
+# BO et classe) et leur réponse, celle du programme ; la question en français, celle du Wiktionnaire ou du
+# Wiktionary (pour l'explication). Chaque réponse ne répond qu'à sa question : les mauvaises réponses sont les
+# réponses des autres questions (« I'm fine » ne dit pas l'âge). Jamais une question à laquelle oui et non
+# répondent (règle 15).
+# Écartés : Who are you? (« My name is Billy » y répond aussi) ; Where are you from? (« I live in Boston » y
+#   répondrait presque) ; What's the time? (la même que What time is it?) ; What's this? (« This is a dog », « This
+#   is an eraser » : toutes les réponses se valent) ; When is her birthday? (« her » : de qui ? ; « It's three
+#   o'clock » y répondrait presque) ; Are you happy?, Can I have the scissors?, Do you like pears? (oui et non y
+#   répondent).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire anglais/questions --par "…"
+description: Les questions ritualisées en anglais, leur réponse, et la question en français.
+sources:
+  wiktionnaire:
+    nom: 'Wiktionnaire, l’entrée de la question anglaise, section « Anglais » (« how old are you » : « Quel âge
+      as-tu ? »), pour la question en français'
+    url: https://fr.wiktionary.org/wiki/how_old_are_you
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+  wiktionary:
+    nom: 'Wiktionary, l’entrée de la question et ses traductions en français (le Wiktionnaire n’a pas d’entrée pour
+      ces questions)'
+    url: https://en.wiktionary.org/wiki/where_do_you_live
+    consulte: '2026-12-01'
+    licence: CC BY-SA 4.0
+proprietes:
+  question: texte
+  reponse: texte
+  francais: texte
+cle:
+- question
+lignes:
+- {question: 'How are you?', reponse: I'm fine, francais: 'comment vas-tu ?', source: wiktionnaire, note: 'programme (p. 32, CP) : « How are you today? » ; programme (p. 17, CP) : « I’m fine! » ; le Wiktionary (« I''m fine ») : « Conventional response to how are you? »'}
+- {question: 'What''s your name?', reponse: My name is Billy, francais: 'comment t''appelles-tu ?', source: wiktionary, note: 'programme (p. 34, CE1) : « What’s your name? » ; programme (p. 34, CE1) : « My name is/My name’s Billy. » ; le Wiktionary : « what''s your name », autre forme de « what is your name »'}
+- {question: 'How old are you?', reponse: I'm seven years old, francais: 'quel âge as-tu ?', source: wiktionnaire, note: 'programme (p. 28, CE1) : « I’m seven years old. » ; la question n’est pas écrite dans le programme'}
+- {question: 'Where do you live?', reponse: I live in Boston, francais: 'où habites-tu ?', source: wiktionary, note: 'programme (p. 34, CE1) : « Where do you live? » ; programme (p. 34, CE1) : « I live in Boston. »'}
+- {question: 'How''s the weather?', reponse: It's sunny, francais: 'quel temps fait-il ?', source: wiktionary, note: 'programme (p. 20, CE1, A1) : « How’s the weather? It’s sunny. »'}
+- {question: 'What time is it?', reponse: It's three o'clock, francais: 'quelle heure est-il ?', source: wiktionary, note: 'programme (p. 37, CE2) : « What time is it, Mister Wolf? » ; programme (p. 37, CE2) : « It’s three o’clock! »'}
