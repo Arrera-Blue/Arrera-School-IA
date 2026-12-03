@@ -26,6 +26,8 @@ def _question(n: int, q: dict, statut: str | None, origine: dict | None) -> list
         if "refus" in origine:
             entete += f" (réécriture refusée : {origine['refus']})"
     lignes = [entete, f"   {q['enonce']}"]
+    if q.get("ecoute"):
+        lignes.append(f"   À écouter : « {q['ecoute']} »")
     for i, p in enumerate(q["propositions"]):
         lignes.append(f"   {'→' if i == q['index_correct'] else ' '} {p}")
     lignes.append(f"   Explication : {q['explication']}")

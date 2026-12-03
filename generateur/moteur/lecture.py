@@ -15,6 +15,9 @@ française ; un morceau colle les deux voix. Sans voix anglaise, une telle page 
 qui prend une voix anglaise de l'ordinateur pour ces morceaux. Les exercices d'anglais du modèle seul ne marquent
 rien : ils sont lus comme avant, par la voix française.
 
+À l'écoute (le CP et le CE1 : étape 3.5), l'anglais d'une question (`ecoute`) n'est écrit nulle part : c'est un morceau
+de plus, lu par la voix anglaise, après l'énoncé, puis avant l'explication, et autant de fois que l'élève le demande.
+
 Essai à l'oreille :
     python -m generateur.moteur.lecture "Quelle fraction est égale à 3/4 ?" --sortie essai.mp3
     python -m generateur.moteur.lecture "Que veut dire « Tuesday » ?" --anglais --sortie essai.mp3
@@ -37,7 +40,8 @@ from generateur.moteur import config
 LETTRES = "ABCD"
 # compression MP3 de libsndfile (0 à 1, 1 refusé) : 0,8 ≈ 4,5 Ko par seconde de voix, sans perte audible
 COMPRESSION = 0.8
-# le silence entre la voix française et la voix anglaise, dans un même morceau
+# le silence entre la voix française et la voix anglaise, dans un même morceau ; et au début d'un morceau où il y a de
+# l'anglais : un mot seul qui commence par une voyelle (« eye ») démarre d'un coup, le début se perdrait au haut-parleur
 PAUSE_S = 0.15
 # l'anglais d'un exercice d'anglais du générateur : entre guillemets (« Que veut dire « Tuesday » ? »)
 GUILLEMETS = re.compile(r"«(\s*)(.+?)(\s*)»")
@@ -197,16 +201,14 @@ def _mp3(audio, frequence: int) -> bytes:
 
 
 def _coller(sons: list[tuple[object, int]]) -> bytes:
-    """Les sons de deux voix, l'un après l'autre, séparés d'un court silence, en un seul MP3 (à la fréquence du
+    """Les sons de deux voix, l'un après l'autre, chacun après un court silence, en un seul MP3 (à la fréquence du
     premier ; un autre est rééchantillonné)."""
     import numpy as np
     frequence, pistes = sons[0][1], []
     for audio, f in sons:
         if f != frequence:
             audio = np.interp(np.arange(0, len(audio), f / frequence), np.arange(len(audio)), audio).astype(np.int16)
-        if pistes:
-            pistes.append(np.zeros(int(frequence * PAUSE_S), dtype=np.int16))
-        pistes.append(audio)
+        pistes += [np.zeros(int(frequence * PAUSE_S), dtype=np.int16), audio]
     return _mp3(np.concatenate(pistes), frequence)
 
 
@@ -215,10 +217,16 @@ def _morceau(v: Voix, texte: str) -> tuple[str, bytes]:
     return _en_cache(v.signature, texte, lambda: v.synthetiser(texte))
 
 
+def prononcable_en_anglais(texte: str) -> str:
+    """Un mot seul (« eye », « egg ») finit par un point : sans lui, la voix en coupe la fin (étape 3.5)."""
+    return texte if texte.endswith((".", "?", "!")) else f"{texte}."
+
+
 def _morceau_bilingue(fr: Voix, en: Voix, morceaux: list[tuple[str, str]]) -> tuple[str, bytes]:
-    """Le MP3 d'un texte en deux langues : chaque morceau lu par sa voix (le français rendu prononçable), collés."""
-    dits = [(langue, prononcable(texte) if langue == "fr" else texte) for langue, texte in morceaux]
-    return _en_cache(f"{fr.signature}+{en.signature}", repr(dits),
+    """Le MP3 d'un texte en deux langues (ou tout en anglais) : chaque morceau lu par sa voix, collés."""
+    dits = [(langue, prononcable(texte) if langue == "fr" else prononcable_en_anglais(texte))
+            for langue, texte in morceaux]
+    return _en_cache(f"{fr.signature}+{en.signature}|{PAUSE_S}", repr(dits),
                      lambda: _coller([(en if langue == "en" else fr).son(texte) for langue, texte in dits]))
 
 
@@ -246,14 +254,14 @@ def _en_cache(signature: str, texte: str, fabriquer) -> tuple[str, bytes]:
 def pour_la_page(instance: dict, explications: bool = True) -> dict | None:
     """Les morceaux de voix d'un exercice QCM, à ranger dans la page ; None sans voix utilisable.
 
-    {"questions": [{"titre", "enonce", "propositions": [...], "explication"}], "fixes": {nom: clé},
+    {"questions": [{"titre", "enonce", "ecoute", "propositions": [...], "explication"}], "fixes": {nom: clé},
      "clips": {clé: MP3 en base64}} : les questions et les phrases fixes désignent les morceaux par leur clé, un
     texte répété n'est rangé qu'une fois. Sans `explications` (page du serveur de classe), les explications restent
     au serveur : elles diraient la bonne réponse (`morceau_base64`, après la vérification)."""
     if voix() is None:
         return None
     guillemets = anglais_entre_guillemets(instance)
-    if guillemets and voix_anglaise() is None:
+    if (guillemets or any(q.get("ecoute") for q in instance["questions"])) and voix_anglaise() is None:
         return None  # la voix du navigateur lira l'anglais avec une voix anglaise de l'ordinateur
     en_anglais = propositions_en_anglais(instance)
     clips: dict[str, str] = {}
@@ -266,6 +274,7 @@ def pour_la_page(instance: dict, explications: bool = True) -> dict | None:
     try:
         n = len(instance["questions"])
         questions = [{"titre": morceau(f"Question {i} sur {n}."), "enonce": morceau(q["enonce"]),
+                      **({"ecoute": morceau(q["ecoute"], True)} if q.get("ecoute") else {}),
                       "propositions": [morceau(p, en_anglais[i - 1]) for p in q["propositions"]],
                       **({"explication": morceau(q["explication"])} if explications else {})}
                      for i, q in enumerate(instance["questions"], start=1)]

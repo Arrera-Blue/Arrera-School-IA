@@ -148,12 +148,12 @@ def test_l_anglais_est_lu_par_la_voix_anglaise(deux_voix):
     audio = lecture.pour_la_page(exercice_d_anglais())
     q1, q2 = audio["questions"]
     assert lu(audio, q1["titre"]) == "Question 1 sur 2."
-    assert lu(audio, q1["enonce"]) == "FR:Que veut dire + EN:Tuesday"
+    assert lu(audio, q1["enonce"]) == "FR:Que veut dire + EN:Tuesday."
     assert [lu(audio, k) for k in q1["propositions"]] == ["mardi", "jeudi", "lundi", "samedi"]
-    assert lu(audio, q1["explication"]) == ("EN:Tuesday + FR:veut dire mardi. Attention : + EN:Thursday + "
+    assert lu(audio, q1["explication"]) == ("EN:Tuesday. + FR:veut dire mardi. Attention : + EN:Thursday. + "
                                             "FR:c'est jeudi.")
     assert lu(audio, q2["enonce"]) == "Comment dit-on mardi en anglais ?"
-    assert [lu(audio, k) for k in q2["propositions"]] == ["EN:Tuesday", "EN:Thursday", "EN:Monday", "EN:Friday"]
+    assert [lu(audio, k) for k in q2["propositions"]] == ["EN:Tuesday.", "EN:Thursday.", "EN:Monday.", "EN:Friday."]
     assert lu(audio, audio["fixes"]["lettre_A"]) == "A :"
     assert "Tuesday" not in deux_voix["fr"] and "mardi" not in deux_voix["en"]
 
@@ -162,7 +162,7 @@ def test_le_francais_d_un_morceau_bilingue_est_rendu_prononcable(deux_voix):
     instance = exercice_d_anglais()
     instance["questions"][0]["enonce"] = "Que veut dire « forty » (3/4) ?"
     audio = lecture.pour_la_page(instance)
-    assert lu(audio, audio["questions"][0]["enonce"]) == "FR:Que veut dire + EN:forty + FR:(3 sur 4) ?"
+    assert lu(audio, audio["questions"][0]["enonce"]) == "FR:Que veut dire + EN:forty. + FR:(3 sur 4) ?"
 
 
 def test_hors_de_l_anglais_la_voix_anglaise_ne_sert_pas(deux_voix, monkeypatch):
@@ -181,7 +181,7 @@ def test_sans_voix_anglaise_la_page_garde_la_voix_du_navigateur(deux_voix, monke
 
 def test_l_explication_du_serveur_de_classe(deux_voix):
     son = lecture.morceau_base64("« Tuesday » veut dire mardi.", guillemets=True)
-    assert base64.b64decode(son).decode() == "MP3:EN:Tuesday + FR:veut dire mardi."
+    assert base64.b64decode(son).decode() == "MP3:EN:Tuesday. + FR:veut dire mardi."
     assert base64.b64decode(lecture.morceau_base64("« Tuesday » veut dire mardi.")).decode() == (
         "MP3:« Tuesday » veut dire mardi.")
 

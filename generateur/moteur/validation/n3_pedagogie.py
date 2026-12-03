@@ -410,16 +410,38 @@ def explication_contredit_reponse(n: int, q: dict) -> list[Constat]:
                     f"« {propositions[bonne_i]} » ; corriger « index_correct » ou l'explication", True, n)]
 
 
+def anglais_a_ecouter(n: int, q: dict) -> list[Constat]:
+    """Une question à l'écoute (l'anglais au CP et au CE1 : lot 3, étape 3.5) : son énoncé dit d'écouter, et l'anglais
+    entendu (« ecoute ») n'est écrit nulle part dans la question ; ces classes ne le lisent pas."""
+    if not (entendu := normaliser(q.get("ecoute") or "")):
+        return []
+    constats = []
+    if not normaliser(q["enonce"]).startswith("écoute"):
+        constats.append(Constat(f"question {n} : elle fait écouter de l'anglais, mais son énoncé ne dit pas d'écouter ; "
+                                "le commencer par « Écoute. »", True, n))
+    motif = re.compile(rf"(?<!\w){re.escape(entendu)}(?!\w)")
+    if any(motif.search(normaliser(texte)) for texte in (q["enonce"], q["explication"], *q["propositions"])):
+        constats.append(Constat(f"question {n} : l'anglais à écouter (« {q['ecoute']} ») est aussi écrit dans la question ; "
+                                "au CP et au CE1, il s'entend, il ne se lit pas", True, n))
+    return constats
+
+
 REGLES_PAR_QUESTION = (propositions_vides, propositions_equivalentes, formules_interdites,
                        explication_recopiee, bonne_reponse_trop_longue, bonne_reponse_contenue, enonce_flou,
-                       figure_absente, reponse_hors_sujet, explication_contredit_reponse, role_du_mot)
+                       figure_absente, reponse_hors_sujet, explication_contredit_reponse, role_du_mot, anglais_a_ecouter)
+
+
+def ce_qui_est_demande(q: dict) -> tuple[str, str]:
+    """L'énoncé et l'anglais à écouter : à l'écoute, toutes les questions ont le même énoncé (« Écoute. Que veut dire
+    ce mot ? »), c'est le mot entendu qui change."""
+    return normaliser(q["enonce"]), normaliser(q.get("ecoute") or "")
 
 
 def enonces_dupliques(questions: list[dict]) -> list[Constat]:
     constats = []
-    vus: dict[str, int] = {}
+    vus: dict[tuple[str, str], int] = {}
     for n, q in enumerate(questions, start=1):
-        cle = normaliser(q["enonce"])
+        cle = ce_qui_est_demande(q)
         if cle in vus:
             constats.append(Constat(f"question {n} : même énoncé que la question {vus[cle]}", True, n))
         else:
@@ -457,6 +479,7 @@ def _textes(instance: dict) -> list[tuple[int | None, str]]:
               (None, instance.get("consigne") or "")]
     for n, q in enumerate(instance["questions"], start=1):
         textes += [(n, q["enonce"]), (n, q["explication"])] + [(n, p) for p in q["propositions"]]
+        textes += [(n, q["ecoute"])] if q.get("ecoute") else []
     return textes
 
 

@@ -66,17 +66,20 @@ def completer_demande(demande: dict) -> dict:
 ORDRE_DES_CHAMPS = ("source", "enonce", "propositions", "explication", "index_correct", "difficulte")
 
 
-def schema_de_sortie(schema: dict, demande: dict, sources: int = 0) -> dict:
+def schema_de_sortie(schema: dict, demande: dict, sources: int = 0, ecoute: bool = False) -> dict:
     """Schéma passé au modèle : sans « meta », et resserré sur ce que la demande impose déjà. `sources` : le nombre
     d'extraits de cours donnés au modèle (plan IA, IA2.5) ; chaque question cite alors le sien (« source », en
     premier : le modèle choisit l'extrait, puis écrit la question à partir de lui). « source » ne reste pas dans
-    l'exercice : elle va dans meta.cours (la page de l'élève ne la montre pas)."""
+    l'exercice : elle va dans meta.cours (la page de l'élève ne la montre pas). `ecoute` : garder ce champ (l'anglais à
+    écouter, lot 3, étape 3.5), que seul le générateur procédural écrit ; le modèle ne le voit jamais."""
     s = copy.deepcopy(schema)
     s["properties"].pop("meta", None)
     # l'explication AVANT « index_correct » : le modèle écrit le calcul ou la règle, puis désigne la proposition qu'il
     # vient de justifier (banc du 26/10 : 5 réponses cochées fausses, l'explication juste à chaque fois). La
     # génération suit l'ordre des propriétés du schéma.
     items = s["properties"]["questions"]["items"]
+    if not ecoute:
+        items["properties"].pop("ecoute", None)
     if sources:
         items["properties"]["source"] = {"type": "integer", "minimum": 1, "maximum": sources}
         items["required"] = [*items["required"], "source"]
@@ -512,8 +515,9 @@ def generer(demande: dict, type_: str = "qcm", nom_fournisseur: str | None = Non
             return generer_procedural(demande, notion, fournisseur, graine, suivi)
         except procedural.PasAssezDeQuestions as e:
             # moins de questions différentes que demandé (un objectif seul aux faits peu nombreux) : le modèle écrit
-            # l'exercice, contrôlé comme d'habitude (lot 2, étape 2.3)
-            if mode == "procedural":
+            # l'exercice, contrôlé comme d'habitude (lot 2, étape 2.3) ; sauf à l'écoute (l'anglais au CP et au CE1) : il
+            # écrirait l'anglais, que ces classes ne lisent pas (lot 3, étape 3.5)
+            if mode == "procedural" or demande.get("niveau") in getattr(procedural.notions()[notion], "A_L_ECOUTE", ()):
                 raise
             print(f"→ {e} ({notion}) : l'exercice part au modèle", flush=True)
     tentatives_max = max(1, int(cfg["generation"].get("tentatives_max", 1)))
@@ -620,7 +624,7 @@ def generer_procedural(demande: dict, notion: str, fournisseur, graine: int | No
     enonces, par_question = habille.enonces, habille.par_question
     instance = procedural.assembler(notion, niveau, squelettes, enonces, rng, choix.titres)
     # N2 : le générateur doit produire un QCM conforme au schéma, comme le modèle
-    valider(instance, schema_de_sortie(registre.charger("qcm").schema, demande))
+    valider(instance, schema_de_sortie(registre.charger("qcm").schema, demande, ecoute=True))
 
     derniere = None
     for _ in range(3):
@@ -804,8 +808,8 @@ def _retirer_question(instance: dict, numero: int, meta: dict, valider_fond: Cal
     possibles = [g for g in module.GENRES if g.__name__ in precision.get("genres", ())] or list(module.GENRES)
     graine = random.SystemRandom().randrange(1_000_000)
     rng = random.Random(graine)
-    deja_vus = {q["enonce"] for q in instance["questions"]}
-    schema = schema_de_sortie(registre.charger("qcm").schema, _demande_d_origine(instance))
+    deja_vus = {n3_pedagogie.ce_qui_est_demande(q) for q in instance["questions"]}
+    schema = schema_de_sortie(registre.charger("qcm").schema, _demande_d_origine(instance), ecoute=True)
     _signaler(suivi, etape="tirage", message=f"Générateur procédural ({module.NOTION}) : nouveau tirage de la "
                                               f"question {numero}")
     derniere, validations = None, 0
@@ -816,7 +820,7 @@ def _retirer_question(instance: dict, numero: int, meta: dict, valider_fond: Cal
         question = procedural.question(squelette, squelette.enonce, rng)
         # ni l'ancienne question, ni une autre de l'exercice (N3 refuserait le doublon : sur une petite notion, les
         # essais s'épuisaient ; critère de fin du lot 2)
-        if question["enonce"] in deja_vus:
+        if n3_pedagogie.ce_qui_est_demande(question) in deja_vus:
             continue
         nouvelle = {k: v for k, v in instance.items() if k != "meta"}
         nouvelle["questions"] = list(nouvelle["questions"])

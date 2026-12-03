@@ -58,6 +58,9 @@ class Squelette:
     # les propositions sont en anglais (« Comment dit-on mardi en anglais ? » → Tuesday, Thursday…) : la voix anglaise
     # les lit (lot 3, étape 3.4) ; dans l'énoncé et l'explication, l'anglais est entre guillemets (moteur/lecture.py)
     propositions_en_anglais: bool = False
+    # à l'écoute (l'anglais au CP et au CE1 : lot 3, étape 3.5) : l'anglais entendu, jamais écrit ; l'énoncé dit
+    # d'écouter (« Écoute. Que veut dire ce mot ? »), les propositions sont en français
+    ecoute: str | None = None
 
 
 @dataclass(frozen=True)
@@ -377,7 +380,13 @@ def tirer(notion: str, nombre: int, rng: random.Random, genres: list[Genre] | No
     while len(ordre) < nombre:
         ordre += rng.sample(genres, len(genres))
     deja: set = set()
-    return [tirer_une(g, rng, deja, niveau, (criteres or {}).get(g.__name__)) for g in ordre[:nombre]]
+    squelettes: list[Squelette] = []
+    for g in ordre[:nombre]:
+        try:
+            squelettes.append(tirer_une(g, rng, deja, niveau, (criteres or {}).get(g.__name__)))
+        except PasAssezDeQuestions as e:
+            raise PasAssezDeQuestions(f"{e} ({len(squelettes)} trouvées sur {nombre})") from None
+    return squelettes
 
 
 def empreintes_des_tables(module) -> dict[str, str]:
@@ -391,7 +400,8 @@ def question(squelette: Squelette, enonce: str, rng: random.Random) -> dict:
     """La question QCM : les propositions mélangées, la position de la bonne réponse retenue."""
     propositions = [squelette.reponse, *squelette.distracteurs]
     rng.shuffle(propositions)
-    return {"enonce": enonce, "propositions": propositions, "index_correct": propositions.index(squelette.reponse),
+    return {"enonce": enonce, **({"ecoute": squelette.ecoute} if squelette.ecoute else {}),
+            "propositions": propositions, "index_correct": propositions.index(squelette.reponse),
             "explication": squelette.explication}
 
 

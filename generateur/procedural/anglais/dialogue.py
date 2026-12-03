@@ -15,15 +15,17 @@ des exemples du programme. Trois genres :
 
 La première mauvaise réponse est celle qui ressemble le plus à la bonne (How are you? et How old are you?), comme au
 vocabulaire ; l'explication la signale. Jamais une question à laquelle oui et non répondent (règle 15).
+
+Au CP et au CE1, à l'écoute (étape 3.5) : les formules seulement, « Écoute. Que veut dire ce que tu entends ? » → merci.
 """
 
 import random
 
 from generateur.procedural import Precision, Squelette, distracteurs, tables
-from generateur.procedural.anglais import A_L_ECRIT, ecart, se_recoupent
+from generateur.procedural.anglais import A_L_ECOUTE, A_L_ECRIT, CYCLE_2, ecart, se_recoupent
 
 NOM, TITRE, NOTION, NIVEAU = "dialogue", "Le dialogue en anglais", "le dialogue en anglais", "CE2"
-MATIERE, NIVEAUX = "anglais", A_L_ECRIT  # NIVEAU : la classe par défaut ; NIVEAUX : celles où il s'applique
+MATIERE, NIVEAUX = "anglais", CYCLE_2  # NIVEAU : la classe par défaut ; NIVEAUX : celles où il s'applique
 TABLES = ("formules", "questions")
 MOTS_CLES = ("dialogue", "conversation", "saluer", "salutation", "bonjour", "au revoir", "prendre conge", "politesse",
              "remerci", "feliciter", "greeting", "hello", "goodbye", "thank you", "questions ritualisees",
@@ -69,12 +71,19 @@ def _quand(ligne: dict) -> str:
 
 def formules(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     """« En anglais, que dit-on pour remercier ? » → Thank you ; « Que veut dire « Good night » ? » → bonne nuit. Les
-    mauvaises réponses : des formules d'un autre moment (jamais Good morning pour dire au revoir)."""
+    mauvaises réponses : des formules d'un autre moment (jamais Good morning pour dire au revoir). Au CP et au CE1, la
+    formule s'entend : « Écoute. Que veut dire ce que tu entends ? » → merci."""
     lignes = list(tables.charger(MATIERE, "formules").lignes)
     ligne = rng.choice(lignes)
     en, moments = ligne["anglais"], _moments(ligne)
     candidats = _autres(lignes, ligne, "anglais", ("anglais", "francais"), rng,
                         exclues=lambda l: bool(_moments(l) & moments))
+    if niveau in A_L_ECOUTE:
+        return Squelette(genre=f"{NOM}.formules", enonce="Écoute. Que veut dire ce que tu entends ?", ecoute=en,
+                         reponse=ligne["francais"],
+                         distracteurs=distracteurs(ligne["francais"], [l["francais"] for l in candidats]),
+                         explication=f"Ce que tu as entendu veut dire {ligne['francais']}{_quand(ligne)}.",
+                         cle=("formules", "entendre", en), sujet=("formules", en))
     if rng.random() < 0.5:
         enonce, reponse = f"En anglais, que dit-on {ligne['situation']} ?", en
         faux, sens = distracteurs(en, [l["anglais"] for l in candidats]), "dire"
@@ -122,7 +131,7 @@ def questions(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
 
 
 GENRES = (formules, reponses, questions)
-CLASSES_DU_GENRE = {g.__name__: A_L_ECRIT for g in GENRES}
+CLASSES_DU_GENRE = {"formules": CYCLE_2, "reponses": A_L_ECRIT, "questions": A_L_ECRIT}
 # au CE2 : reconnaître de simples salutations et quelques formules de politesse, saluer, remercier, clore une
 # conversation ; les formules d'encouragement et de félicitations (Well done) ; (A1) répondre à des questions très
 # simples, de manière ritualisée ; demander de ses nouvelles et en donner ; les pronoms interrogatifs
@@ -131,5 +140,13 @@ DES_FORMULES = ("anglais.ce2.conversation.01", "anglais.ce2.conversation.04", "a
                 "anglais.ce2.mots-familiers.04", "anglais.ce2.echanger-informations.02")
 DES_QUESTIONS = ("anglais.ce2.echanger-informations.05", "anglais.ce2.conversation.02", "anglais.ce2.mots-familiers.05",
                  "anglais.ce2.echanger-informations.02")
-ATTENDUS = {"formules": {"CE2": DES_FORMULES}, "reponses": {"CE2": DES_QUESTIONS},
+# au CP et au CE1, à l'écoute : les mêmes formules, reconnues à l'oreille
+A_L_ORAL = {"CP": ("anglais.cp.conversation.01", "anglais.cp.conversation.02", "anglais.cp.conversation.03",
+                   "anglais.cp.conversation.04", "anglais.cp.conversation.06", "anglais.cp.mots-familiers.03",
+                   "anglais.cp.echanger-informations.02"),
+            "CE1": ("anglais.ce1.conversation.01", "anglais.ce1.conversation.02", "anglais.ce1.conversation.04",
+                    "anglais.ce1.conversation.05", "anglais.ce1.conversation.06", "anglais.ce1.conversation.09",
+                    "anglais.ce1.mots-familiers.03", "anglais.ce1.mots-familiers.04",
+                    "anglais.ce1.echanger-informations.02")}
+ATTENDUS = {"formules": {**A_L_ORAL, "CE2": DES_FORMULES}, "reponses": {"CE2": DES_QUESTIONS},
             "questions": {"CE2": DES_QUESTIONS}}

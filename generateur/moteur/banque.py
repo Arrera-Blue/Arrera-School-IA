@@ -171,8 +171,9 @@ def modifier_question(ident: str, numero: int, question: dict, par: str | None =
             raise ValueError(f"question {numero} inexistante : l'exercice en compte {len(questions)}")
         ancienne = questions[numero - 1]
         nouvelle = {cle: valeur for cle, valeur in question.items() if valeur is not None}
-        if "difficulte" in ancienne and "difficulte" not in nouvelle:
-            nouvelle["difficulte"] = ancienne["difficulte"]
+        for cle in ("difficulte", "ecoute"):  # l'anglais à écouter ne se modifie pas à la main : il fait la réponse
+            if cle in ancienne and cle not in nouvelle:
+                nouvelle[cle] = ancienne[cle]
         if nouvelle == ancienne:
             raise ValueError("la question n'a pas changé")
         questions[numero - 1] = nouvelle
@@ -220,10 +221,10 @@ def _sans_accents(texte: str) -> str:
 
 def correspond(instance: dict, recherche: str) -> bool:
     """Recherche plein texte : chaque mot doit apparaître dans le titre, la notion, la consigne ou une question
-    (énoncé, propositions, explication), sans tenir compte des majuscules ni des accents."""
+    (énoncé, anglais à écouter, propositions, explication), sans tenir compte des majuscules ni des accents."""
     morceaux = [instance.get("titre"), instance.get("notion"), instance.get("consigne")]
     for q in instance.get("questions") or []:
-        morceaux += [q.get("enonce"), q.get("explication"), *(q.get("propositions") or [])]
+        morceaux += [q.get("enonce"), q.get("ecoute"), q.get("explication"), *(q.get("propositions") or [])]
     texte = _sans_accents(" ".join(m for m in morceaux if isinstance(m, str)))
     return all(mot in texte for mot in _sans_accents(recherche).split())
 

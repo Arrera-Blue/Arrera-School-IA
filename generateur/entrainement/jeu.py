@@ -140,6 +140,8 @@ def _ecarter(instance: dict, noms) -> str | None:
     """Pourquoi un exercice accepté n'entre pas, ou None."""
     if raison := donnee_personnelle(_textes(instance), noms):
         return raison
+    if any(q.get("ecoute") for q in instance.get("questions") or []):
+        return "des questions à l'écoute : seul le générateur procédural en écrit"
     if erreurs := controler(instance)["erreurs"]:
         return "une erreur, avec les règles du jour : " + erreurs[0]
     return None

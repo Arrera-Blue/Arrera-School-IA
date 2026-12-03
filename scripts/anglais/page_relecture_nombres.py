@@ -40,7 +40,8 @@ t = ["# Relecture : les tables de l'anglais (les nombres et le temps)", "",
      "> le Wiktionnaire (le sens en français), décision 5. **Second contrôle** fait : chaque ligne, et chaque nombre de",
      "> 1 à 99 formé par le générateur, confrontés aux pages des sources (`scripts/anglais/verifier_nombres_calendrier.py`) :",
      "> aucun écart. Ce qu'il faut regarder : **chaque mot**, et **ce qui n'est jamais demandé** (dit sous chaque table).",
-     "", "Le générateur ne sert qu'au **CE2** (l'anglais écrit) ; le CP et le CE1 viendront à l'étape 3.5, à l'écoute.",
+     "", "Au **CE2**, l'anglais est écrit. Au **CP** et au **CE1**, il s'entend, sans être écrit : les nombres (jusqu'à",
+     "10, jusqu'à 31) et les jours, « Écoute. Quel jour entends-tu ? » (Tuesday) → mardi. Les mêmes tables servent.",
      ""]
 
 table = tables.charger("anglais", "nombres")

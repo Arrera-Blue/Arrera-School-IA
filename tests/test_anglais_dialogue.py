@@ -222,9 +222,9 @@ def test_how_are_you_et_how_old_are_you_sont_le_piege_l_une_de_l_autre():
     ({"notion": "saluer et les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
     ({"notion": "les consignes en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
     ({"notion": "saluer et chanter une comptine en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
-    # le CP et le CE1 : à l'écoute, à l'étape 3.5 ; le collège : rien
-    ({"notion": "saluer en anglais", "matiere": "anglais", "niveau": "CP"}, None),
-    ({"notion": "les formules de politesse en anglais", "matiere": "anglais", "niveau": "CE1"}, None),
+    # le CP et le CE1 : à l'écoute (étape 3.5, test_anglais_ecoute.py) ; le collège : rien
+    ({"notion": "saluer en anglais", "matiere": "anglais", "niveau": "CP"}, "dialogue"),
+    ({"notion": "les formules de politesse en anglais", "matiere": "anglais", "niveau": "CE1"}, "dialogue"),
     ({"notion": "saluer en anglais", "matiere": "anglais", "niveau": "5e"}, None),
 ])
 def test_l_aiguillage(relues, demande, generateur):
