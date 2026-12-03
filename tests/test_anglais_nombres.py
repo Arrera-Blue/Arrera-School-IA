@@ -214,9 +214,9 @@ def test_heure():
     ({"notion": "les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, "mots"),  # le vocabulaire : étape 3.2
     ({"notion": "les nombres et les couleurs en anglais", "matiere": "anglais", "niveau": "CE2"}, None),
     ({"attendu": "anglais.ce2.conversation.01", "matiere": "anglais", "niveau": "CE2"}, "dialogue"),  # étape 3.3
-    # le CP et le CE1 : à l'écoute, à l'étape 3.5 ; le collège : rien
-    ({"notion": "les nombres en anglais", "matiere": "anglais", "niveau": "CP"}, None),
-    ({"notion": "les jours de la semaine en anglais", "matiere": "anglais", "niveau": "CE1"}, None),
+    # le CP et le CE1 : à l'écoute (étape 3.5, test_anglais_ecoute.py) ; le collège : rien
+    ({"notion": "les nombres en anglais", "matiere": "anglais", "niveau": "CP"}, "nombres"),
+    ({"notion": "les jours de la semaine en anglais", "matiere": "anglais", "niveau": "CE1"}, "nombres"),
     ({"notion": "les nombres en anglais", "matiere": "anglais", "niveau": "6e"}, None),
     # sans « anglais », les jours de la semaine restent à l'histoire
     ({"notion": "les jours de la semaine", "matiere": "histoire-geo", "niveau": "CP"}, "histoire"),

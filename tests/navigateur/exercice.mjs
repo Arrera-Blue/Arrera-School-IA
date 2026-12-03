@@ -11,7 +11,8 @@
 // La synthèse vocale est remplacée par une fausse, qui note ce qu'on lui fait lire ; une voix en ligne n'est jamais
 // utilisée. Puis la page avec la voix de Piper rangée dedans (si elle est installée) : les morceaux joués dans
 // l'ordre affiché, et un vrai morceau MP3 décodé par Chrome (CSP media-src data:). Un exercice d'anglais du
-// générateur (lot 3, étape 3.4) : l'anglais marqué dans la page, lu par une voix anglaise. Aucune erreur JavaScript ni
+// générateur (lot 3, étape 3.4) : l'anglais marqué dans la page, lu par une voix anglaise ; à l'écoute, au CP (étape
+// 3.5) : le mot entendu autant de fois qu'on veut, jamais affiché. Aucune erreur JavaScript ni
 // violation de CSP. Code de sortie : 0 si tous les contrôles passent, 1 sinon.
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, existsSync, readFileSync, statSync } from "node:fs";
@@ -65,10 +66,19 @@ const EXERCICE_ANGLAIS = {
   meta: { origine: "procedural", generateur: "nombres",
     questions: [{ genre: "nombres.jour" }, { genre: "nombres.jour", propositions_en_anglais: true }] },
 };
+// l'anglais à l'écoute, au CP (étape 3.5) : le mot entendu, jamais affiché ; les propositions en français
+const EXERCICE_ECOUTE = {
+  type: "qcm", titre: "Les mots familiers en anglais : les animaux", matiere: "anglais", niveau: "CP",
+  notion: "les mots familiers en anglais",
+  questions: [["dog", "chien", "canard", "vache", "lapin"], ["cow", "vache", "mouton", "chien", "poule"], ["fish", "poisson", "cochon", "chien", "ours"]]
+    .map(([ecoute, ...propositions]) => ({ enonce: "Écoute. Que veut dire ce mot ?", ecoute, propositions,
+      explication: `Le mot que tu as entendu veut dire ${propositions[0]}.`, index_correct: 0 })),
+  meta: { origine: "procedural", generateur: "mots", questions: [{ genre: "mots.animaux" }, { genre: "mots.animaux" }, { genre: "mots.animaux" }] },
+};
 function rendre(nom, niveau, ...options) {
   const json = join(dossier, `${nom}.json`);
   writeFileSync(json, JSON.stringify(niveau === "CP" ? EXERCICE_CP : niveau === "anglais" ? EXERCICE_ANGLAIS
-    : { ...EXERCICE, niveau }));
+    : niveau === "ecoute" ? EXERCICE_ECOUTE : { ...EXERCICE, niveau }));
   const rendu = spawnSync(python, ["-m", "generateur.moteur.rendu", json, "--sortie", join(dossier, `${nom}.html`), ...options],
     { encoding: "utf-8" });
   if (rendu.status !== 0) { console.error(rendu.stderr); process.exit(1); }
@@ -80,6 +90,8 @@ const URL_VOIX_RANGEE = rendre("voix", "5e");                // la voix de Piper
 const URL_CP = rendre("cp", "CP", "--sans-voix");             // l'écran « Commencer », la lecture d'office
 const URL_CP_VOIX = rendre("cp-voix", "CP");
 const URL_ANGLAIS = rendre("anglais", "anglais", "--sans-voix");  // la voix du navigateur, l'anglais en anglais
+const URL_ECOUTE = rendre("ecoute", "ecoute", "--sans-voix");      // l'anglais à l'écoute, au CP
+const URL_ECOUTE_VOIX = rendre("ecoute-voix", "ecoute");
 const AVEC_PIPER = readFileSync(join(dossier, "voix.html"), "utf-8").includes('id="voix-rangee"');
 
 const chrome = spawn(CHROMES.find(existsSync), ["--headless=new", `--remote-debugging-port=${DEBOGAGE}`,
@@ -124,7 +136,7 @@ const verifier = (nom, ok, detail = "") => resultats.push({ nom, ok: Boolean(ok)
 // les touches, comme les envoie le clavier du système (donc un Stream Deck) : jamais d'événement de souris
 const TOUCHES = {
   a: ["a", "KeyA", 65], b: ["b", "KeyB", 66], c: ["c", "KeyC", 67], d: ["d", "KeyD", 68],
-  l: ["l", "KeyL", 76], r: ["r", "KeyR", 82], 1: ["1", "Digit1", 49], 2: ["2", "Digit2", 50],
+  e: ["e", "KeyE", 69], l: ["l", "KeyL", 76], r: ["r", "KeyR", 82], 1: ["1", "Digit1", 49], 2: ["2", "Digit2", 50],
   3: ["3", "Digit3", 51], 4: ["4", "Digit4", 52], "&": ["&", "Digit1", 49], // le « 1 » d'un clavier AZERTY, sans Maj
   "?": ["?", "Slash", 191, 8], Enter: ["Enter", "Enter", 13], Escape: ["Escape", "Escape", 27],
   ArrowRight: ["ArrowRight", "ArrowRight", 39], Tab: ["Tab", "Tab", 9],
@@ -371,6 +383,62 @@ try {
   await appuyer("l");
   verifier("anglais, sans voix anglaise sur l'ordinateur : la voix française lit tout",
     (await dits()).every(([v]) => v === "Thomas") && (await dits()).map(([, t]) => t).join(" ").includes("Que veut dire Tuesday"));
+
+  // l'anglais à l'écoute, au CP (lot 3, étape 3.5) : le mot s'entend, il ne s'affiche jamais
+  const affiche = () => js(`document.body.innerText.toLowerCase()`);
+  await ouvrir(URL_ECOUTE);
+  await appuyer("Enter");
+  await jusqua(`window.__lu.length === 3`);
+  props = await proposees(0);
+  verifier("à l'écoute, CP : la question lue d'office, le mot par la voix anglaise, les propositions en français",
+    JSON.stringify(await dits()) === JSON.stringify([["Thomas", "Question 1 sur 3. Écoute. Que veut dire ce mot ?"], ["Daniel", "dog"],
+      ["Thomas", props.map((p, i) => `${"ABCD"[i]} : ${p}.`).join(" ")]]));
+  await js(`window.__lu = []`);
+  await appuyer("e");
+  verifier("à l'écoute : E fait entendre le mot encore une fois, lui seul", JSON.stringify(await dits()) === JSON.stringify([["Daniel", "dog"]]) &&
+    await js(`document.querySelector("#question-1 .entendre").getAttribute("aria-pressed") === "true" && document.querySelector("#question-1 .ecouter").getAttribute("aria-pressed") === "false"`));
+  await appuyer("e");
+  verifier("à l'écoute : encore E, encore le mot (autant de fois qu'on veut)", (await dits()).length === 2);
+  await appuyer("l");
+  verifier("à l'écoute : L pendant le mot relit toute la question", (await dits()).length === 5);
+  await js(`document.querySelector("#question-1 .entendre").click()`);
+  verifier("à l'écoute : le bouton « Écouter l'anglais » aussi", (await dits()).length === 6 && (await dits())[5][1] === "dog" &&
+    await js(`getComputedStyle(document.querySelector("#question-1 .entendre")).display === "flex"`));
+  await capture("6-ecoute-cp");
+  await js(`window.__lu = []; document.activeElement.blur()`);
+  await appuyer("abcd"[props.indexOf("chien")]);
+  await appuyer("Enter");
+  await jusqua(`window.__lu.length === 3`);
+  verifier("à l'écoute, après « Vérifier » : le mot réentendu avant l'explication",
+    JSON.stringify(await dits()) === JSON.stringify([["Thomas", "Ta réponse est juste. Explication :"], ["Daniel", "dog"],
+      ["Thomas", "Le mot que tu as entendu veut dire chien."]]));
+  verifier("à l'écoute : le mot anglais n'est affiché nulle part, ni avant, ni après la réponse",
+    !/\b(dog|cow|fish)\b/.test(await affiche()) && (await affiche()).includes("le mot que tu as entendu veut dire chien"));
+  await ouvrir(URL_ECOUTE, { voix: VOIX.filter((v) => v.name !== "Daniel") });
+  await appuyer("Enter");
+  await jusqua(`window.__lu.length >= 2`);
+  verifier("à l'écoute, sans voix anglaise : la voix française ne dit jamais le mot, la page l'explique",
+    !(await dits()).some(([, t]) => /\bdog\b/.test(t)) && (await texte("#annonce")).startsWith("Écoute impossible : aucune voix anglaise"));
+  await ouvrir(URL_ECOUTE, { voix: null });
+  await appuyer("Enter");
+  await appuyer("e");
+  verifier("à l'écoute, sans synthèse vocale : la page l'explique", (await texte("#annonce")).startsWith("Écoute impossible"));
+  await ouvrir(URL_CP);
+  await appuyer("Enter");
+  await jusqua(`window.__lu.length === 1`);
+  await appuyer("e");
+  verifier("hors de l'écoute : E ne fait rien", (await js(`window.__lu.length`)) === 1 && await js(`!document.querySelector(".entendre")`));
+  if (AVEC_PIPER && readFileSync(join(dossier, "ecoute-voix.html"), "utf-8").includes('"ecoute"')) {
+    await ouvrir(URL_ECOUTE_VOIX, { audio: "faux" });
+    const clip = await js(`(() => { const a = JSON.parse(document.querySelector("#voix-rangee").textContent); return "data:audio/mpeg;base64," + a.clips[a.questions[0].ecoute]; })()`);
+    await appuyer("Enter");
+    await jusqua(`window.__joue.length === 11`);
+    verifier("à l'écoute, voix rangée : les 11 morceaux d'office, le mot anglais juste après l'énoncé", (await js(`window.__joue[2]`)) === clip);
+    await attendre(50);
+    await appuyer("e");
+    verifier("à l'écoute, voix rangée : E joue le seul mot anglais", (await js(`window.__joue.length`)) === 12 && (await js(`window.__joue[11]`)) === clip &&
+      (await js(`window.__lu.length`)) === 0);
+  }
 
   if (!AVEC_PIPER) {
     console.log("⚠ voix de Piper absente (config.yaml, section lecture) : contrôles de la voix rangée sautés");

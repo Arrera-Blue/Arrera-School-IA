@@ -67,7 +67,12 @@
     .depart .principal { font-size: 1.25em; padding: 1rem 2.4rem; }
     /* le haut-parleur pendant la lecture : il bat, un clic l'arrête */
     .ecouter[aria-pressed="true"] { background: var(--action); color: #fff; box-shadow: 0 3px 0 var(--action-fonce); }
-    .ecouter[aria-pressed="true"] svg { animation: battre 1s ease-in-out infinite; }
+    .ecouter[aria-pressed="true"] svg, .entendre[aria-pressed="true"] svg { animation: battre 1s ease-in-out infinite; }
+    /* à l'écoute (l'anglais au CP et au CE1) : le bouton qui fait entendre le mot, autant de fois qu'on veut */
+    .entendre { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: 0 auto 1.5rem; padding: .9rem 1.8rem;
+      border: 0; border-radius: 22px; background: var(--action); color: #fff; font-size: 1.15em; font-weight: 700; box-shadow: 0 4px 0 var(--action-fonce); }
+    .entendre svg { width: 34px; height: 34px; }
+    .entendre:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--action-fonce); }
     @keyframes battre { 50% { transform: scale(1.15); } }
 
     /* ---- en-tête : titre, progression, score ---- */
@@ -279,6 +284,9 @@
           <tr><th scope="row"><kbd>Entrée</kbd></th><td>vérifier ma réponse, puis passer à la question suivante (sur un bouton : appuyer sur ce bouton)</td></tr>
           <tr><th scope="row"><kbd>→</kbd></th><td>question suivante, une fois la réponse vérifiée</td></tr>
           <tr><th scope="row"><kbd>L</kbd></th><td>écouter la question ; encore <kbd>L</kbd> : arrêter</td></tr>
+          {% if questions|selectattr("ecoute", "defined")|list %}
+          <tr><th scope="row"><kbd>E</kbd></th><td>écouter encore l'anglais</td></tr>
+          {% endif %}
           <tr><th scope="row"><kbd>R</kbd></th><td>rejouer, à la fin</td></tr>
           <tr><th scope="row"><kbd>?</kbd></th><td>afficher ou cacher cette aide ; <kbd>Échap</kbd> la ferme</td></tr>
         </tbody>
@@ -352,6 +360,8 @@
             <h2 class="enonce" id="enonce-{{ loop.index }}" tabindex="-1">{{ q.enonce|anglais(anglais) }}</h2>
             <button type="button" class="bouton-rond ecouter" hidden title="Écouter (L)" aria-pressed="false"><svg aria-hidden="true"><use href="#haut-parleur"/></svg><span class="cache">Écouter la question</span></button>
           </div>
+          {# à l'écoute : l'anglais n'est jamais affiché ; gardé ici pour la voix du navigateur, sans voix rangée #}
+          {% if q.ecoute is defined %}<button type="button" class="entendre" data-ecoute="{{ q.ecoute }}" aria-pressed="false"><svg aria-hidden="true"><use href="#haut-parleur"/></svg>Écouter l'anglais</button>{% endif %}
           <ul class="reponses">
           {% for p in q.propositions %}
             <li><button type="button" class="reponse" data-index="{{ loop.index0 }}" aria-pressed="false"><span class="lettre" aria-hidden="true"></span><span class="texte"{% if en_anglais %} lang="en-GB"{% endif %}>{{ p|anglais(anglais) }}</span><span class="marque"></span></button></li>
@@ -402,6 +412,7 @@
     // un exercice d'anglais du générateur : l'anglais est entre guillemets (lot 3, étape 3.4)
     var ANGLAIS = document.body.dataset.anglais === "guillemets";
     var GUILLEMETS = /«(\s*)(.+?)(\s*)»/g;
+    var SANS_VOIX_ANGLAISE = "Écoute impossible : aucune voix anglaise n'est installée sur cet ordinateur.";
     var SERVEUR = CLASSE ? JSON.parse(document.getElementById("serveur").textContent) : null;
     var CALME = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var LETTRES = "ABCD";
@@ -411,7 +422,7 @@
     var annonce = $("#annonce"), touches = $("#touches"), btnTouches = $("#btn-touches");
     var synthese = window.speechSynthesis || null;
     var rangee = voixRangee();
-    var lecteur = null, enLecture = null;
+    var lecteur = null, enLecture = null, anglaisSeul = false;
     var depart = $("#ecran-depart"), auto = false, minuteurLecture = null;
     var etat;
 
@@ -790,6 +801,12 @@
       return britanniques[0] || anglaises[0] || null;
     }
 
+    // à l'écoute (l'anglais au CP et au CE1) : l'anglais de la question, qui n'est affiché nulle part ; null sinon
+    function aEcouter(q) {
+      var b = q.querySelector(".entendre");
+      return b ? b.getAttribute("data-ecoute") : null;
+    }
+
     // les morceaux d'un texte et leur langue : « Que veut dire « Tuesday » ? » → Que veut dire (fr), Tuesday (en) ;
     // une ponctuation seule ne fait pas un morceau (comme moteur/lecture.py)
     function parties(texte, toutEnAnglais) {
@@ -875,6 +892,7 @@
       if (!correction) {
         dire("Question " + (rang + 1) + " sur " + questions.length + ".", false);
         lire(q.querySelector(".enonce").textContent, false, "");
+        if (aEcouter(q)) dire(aEcouter(q), true);
         boutons(q).forEach(function (b, i) {
           var t = b.querySelector(".texte");
           dire(LETTRES.charAt(i) + " :", false);
@@ -885,6 +903,7 @@
         var r = choisieEtBonne(q);
         dire(r.choisi === r.bon ? "Ta réponse est juste." : "Ta réponse : " + LETTRES.charAt(r.choisi) + ". La bonne réponse est " + LETTRES.charAt(r.bon) + ".", false);
         dire("Explication :", false);
+        if (aEcouter(q)) dire(aEcouter(q), true);
         lire(q.querySelector(".explication").textContent, false, "");
       }
       return morceaux.map(function (m) { return { en: m.en, texte: m.texte.replace(/\s+/g, " ").trim() }; });
@@ -893,7 +912,7 @@
     // les morceaux à enchaîner, dans l'ordre affiché des propositions
     function morceauxALire(q, correction) {
       var voix = rangee.questions[questions.indexOf(q)], fixes = rangee.fixes;
-      var morceaux = correction ? [] : [voix.titre, voix.enonce];
+      var morceaux = correction ? [] : [voix.titre, voix.enonce, voix.ecoute];
       if (!correction) boutons(q).forEach(function (b, i) {
         morceaux.push(fixes["lettre_" + LETTRES.charAt(i)], voix.propositions[Number(b.getAttribute("data-index"))]);
       });
@@ -901,13 +920,13 @@
         var r = choisieEtBonne(q);
         if (r.choisi === r.bon) morceaux.push(fixes.juste);
         else morceaux.push(fixes["choisie_" + LETTRES.charAt(r.choisi)], fixes["bonne_" + LETTRES.charAt(r.bon)]);
-        morceaux.push(fixes.explication, voix.explication);
+        morceaux.push(fixes.explication, voix.ecoute, voix.explication);
       }
       return morceaux;
     }
 
-    function jouer(q, correction) {
-      var morceaux = morceauxALire(q, correction).filter(function (k) { return k && rangee.clips[k]; }), rang = 0, son = new Audio();
+    function jouer(q, cles, bouton) {
+      var morceaux = cles.filter(function (k) { return k && rangee.clips[k]; }), rang = 0, son = new Audio();
       function suite() {
         if (lecteur !== son) return;
         if (rang >= morceaux.length) { arreterLecture(); return; }
@@ -918,14 +937,17 @@
       son.addEventListener("ended", suite);
       son.addEventListener("error", function () { if (lecteur === son) arreterLecture(); });
       lecteur = son;
-      marquer(q);
+      marquer(q, bouton);
       suite();
     }
 
-    // la question en lecture : son haut-parleur bat ; aucune : il se calme
-    function marquer(q) {
+    // la question en lecture : son haut-parleur bat (ou celui de l'anglais seul, `bouton`) ; aucune : il se calme
+    function marquer(q, bouton) {
       enLecture = q;
-      document.querySelectorAll(".ecouter").forEach(function (b) { b.setAttribute("aria-pressed", String(Boolean(q) && q.contains(b))); });
+      anglaisSeul = Boolean(q && bouton);
+      document.querySelectorAll(".ecouter, .entendre").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(Boolean(q) && (bouton ? b === bouton : b.matches(".ecouter") && q.contains(b))));
+      });
     }
 
     function arreterLecture() {
@@ -952,9 +974,9 @@
     function ecouter(relance, correction) {
       var q = courante();
       if (!q || (!rangee && !synthese)) return;
-      if (enLecture === q && !relance) { arreterLecture(); return; } // encore L : on arrête
+      if (enLecture === q && !relance && !anglaisSeul) { arreterLecture(); return; } // encore L : on arrête
       arreterLecture();
-      if (rangee) { jouer(q, correction); return; }
+      if (rangee) { jouer(q, morceauxALire(q, correction)); return; }
       if (!relance && synthese.getVoices().length === 0) {
         // le navigateur charge la liste des voix après la page : on l'attend un peu, une seule fois
         var minuteur, reprendre = function () {
@@ -969,6 +991,11 @@
       var voix = voixLocale();
       if (!voix) { annonce.textContent = "Lecture impossible : aucune voix française n'est installée sur cet ordinateur."; return; }
       var anglaise = voixAnglaise(), morceaux = texteALire(q, correction);
+      // à l'écoute, l'anglais dit par une voix française serait faux : il n'est pas lu, la page le dit
+      if (!anglaise && aEcouter(q)) {
+        morceaux = morceaux.filter(function (m) { return !m.en; });
+        annonce.textContent = SANS_VOIX_ANGLAISE;
+      }
       marquer(q);
       morceaux.forEach(function (m, i) {
         var phrase = new SpeechSynthesisUtterance(m.texte), v = m.en && anglaise ? anglaise : voix;
@@ -978,6 +1005,23 @@
         if (i === morceaux.length - 1) phrase.onend = phrase.onerror = function () { if (enLecture === q) marquer(null); };
         synthese.speak(phrase);
       });
+    }
+
+    // à l'écoute : l'anglais seul, encore une fois (le bouton « Écouter l'anglais », la touche E)
+    function entendre() {
+      var q = courante(), bouton = q && q.querySelector(".entendre");
+      if (!bouton) return;
+      arreterLecture();
+      if (rangee) { jouer(q, [rangee.questions[questions.indexOf(q)].ecoute], bouton); return; }
+      var voix = synthese && voixAnglaise();
+      if (!voix) { annonce.textContent = SANS_VOIX_ANGLAISE; return; }
+      var phrase = new SpeechSynthesisUtterance(aEcouter(q));
+      phrase.voice = voix;
+      phrase.lang = voix.lang;
+      phrase.rate = 0.9;
+      phrase.onend = phrase.onerror = function () { if (enLecture === q && anglaisSeul) marquer(null); };
+      marquer(q, bouton);
+      synthese.speak(phrase);
     }
 
     // --- carte de touches ---
@@ -1005,6 +1049,7 @@
       else if (enJeu && k === "Enter" && !surUnBouton) avancer();  // sur un bouton : Entrée appuie dessus
       else if (enJeu && k === "ArrowRight" && etat.verifie) suivant();
       else if ((k === "l" || k === "L") && enJeu && !evt.repeat) ecouter();
+      else if ((k === "e" || k === "E") && enJeu && !evt.repeat && aEcouter(courante())) entendre();
       else if ((k === "r" || k === "R") && !ecranFin.hidden && !evt.repeat) commencer();
       else return;
       evt.preventDefault();
@@ -1014,6 +1059,7 @@
       var b = evt.target.closest(".reponse");
       if (b && !b.disabled) choisir(boutons(courante()).indexOf(b));
       if (evt.target.closest(".ecouter")) ecouter();
+      if (evt.target.closest(".entendre")) entendre();
     });
     principal.addEventListener("click", avancer);
     $("#recommencer").addEventListener("click", commencer);

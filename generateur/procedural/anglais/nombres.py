@@ -12,17 +12,19 @@ Ce qui n'est jamais demandé (§3) : zéro (zero, nought ou oh selon les usages)
 (« one hundred » et « a hundred » sont justes tous les deux) ; un mot transparent seul (« six », janvier, avril) ;
 la date à l'américaine (« December 3rd ») ; « twelve o'clock » (midi ou minuit) ; une heure de l'après-midi en mauvaise
 réponse (« eight o'clock », c'est 8 heures ou 20 heures) ; le premier jour de la semaine.
+
+Au CP et au CE1, à l'écoute (étape 3.5) : les nombres (jusqu'à 10, jusqu'à 31) et les jours, entendus, jamais écrits.
 """
 
 import calendar
 import random
 
 from generateur.procedural import Precision, Retirer, Squelette, distracteurs, tables
-from generateur.procedural.anglais import A_L_ECRIT
+from generateur.procedural.anglais import A_L_ECOUTE, A_L_ECRIT, CYCLE_2
 
 NOM, TITRE, NOTION, NIVEAU = ("nombres", "Les nombres et le temps en anglais", "les nombres et le temps en anglais",
                               "CE2")
-MATIERE, NIVEAUX = "anglais", A_L_ECRIT  # NIVEAU : la classe par défaut ; NIVEAUX : celles où il s'applique
+MATIERE, NIVEAUX = "anglais", CYCLE_2  # NIVEAU : la classe par défaut ; NIVEAUX : celles où il s'applique
 MOTS_CLES = ("nombre", "chiffre", "compter", "number", "jours de la semaine", "jour de la semaine", "les jours", "days",
              "mois", "month", "date", "l'heure", "quelle heure", "heures", "o'clock", "what time")
 TABLES = ("nombres", "calendrier")
@@ -36,7 +38,7 @@ PRECISIONS = (
 )
 
 # jusqu'où vont les nombres, par classe : au CP, les chiffres (« 1, 2, buckle my shoe ») ; au CE1, (A1) jusqu'à 31
-# environ ; au CE2, (A1) jusqu'à 100 environ. Le CP et le CE1 : à l'écoute, à l'étape 3.5
+# environ ; au CE2, (A1) jusqu'à 100 environ. Le CP et le CE1 : à l'écoute
 MAXIMUM = {"CP": 10, "CE1": 31, "CE2": 100}
 # les confusions entre deux mots du calendrier, la plus plausible d'abord
 PIEGES = {"Tuesday": "Thursday", "Thursday": "Tuesday", "Saturday": "Sunday", "Sunday": "Saturday",
@@ -129,7 +131,8 @@ def _explication_nombre(n: int) -> str:
 
 def nombre(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     """« Quel nombre s'écrit « fourteen » en anglais ? » → 14 ; « Comment écrit-on 40 en anglais ? » → forty. Au CE2,
-    une fois sur deux un nombre jusqu'à 20 (les -teen), une fois sur deux de 21 à 100."""
+    une fois sur deux un nombre jusqu'à 20 (les -teen), une fois sur deux de 21 à 100. Au CP et au CE1, à l'écoute :
+    « Écoute. Quel nombre entends-tu ? » → 4."""
     maximum = MAXIMUM[niveau]
     if maximum > 20 and rng.random() < 0.5:
         possibles = range(21, maximum + 1)
@@ -139,6 +142,11 @@ def nombre(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     autres = [x for x in dict.fromkeys(_confusions(n)) if 1 <= x <= maximum and x != n]
     autres += [x for x in rng.sample(range(1, maximum + 1), maximum) if x not in autres and x != n]
     mot = en_lettres(n)
+    if niveau in A_L_ECOUTE:
+        return Squelette(genre=f"{NOM}.nombre", enonce="Écoute. Quel nombre entends-tu ?", ecoute=mot, reponse=str(n),
+                         distracteurs=distracteurs(str(n), [str(x) for x in autres]),
+                         explication=f"Le nombre que tu as entendu, c'est {n}.", cle=("nombre", "entendre", n),
+                         sujet=("nombre", n))
     if rng.random() < 0.5:
         enonce, reponse = f"Quel nombre s'écrit « {mot} » en anglais ?", str(n)
         faux = distracteurs(reponse, [str(x) for x in autres])
@@ -152,9 +160,10 @@ def nombre(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
                      propositions_en_anglais=sens == "ecrire")
 
 
-def _mot_du_calendrier(rng: random.Random, suite: str) -> Squelette:
-    """« Que veut dire « Tuesday » ? » → mardi ; « Comment dit-on mardi en anglais ? » → Tuesday. Jamais un mois
-    transparent (janvier, septembre…) : il se devine sans savoir l'anglais."""
+def _mot_du_calendrier(rng: random.Random, suite: str, niveau: str) -> Squelette:
+    """« Que veut dire « Tuesday » ? » → mardi ; « Comment dit-on mardi en anglais ? » → Tuesday ; au CP et au CE1 :
+    « Écoute. Quel jour entends-tu ? » → mardi. Jamais un mois transparent (janvier, septembre…) : il se devine sans
+    savoir l'anglais."""
     toutes = list(_table("calendrier").filtrer(suite=suite))
     ligne = rng.choice([l for l in toutes if l["transparent"] == "non"])
     piege = next((l for l in toutes if l["anglais"] == PIEGES.get(ligne["anglais"])), None)
@@ -163,6 +172,11 @@ def _mot_du_calendrier(rng: random.Random, suite: str) -> Squelette:
     autres.sort(key=lambda l: l["transparent"] == "oui")  # les mots transparents en dernier : trop faciles à écarter
     candidats = ([piege] if piege else []) + autres
     en, fr = ligne["anglais"], ligne["francais"]
+    if niveau in A_L_ECOUTE:
+        return Squelette(genre=f"{NOM}.{suite}", enonce="Écoute. Quel jour entends-tu ?", ecoute=en, reponse=fr,
+                         distracteurs=distracteurs(fr, [l["francais"] for l in candidats]),
+                         explication=f"Le jour que tu as entendu, c'est {fr}.", cle=(suite, "entendre", ligne["rang"]),
+                         sujet=(suite, ligne["rang"]))
     if rng.random() < 0.5:
         enonce, reponse, faux = f"Que veut dire « {en} » ?", fr, distracteurs(fr, [l["francais"] for l in candidats])
         sens = "comprendre"
@@ -181,12 +195,12 @@ def _mot_du_calendrier(rng: random.Random, suite: str) -> Squelette:
 
 def jour(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     """Les jours de la semaine, dans les deux sens. Jamais « le premier jour de la semaine »."""
-    return _mot_du_calendrier(rng, "jour")
+    return _mot_du_calendrier(rng, "jour", niveau)
 
 
 def mois(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     """Les mois qui ne se devinent pas (février, juin, juillet, août), dans les deux sens."""
-    return _mot_du_calendrier(rng, "mois")
+    return _mot_du_calendrier(rng, "mois", niveau)
 
 
 def _le(d: int) -> str:
@@ -240,12 +254,17 @@ def heure(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
 
 
 GENRES = (nombre, jour, mois, date, heure)
-CLASSES_DU_GENRE = {g.__name__: A_L_ECRIT for g in GENRES}
+CLASSES_DU_GENRE = {"nombre": CYCLE_2, "jour": CYCLE_2, "mois": A_L_ECRIT, "date": A_L_ECRIT, "heure": A_L_ECRIT}
 ATTENDUS = {
-    "nombre": {"CE2": ("anglais.ce2.mots-familiers.01", "anglais.ce2.suivre-histoire.02",
+    "nombre": {"CP": ("anglais.cp.mots-familiers.01", "anglais.cp.suivre-histoire.02", "anglais.cp.suivre-histoire.04",
+                      "anglais.cp.echanger-informations.03"),
+               "CE1": ("anglais.ce1.mots-familiers.01", "anglais.ce1.suivre-histoire.02",
+                       "anglais.ce1.suivre-histoire.04", "anglais.ce1.echanger-informations.03"),
+               "CE2": ("anglais.ce2.mots-familiers.01", "anglais.ce2.suivre-histoire.02",
                        "anglais.ce2.suivre-histoire.04", "anglais.ce2.echanger-informations.03",
                        "anglais.ce2.mots-ecrits.04", "anglais.ce2.mots-ecrits.05", "anglais.ce2.informations-ecrits.06")},
-    "jour": {"CE2": ("anglais.ce2.mots-familiers.01",)},
+    "jour": {"CP": ("anglais.cp.mots-familiers.01",), "CE1": ("anglais.ce1.mots-familiers.01",),
+             "CE2": ("anglais.ce2.mots-familiers.01",)},
     "mois": {"CE2": ("anglais.ce2.mots-familiers.01",)},
     "date": {"CE2": ("anglais.ce2.mots-familiers.01",)},
     "heure": {"CE2": ("anglais.ce2.mots-ecrits.05",)},

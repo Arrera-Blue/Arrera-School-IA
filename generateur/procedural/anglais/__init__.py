@@ -8,8 +8,10 @@ fausses pour la question (jamais une forme inventée) ; l'explication sort d'une
 modèle. L'énoncé est en français ; **seul l'anglais y est entre guillemets** (« Que veut dire « Tuesday » ? »,
 « Comment dit-on mardi en anglais ? ») : la voix anglaise (étape 3.4) saura ce qu'elle lit.
 
-Au CP et au CE1, le programme est tout oral : l'anglais écrit n'y est pas au programme. Les générateurs n'y servent
-qu'à l'étape 3.5, à l'écoute (décision 2 du lot 3) ; d'ici là, ils ne servent qu'au CE2.
+Au CP et au CE1, le programme est tout oral : l'anglais écrit n'y est pas au programme. Les générateurs y servent **à
+l'écoute** (étape 3.5, décision 2 du lot 3) : « Écoute. Que veut dire ce mot ? », l'anglais entendu et jamais écrit
+(`Squelette.ecoute`), ni dans l'énoncé, ni dans les propositions, ni dans l'explication ; les propositions en français,
+que la page lit à voix haute. Les mêmes tables servent au CE2, à l'écrit.
 
 Un générateur dont une table n'est pas relue n'est jamais proposé (procedural.candidats).
 """
@@ -20,7 +22,8 @@ from generateur.procedural import sans_accents
 
 MATIERE = "anglais"
 CYCLE_2 = ("CP", "CE1", "CE2")
-A_L_ECRIT = ("CE2",)  # les classes où l'anglais se lit (le CP et le CE1 : à l'écoute, étape 3.5)
+A_L_ECRIT = ("CE2",)  # les classes où l'anglais se lit
+A_L_ECOUTE = ("CP", "CE1")  # celles où il s'entend, sans être écrit (étape 3.5)
 
 # les notions de l'anglais qu'aucun générateur ne couvre encore (sans accents, en début de mot) : une demande qui en
 # cite une part au modèle. Les thèmes sans table (les fruits seuls, les légumes, les repas, les jouets, la maison, les

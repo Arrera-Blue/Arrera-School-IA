@@ -538,6 +538,28 @@ open(sys.argv[1], "w", encoding="utf-8").write(json.dumps(ex, ensure_ascii=False
       && document.querySelector("#question-2").textContent.includes("ne justifie pas la réponse cochée")
       && document.querySelector("#ex-infos").textContent.includes("d'après vos cours (rome-6e.txt)"); })()`));
   await capture("14-relecture-sources");
+  // l'anglais à l'écoute, au CP (lot 3, étape 3.5) : l'enseignant voit ce que l'élève entendra, sans pouvoir le perdre
+  const question = (ecoute, ...propositions) => ({ enonce: "Écoute. Que veut dire ce mot ?", ecoute, propositions, index_correct: 0,
+    explication: `Le mot que tu as entendu veut dire ${propositions[0]}.` });
+  writeFileSync(join(dossier, "banque", "instances", "qcm-essai-ecoute.json"), JSON.stringify({ type: "qcm",
+    titre: "Les mots familiers en anglais : les animaux", matiere: "anglais", niveau: "CP", notion: "les mots familiers en anglais",
+    questions: [question("dog", "chien", "canard", "vache", "lapin"), question("cow", "vache", "mouton", "chien", "poule"),
+      question("fish", "poisson", "cochon", "chien", "ours")],
+    meta: { id: "qcm-essai-ecoute", statut: "genere", date: "2026-12-03T12:00:00", origine: "procedural", generateur: "mots",
+      questions: [1, 2, 3].map(() => ({ genre: "mots.animaux", habillage: "gabarit" })) } }));
+  await aller("#/exercice/qcm-essai-ecoute");
+  await jusqua(`document.querySelectorAll("#ex-questions .a-ecouter").length === 3`);
+  verifier("relecture, à l'écoute : l'anglais que l'élève entendra est écrit pour l'enseignant", await js(`document.querySelector("#question-1 .a-ecouter").textContent
+    === "À écouter, jamais affiché à l'élève : dog" && document.querySelector("#question-1 .a-ecouter strong").lang === "en-GB"`));
+  await cliquer("#question-1 .modifier");
+  verifier("relecture, à l'écoute : le formulaire le rappelle, sans le laisser modifier", await js(`document.querySelector("form.edition").textContent
+    .includes("À écouter (ne se modifie pas ; pour un autre mot, régénérer la question) : dog")`));
+  await saisir("#edit-prop-1-3", "souris");
+  await js(`document.querySelector("form.edition button[type=submit]").click()`);
+  await jusqua(`document.querySelector("#question-1 .propositions")?.textContent.includes("souris")`);
+  verifier("relecture, à l'écoute : la question modifiée fait toujours entendre le même mot",
+    await js(`document.querySelector("#question-1 .a-ecouter strong").textContent === "dog"`));
+  await capture("14b-relecture-ecoute");
   await aller(`#/cours/${coursId}`);
   await jusqua(`document.querySelector("#ct-titre").textContent === "rome-6e.txt"`);
   await cliquer("#btn-ct-retirer");
