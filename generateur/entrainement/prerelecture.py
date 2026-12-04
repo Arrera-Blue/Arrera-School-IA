@@ -48,7 +48,8 @@ PRECISIONS_MAX = 500  # comme le motif d'une décision (banque.decider)
 def empreinte(question: dict) -> str:
     """La question telle qu'elle a été relue : si elle change (modifiée, régénérée), la remarque ne vaut plus."""
     cle = json.dumps([question.get("enonce"), question.get("propositions"), question.get("index_correct"),
-                      question.get("explication")], ensure_ascii=False)
+                      question.get("explication"), *([question["ecoute"]] if question.get("ecoute") else [])],
+                     ensure_ascii=False)
     return hashlib.sha256(cle.encode("utf-8")).hexdigest()[:16]
 
 

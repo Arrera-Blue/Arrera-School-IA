@@ -1,82 +1,102 @@
 [
  {
   "phrase": "les couleurs en anglais pour des CE2",
-  "graine": 1001
+  "graine": 1001,
+  "exercice": "qcm-les-mots-familiers-en-anglais-ce2-20261204-135809"
  },
  {
   "phrase": "les nombres jusqu'à 100 en anglais, CE2, 10 questions",
-  "graine": 1002
+  "graine": 1002,
+  "exercice": "qcm-les-nombres-et-le-temps-en-anglais-ce2-20261204-135809"
  },
  {
   "phrase": "les jours de la semaine en anglais pour mes CE2",
-  "graine": 1003
+  "graine": 1003,
+  "exercice": "qcm-les-nombres-et-le-temps-en-anglais-ce2-20261204-135809-2"
  },
  {
   "phrase": "les mois de l'année en anglais CE2",
-  "graine": 1004
+  "graine": 1004,
+  "exercice": "qcm-les-nombres-et-le-temps-en-anglais-ce2-20261204-135809-3"
  },
  {
   "phrase": "dire l'heure en anglais, CE2",
-  "graine": 1005
+  "graine": 1005,
+  "exercice": "qcm-les-nombres-et-le-temps-en-anglais-ce2-20261204-135809-4"
  },
  {
   "phrase": "la date en anglais pour des CE2",
-  "graine": 1006
+  "graine": 1006,
+  "exercice": "qcm-les-nombres-et-le-temps-en-anglais-ce2-20261204-135809-5"
  },
  {
   "phrase": "les animaux en anglais CE2, 10 questions",
-  "graine": 1007
+  "graine": 1007,
+  "exercice": "qcm-les-mots-familiers-en-anglais-ce2-20261204-135809-2"
  },
  {
   "phrase": "la nourriture et les vêtements en anglais, CE2",
-  "graine": 1008
+  "graine": 1008,
+  "exercice": "qcm-les-mots-familiers-en-anglais-ce2-20261204-135809-3"
  },
  {
   "phrase": "le matériel de classe en anglais pour mes CE2",
-  "graine": 1009
+  "graine": 1009,
+  "exercice": "qcm-les-mots-familiers-en-anglais-ce2-20261204-135809-4"
  },
  {
   "phrase": "les parties du corps en anglais CE2, 8 questions",
-  "graine": 1010
+  "graine": 1010,
+  "exercice": "qcm-les-mots-familiers-en-anglais-ce2-20261204-135809-5"
  },
  {
   "phrase": "saluer et se présenter en anglais, CE2",
-  "graine": 1011
+  "graine": 1011,
+  "exercice": "qcm-le-dialogue-en-anglais-ce2-20261204-135809"
  },
  {
   "phrase": "répondre à des questions simples en anglais, CE2",
-  "graine": 1012
+  "graine": 1012,
+  "exercice": "qcm-le-dialogue-en-anglais-ce2-20261204-135809-2"
  },
  {
   "phrase": "les nombres en anglais au CE1, 10 questions",
-  "graine": 1013
+  "graine": 1013,
+  "exercice": "qcm-les-nombres-et-le-temps-en-anglais-ce1-20261204-135809"
  },
  {
   "phrase": "la météo en anglais pour des CE1",
-  "graine": 1014
+  "graine": 1014,
+  "exercice": "qcm-les-mots-familiers-en-anglais-ce1-20261204-135809"
  },
  {
   "phrase": "les membres de la famille en anglais, CE1",
-  "graine": 1015
+  "graine": 1015,
+  "exercice": "qcm-les-mots-familiers-en-anglais-ce1-20261204-135809-2"
  },
  {
   "phrase": "les émotions en anglais CE1",
-  "graine": 1016
+  "graine": 1016,
+  "exercice": "qcm-les-mots-familiers-en-anglais-ce1-20261204-135809-3"
  },
  {
   "phrase": "les couleurs en anglais au CP",
-  "graine": 1017
+  "graine": 1017,
+  "exercice": "qcm-les-mots-familiers-en-anglais-cp-20261204-135809"
  },
  {
   "phrase": "compter jusqu'à 10 en anglais, CP",
-  "graine": 1018
+  "graine": 1018,
+  "exercice": "qcm-les-nombres-et-le-temps-en-anglais-cp-20261204-135809"
  },
  {
   "phrase": "les animaux de la ferme en anglais pour mes CP",
-  "graine": 1019
+  "graine": 1019,
+  "exercice": "qcm-les-mots-familiers-en-anglais-cp-20261204-135809-2"
  },
  {
   "phrase": "bonjour, merci, au revoir en anglais, CP",
-  "graine": 1020
+  "graine": 1020,
+  "exercice": "qcm-le-dialogue-en-anglais-cp-20261204-135809"
  }
 ]

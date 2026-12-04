@@ -1,5 +1,57 @@
 # Les relectures des tables de référence (generateur/procedural/tables.py) : écrit par
 # « python -m generateur.procedural.tables relire » ; ne pas modifier à la main.
+anglais/animaux:
+  empreinte: 1ec427e1c4dea000cad396266322ffdd69eb69fb292ec63de03dba44f42db244
+  le: '2026-12-04'
+  par: Lois
+anglais/calendrier:
+  empreinte: d5f1bf705a8c592d84395b9e156ea3400c318b8ae7d206b1e6ba1b2c05bf0ef4
+  le: '2026-12-04'
+  par: Lois
+anglais/corps:
+  empreinte: 7a15da1106250ba36e853776f9e727f79e946babeb1a788a7d40261d12f230d5
+  le: '2026-12-04'
+  par: Lois
+anglais/couleurs:
+  empreinte: a4f6d0063a87957d1e39f1b2cd50b06d5b51bef2964dc64777d022ceb149e9ce
+  le: '2026-12-04'
+  par: Lois
+anglais/ecole:
+  empreinte: 9f124c9257b253bcac3fe847d3747e3f0488b31598d3b05c402ade72ddaa1776
+  le: '2026-12-04'
+  par: Lois
+anglais/emotions:
+  empreinte: 9a18e46a5324a62b6854353da9c9cee973e18f0435e7d996c02a783cffb28beb
+  le: '2026-12-04'
+  par: Lois
+anglais/famille:
+  empreinte: 0d7a9df0a1acab78beb0b21aac9c156abccdce18f6be44f8c4a1d17e757d7e12
+  le: '2026-12-04'
+  par: Lois
+anglais/formules:
+  empreinte: e9b85c70b876bd6a274636ac74d4daa806f410470f245f8ca1d5873938ac2f9a
+  le: '2026-12-04'
+  par: Lois
+anglais/meteo:
+  empreinte: 5b813bed91ae0cac097a66cc46f32758b06a00d781c3315394d4a31eafb3e3b5
+  le: '2026-12-04'
+  par: Lois
+anglais/nombres:
+  empreinte: 5df91414aeb0cf643055162144ff02d94af26177b1a4257b45594ac870b67738
+  le: '2026-12-04'
+  par: Lois
+anglais/nourriture:
+  empreinte: fa1cff39c8c92a958dbd0173014071f5c70176893e9ca790b555afd92180f7bd
+  le: '2026-12-04'
+  par: Lois
+anglais/questions:
+  empreinte: b385a38dc3ce1231fcf05a3a20e6a91504c9cecb699e637dd6448f73c3f0b23e
+  le: '2026-12-04'
+  par: Lois
+anglais/vetements:
+  empreinte: b968cc436fba9447967775c4bab61971439dec0f6dbeed1fb50e09267b2813c3
+  le: '2026-12-04'
+  par: Lois
 francais/adjectifs:
   empreinte: 96388706bd77a231ad1362da0c321baa76543dc6eb9eeae158ab571562aadbf7
   le: '2026-11-12'
