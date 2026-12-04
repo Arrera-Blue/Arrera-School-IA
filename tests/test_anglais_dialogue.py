@@ -95,6 +95,8 @@ def test_les_tables_sont_celles_relues():
     assert formules == FORMULES
     questions = {l["question"]: (l["reponse"], l["francais"]) for l in tables.charger("anglais", "questions").lignes}
     assert questions == QUESTIONS
+    assert {l["question"] for l in tables.charger("anglais", "questions").filtrer(sujet="moment")} == {
+        "How's the weather?", "What time is it?"}
 
 
 def test_les_formules():
@@ -131,15 +133,14 @@ def test_les_formules_dans_les_deux_sens():
     for _ in range(TIRAGES):
         s = dl.formules(rng, "CE2")
         assert nombre_de_mots(s.enonce) <= 12 and len({s.reponse, *s.distracteurs}) == 4, s
-        piege = re.search(r"Attention : « ([^»]+) » veut dire", s.explication)[1]
         # la réponse retrouvée depuis l'énoncé seul ; seul l'anglais est entre guillemets
         if m := re.fullmatch(r"En anglais, que dit-on ([^«»]+) \?", s.enonce):
             en = par_situation[m[1]]
-            assert s.reponse == en and s.distracteurs[0] == piege
+            assert s.reponse == en
             faux = [[d] for d in s.distracteurs]
         else:
             en = re.fullmatch(r"Que veut dire « ([^»]+) » \?", s.enonce)[1]
-            assert s.reponse == FORMULES[en][0] and s.distracteurs[0] == FORMULES[piege][0]
+            assert s.reponse == FORMULES[en][0]
             # le sens d'une autre formule (« bonjour » : Hello, Good morning ou Good afternoon)
             faux = [[x for x, (f, _, _) in FORMULES.items() if f == d] for d in s.distracteurs]
         fr, situation, moments = FORMULES[en]
@@ -149,10 +150,14 @@ def test_les_formules_dans_les_deux_sens():
         # la première mauvaise réponse : la formule la plus proche, celle que l'explication signale
         possibles = [x for x, (f, _, m) in FORMULES.items() if not m & moments and not se_recoupent(en, x)
                      and not se_recoupent(fr, f)]
-        assert ecart(en, piege) == min(ecart(en, x) for x in possibles)
-        quand = "" if situation == f"pour dire {fr}" else f" : on le dit {situation}"
-        assert s.explication == (f"« {en} » veut dire {fr}{quand}. "
-                                 f"Attention : « {piege} » veut dire {FORMULES[piege][0]}.")
+        plus_proche = min(ecart(en, x) for x in possibles)
+        pieges = [x for x in faux[0] if x in possibles and ecart(en, x) == plus_proche]
+        assert pieges, s
+        quand = {"Good morning": " : on le dit le matin", "Good afternoon": " : on le dit l'après-midi"}.get(
+            en, "" if situation == f"pour dire {fr}" else f" : on le dit {situation}")
+        # le piège n'est signalé que s'il ressemble vraiment (Well done et Welcome ; pas Please et Happy birthday)
+        assert s.explication in {f"« {en} » veut dire {fr}{quand}." + (
+            f" Attention : « {p} » veut dire {FORMULES[p][0]}." if plus_proche <= 0.6 else "") for p in pieges}
         assert sans_blocage(s, rng) == [], s
         vus.add(s.cle)
     assert len(vus) == 2 * len(FORMULES)  # chaque formule, dans les deux sens
@@ -164,13 +169,13 @@ def test_la_question_et_sa_reponse():
     for _ in range(TIRAGES):
         s = dl.reponses(rng, "CE2")
         assert nombre_de_mots(s.enonce) <= 12 and len({s.reponse, *s.distracteurs}) == 4, s
-        question = re.fullmatch(r"On te demande « ([^»]+) »\. Que réponds-tu \?", s.enonce)[1]
+        question = re.fullmatch(r"On te demande « ([^»]+) »\. Quelle réponse convient \?", s.enonce)[1]
         reponse, francais = QUESTIONS[question]
         # les mauvaises réponses : les réponses des autres questions, la plus proche d'abord
         assert s.reponse == reponse and all(d in question_de and d != reponse for d in s.distracteurs)
         assert ecart(reponse, s.distracteurs[0]) == min(ecart(reponse, r) for r in question_de if r != reponse)
         piege = s.distracteurs[0]
-        assert s.explication == (f"« {question} » veut dire {francais} On répond « {reponse} ». "
+        assert s.explication == (f"« {question} » veut dire : {francais} On répond « {reponse} ». "
                                  f"Attention : « {piege} » répond à « {question_de[piege]} ».")
         assert sans_blocage(s, rng) == [], s
         vus.add(s.cle)
@@ -188,8 +193,8 @@ def test_la_reponse_et_sa_question():
         assert s.reponse == question and all(d in QUESTIONS and d != question for d in s.distracteurs)
         assert ecart(question, s.distracteurs[0]) == min(ecart(question, q) for q in QUESTIONS if q != question)
         piege = s.distracteurs[0]
-        assert s.explication == (f"« {reponse} » répond à « {question} », qui veut dire {QUESTIONS[question][1]} "
-                                 f"Attention : « {piege} » veut dire {QUESTIONS[piege][1]}")
+        assert s.explication == (f"« {reponse} » répond à « {question} », qui veut dire : {QUESTIONS[question][1]} "
+                                 f"Attention : « {piege} » veut dire : {QUESTIONS[piege][1]}")
         assert sans_blocage(s, rng) == [], s
         vus.add(s.cle)
     assert len(vus) == len(QUESTIONS)

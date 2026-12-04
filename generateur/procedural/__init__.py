@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 
 from generateur import programmes
+from generateur.moteur.politesse import sans_politesse
 from generateur.moteur.validation.n3_pedagogie import cle_de_comparaison, normaliser, valeur
 
 
@@ -167,8 +168,9 @@ def genres_pour(module, cible: str, niveau: str | None) -> list[Genre]:
 
 
 def texte_de(demande: dict) -> str:
-    """La notion et la phrase de l'enseignant, sans accents : ce que lisent les mots-clés et les notions précises."""
-    return sans_accents(" ".join(str(demande.get(c) or "") for c in ("notion", "demande_enseignant")))
+    """La notion et la phrase de l'enseignant (sans son « bonjour » ni son « merci »), sans accents : ce que lisent les
+    mots-clés et les notions précises."""
+    return sans_accents(f"{demande.get('notion') or ''} {sans_politesse(str(demande.get('demande_enseignant') or ''))}")
 
 
 def preciser(module, demande: dict) -> list[Precision]:

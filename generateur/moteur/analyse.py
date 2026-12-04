@@ -25,6 +25,7 @@ from dataclasses import dataclass, field
 from generateur import programmes
 from generateur.moteur import registre, securite
 from generateur.moteur.fournisseurs import ErreurFournisseur, Fournisseur
+from generateur.moteur.politesse import sans_politesse
 from generateur.moteur.validation import ErreurValidation
 from generateur.moteur.validation.n1_syntaxe import extraire_json
 from generateur.moteur.validation.n2_schema import valider
@@ -264,9 +265,10 @@ ARTICLE = re.compile(r"^(?:le |la |les |l'|l’|un |une |des |du |de la |de l'|d
 BRUIT = re.compile(
     r"\b(?:je voudrais|j'aimerais|je souhaite|il me faut|il me faudrait|peux-tu|pourrais-tu|pouvez-vous|"
     r"fais-moi|faites-moi|fais|faites|crée|créer|créez|génère|générer|générez|prépare|préparer|préparez|"
-    r"donne-moi|propose-moi|proposer|merci|svp|stp|s'il (?:te|vous) pla[iî]t|"
+    r"donne-moi|propose-moi|proposer|merci(?= de\b)|svp|stp|s'il (?:te|vous) pla[iî]t|"
     r"qcm|quiz|questionnaire|exercices?|interrogation|interro|évaluation|contrôle|test|"
-    r"questions?|classe|niveau|élèves?|plutôt|assez|très|pas trop|facile|difficile)\b",
+    # « les questions en anglais », « répondre à des questions », « le matériel de classe » : des notions
+    r"(?<!\bles )(?<!\bdes )questions?|(?<!matériel de )(?<!matériel de la )(?<!affaires de )classe|niveau|élèves?|plutôt|assez|très|pas trop|facile|difficile)\b",
     re.IGNORECASE)
 MOTS_DEVINES_MAX = 6
 # « en anglais » ne compte pas dans cette limite : « les nombres de 1 à 20 en anglais » est une notion (lot 3 du cycle 2)
@@ -277,7 +279,7 @@ MOTS_VIDES = {"un", "une", "des", "de", "du", "d", "le", "la", "les", "l", "pour
 
 def lire_notion(texte: str) -> tuple[str | None, bool]:
     """(notion, sûre) : « sûre » quand la notion suit un introducteur (« sur … »), sinon devinée."""
-    texte = re.sub(r"\s+", " ", texte or "").strip()
+    texte = re.sub(r"\s+", " ", sans_politesse(texte or "")).strip()
     m = INTRODUCTEUR.search(texte)
     if m:
         reste = texte[m.end():]

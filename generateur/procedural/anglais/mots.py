@@ -7,7 +7,7 @@ Une table bilingue par thème, relue par l'enseignant (donnees/anglais/) : les m
 d'autres mots familiers du thème, le sens en français lu dans le Wiktionnaire. Chaque mot dans les deux sens : « Que
 veut dire « dog » ? » → chien ; « Comment dit-on chien en anglais ? » → dog. Les mauvaises réponses viennent de la
 même table : d'abord le mot anglais **qui ressemble le plus** à la réponse (shirt et skirt, head et hand, mouse et
-horse), la confusion que l'explication signale ; puis deux autres mots du thème.
+horse), la confusion que l'explication signale, si les deux mots se ressemblent vraiment ; puis deux autres mots du thème.
 
 Ce qui n'est jamais demandé (dit dans chaque table : « Écartés ») : un mot qui se devine du français (règle 13 :
 orange, cat, chocolate) ; un mot à deux sens (chicken, desk) ; deux mots pour un même sens (scared et afraid) ; un mot
@@ -20,15 +20,16 @@ Au CP et au CE1, à l'écoute (étape 3.5) : « Écoute. Que veut dire ce mot ? 
 import random
 
 from generateur.procedural import Precision, Squelette, distracteurs, tables
-from generateur.procedural.anglais import A_L_ECOUTE, A_L_ECRIT, CYCLE_2, ecart, se_recoupent
+from generateur.procedural.anglais import A_L_ECOUTE, A_L_ECRIT, CYCLE_2, ecart, respecte, se_confondent, se_recoupent
 
 NOM, TITRE, NOTION, NIVEAU = "mots", "Les mots familiers en anglais", "les mots familiers en anglais", "CE2"
 MATIERE, NIVEAUX = "anglais", CYCLE_2  # NIVEAU : la classe par défaut ; NIVEAUX : celles où il s'applique
 # un genre par thème, une table par genre (son nom)
 TABLES = ("couleurs", "corps", "emotions", "famille", "animaux", "nourriture", "ecole", "meteo", "vetements")
 MOTS_CLES = ("vocabulaire", "mots familiers", "lexique", "couleur", "colour", "color", "corps", "body", "emotion",
-             "sentiment", "humeur", "feeling", "famille", "family", "animaux", "animal", "nourriture", "aliment",
-             "food", "l'ecole", "materiel scolaire", "fournitures", "school", "meteo", "temps qu'il fait", "weather",
+             "sentiment", "humeur", "feeling", "famille", "family", "animaux", "animal", "la ferme", "farm",
+             "nourriture", "aliment", "food", "l'ecole", "materiel", "affaires d'ecole", "affaires de classe",
+             "affaires scolaires", "fournitures", "school", "meteo", "temps qu'il fait", "weather",
              "vetement", "habits", "clothes")
 # les notions précises (texte sans accents) : un thème chacune
 PRECISIONS = (
@@ -36,19 +37,22 @@ PRECISIONS = (
     Precision(r"\bcorps\b|\bbody\b", "le corps", ("corps",)),
     Precision(r"\bemotions?\b|\bsentiments?\b|\bhumeur\b|\bfeelings?\b", "les émotions", ("emotions",)),
     Precision(r"\bfamille\b|\bfamily\b", "la famille", ("famille",)),
+    Precision(r"\b(?:animaux|animal)? ?(?:de )?la ferme\b|\bfarm(?: animals?)?\b", "les animaux de la ferme", ("animaux",),
+              (("ferme", ("oui",)),)),
     Precision(r"\banimaux\b|\banimals?\b", "les animaux", ("animaux",)),
     Precision(r"\bnourriture\b|\baliments?\b|\balimentation\b|\bfood\b", "la nourriture", ("nourriture",)),
-    Precision(r"\bl'ecole\b|\bmateriel scolaire\b|\bfournitures?\b|\bschool\b", "l'école", ("ecole",)),
+    Precision(r"\bl'ecole\b|\b(?:materiel|affaires|fournitures?)\b(?: scolaires?| de (?:la )?classe| d'ecole)?|\bschool\b",
+              "l'école", ("ecole",)),
     Precision(r"\bmeteo\b|\btemps qu'il fait\b|\bweather\b", "la météo", ("meteo",)),
     Precision(r"\bvetements?\b|\bhabits\b|\bclothes\b", "les vêtements", ("vetements",)),
 )
 
 
-def _mot(rng: random.Random, theme: str, niveau: str) -> Squelette:
+def _mot(rng: random.Random, theme: str, niveau: str, criteres: dict | None = None) -> Squelette:
     """« Que veut dire « dog » ? » → chien ; « Comment dit-on chien en anglais ? » → dog ; au CP et au CE1 : « Écoute.
     Que veut dire ce mot ? » → chien. La première mauvaise réponse est le mot anglais le plus proche de la réponse (le
-    moins de lettres à changer), à égalité tiré au sort."""
-    lignes = list(tables.charger(MATIERE, theme).lignes)
+    moins de lettres à changer), à égalité tiré au sort. `criteres` : les animaux de la ferme."""
+    lignes = [l for l in tables.charger(MATIERE, theme).lignes if respecte(l, criteres)]
     ligne = rng.choice(lignes)
     en, fr = ligne["anglais"], ligne["francais"]
     autres = [l for l in lignes if l is not ligne
@@ -69,7 +73,9 @@ def _mot(rng: random.Random, theme: str, niveau: str) -> Squelette:
     else:
         enonce, reponse = f"Comment dit-on {fr} en anglais ?", en
         faux, sens = distracteurs(en, [l["anglais"] for l in candidats]), "dire"
-    explication = f"« {en} » veut dire {fr}. Attention : « {piege['anglais']} », c'est {piege['francais']}."
+    explication = f"« {en} » veut dire {fr}."
+    if se_confondent(en, piege["anglais"]):
+        explication += f" Attention : « {piege['anglais']} », c'est {piege['francais']}."
     return Squelette(genre=f"{NOM}.{theme}", enonce=enonce, reponse=reponse, distracteurs=faux,
                      explication=explication, cle=(theme, sens, en), sujet=(theme, en),
                      propositions_en_anglais=sens == "dire")
@@ -97,9 +103,9 @@ def famille(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     return _mot(rng, "famille", niveau)
 
 
-def animaux(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
-    """dog, rabbit, bird… (sans cat : transparent)."""
-    return _mot(rng, "animaux", niveau)
+def animaux(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None) -> Squelette:
+    """dog, rabbit, bird… (sans cat : transparent) ; ceux de la ferme, quand la demande le dit."""
+    return _mot(rng, "animaux", niveau, criteres)
 
 
 def nourriture(rng: random.Random, niveau: str = NIVEAU) -> Squelette:

@@ -57,7 +57,7 @@ t = ["# Relecture : les tables du vocabulaire anglais (les mots familiers)", "",
      "mot ? » (dog) → chien ; tous les thèmes sauf la météo (dès le CE1) et les vêtements (au CE2). Au **CE2**, l'anglais",
      "est écrit, et chaque mot est demandé dans les deux sens : « Que veut dire « dog » ? » → chien ;",
      "« Comment dit-on chien en anglais ? » → dog. La première mauvaise réponse est le mot anglais qui ressemble le",
-     "plus à la réponse (shirt et skirt, head et hand), celui que l'explication signale (« « shirt » veut dire",
+     "plus à la réponse (shirt et skirt, head et hand), que l'explication signale s'il ressemble vraiment (« « shirt » veut dire",
      "chemise. Attention : « skirt », c'est jupe. ») ; puis deux autres mots du même thème.", "",
      "## La règle 13 : le mot qui se devine du français", "",
      "Un mot anglais **se devine** quand il commence par les trois mêmes lettres que le mot français (January et",
@@ -81,8 +81,13 @@ for nom in mots.TABLES:
           f"`.venv/bin/python -m generateur.procedural.tables relire anglais/{nom} --par \"…\"`", "", "Sources :"]
     t += [f"- `{ident}` : {s['nom']} — <{s['url']}> (consulté le {s['consulte']}"
           + (f", {s['licence']}" if s.get("licence") else "") + ")" for ident, s in table.sources.items()]
-    t += ["", f"**Écartés** : {ecartes(nom)}.", "", "| Anglais | Français | Source | Note |", "|---|---|---|---|"]
-    t += [f"| {l['anglais']} | {l['francais']} | {l['source']} | {l.get('note', '')} |" for l in table.lignes]
+    plus = [c for c in table.proprietes if c not in ("anglais", "francais")]  # les animaux : « ferme »
+    t += ["", f"**Écartés** : {ecartes(nom)}.", ""]
+    if plus:
+        t += ["**« ferme »** : les animaux demandés pour « les animaux de la ferme ».", ""]
+    t += [f"| Anglais | Français |{''.join(f' {c} |' for c in plus)} Source | Note |", "|---" * (4 + len(plus)) + "|"]
+    t += [f"| {l['anglais']} | {l['francais']} |{''.join(f' {l[c]} |' for c in plus)} {l['source']} | {l.get('note', '')} |"
+          for l in table.lignes]
     t += ["", "Des questions tirées :", ""] + exemples(getattr(mots, nom), 4, f"page-{nom}") + [""]
 
 texte = "\n".join(t)
