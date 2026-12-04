@@ -44,7 +44,7 @@ flowchart LR
 **Pourquoi un générateur procédural ?** Un petit modèle se trompe : sur 20 demandes réelles de français du CP au CE2,
 3 exercices sur 20 écrits par le modèle seul ont été jugés acceptables, contre 20 sur 20 pour le générateur procédural
 (les contrôles automatiques avaient laissé passer les 20 du modèle) ; en sciences et en histoire-géographie, 4 sur 20
-contre 20 sur 20. Là où c'est possible, le programme fixe la réponse, et le modèle n'est jamais seul juge.
+contre 20 sur 20 ; en anglais, 3 sur 20 contre 20 sur 20. Là où c'est possible, le programme fixe la réponse, et le modèle n'est jamais seul juge.
 
 ---
 
