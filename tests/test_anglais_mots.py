@@ -50,6 +50,7 @@ VOCABULAIRE = {
 JAMAIS = {"orange", "cat", "hamster", "tiger", "chocolate", "banana", "chicken", "owl", "penguin", "desk", "teacher",
           "afraid", "rubber", "eraser", "jumper", "sweater", "pants", "trousers", "biscuit", "cookie", "sweets", "candy",
           "mum", "mom", "scissors", "hair", "grapes", "back", "son", "daughter", "grandmother", "blue", "grey"}
+FERME = {"cow", "horse", "sheep", "goat", "pig", "hen", "rabbit", "duck"}
 NOMBRES_FR = {1: "un", 2: "deux", 3: "trois", 4: "quatre", 5: "cinq", 6: "six", 7: "sept", 8: "huit", 9: "neuf",
               10: "dix", 11: "onze", 12: "douze", 13: "treize", 14: "quatorze", 15: "quinze", 16: "seize",
               17: "dix-sept", 18: "dix-huit", 19: "dix-neuf", 20: "vingt", 30: "trente", 40: "quarante",
@@ -107,6 +108,8 @@ def test_les_tables_sont_celles_relues():
     assert mt.TABLES == tuple(VOCABULAIRE) == tuple(g.__name__ for g in mt.GENRES)
     for theme, mots in VOCABULAIRE.items():
         assert {l["anglais"]: l["francais"] for l in tables.charger("anglais", theme).lignes} == mots, theme
+    # le bétail et la basse-cour, selon Wikipédia (critère de fin du lot 3)
+    assert {l["anglais"] for l in tables.charger("anglais", "animaux").filtrer(ferme="oui")} == FERME
 
 
 def test_aucun_mot_jamais_demande():
@@ -148,7 +151,8 @@ def test_chaque_genre(theme):
         # la première mauvaise réponse : le mot anglais le plus proche, celui que l'explication signale
         possibles = [x for x in mots if x != en and not se_recoupent(en, x) and not se_recoupent(mots[en], mots[x])]
         assert ecart(en, proches[0]) == min(ecart(en, x) for x in possibles)
-        assert s.explication == f"« {en} » veut dire {mots[en]}. Attention : « {proches[0]} », c'est {mots[proches[0]]}."
+        attention = f" Attention : « {proches[0]} », c'est {mots[proches[0]]}." if ecart(en, proches[0]) <= 0.6 else ""
+        assert s.explication == f"« {en} » veut dire {mots[en]}.{attention}"
         q = procedural.question(s, s.enonce, rng)
         instance = {"type": "qcm", "titre": "Essai", "matiere": "anglais", "niveau": "CE2", "notion": "essai",
                     "questions": [q, AUTRE]}

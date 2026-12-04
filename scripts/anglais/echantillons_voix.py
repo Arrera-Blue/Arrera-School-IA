@@ -27,7 +27,7 @@ EXTRAIT = [
     ("Question 4 sur 6. Que veut dire « It's eight o'clock » ?", False),
     ("Question 5 sur 6. En anglais, que dit-on pour remercier ?", False), ("A :", False), ("Thank you", True),
     ("B :", False), ("See you tomorrow", True),
-    ("Question 6 sur 6. On te demande « How old are you? ». Que réponds-tu ?", False), ("A :", False),
+    ("Question 6 sur 6. On te demande « How old are you? ». Quelle réponse convient ?", False), ("A :", False),
     ("I'm seven years old", True), ("B :", False), ("I live in Boston", True),
     ("« mouth », « strawberry », « the third of December », « Wednesday », « February ».", False),
 ]

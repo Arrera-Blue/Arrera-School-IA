@@ -59,13 +59,13 @@ t = ["# Relecture : les tables du dialogue en anglais", "",
      "Trois genres :", "",
      "- **les formules**, dans les deux sens : « En anglais, que dit-on pour remercier ? » → Thank you ; « Que veut",
      "  dire « Good night » ? » → bonne nuit ;",
-     "- **la question et sa réponse** : « On te demande « How old are you? ». Que réponds-tu ? » → I'm seven years",
-     "  old ;",
+     "- **la question et sa réponse** : « On te demande « How old are you? ». Quelle réponse convient ? » → I'm",
+     "  seven years old ;",
      "- **la réponse et sa question** : « On te répond « It's sunny ». Quelle était la question ? » → How's the",
      "  weather?",
      "",
      "La première mauvaise réponse est celle qui ressemble le plus à la bonne (How are you? et How old are you?) ;",
-     "l'explication la signale.", "",
+     "l'explication la signale (une formule, si elle ressemble vraiment).", "",
      f"## Les formules ({len(formules.lignes)})", "",
      "`.venv/bin/python -m generateur.procedural.tables relire anglais/formules --par \"…\"`", ""]
 t += sources(formules)
@@ -86,8 +86,9 @@ t += ["", f"**Écartés** : {ecartes('questions')}.", "",
       "**Ce qu'il faut regarder** : chaque question, sa réponse, la question en français (elle sert à l'explication),",
       "et surtout que **chaque réponse ne réponde qu'à sa question** : les mauvaises réponses d'une question sont les",
       "réponses des autres (" + ", ".join(f"« {l['reponse']} »" for l in questions.lignes) + ").", "",
-      "| Question | Réponse | En français | Source | Note |", "|---|---|---|---|---|"]
-t += [f"| {l['question']} | {l['reponse']} | {l['francais']} | {l['source']} | {l.get('note', '')} |"
+      "**« sujet »** : *soi*, les questions demandées pour « se présenter » ; *moment*, le temps et l'heure.", "",
+      "| Question | Réponse | En français | Sujet | Source | Note |", "|---|---|---|---|---|---|"]
+t += [f"| {l['question']} | {l['reponse']} | {l['francais']} | {l['sujet']} | {l['source']} | {l.get('note', '')} |"
       for l in questions.lignes]
 t += ["", "Des questions tirées :", ""] + exemples(dialogue.reponses, 3, "page-reponses")
 t += exemples(dialogue.questions, 3, "page-questions")[2:] + [""]

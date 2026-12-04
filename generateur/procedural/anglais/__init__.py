@@ -27,9 +27,10 @@ A_L_ECOUTE = ("CP", "CE1")  # celles où il s'entend, sans être écrit (étape 
 
 # les notions de l'anglais qu'aucun générateur ne couvre encore (sans accents, en début de mot) : une demande qui en
 # cite une part au modèle. Les thèmes sans table (les fruits seuls, les légumes, les repas, les jouets, la maison, les
-# sports, les goûts) ; les consignes ; ce qui n'est pas un QCM (la prononciation, épeler, chanter) ; les repères
+# sports, les goûts) ; les animaux que la table ne distingue pas (sauvages, de compagnie, de la mer…) ; les consignes ; ce qui n'est pas un QCM (la prononciation, épeler, chanter) ; les repères
 # culturels (décision 6) ; la grammaire du collège.
 AUTRES_NOTIONS = re.compile(r"\b(?:fruits?\b|legumes?\b|repas\b|jouets?\b|toys?\b|maison\b|sports?\b|loisirs?|gouts?\b|"
+                            r"sauvages?\b|compagnie\b|pets?\b|savane\b|jungle\b|zoo\b|marins?\b|de la mer\b|insectes?\b|"
                             r"consignes?|imperatif|alphabet|epel|verbes?\b|grammaire|preterit|"
                             r"present perfect|pronoms?\b|prononc|chansons?\b|comptines?|fetes?\b|noel\b|halloween|"
                             r"pays\b|drapeaux?\b)")
@@ -61,10 +62,21 @@ def se_devine(anglais: str, francais: str) -> bool:
     return a[:3] == f[:3] or ecart(a, f) < 0.5
 
 
+def se_confondent(a: str, b: str) -> bool:
+    """Deux mots anglais qui se ressemblent assez pour que l'explication le signale (« shirt » et « skirt », « red » et
+    « green ») ; « playground » et « pen », non."""
+    return ecart(a, b) <= 0.6
+
+
 def se_recoupent(a: str, b: str) -> bool:
     """« pencil » et « pencil case » : l'un est un mot entier de l'autre ; N3 le signalerait (bonne_reponse_contenue)."""
     court, long = sorted((a.lower(), b.lower()), key=len)
     return a.lower() != b.lower() and bool(re.search(rf"(?<!\w){re.escape(court)}(?!\w)", long))
+
+
+def respecte(ligne: dict, criteres: dict | None) -> bool:
+    """La ligne a-t-elle ce que la notion précise demande (« les animaux de la ferme » : ferme, oui) ?"""
+    return all(ligne[colonne] in valeurs for colonne, valeurs in (criteres or {}).items())
 
 
 def generateurs() -> tuple:

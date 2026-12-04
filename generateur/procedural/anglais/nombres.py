@@ -28,8 +28,13 @@ MATIERE, NIVEAUX = "anglais", CYCLE_2  # NIVEAU : la classe par défaut ; NIVEAU
 MOTS_CLES = ("nombre", "chiffre", "compter", "number", "jours de la semaine", "jour de la semaine", "les jours", "days",
              "mois", "month", "date", "l'heure", "quelle heure", "heures", "o'clock", "what time")
 TABLES = ("nombres", "calendrier")
-# les notions précises, de la plus précise à la plus générale
-PRECISIONS = (
+# les notions précises, de la plus précise à la plus générale ; « les nombres jusqu'à 20 », « de 1 à 20 » : la limite
+# demandée ; une autre plage (« de 20 à 50 ») : le générateur ne sait pas faire
+PRECISIONS = tuple(
+    Precision(rf"\b(?:jusqu'?a|de (?:0|1|zero|un) a|from (?:0|1|one) to|up to|entre (?:0|1) et) {n}\b",
+              f"les nombres jusqu'à {n}", ("nombre",), (("maximum", (str(n),)),)) for n in range(10, 101)
+) + (
+    Precision(r"\b(?:de|entre) \d+ (?:a|et) \d+\b", "les nombres", ("nombre",), (("maximum", ("inconnu",)),)),
     Precision(r"\bheures?\b|o'clock|what time|\btime\b", "l'heure", ("heure",)),
     Precision(r"\bdates?\b", "la date", ("date",)),
     Precision(r"jours? de la semaine|\bjours\b|\bdays?\b", "les jours de la semaine", ("jour",)),
@@ -129,11 +134,16 @@ def _explication_nombre(n: int) -> str:
 
 # --- les genres --------------------------------------------------------------------------------------------
 
-def nombre(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
+def nombre(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None) -> Squelette:
     """« Quel nombre s'écrit « fourteen » en anglais ? » → 14 ; « Comment écrit-on 40 en anglais ? » → forty. Au CE2,
     une fois sur deux un nombre jusqu'à 20 (les -teen), une fois sur deux de 21 à 100. Au CP et au CE1, à l'écoute :
-    « Écoute. Quel nombre entends-tu ? » → 4."""
+    « Écoute. Quel nombre entends-tu ? » → 4. `criteres` : la limite demandée (« jusqu'à 20 ») ; au-delà de celle de la
+    classe, aucune question."""
     maximum = MAXIMUM[niveau]
+    if demande := (criteres or {}).get("maximum"):
+        if not demande[0].isdigit() or int(demande[0]) > maximum:
+            raise Retirer(f"les nombres demandés ({demande[0]}) ne sont pas ceux du {niveau}")
+        maximum = int(demande[0])
     if maximum > 20 and rng.random() < 0.5:
         possibles = range(21, maximum + 1)
     else:

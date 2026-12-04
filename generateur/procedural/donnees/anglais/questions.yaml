@@ -5,6 +5,7 @@
 # Wiktionary (pour l'explication). Chaque réponse ne répond qu'à sa question : les mauvaises réponses sont les
 # réponses des autres questions (« I'm fine » ne dit pas l'âge). Jamais une question à laquelle oui et non
 # répondent (règle 15).
+# « sujet » : soi (le nom, l'âge, où l'on habite, comment on va), pour « se présenter » ; le moment (le temps, l'heure).
 # Écartés : Who are you? (« My name is Billy » y répond aussi) ; Where are you from? (« I live in Boston » y
 #   répondrait presque) ; What's the time? (la même que What time is it?) ; What's this? (« This is a dog », « This
 #   is an eraser » : toutes les réponses se valent) ; When is her birthday? (« her » : de qui ? ; « It's three
@@ -29,12 +30,13 @@ proprietes:
   question: texte
   reponse: texte
   francais: texte
+  sujet: [soi, moment]
 cle:
 - question
 lignes:
-- {question: 'How are you?', reponse: I'm fine, francais: 'comment vas-tu ?', source: wiktionnaire, note: 'programme (p. 32, CP) : « How are you today? » ; programme (p. 17, CP) : « I’m fine! » ; le Wiktionary (« I''m fine ») : « Conventional response to how are you? »'}
-- {question: 'What''s your name?', reponse: My name is Billy, francais: 'comment t''appelles-tu ?', source: wiktionary, note: 'programme (p. 34, CE1) : « What’s your name? » ; programme (p. 34, CE1) : « My name is/My name’s Billy. » ; le Wiktionary : « what''s your name », autre forme de « what is your name »'}
-- {question: 'How old are you?', reponse: I'm seven years old, francais: 'quel âge as-tu ?', source: wiktionnaire, note: 'programme (p. 28, CE1) : « I’m seven years old. » ; la question n’est pas écrite dans le programme'}
-- {question: 'Where do you live?', reponse: I live in Boston, francais: 'où habites-tu ?', source: wiktionary, note: 'programme (p. 34, CE1) : « Where do you live? » ; programme (p. 34, CE1) : « I live in Boston. »'}
-- {question: 'How''s the weather?', reponse: It's sunny, francais: 'quel temps fait-il ?', source: wiktionary, note: 'programme (p. 20, CE1, A1) : « How’s the weather? It’s sunny. »'}
-- {question: 'What time is it?', reponse: It's three o'clock, francais: 'quelle heure est-il ?', source: wiktionary, note: 'programme (p. 37, CE2) : « What time is it, Mister Wolf? » ; programme (p. 37, CE2) : « It’s three o’clock! »'}
+- {question: 'How are you?', reponse: I'm fine, francais: 'comment vas-tu ?', sujet: soi, source: wiktionnaire, note: 'programme (p. 32, CP) : « How are you today? » ; programme (p. 17, CP) : « I’m fine! » ; le Wiktionary (« I''m fine ») : « Conventional response to how are you? »'}
+- {question: 'What''s your name?', reponse: My name is Billy, francais: 'comment t''appelles-tu ?', sujet: soi, source: wiktionary, note: 'programme (p. 34, CE1) : « What’s your name? » ; programme (p. 34, CE1) : « My name is/My name’s Billy. » ; le Wiktionary : « what''s your name », autre forme de « what is your name »'}
+- {question: 'How old are you?', reponse: I'm seven years old, francais: 'quel âge as-tu ?', sujet: soi, source: wiktionnaire, note: 'programme (p. 28, CE1) : « I’m seven years old. » ; la question n’est pas écrite dans le programme'}
+- {question: 'Where do you live?', reponse: I live in Boston, francais: 'où habites-tu ?', sujet: soi, source: wiktionary, note: 'programme (p. 34, CE1) : « Where do you live? » ; programme (p. 34, CE1) : « I live in Boston. »'}
+- {question: 'How''s the weather?', reponse: It's sunny, francais: 'quel temps fait-il ?', sujet: moment, source: wiktionary, note: 'programme (p. 20, CE1, A1) : « How’s the weather? It’s sunny. »'}
+- {question: 'What time is it?', reponse: It's three o'clock, francais: 'quelle heure est-il ?', sujet: moment, source: wiktionary, note: 'programme (p. 37, CE2) : « What time is it, Mister Wolf? » ; programme (p. 37, CE2) : « It’s three o’clock! »'}
