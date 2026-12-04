@@ -65,6 +65,8 @@ CACHES = ("adaptateur", "machine", "duree_s", "tentatives", "tentatives_par_ques
 REPONSES_FAUSSES = ("reponse_fausse", "plusieurs_justes")
 # le début du texte d'une décision prise par Claude, quand l'enseignant la lui délègue (IA4, relecture n° 2 ; lot 1)
 PAR_CLAUDE = "Décision de Claude"
+# la même chose, sans nommer personne (lot 3) : le bilan doit dire que ce n'est pas l'enseignant qui a relu
+DELEGUEE = "Décision déléguée"
 
 
 def racine() -> Path:
@@ -377,7 +379,8 @@ def compter(dossier: Path) -> dict:
             # compte une fois (la somme des motifs le comptait deux fois)
             "reponses_fausses": sum(1 for i in relus if i and banque.statut(i) == banque.REJETE
                                     and set(_decision(i).get("motifs") or []) & set(REPONSES_FAUSSES)),
-            "decisions_de_claude": sum(1 for i in relus if i and (_decision(i).get("motif") or "").startswith(PAR_CLAUDE)),
+            "decisions_signees": sum(1 for i in relus if i and (_decision(i).get("motif") or "").startswith(PAR_CLAUDE)),
+            "decisions_deleguees": sum(1 for i in relus if i and (_decision(i).get("motif") or "").startswith(DELEGUEE)),
             "questions_modifiees": sum(len((i or {}).get("meta", {}).get("modifications") or []) for i in relus),
         }
     demandes = []
@@ -521,9 +524,14 @@ def ecrire_bilan_chemins(dossier: Path, c: dict) -> str:
         f"- {n} demandes : un écart d'un ou deux exercices tient au hasard autant qu'au chemin.",
         ("- **Les décisions sont de Claude** (Opus 5.5), à la demande de l'enseignant, d'après sa pré-relecture : Claude "
          "avait déjà relu les exercices du générateur, et leur style se reconnaît ; ce n'est pas une relecture à "
-         "l'aveugle." if m["decisions_de_claude"] + p["decisions_de_claude"] else
+         "l'aveugle." if m["decisions_signees"] + p["decisions_signees"] else
+         "- **Les décisions ont été déléguées** : elles ne sont pas celles de l'enseignant, et ce n'est pas une relecture à "
+         "l'aveugle (les exercices du générateur avaient déjà été relus, ceux du modèle lus en sachant d'où ils venaient)."
+         if m["decisions_deleguees"] + p["decisions_deleguees"] else
          "- Une seule personne relit, et elle a construit le projet ; la meta ne dit pas le chemin, mais le style des "
          "énoncés le laisse deviner (les énoncés du générateur suivent des formulations fixes)."),
+        "- Les exercices du générateur reprennent ceux du critère, déjà dans la banque." if m["decisions_deleguees"]
+        + p["decisions_deleguees"] else
         "- Les exercices du générateur reprennent ceux que l'enseignant avait déjà acceptés : il les relit une seconde "
         "fois, cette fois sans savoir lesquels ce sont.", ""]
     md = "\n".join(texte)

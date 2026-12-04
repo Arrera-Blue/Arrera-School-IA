@@ -369,6 +369,10 @@ def test_le_bilan_des_deux_chemins(chemins):
     ident = next(i for i, q in cle.items() if q["modele"] == "procedural")
     banque.decider(ident, "accepter", f"{aveugle.PAR_CLAUDE} (Opus 5.5) (relecture à l'aveugle déléguée par l'enseignant)")
     assert "Les décisions sont de Claude" in aveugle.bilan(c["dossier"])
+    # déléguées, sans nommer personne (lot 3) : le bilan ne dit toujours pas que l'enseignant a relu
+    banque.decider(ident, "accepter", f"{aveugle.DELEGUEE}. Juste.")
+    texte = aveugle.bilan(c["dossier"])
+    assert "Les décisions ont été déléguées" in texte and "Claude" not in texte and "Une seule personne relit" not in texte
 
 
 def test_la_commande_aveugle_chemins(chemins, monkeypatch, capsys, tmp_path):
