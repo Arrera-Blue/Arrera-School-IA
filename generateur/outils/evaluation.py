@@ -18,7 +18,7 @@ from pathlib import Path
 
 from generateur.entrainement import aveugle, relecture
 from generateur.moteur import banque, config
-from generateur.outils import bilan_n4, mesurer
+from generateur.outils import bilan_n4, essai_enseignant, mesurer, relecture_externe
 
 UTILISATEUR, DELEGUEE, PAS_DECIDE = "l'utilisateur", "déléguée", "pas décidé"
 # le début du motif d'une décision déléguée, tel qu'il a été écrit au fil du projet
@@ -148,22 +148,48 @@ def section_banques(instances: list[dict], lot: list[dict]) -> list[str]:
     return texte + [""]
 
 
-def rapport(racine_aveugle: Path, dossier_banque: Path, dossier_rejets: Path, dossier_lot: Path | None) -> str:
+def section_relecteurs(dossier_relecture: Path | None) -> tuple[list[str], int]:
+    """Les résultats des relecteurs extérieurs (étape 7.2), et combien d'avis ils ont donnés."""
+    resultats = relecture_externe.bilan(dossier_relecture) if dossier_relecture else None
+    if not resultats:
+        return [], 0
+    avis = sum(len(json.loads(f.read_text(encoding="utf-8"))["reponses"])
+               for f in (dossier_relecture / "reponses").glob("R*.json"))
+    return ["## 7. La relecture par des personnes extérieures au projet", "",
+            "24 exercices tirés des comparaisons du §1 (en anglais, seulement au CE2), relus à l'aveugle : « tel quel », "
+            "« après retouche » ou « non ».", "", resultats, ""], avis
+
+
+def section_essai(dossier_essai: Path | None, dossier_banque: Path) -> tuple[list[str], int]:
+    """Les séances d'essai de l'application (étape 7.3), et combien il y en a."""
+    resultats = essai_enseignant.bilan(dossier_essai, dossier_banque) if dossier_essai else None
+    if not resultats:
+        return [], 0
+    return ["## 8. L'essai de l'application", "", resultats, ""], len(essai_enseignant.seances(dossier_essai))
+
+
+def rapport(racine_aveugle: Path, dossier_banque: Path, dossier_rejets: Path, dossier_lot: Path | None,
+            dossier_relecture: Path | None = None, dossier_essai: Path | None = None) -> str:
     lues = comparaisons(racine_aveugle)
     instances, lot = relecture.instances(dossier_banque), relecture.instances(dossier_lot)
     tous = [d["exercices"][m] for c in lues for d in c["demandes"] for m in c["cotes"]] + instances + lot
     juges = Counter(auteur(i) for i in tous if i)
+    relecteurs, avis_exterieurs = section_relecteurs(dossier_relecture)
+    essai, nombre_de_seances = section_essai(dossier_essai, dossier_banque)
     texte = ["# Évaluation : la synthèse des mesures", "",
              f"> Écrite le {date.today().isoformat()} par `python -m generateur.outils.evaluation`, d'après les données "
              "enregistrées. **Qui a jugé** : « l'utilisateur » (une décision sans mention) ou « déléguée » (une relecture "
              "déléguée à une IA, marquée dans chaque décision).", "",
              *section_chemins(lues), *section_modeles(lues), *section_banques(instances, lot),
-             "## 5. Les durées et les machines", "", mesurer.rapport(mesurer.mesurer(dossier_banque, dossier_rejets)), "",
+             *relecteurs, *essai, "## 5. Les durées et les machines", "", mesurer.rapport(mesurer.mesurer(dossier_banque, dossier_rejets)), "",
              "## 6. Ce que N4 recalcule (les maths écrites par le modèle seul)", "", "```",
              bilan_n4.rapport(bilan_n4.mesurer(dossier_banque, dossier_rejets)), "```", "",
              "## Ce qui manque", "",
-             f"- Décisions prises : {juges[UTILISATEUR]} par l'utilisateur, {juges[DELEGUEE]} déléguées ; **aucune par un "
-             "relecteur extérieur au projet** (étape 7.2).",
+             f"- Décisions prises : {juges[UTILISATEUR]} par l'utilisateur, {juges[DELEGUEE]} déléguées ; "
+             + (f"{avis_exterieurs} avis de relecteurs extérieurs (§7)." if avis_exterieurs else
+                "**aucune par un relecteur extérieur au projet** (étape 7.2)."),
+             f"- L'essai de l'application : {nombre_de_seances} séance(s) (§8)." if nombre_de_seances else
+             "- L'essai de l'application par un enseignant : **pas encore fait** (étape 7.3).",
              "- La sécurité de l'IA (bancs d'attaque et de contrôle) : relevée à part, `docs/etapes/etape-IA1-securite-ia.md` §3.",
              ""]
     return "\n".join(texte)
@@ -175,7 +201,7 @@ def main() -> None:
     args = parser.parse_args()
     entrainement = config.chemin("entrainement")
     texte = rapport(entrainement / "aveugle", config.chemin("banque"), config.chemin("rejets"),
-                    entrainement / "banque" / "instances")
+                    entrainement / "banque" / "instances", relecture_externe.dossier(), essai_enseignant.dossier())
     if args.sortie:
         args.sortie.write_text(texte, encoding="utf-8")
         print(f"rapport écrit : {args.sortie}")

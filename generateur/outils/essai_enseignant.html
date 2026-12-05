@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- une page autonome : rien n'est chargé ni envoyé ; les réponses restent dans ce navigateur jusqu'à l'enregistrement -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Essai de l'application</title>
+<style>
+  :root { --encre: #1f2a44; --doux: #5a6683; --filet: #d7deea; --fond: #f5f7fb; --action: #2f5bd3; --juste: #1f7a4f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 .6rem; }
+  h3 { font-size: 1.05rem; margin: 1rem 0 .3rem; }
+  .carte { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--filet); padding: 1.2rem 1.3rem; margin: 1rem 0; }
+  .observateur { border-left: 6px solid #e0a100; }
+  .doux { color: var(--doux); }
+  fieldset { border: 0; padding: 0; margin: .7rem 0; }
+  legend { font-weight: 700; margin-bottom: .3rem; }
+  label { display: block; margin: .25rem 0; cursor: pointer; }
+  label.enligne { display: inline-block; margin-right: 1rem; }
+  input[type=radio], input[type=checkbox] { width: 1.1em; height: 1.1em; vertical-align: -.15em; margin-right: .35rem; }
+  input[type=text], input[type=number], textarea { font: inherit; width: 100%; padding: .5rem; border: 1px solid var(--filet); border-radius: 8px; }
+  input[type=number] { width: 7rem; }
+  table.sus { width: 100%; border-collapse: collapse; }
+  table.sus th, table.sus td { padding: .45rem .3rem; border-bottom: 1px solid var(--filet); vertical-align: middle; }
+  table.sus td.choix { text-align: center; width: 3.2rem; }
+  table.sus thead th { font-size: .78rem; font-weight: 600; color: var(--doux); text-align: center; }
+  .barre { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; font-weight: 700; color: #fff; background: var(--action); border: 0; border-radius: 10px; padding: .6rem 1.1rem; cursor: pointer; }
+  button.secondaire { background: #fff; color: var(--encre); box-shadow: inset 0 0 0 1px var(--filet); }
+  #message { font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Essai de l'application</h1>
+
+  <section class="carte">
+    <h2>Avant de commencer</h2>
+    <p>Merci de participer à l'essai d'un outil qui prépare des exercices de QCM pour l'école, dans le cadre d'un mémoire de
+      master. La séance dure de 30 à 40 minutes : vous ferez trois tâches avec l'application, puis vous répondrez à un court
+      questionnaire. <b>C'est l'application qui est évaluée, pas vous</b> : si quelque chose vous bloque, c'est elle qui est en cause.</p>
+    <p>Pendant les tâches, la personne qui vous accompagne note le temps passé, si vous avez réussi seul(e) ou avec une aide, et ce
+      qui vous a gêné. Aucun élève ne participe ; les classes et les élèves de l'application sont inventés.</p>
+    <p class="doux"><b>Vos données</b> : aucun nom n'est noté ; la séance est désignée par un code. Les réponses ne servent qu'au
+      mémoire, sont gardées jusqu'à la soutenance puis effacées, et vous pouvez demander à tout moment qu'elles le soient.
+      Vous pouvez arrêter quand vous voulez, sans avoir à dire pourquoi.</p>
+    <label><input type="checkbox" id="consentement">J'ai lu ces informations et j'accepte de participer.</label>
+  </section>
+
+  <form id="profil" class="carte" novalidate>
+    <h2>Vous</h2>
+    <label>Code de la séance (donné par la personne qui vous accompagne, par exemple E1)
+      <input type="text" id="code" maxlength="3" autocomplete="off"></label>
+    <fieldset>
+      <legend>Êtes-vous enseignant(e) ?</legend>
+      <label class="enligne"><input type="radio" name="enseignant" value="oui">oui</label>
+      <label class="enligne"><input type="radio" name="enseignant" value="non">non</label>
+    </fieldset>
+    <div id="si-enseignant" hidden>
+      <fieldset>
+        <legend>Dans quelle(s) classe(s) enseignez-vous, ou avez-vous enseigné ?</legend>
+        {% for c in classes %}<label class="enligne"><input type="checkbox" name="classes" value="{{ c }}">{{ c }}</label>{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Depuis combien de temps enseignez-vous ?</legend>
+        {% for a in anciennetes %}<label class="enligne"><input type="radio" name="anciennete" value="{{ a }}">{{ a }}</label>{% endfor %}
+      </fieldset>
+    </div>
+  </form>
+
+  <form id="taches" class="carte observateur" novalidate>
+    <h2>Pendant les tâches (à remplir par l'observateur)</h2>
+    {% for cle, libelle in taches.items() %}
+    <h3>Tâche {{ loop.index }} : {{ libelle }}</h3>
+    <fieldset>
+      <legend class="doux">Résultat</legend>
+      {% for r, texte in reussites.items() %}<label class="enligne"><input type="radio" name="reussite-{{ cle }}" value="{{ r }}">{{ texte }}</label>{% endfor %}
+    </fieldset>
+    <label>Durée, en minutes <input type="number" name="minutes-{{ cle }}" min="1" max="60" step="0.5"></label>
+    <label>Ce qui a bloqué ou gêné <textarea name="remarques-{{ cle }}" rows="2" maxlength="{{ texte_max }}"></textarea></label>
+    {% endfor %}
+    <h3>Les exercices faits pendant l'essai</h3>
+    <label>Leurs identifiants (« qcm-… », dans l'adresse de la page de l'exercice), un par ligne
+      <textarea id="exercices" rows="2" maxlength="1000"></textarea></label>
+  </form>
+
+  <form id="questionnaire" class="carte" novalidate>
+    <h2>Après les tâches : votre avis</h2>
+    <p>Lisez attentivement chaque phrase et répondez en choisissant le nombre qui correspond le mieux à ce que vous pensez :
+      1 = pas du tout d’accord, 5 = tout à fait d’accord. « Ce système » désigne l'application que vous venez d'essayer.</p>
+    <table class="sus">
+      <thead><tr><th></th>{% for e in echelle %}<th>{{ loop.index }}<br>{{ e }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for item in sus %}{% set i = loop.index %}
+        <tr><th scope="row" style="text-align:left;font-weight:400">{{ "%02d"|format(i) }}. {{ item }}</th>
+          {% for e in echelle %}<td class="choix"><input type="radio" name="sus-{{ i }}" value="{{ loop.index }}" aria-label="{{ loop.index }} : {{ e }}"></td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="doux">Questionnaire SUS, traduction française de Gronier et Baudet (2021).</p>
+    <label>Qu'est-ce qui vous a plu ? <textarea id="plu" rows="2" maxlength="{{ texte_max }}"></textarea></label>
+    <label>Qu'est-ce qui vous a gêné ? <textarea id="gene" rows="2" maxlength="{{ texte_max }}"></textarea></label>
+    <fieldset>
+      <legend>Vous en serviriez-vous pour préparer des exercices pour une classe ?</legend>
+      {% for v, texte in servirait.items() %}<label class="enligne"><input type="radio" name="servirait" value="{{ v }}">{{ texte }}</label>{% endfor %}
+    </fieldset>
+    <label>Pourquoi ? <textarea id="pourquoi" rows="2" maxlength="{{ texte_max }}"></textarea></label>
+    <label>D'habitude, combien de minutes vous faut-il pour préparer un QCM de 5 questions comme ceux de l'essai ? (facultatif)
+      <input type="number" id="habituelles" min="1" max="600" step="1"></label>
+  </form>
+
+  <div class="barre">
+    <button type="button" id="enregistrer">Enregistrer la séance</button>
+    <button type="button" class="secondaire" id="nouvelle">Nouvelle séance (efface cette page)</button>
+  </div>
+  <p id="message" role="status"></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var CLE = "essai-application-v1", TACHES = {{ taches|list|tojson }}, MAX = {{ texte_max }};
+  var champs = Array.prototype.slice.call(document.querySelectorAll("input, textarea"));
+  // garder ce qui est saisi (on peut fermer la page et la rouvrir) ; une nouvelle séance efface tout
+  function garder() {
+    var etat = {};
+    champs.forEach(function (c, i) { etat[i] = (c.type === "radio" || c.type === "checkbox") ? c.checked : c.value; });
+    try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* tant pis : le fichier reste possible */ }
+  }
+  try {
+    var lu = JSON.parse(localStorage.getItem(CLE) || "null");
+    if (lu) champs.forEach(function (c, i) { if (!(i in lu)) return; if (c.type === "radio" || c.type === "checkbox") c.checked = lu[i]; else c.value = lu[i]; });
+  } catch (e) { /* stockage indisponible */ }
+  var siEns = document.getElementById("si-enseignant");
+  function montrer() { var e = document.querySelector("input[name=enseignant]:checked"); siEns.hidden = !(e && e.value === "oui"); }
+  montrer();
+  document.addEventListener("input", function () { montrer(); garder(); });
+  document.addEventListener("change", function () { montrer(); garder(); });
+
+  var choix = function (nom) { var c = document.querySelector('input[name="' + nom + '"]:checked'); return c ? c.value : null; };
+  var nombre = function (c) { return c.value === "" ? null : Number(c.value); };
+  var message = document.getElementById("message");
+  function seance() {
+    var ens = choix("enseignant"), profil = ens === null ? null : { enseignant: ens === "oui" };
+    if (profil && profil.enseignant) {
+      profil.classes = Array.prototype.map.call(document.querySelectorAll("input[name=classes]:checked"), function (c) { return c.value; });
+      profil.anciennete = choix("anciennete");
+    }
+    var taches = {};
+    TACHES.forEach(function (t) {
+      taches[t] = { reussite: choix("reussite-" + t), minutes: nombre(document.querySelector('input[name="minutes-' + t + '"]')),
+        remarques: document.querySelector('textarea[name="remarques-' + t + '"]').value.slice(0, MAX) };
+    });
+    var sus = [];
+    for (var i = 1; i <= 10; i++) sus.push(choix("sus-" + i) === null ? null : Number(choix("sus-" + i)));
+    return { version: 1, code: document.getElementById("code").value.trim().toUpperCase(),
+      consentement: document.getElementById("consentement").checked, profil: profil, taches: taches,
+      exercices: document.getElementById("exercices").value.split(/\s+/).filter(Boolean),
+      sus: sus, ouvertes: { plu: document.getElementById("plu").value, gene: document.getElementById("gene").value,
+        servirait: choix("servirait"), pourquoi: document.getElementById("pourquoi").value,
+        minutes_habituelles: nombre(document.getElementById("habituelles")) }, date: new Date().toISOString() };
+  }
+  function manque(s) {
+    if (!s.consentement) return "Le consentement, en haut de la page.";
+    if (!/^E\d{1,2}$/.test(s.code)) return "Le code de la séance (E1, E2…).";
+    if (!s.profil || (s.profil.enseignant && (!s.profil.classes.length || !s.profil.anciennete))) return "Le profil.";
+    for (var i = 0; i < TACHES.length; i++) {
+      var t = s.taches[TACHES[i]];
+      if (!t.reussite || !(t.minutes > 0)) return "Le résultat et la durée de la tâche " + (i + 1) + ".";
+    }
+    if (s.sus.indexOf(null) >= 0) return "Le questionnaire : la phrase " + (s.sus.indexOf(null) + 1) + ".";
+    if (!s.ouvertes.servirait) s.ouvertes.servirait = undefined;
+    return null;
+  }
+  document.getElementById("enregistrer").addEventListener("click", function () {
+    var s = seance(), probleme = manque(s);
+    if (probleme) { message.textContent = "Il manque : " + probleme; return; }
+    if (!s.ouvertes.servirait) delete s.ouvertes.servirait;
+    if (s.ouvertes.minutes_habituelles === null) delete s.ouvertes.minutes_habituelles;
+    var lien = document.createElement("a");
+    lien.href = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(s, null, 1));
+    lien.download = "essai-" + s.code + ".json";
+    document.body.append(lien); lien.click(); lien.remove();
+    message.textContent = "Séance enregistrée : « essai-" + s.code + ".json ». Merci !";
+    window.__derniereSeance = s; // pour l'essai automatique de la page
+  });
+  document.getElementById("nouvelle").addEventListener("click", function () {
+    if (!window.confirm("Effacer toute la page pour une nouvelle séance ? Pensez à enregistrer la séance d'abord.")) return;
+    try { localStorage.removeItem(CLE); } catch (e) { /* rien */ }
+    champs.forEach(function (c) { if (c.type === "radio" || c.type === "checkbox") c.checked = false; else c.value = ""; });
+    montrer(); message.textContent = "Page effacée : prête pour une nouvelle séance.";
+  });
+})();
+</script>
+</body>
+</html>
