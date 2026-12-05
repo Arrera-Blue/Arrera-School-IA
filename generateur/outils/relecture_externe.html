@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- une page autonome : rien n'est chargé ni envoyé ; les réponses restent dans ce navigateur jusqu'à l'enregistrement -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Relecture d'exercices de QCM</title>
+<style>
+  :root { --encre: #1f2a44; --doux: #5a6683; --filet: #d7deea; --fond: #f5f7fb; --action: #2f5bd3; --juste: #1f7a4f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--encre); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 52rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  h2 { font-size: 1.2rem; margin: 0 0 .6rem; }
+  .carte { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--filet); padding: 1.2rem 1.3rem; margin: 1rem 0; }
+  .doux { color: var(--doux); }
+  fieldset { border: 0; padding: 0; margin: .8rem 0; }
+  legend { font-weight: 700; margin-bottom: .3rem; }
+  label { display: block; margin: .25rem 0; cursor: pointer; }
+  label.enligne { display: inline-block; margin-right: 1rem; }
+  input[type=radio], input[type=checkbox] { width: 1.1em; height: 1.1em; vertical-align: -.15em; margin-right: .35rem; }
+  input[type=text], textarea { font: inherit; width: 100%; padding: .5rem; border: 1px solid var(--filet); border-radius: 8px; }
+  .question { border-top: 1px solid var(--filet); padding: .7rem 0 .3rem; }
+  .question:first-of-type { border-top: 0; }
+  .enonce { font-weight: 600; margin: 0 0 .3rem; }
+  ol.propositions { margin: .2rem 0 .4rem; padding-left: 1.6rem; list-style: upper-alpha; }
+  .bonne { color: var(--juste); font-weight: 700; }
+  .explication { margin: 0; color: var(--doux); }
+  .demande { background: var(--fond); border-radius: 8px; padding: .5rem .8rem; margin: 0 0 .6rem; }
+  .avis { background: #eef2fb; border-radius: 10px; padding: .6rem .9rem; margin-top: .8rem; }
+  .motifs[hidden] { display: none; }
+  .barre { position: sticky; top: 0; z-index: 2; background: var(--fond); padding: .6rem 0; display: flex; gap: 1rem;
+    align-items: center; justify-content: space-between; border-bottom: 1px solid var(--filet); }
+  button { font: inherit; font-weight: 700; color: #fff; background: var(--action); border: 0; border-radius: 10px; padding: .6rem 1.1rem; cursor: pointer; }
+  #message { margin: .5rem 0 0; font-weight: 600; }
+  .fini { color: var(--juste); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Relecture d'exercices de QCM (CP, CE1, CE2)</h1>
+  <div class="carte">
+    <p>Merci d'aider à évaluer un outil qui fabrique des exercices de QCM pour l'école élémentaire, dans le cadre d'un
+      mémoire de master. Vous allez relire <b>{{ exercices|length }} exercices</b>, {{ questions }} questions en tout (environ {{ duree }}). Certains ont été
+      écrits par un programme, d'autres par une intelligence artificielle : rien ne dit lequel, c'est voulu.</p>
+    <p>Pour chaque exercice, la demande de l'enseignant est rappelée ; la bonne réponse annoncée est marquée ✔. Dites si vous le
+      donneriez à vos élèves (ou à des élèves de cet âge) tel quel, après une petite retouche, ou pas du tout, et pourquoi.</p>
+    <p class="doux"><b>Vos données</b> : aucun nom n'est demandé ; vous êtes désigné par un code. Vos réponses restent sur cet
+      ordinateur (vous pouvez vous arrêter et reprendre plus tard, dans le même navigateur) jusqu'à ce que vous cliquiez sur
+      « Enregistrer mes réponses », qui crée un fichier à renvoyer. Elles ne servent qu'au mémoire ; vous pouvez demander à
+      tout moment qu'elles soient effacées.</p>
+  </div>
+
+  <form id="profil" class="carte" novalidate>
+    <h2>Vous</h2>
+    <label>Votre code de relecteur (donné avec cette page, par exemple R1)
+      <input type="text" id="code" maxlength="3" autocomplete="off"></label>
+    <fieldset>
+      <legend>Êtes-vous enseignant(e) ?</legend>
+      <label class="enligne"><input type="radio" name="enseignant" value="oui">oui</label>
+      <label class="enligne"><input type="radio" name="enseignant" value="non">non</label>
+    </fieldset>
+    <div id="si-enseignant" hidden>
+      <fieldset>
+        <legend>Dans quelle(s) classe(s) enseignez-vous, ou avez-vous enseigné ?</legend>
+        {% for c in classes %}<label class="enligne"><input type="checkbox" name="classes" value="{{ c }}">{{ c }}</label>{% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Depuis combien de temps enseignez-vous ?</legend>
+        {% for a in anciennetes %}<label class="enligne"><input type="radio" name="anciennete" value="{{ a }}">{{ a }}</label>{% endfor %}
+      </fieldset>
+    </div>
+  </form>
+
+  <div class="barre"><span id="avancement" aria-live="polite"></span><button type="button" id="enregistrer">Enregistrer mes réponses</button></div>
+  <p id="message" role="status"></p>
+  <div id="exercices"></div>
+  <div class="barre"><span id="avancement-bas"></span><button type="button" id="enregistrer-bas">Enregistrer mes réponses</button></div>
+</main>
+
+<script type="application/json" id="donnees">{{ {"exercices": exercices, "avis": avis, "motifs": motifs}|tojson }}</script>
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("donnees").textContent);
+  var CLE = "relecture-qcm-v1", MAX = {{ commentaire_max }};
+  var etat = { code: "", profil: {}, reponses: {} };
+  try { var lu = JSON.parse(localStorage.getItem(CLE) || "null"); if (lu && lu.reponses) etat = lu; } catch (e) { /* stockage indisponible */ }
+  function garder() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* tant pis : le fichier reste possible */ } }
+  function el(balise, texte, classe) { var e = document.createElement(balise); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; }
+
+  // les exercices : tout le texte par textContent (un texte d'exercice ne devient jamais du HTML)
+  var conteneur = document.getElementById("exercices");
+  D.exercices.forEach(function (x, rang) {
+    var carte = el("section", null, "carte"); carte.id = x.id;
+    carte.append(el("h2", "Exercice " + (rang + 1) + " sur " + D.exercices.length));
+    carte.append(el("p", "Demande de l'enseignant : « " + x.demande + " » (" + x.classe + ")", "demande"));
+    x.questions.forEach(function (q, i) {
+      var bloc = el("div", null, "question");
+      bloc.append(el("p", (i + 1) + ". " + q.enonce, "enonce"));
+      var liste = el("ol", null, "propositions");
+      q.propositions.forEach(function (p, j) { liste.append(el("li", j === q.bonne ? p + "  ✔ (bonne réponse annoncée)" : p, j === q.bonne ? "bonne" : null)); });
+      bloc.append(liste, el("p", "Explication : " + q.explication, "explication"));
+      carte.append(bloc);
+    });
+    var avis = el("fieldset", null, "avis"); avis.append(el("legend", "Votre avis sur cet exercice"));
+    Object.keys(D.avis).forEach(function (k) {
+      var l = el("label"), r = document.createElement("input"); r.type = "radio"; r.name = "avis-" + x.id; r.value = k;
+      l.append(r, document.createTextNode(D.avis[k])); avis.append(l);
+    });
+    var motifs = el("fieldset", null, "motifs"); motifs.hidden = true; motifs.append(el("legend", "Pourquoi ? (plusieurs choix possibles)"));
+    Object.keys(D.motifs).forEach(function (k) {
+      var l = el("label"), c = document.createElement("input"); c.type = "checkbox"; c.name = "motifs-" + x.id; c.value = k;
+      l.append(c, document.createTextNode(D.motifs[k])); motifs.append(l);
+    });
+    var commentaire = el("label", "Un commentaire (facultatif)"), zone = document.createElement("textarea");
+    zone.rows = 2; zone.maxLength = MAX; zone.name = "commentaire-" + x.id; commentaire.append(zone);
+    avis.append(motifs, commentaire); carte.append(avis); conteneur.append(carte);
+    // reprendre où l'on en était
+    var deja = etat.reponses[x.id];
+    if (deja) {
+      var radio = avis.querySelector('input[value="' + deja.avis + '"]'); if (radio) radio.checked = true;
+      (deja.motifs || []).forEach(function (m) { var c = motifs.querySelector('input[value="' + m + '"]'); if (c) c.checked = true; });
+      zone.value = deja.commentaire || ""; motifs.hidden = deja.avis === "tel_quel";
+    }
+    avis.addEventListener("change", function () { lire(x.id, avis, motifs, zone); });
+    zone.addEventListener("input", function () { lire(x.id, avis, motifs, zone); });
+  });
+
+  function lire(id, avis, motifs, zone) {
+    var choisi = avis.querySelector('input[name="avis-' + id + '"]:checked');
+    if (!choisi) return;
+    motifs.hidden = choisi.value === "tel_quel";
+    if (choisi.value === "tel_quel") motifs.querySelectorAll("input").forEach(function (c) { c.checked = false; });
+    etat.reponses[id] = { avis: choisi.value, motifs: Array.prototype.map.call(motifs.querySelectorAll("input:checked"), function (c) { return c.value; }),
+      commentaire: zone.value.slice(0, MAX) };
+    garder(); avancement();
+  }
+
+  // le profil
+  var code = document.getElementById("code"), profil = document.getElementById("profil"), siEns = document.getElementById("si-enseignant");
+  code.value = etat.code || "";
+  if (etat.profil.enseignant !== undefined) profil.querySelector('input[name=enseignant][value="' + (etat.profil.enseignant ? "oui" : "non") + '"]').checked = true;
+  (etat.profil.classes || []).forEach(function (c) { var x = profil.querySelector('input[name=classes][value="' + c + '"]'); if (x) x.checked = true; });
+  if (etat.profil.anciennete) { var a = profil.querySelector('input[name=anciennete][value="' + etat.profil.anciennete + '"]'); if (a) a.checked = true; }
+  siEns.hidden = etat.profil.enseignant !== true;
+  function lireProfil() {
+    etat.code = code.value.trim().toUpperCase();
+    var ens = profil.querySelector("input[name=enseignant]:checked");
+    etat.profil = ens ? { enseignant: ens.value === "oui" } : {};
+    siEns.hidden = !(ens && ens.value === "oui");
+    if (etat.profil.enseignant) {
+      etat.profil.classes = Array.prototype.map.call(profil.querySelectorAll("input[name=classes]:checked"), function (c) { return c.value; });
+      var anc = profil.querySelector("input[name=anciennete]:checked"); if (anc) etat.profil.anciennete = anc.value;
+    }
+    garder();
+  }
+  profil.addEventListener("change", lireProfil); code.addEventListener("input", lireProfil);
+
+  function avancement() {
+    var n = Object.keys(etat.reponses).length, texte = n + " exercice(s) relu(s) sur " + D.exercices.length;
+    ["avancement", "avancement-bas"].forEach(function (i) { var e = document.getElementById(i); e.textContent = texte; e.className = n === D.exercices.length ? "fini" : ""; });
+  }
+  avancement();
+
+  // enregistrer : un fichier JSON à renvoyer
+  var message = document.getElementById("message");
+  function enregistrer() {
+    lireProfil();
+    if (!/^R\d{1,2}$/.test(etat.code)) { message.textContent = "Indiquez d'abord votre code de relecteur (R1, R2…), en haut de la page."; code.focus(); return; }
+    if (etat.profil.enseignant === undefined) { message.textContent = "Dites d'abord si vous êtes enseignant(e), en haut de la page."; return; }
+    if (etat.profil.enseignant && (!etat.profil.classes || !etat.profil.classes.length || !etat.profil.anciennete)) {
+      message.textContent = "Indiquez vos classes et votre ancienneté, en haut de la page."; return;
+    }
+    var fichier = { version: 1, code: etat.code, profil: etat.profil, reponses: etat.reponses, date: new Date().toISOString() };
+    var lien = document.createElement("a");
+    lien.href = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(fichier, null, 1));
+    lien.download = "relecture-" + etat.code + ".json";
+    document.body.append(lien); lien.click(); lien.remove();
+    var n = Object.keys(etat.reponses).length;
+    message.textContent = "Fichier « relecture-" + etat.code + ".json » enregistré (" + n + " exercice(s) sur " + D.exercices.length
+      + "). Renvoyez-le à la personne qui vous a envoyé cette page." + (n < D.exercices.length ? " Vous pourrez le refaire une fois tout relu." : " Merci !");
+    window.__dernierFichier = fichier; // pour l'essai automatique de la page
+  }
+  document.getElementById("enregistrer").addEventListener("click", enregistrer);
+  document.getElementById("enregistrer-bas").addEventListener("click", enregistrer);
+})();
+</script>
+</body>
+</html>
