@@ -106,6 +106,7 @@ Pour essayer avec une classe fictive de 24 élèves : `.venv/bin/python -m gener
 | `python -m generateur.procedural.tables` | l'état des tables de référence du générateur ; `… relire <matière>/<table> --par "…"` pour en valider une après relecture |
 | `python -m generateur.outils.mesurer` | les durées et la réussite, par modèle et par machine |
 | `python -m generateur.entrainement aveugle chemins --demandes …` | comparer à l'aveugle le modèle seul et le générateur procédural |
+| `python -m generateur.outils.evaluation --sortie evaluation.md` | la synthèse des mesures pour le mémoire : chaque comparaison, la banque, les durées, et qui a jugé chaque décision |
 | `python -m generateur.interface.api --aveugle` | relire une comparaison à l'aveugle (port 8003) |
 
 Les commandes se lancent depuis la racine du dépôt, avec le Python du projet (`.venv/bin/python`).
