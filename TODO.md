@@ -61,3 +61,4 @@
 - **Phase 7 — La synthèse des mesures (7.1)** : une commande qui écrit les tableaux du mémoire (comparaisons, banque, durées, N4) et dit qui a pris chaque décision ; 60 sur 60 contre 10 sur 60 : 19/07/2027 - 20/07/2027
 - **Phase 7 — Le dossier de relecture (7.2)** : 24 exercices tirés à l'aveugle (12 du générateur, 12 du modèle seul), une page autonome à envoyer aux relecteurs, l'import des réponses vérifié, l'accord entre relecteurs (kappa de Cohen) : 21/07/2027 - 22/07/2027
 - **Phase 7 — Le dossier de l'essai de l'application (7.3)** : le déroulé d'une séance, sa page (consentement, trois tâches observées, questionnaire SUS en français validé), le bilan : 23/07/2027 - 23/07/2027
+- **Phase 7 — Préparer la venue des personnes (7.4)** : les messages d'invitation des relecteurs et des enseignants ; la répétition de la séance avec le vrai modèle (10 contrôles sur 10), le déroulé complété : 26/07/2027 - 26/07/2027
