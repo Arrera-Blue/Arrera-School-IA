@@ -123,6 +123,7 @@ node tests/navigateur/essai.mjs        # l'interface enseignant, dans Chrome, su
 node tests/navigateur/exercice.mjs     # la page d'exercice : clavier, animations, voix, téléphone
 node tests/navigateur/relecture.mjs         # la page de relecture des personnes extérieures (phase 7)
 node tests/navigateur/essai_enseignant.mjs  # la page de séance de l'essai de l'application (phase 7)
+node tests/navigateur/seance.mjs            # la répétition d'une séance d'essai, avec le vrai modèle (avant chaque séance)
 ```
 
 ---
