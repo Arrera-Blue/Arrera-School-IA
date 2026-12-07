@@ -1374,10 +1374,15 @@
       return;
     }
     $("#btn-analyser").disabled = true;
+    // pendant l'analyse, le formulaire de la demande d'avant reste affiché : « Générer » le produirait (répétition de
+    // l'essai, phase 7) ; il redevient actif le formulaire complet (attendus de la nouvelle classe compris), sauf si une
+    // génération tourne encore
+    const generer = $("#btn-generer"), occupeAvant = generer.disabled;
+    generer.disabled = true;
     message.textContent = "Analyse en cours…";
     try {
       const resultat = await api("/api/analyser", { phrase });
-      remplirFormulaire(resultat);
+      await remplirFormulaire(resultat);
       message.textContent = resultat.duree_modele_s
         ? `Analyse terminée (le modèle a complété en ${duree(resultat.duree_modele_s)}).`
         : "Analyse terminée.";
@@ -1385,6 +1390,7 @@
       message.textContent = `Analyse impossible : ${e.message}`;
     } finally {
       $("#btn-analyser").disabled = false;
+      generer.disabled = occupeAvant && Boolean(etat.generation);
     }
   }
 
@@ -1399,7 +1405,7 @@
     $("#difficulte").value = r.difficulte || "";
     $("#precisions").value = r.demande_enseignant || "";
     $("#filtre-attendu").value = "";
-    remplirAttendus(r.attendu || "");
+    const attendus = remplirAttendus(r.attendu || ""); // le programme de la classe, chargé s'il ne l'est pas encore
     for (const champ of document.querySelectorAll("#form-requete .champ")) {
       const nom = champ.dataset.champ;
       const source = champ.querySelector(".source");
@@ -1424,6 +1430,7 @@
     }
     chemin.hidden = false;
     montrerFormulaire();
+    return attendus; // l'analyse l'attend avant de rendre « Générer »
   }
 
   function remplirALaMain() {
