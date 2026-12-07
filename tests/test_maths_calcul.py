@@ -117,7 +117,7 @@ def test_les_notions_precises(notion, niveau, attendu):
     ({"attendu": "maths.ce1.calcul-mental.06", "matiere": "maths", "niveau": "CE1"}, "calcul"),
     # pas le calcul : la numération ; les fractions, les problèmes (étapes 5.3, 5.5) ; un tableau de données
     ({"notion": "les nombres jusqu'à 1000", "matiere": "maths", "niveau": "CE1"}, "numeration"),
-    ({"notion": "l'addition de fractions", "matiere": "maths", "niveau": "CE2"}, None),
+    ({"notion": "l'addition de fractions", "matiere": "maths", "niveau": "CE2"}, "fractions_cycle_2"),
     ({"notion": "des problèmes d'addition", "matiere": "maths", "niveau": "CP"}, None),
     ({"notion": "lire un tableau à double entrée", "matiere": "maths", "niveau": "CE1"}, None),
     # au collège, rien ne change
