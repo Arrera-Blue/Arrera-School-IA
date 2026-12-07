@@ -217,8 +217,11 @@ def test_les_generateurs_ranges_par_matiere():
             assert module.__name__ == f"generateur.procedural.{matiere.replace('-', '_')}.{module.NOM}"
             assert module.MATIERE == matiere and module.NIVEAU in module.NIVEAUX
             assert set(module.NIVEAUX) <= set(programmes.NIVEAUX)
-    # les maths du collège seulement (celles du cycle 2 ne sont pas couvertes)
-    assert {n for m in paquets["maths"].generateurs() for n in m.NIVEAUX} == {"6e", "5e", "4e", "3e"}
+    # les maths de l'étape 1.7 au collège ; celles du cycle 2, à partir du lot 5 (la numération : étape 5.1)
+    par_classes = {m.NOM: set(m.NIVEAUX) for m in paquets["maths"].generateurs()}
+    assert {n for nom in ("calcul_mental", "fractions", "pourcentages", "pythagore") for n in par_classes[nom]} == \
+        {"6e", "5e", "4e", "3e"}
+    assert par_classes["numeration"] == {"CP", "CE1", "CE2"}
 
 
 @pytest.mark.parametrize("demande, generateur", [
