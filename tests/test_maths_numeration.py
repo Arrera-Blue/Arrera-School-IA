@@ -146,8 +146,8 @@ def test_les_mots_de_la_voix():
     ({"notion": "nombres pairs et impairs", "matiere": "maths", "niveau": "CE1"}, "numeration"),
     ({"attendu": "maths.ce2.nombres-entiers.08", "matiere": "maths", "niveau": "CE2"}, "numeration"),
     # pas la numération : le calcul (étape 5.2), les décimaux, la parité au CP (pas au programme)
-    ({"notion": "les additions de nombres à deux chiffres", "matiere": "maths", "niveau": "CE1"}, None),
-    ({"notion": "le calcul mental", "matiere": "maths", "niveau": "CE1"}, None),
+    ({"notion": "les additions de nombres à deux chiffres", "matiere": "maths", "niveau": "CE1"}, "calcul"),
+    ({"notion": "le calcul mental", "matiere": "maths", "niveau": "CE1"}, "calcul"),
     ({"notion": "les nombres décimaux", "matiere": "maths", "niveau": "CE2"}, None),
     ({"notion": "pair ou impair", "matiere": "maths", "niveau": "CP"}, None),
     # au collège, rien ne change

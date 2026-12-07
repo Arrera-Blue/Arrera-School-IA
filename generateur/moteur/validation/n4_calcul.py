@@ -740,18 +740,18 @@ RECONNAISSEURS = (pythagore_cote, pythagore_hypotenuse, pythagore_reciproque, me
 
 # --- point d'entrée ------------------------------------------------------------------------------
 
-def _numeration() -> tuple:
-    """Les lecteurs de la numération du cycle 2 (lot 5, étape 5.1), ancrés sur des énoncés entiers : avant les autres.
-    Import local : n4_numeration s'appuie sur ce module."""
-    from generateur.moteur.validation import n4_numeration
-    return n4_numeration.RECONNAISSEURS
+def _cycle_2() -> tuple:
+    """Les lecteurs des maths du cycle 2 (lot 5 : la numération, étape 5.1 ; le calcul, étape 5.2), ancrés sur des
+    énoncés entiers : avant les autres. Import local : ces modules s'appuient sur celui-ci."""
+    from generateur.moteur.validation import n4_cycle_2, n4_numeration
+    return (*n4_numeration.RECONNAISSEURS, *n4_cycle_2.RECONNAISSEURS)
 
 
 def verifier_question(n: int, q: dict) -> Verdict:
     enonce = preparer(q["enonce"])
     if PRUDENCE.search(enonce):
         return Verdict(A_RELIRE)
-    for reconnaisseur in (*_numeration(), *RECONNAISSEURS):
+    for reconnaisseur in (*_cycle_2(), *RECONNAISSEURS):
         try:
             verdict = reconnaisseur(n, q, enonce)
         except (Incalculable, ValueError, ZeroDivisionError, TypeError, IndexError):

@@ -71,6 +71,8 @@ def lu(audio: dict, cle: str) -> str:
     ("1/2 + 1/4", "1 demi plus 1 quart"), ("3/4 - 1/4", "3 quarts moins 1 quart"), ("2/3", "2 tiers"),
     ("7/12", "7 douzièmes"), ("12/18", "12 sur 18"), ("3/100", "3 centièmes"), ("12 / 4 = 3", "12 sur 4 égale 3"),
     ("Calcule 47 + 8.", "Calcule 47 plus 8."), ("5 − 3", "5 moins 3"), ("8 + ? = 12", "8 plus ? égale 12"),
+    ("Complète : 5 + … = 13.", "Complète : 5 plus combien égale 13."),
+    ("Complète : 4 × … = 12.", "Complète : 4 fois combien égale 12."),
     ("49 < 53", "49 est plus petit que 53"), ("53 > 49", "53 est plus grand que 49"),
     ("1/3 > 1/6", "1 tiers est plus grand que 1 sixième"), ("a < b", "a < b"),  # entre deux nombres seulement
     ("8 h 30", "8 heures 30"), ("14 h 15 min", "14 heures 15 minutes"), ("1 h", "1 heure"), ("45 min", "45 minutes"),
@@ -203,7 +205,7 @@ def test_la_voix_du_navigateur_dit_la_meme_chose():
            # les maths du cycle 2 (lot 5)
            "1/2 + 1/4", "3/4 - 1/4", "7/12", "12/18", "12 / 4 = 3", "Calcule 47 + 8.", "5 − 3", "49 < 53", "53 > 49",
            "14 h 15 min", "8 h 30", "1 h", "45 min", "3,50 €", "0,50 €", "1 €", "15 €", "1 m = 100 cm", "1 kg = 1 000 g",
-           "0,5 L", "5 - 3 = 2", "-4", "c'est-à-dire", "1/3 > 1/6", "8 + ? = 12", "a < b"]
+           "0,5 L", "5 - 3 = 2", "-4", "c'est-à-dire", "1/3 > 1/6", "8 + ? = 12", "a < b", "Complète : 5 + … = 13."]
     script = code + f"\nconsole.log(JSON.stringify({json.dumps(cas, ensure_ascii=False)}.map(prononcable)));"
     sortie = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
     assert [t.strip() for t in json.loads(sortie)] == [lecture.prononcable(c) for c in cas]

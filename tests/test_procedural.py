@@ -95,7 +95,10 @@ def test_exercice_assemble_conforme_au_schema():
 # --- aiguillage ----------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("demande, notion", [
-    ({"demande_enseignant": "un QCM de 5 questions sur le calcul mental pour des 6e"}, "calcul_mental"),
+    # depuis le calcul du cycle 2 (lot 5, étape 5.2), « le calcul mental » sans classe est ambigu : avec la classe
+    # (l'analyse la donne toujours), celui de 6e ; sans, le modèle
+    ({"demande_enseignant": "un QCM de 5 questions sur le calcul mental pour des 6e", "niveau": "6e"}, "calcul_mental"),
+    ({"demande_enseignant": "un QCM de 5 questions sur le calcul mental"}, None),
     ({"demande_enseignant": "un QCM de 5 questions sur les pourcentages pour des 5e"}, "pourcentages"),
     ({"demande_enseignant": "un QCM de 5 questions sur le théorème de Pythagore pour des 4e"}, "pythagore"),
     ({"notion": "Théorème de Pythagore", "matiere": "maths"}, "pythagore"),
@@ -103,7 +106,7 @@ def test_exercice_assemble_conforme_au_schema():
     ({"demande_enseignant": "un QCM sur le triangle rectangle"}, "pythagore"),         # « angle » n'exclut rien
     ({"demande_enseignant": "un QCM de 5 questions sur les fractions pour des 6e"}, "fractions"),
     ({"demande_enseignant": "l'addition de fractions"}, "fractions"),               # pas le calcul mental
-    ({"demande_enseignant": "l'addition et la soustraction"}, "calcul_mental"),
+    ({"demande_enseignant": "l'addition et la soustraction", "niveau": "5e"}, "calcul_mental"),
     ({"demande_enseignant": "fractions et pourcentages"}, None),                       # deux générateurs
     ({"demande_enseignant": "les fractions et les nombres décimaux"}, None),          # une notion non couverte
     ({"demande_enseignant": "pourcentages et Pythagore"}, None),                       # deux générateurs
@@ -294,7 +297,7 @@ def test_modes(dossiers):
 
 
 def test_bilan_n4_ecarte_le_procedural(dossiers):
-    instance = generation.generer({"type": "qcm", "notion": "calcul mental"}, "qcm", "maquette", graine=1)
+    instance = generation.generer({"type": "qcm", "notion": "calcul mental", "niveau": "6e"}, "qcm", "maquette", graine=1)
     dossier = dossiers / "banque" / "instances"
     dossier.mkdir(parents=True)
     (dossier / "proc.json").write_text(json.dumps(instance, ensure_ascii=False), encoding="utf-8")
