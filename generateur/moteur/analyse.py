@@ -108,7 +108,15 @@ MOTS_DES_MATIERES = {
              r"racine carree|fonctions? (?:affine|lineaire)|multiplication|division|addition|soustraction|"
              r"nombres? (?:relatif|premier|entier|decima)|algebr|symetri|trigonometr|arithmeti|divisib|"
              r"multiples de|diviseurs?\b|theoreme|cercle|polygone|quadrilatere|parallelogramme|vecteur|"
-             r"litteral|developper|factoris|moyenne|mediane|tableur",
+             r"litteral|developper|factoris|moyenne|mediane|tableur|"
+             # la numération du cycle 2 (lot 5, étape 5.1)
+             # (« une dizaine de questions », « une centaine », « des milliers » : des quantités, pas la numération)
+             r"numeration|(?<!une )dizaines?\b|(?<!une )centaines?\b|(?<!des )milliers?\b|unites de numeration|"
+             r"nombres? jusqu'?(?:a|au|aux)\b|"
+             r"nombres? (?:pairs?|impairs?)|pairs? (?:ou|et) impairs?|parite|nombres? en lettres|nombres? en chiffres|"
+             r"ecrire (?:les|des) nombres|ecriture des nombres|ordre (?:croissant|decroissant)|"
+             r"(?:ranger|comparer|ordonner|encadrer|intercaler) (?:les|des) nombres|ordinaux|nombres? ordinal|"
+             r"suite des nombres|compter de \d+ en|chiffres? des (?:unites|dizaines|centaines)|valeur des chiffres",
     "francais": FRANCAIS + r"|langue francaise|conjugaison|conjuguer|grammaire|orthographe|verbes?\b|passe compose|passe simple|"
                 r"imparfait|plus-que-parfait|futur|subjonctif|conditionnel|imperatif|accords?\b|"
                 r"nature des mots|classes? (?:de|des) mots|fonctions? (?:grammatical|du nom|des mots)|"

@@ -137,6 +137,7 @@ python -I scripts/anglais/echantillons_voix.py sortie/voix-anglaises   # un MP3 
 
 | Script | Rôle | Demande |
 |---|---|---|
+| `verifier_nombres_en_lettres.py` | l'écriture des nombres en lettres du générateur (0 à 10 000) comparée à num2words (installé à part : `pip install num2words`), en deux temps : `ecrire` avec le Python du projet, `comparer` avec celui de num2words | `num2words` (à part) |
 | `echantillons_voix_maths.py` | une page à écouter : des phrases de maths du cycle 2, ce que la voix reçoit (`lecture.prononcable`), le son de la voix de `config.yaml` : `python -I scripts/maths/echantillons_voix_maths.py sortie/voix-maths` | `piper-tts` (celui du projet) |
 
 Méthode : `docs/Generateur-Procedural/lot-5-maths-cycle-2.md` §9.
