@@ -858,11 +858,37 @@
       }
       return n >= 1 && n <= ORDINAUX.length ? ORDINAUX[n - 1] : romain;
     }
+    // les maths du cycle 2 (lot 5, étape 5.0) : les mêmes règles que lecture.maths_en_mots
+    var FRACTIONS = { "2": ["demi", "demis"], "3": ["tiers", "tiers"], "4": ["quart", "quarts"],
+      "5": ["cinquième", "cinquièmes"], "6": ["sixième", "sixièmes"], "7": ["septième", "septièmes"],
+      "8": ["huitième", "huitièmes"], "9": ["neuvième", "neuvièmes"], "10": ["dixième", "dixièmes"],
+      "11": ["onzième", "onzièmes"], "12": ["douzième", "douzièmes"], "100": ["centième", "centièmes"],
+      "1000": ["millième", "millièmes"] };
+    var UNITES = { km: "kilomètre", dm: "décimètre", cm: "centimètre", mm: "millimètre", m: "mètre", kg: "kilogramme",
+      g: "gramme", t: "tonne", dL: "décilitre", cL: "centilitre", mL: "millilitre", L: "litre" };
+    function unite(nom, nombre) { return /^[01](,\d+)?$/.test(nombre) ? nom : nom + "s"; }
+    function mathsEnMots(texte) {
+      return texte.replace(/(?<=\d)\s*<\s*(?=\d)/g, " est plus petit que ").replace(/(?<=\d)\s*>\s*(?=\d)/g, " est plus grand que ")
+        .replace(/(?<![\d/])(\d+)\/(2|3|4|5|6|7|8|9|10|11|12|100|1000)(?![\d/])/g, function (_, n, d) {
+          return n + " " + FRACTIONS[d][n === "1" ? 0 : 1];
+        })
+        .replace(/(\d+)\s*h\s*(\d{1,2})\s*min\b/g, function (_, h, mn) { return h + " " + unite("heure", h) + " " + mn + " " + unite("minute", mn); })
+        .replace(/(\d+)\s*h\s*(\d{2})\b/g, function (_, h, mn) { return h + " " + unite("heure", h) + " " + mn; })
+        .replace(/(\d+)\s*h\b/g, function (_, h) { return h + " " + unite("heure", h); })
+        .replace(/(\d+)\s*min\b/g, function (_, mn) { return mn + " " + unite("minute", mn); })
+        .replace(/(\d+)(?:,(\d{2}))?\s*€/g, function (_, e, c) {
+          if (c === undefined) return e + " " + unite("euro", e);
+          return e === "0" ? parseInt(c, 10) + " centimes" : e + " " + unite("euro", e) + " " + c;
+        })
+        .replace(/(\d+(?:,\d+)?)\s*(km|dm|cm|mm|m|kg|g|t|dL|cL|mL|L)\b/g, function (_, n, u) { return n + " " + unite(UNITES[u], n); })
+        .replace(/(?<=\w)\s*\+\s*(?=[\w?…(])/g, " plus ").replace(/(?<=\w)\s*−\s*(?=[\w?…(])|(?<=\w)\s+-\s+(?=[\w?…(])/g, " moins ")
+        .replace(/\s*=\s*/g, " égale ");
+    }
     function prononcable(texte) {
-      return texte.replace(/(\d)[ \u00a0\u202f](?=\d{3}\b)/g, "$1").replace(/\b(?:av\.|avant) J\.-C\./g, "avant Jésus-Christ").replace(/\b(?:apr\.|après) J\.-C\./g, "après Jésus-Christ")
+      return mathsEnMots(texte.replace(/(\d)[ \u00a0\u202f](?=\d{3}\b)/g, "$1").replace(/\b(?:av\.|avant) J\.-C\./g, "avant Jésus-Christ").replace(/\b(?:apr\.|après) J\.-C\./g, "après Jésus-Christ")
         .replace(/\b([IVX]+)(?:er|e)\s*[-–]\s*([IVX]+)e\b/g, function (_, a, b) { return ordinal(a) + " et " + ordinal(b); })
         .replace(/\b([IVX]+)(?:er|e)\b/g, function (_, a) { return ordinal(a); })
-        .replace(/\b(\d{4,})\s*\/\s*(\d{4,})\b/g, "$1 ou $2")
+        .replace(/\b(\d{4,})\s*\/\s*(\d{4,})\b/g, "$1 ou $2"))
         .replace(/(\d)\s*\/\s*(\d)/g, "$1 sur $2").replace(/²/g, " au carré").replace(/³/g, " au cube")
         .replace(/×/g, " fois ").replace(/÷/g, " divisé par ")
         .replace(new RegExp("(^|[^" + LETTRE + "-])-([" + LETTRE + "]+)(?![" + LETTRE + "])", "gi"), function (_, avant, fin) {

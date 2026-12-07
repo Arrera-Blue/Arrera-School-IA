@@ -162,7 +162,7 @@ def test_le_francais_d_un_morceau_bilingue_est_rendu_prononcable(deux_voix):
     instance = exercice_d_anglais()
     instance["questions"][0]["enonce"] = "Que veut dire « forty » (3/4) ?"
     audio = lecture.pour_la_page(instance)
-    assert lu(audio, audio["questions"][0]["enonce"]) == "FR:Que veut dire + EN:forty. + FR:(3 sur 4) ?"
+    assert lu(audio, audio["questions"][0]["enonce"]) == "FR:Que veut dire + EN:forty. + FR:(3 quarts) ?"  # une fraction par son nom (lot 5)
 
 
 def test_hors_de_l_anglais_la_voix_anglaise_ne_sert_pas(deux_voix, monkeypatch):

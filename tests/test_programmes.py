@@ -19,9 +19,9 @@ def test_le_referentiel_est_sain():
     assert programmes.verifier() == []
 
 
-def test_seize_programmes_sources_citees():
+def test_dix_neuf_programmes_sources_citees():
     documents = {(d["matiere"], d["niveau"]): d for d in programmes.documents()}
-    cycle_2 = {(m, n) for m in ("francais", "sciences-et-technologie", "histoire-geo", "anglais")
+    cycle_2 = {(m, n) for m in ("francais", "sciences-et-technologie", "histoire-geo", "anglais", "maths")
                for n in ("CP", "CE1", "CE2")}
     assert set(documents) == {("maths", "6e"), ("maths", "5e"), ("francais", "6e"), ("francais", "5e")} | cycle_2
     for (matiere, niveau), doc in documents.items():
@@ -34,19 +34,42 @@ def test_seize_programmes_sources_citees():
             assert doc["cycle"] == 2 and source["nor"] == "MENE2602911A" and source["bo"] == "BO n° 12 du 19 mars 2026"
         elif niveau == "6e":
             assert doc["cycle"] == 3 and source["nor"] == "MENE2504620A" and source["bo"] == "BO n° 16 du 17 avril 2025"
-        elif niveau in ("CP", "CE1", "CE2"):  # le cycle 2 : générateur procédural du cycle 2, étape 0.4 (10/11)
+        elif niveau in ("CP", "CE1", "CE2"):  # le cycle 2 : le français (étape 0.4, 10/11), les maths (lot 5, 07/12)
             assert doc["cycle"] == 2 and source["nor"] == "MENE2415135A" and source["bo"] == "BO n° 41 du 31 octobre 2024"
         else:
             assert doc["cycle"] == 4 and source["nor"] == "MENE2602912A" and source["bo"] == "BO n° 10 du 5 mars 2026"
-    # 368 libellés relevés le 21/10/2026, 182 le 10/11/2026, 163 le 16/11/2026, 259 le 25/11/2026 : tout ajout ou
-    # retrait doit être voulu (et la doc mise à jour)
-    assert len(programmes.lister()) == 972
+    # 368 libellés relevés le 21/10/2026, 182 le 10/11/2026, 163 le 16/11/2026, 259 le 25/11/2026, 226 le 07/12/2026 :
+    # tout ajout ou retrait doit être voulu (et la doc mise à jour)
+    assert len(programmes.lister()) == 1198
     assert {(m, n): len(programmes.lister(m, n)) for m, n in documents} == {
         ("maths", "6e"): 95, ("maths", "5e"): 104, ("francais", "6e"): 85, ("francais", "5e"): 84,
         ("francais", "CP"): 70, ("francais", "CE1"): 60, ("francais", "CE2"): 52,
         ("sciences-et-technologie", "CP"): 18, ("sciences-et-technologie", "CE1"): 29,
         ("sciences-et-technologie", "CE2"): 30, ("histoire-geo", "CP"): 33, ("histoire-geo", "CE1"): 26,
-        ("histoire-geo", "CE2"): 27, ("anglais", "CP"): 62, ("anglais", "CE1"): 87, ("anglais", "CE2"): 110}
+        ("histoire-geo", "CE2"): 27, ("anglais", "CP"): 62, ("anglais", "CE1"): 87, ("anglais", "CE2"): 110,
+        ("maths", "CP"): 68, ("maths", "CE1"): 82, ("maths", "CE2"): 76}
+
+
+def test_les_maths_du_cycle_2():
+    """Lot 5, étape 5.0 : l'annexe 4 de l'arrêté du 22/10/2024, relevée mot pour mot
+    (scripts/programmes/verifier_mot_pour_mot_maths_c2.py : 226 libellés sur 226)."""
+    attendus = {n: programmes.lister("maths", n) for n in ("CP", "CE1", "CE2")}
+    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CP": 54, "CE1": 71, "CE2": 65}
+    tous = [a for liste in attendus.values() for a in liste]
+    assert all(a.cycle == 2 and a.domaine in ("Nombres, calcul et résolution de problèmes", "Grandeurs et mesures",
+                                               "Espace et géométrie", "Organisation et gestion de données")
+               for a in tous)
+    # le calcul mental : trois sous-thèmes, numérotés de suite dans un seul thème
+    calcul = [a for a in attendus["CP"] if a.theme_id == "maths.cp.calcul-mental"]
+    assert [a.sous_theme for a in calcul].count("Apprendre des procédures de calcul mental") == 6 and len(calcul) == 11
+    assert programmes.libelle("maths.cp.calcul-mental.07") == "Ajouter un nombre inférieur à 9 à un nombre."
+    # une fraction en étage, écrite « 1/2 » ; les trois objectifs sans puce du CE2
+    assert "1/2, 1/3, 1/4, 1/5, 1/6, 1/8 et 1/10." in programmes.libelle("maths.ce1.fractions.01")
+    assert len([a for a in attendus["CE2"] if a.theme_id == "maths.ce2.donnees"]) == 3
+    # ce qui ne se met pas en QCM : construire, tracer, positionner les aiguilles…
+    assert not programmes.attendu("maths.cp.nombres-entiers.02").qcm  # construire des collections
+    assert not programmes.attendu("maths.ce1.durees.02").qcm          # positionner les aiguilles
+    assert programmes.attendu("maths.ce1.durees.01").qcm              # lire l'heure (avec une figure)
 
 
 def test_le_francais_du_cycle_2():
@@ -63,7 +86,8 @@ def test_le_francais_du_cycle_2():
     assert programmes.attendu("francais.cp.relations-mots.03").libelle == "Savoir trouver des synonymes et des antonymes."
     # consulter un dictionnaire, la fluence verbale : pas des QCM
     assert not programmes.attendu("francais.ce2.vocabulaire.05").qcm and not programmes.attendu("francais.ce2.reemployer.04").qcm
-    assert programmes.couvert("francais", "CP") and not programmes.couvert("maths", "CP")
+    assert programmes.couvert("francais", "CP") and programmes.couvert("maths", "CP")  # les maths : lot 5 (07/12)
+    assert not programmes.couvert("maths", "CM1")
     assert {t["id"].split(".")[2] for t in programmes.arbre("francais", "CE1", qcm=None)["themes"]} >= {
         "vocabulaire", "relations-mots", "phrase-simple", "orthographe-grammaticale"}
 

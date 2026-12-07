@@ -1,0 +1,293 @@
+# Référentiel des attendus — maths, CP (générateur procédural du cycle 2, lot 5, étape 5.0). Libellés recopiés
+# MOT POUR MOT des « Objectifs d’apprentissage » du programme officiel (source ci-dessous ; le PDF de l’annexe :
+# https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf) ; seuls les identifiants et le champ « qcm »
+# (se prête ou non à un QCM, avec une figure s'il le faut : classement du projet, pas du programme) sont ajoutés. Mise en
+# page : une fraction écrite en étage s'écrit « 1/2 ». Méthode et corrections :
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.1.
+matiere: maths
+niveau: CP
+cycle: 2
+source:
+  texte: Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté)
+  arrete: Arrêté du 22 octobre 2024 (JO du 25 octobre 2024)
+  nor: MENE2415135A
+  bo: BO n° 41 du 31 octobre 2024
+  url: https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A
+  en_vigueur: en CP, CE1 et CE2 depuis la rentrée 2025-2026 (article 3 de l’arrêté)
+  extrait: Programme de mathématiques du cycle 2 (annexe 4), « Cours préparatoire »
+  releve: '2026-12-07'
+themes:
+- id: maths.cp.nombres-entiers
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: Les nombres entiers
+  attendus:
+  - id: maths.cp.nombres-entiers.01
+    libelle: Comparer et dénombrer des collections en les organisant.
+    qcm: true
+  - id: maths.cp.nombres-entiers.02
+    libelle: Construire des collections de cardinal donné.
+    qcm: false
+  - id: maths.cp.nombres-entiers.03
+    libelle: Connaitre la suite écrite et la suite orale des nombres jusqu’à cent.
+    qcm: true
+  - id: maths.cp.nombres-entiers.04
+    libelle: Connaitre et utiliser diverses représentations d’un nombre et passer de l’une à l’autre.
+    qcm: true
+  - id: maths.cp.nombres-entiers.05
+    libelle: Connaitre la valeur des chiffres en fonction de leur position (unités, dizaines).
+    qcm: true
+  - id: maths.cp.nombres-entiers.06
+    libelle: Comparer, encadrer, intercaler des nombres entiers en utilisant les symboles =, < et >.
+    qcm: true
+  - id: maths.cp.nombres-entiers.07
+    libelle: Ordonner des nombres dans l’ordre croissant ou décroissant.
+    qcm: true
+  - id: maths.cp.nombres-entiers.08
+    libelle: Savoir placer des nombres sur une demi-droite graduée de un en un.
+    qcm: true
+  - id: maths.cp.nombres-entiers.09
+    libelle: Connaitre les nombres ordinaux jusqu’à « vingtième ».
+    qcm: true
+  - id: maths.cp.nombres-entiers.10
+    libelle: Comprendre et utiliser les nombres ordinaux.
+    qcm: true
+  - id: maths.cp.nombres-entiers.11
+    libelle: Repérer un rang ou une position dans une file orientée ou dans une liste d’objets ou de personnes.
+    qcm: true
+  - id: maths.cp.nombres-entiers.12
+    libelle: Faire le lien entre le rang d’un objet dans une liste et le nombre d’éléments qui le précèdent.
+    qcm: true
+  - id: maths.cp.nombres-entiers.13
+    libelle: Utiliser les nombres ordinaux dans le cadre de l’étude de suites de symboles, de formes, de lettres ou de nombres.
+    qcm: true
+- id: maths.cp.operations
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: Les quatre opérations
+  attendus:
+  - id: maths.cp.operations.01
+    libelle: Comprendre le sens de l’addition et de la soustraction.
+    qcm: true
+  - id: maths.cp.operations.02
+    libelle: Comprendre et utiliser les symboles « + », « - » et « = ».
+    qcm: true
+  - id: maths.cp.operations.03
+    libelle: Poser et effectuer des additions en colonnes.
+    qcm: true
+  - id: maths.cp.operations.04
+    libelle: Comprendre le sens de la multiplication.
+    qcm: true
+- id: maths.cp.calcul-mental
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: Le calcul mental
+  attendus:
+  - id: maths.cp.calcul-mental.01
+    libelle: Connaitre dans les deux sens les tables d’addition.
+    qcm: true
+    sous_theme: Mémoriser des faits numériques
+  - id: maths.cp.calcul-mental.02
+    libelle: Connaitre les doubles et les moitiés de nombres usuels.
+    qcm: true
+    sous_theme: Mémoriser des faits numériques
+  - id: maths.cp.calcul-mental.03
+    libelle: Ajouter ou soustraire 1 ou 2 à un nombre.
+    qcm: true
+    sous_theme: Utiliser ses connaissances en numération pour calculer mentalement
+  - id: maths.cp.calcul-mental.04
+    libelle: Ajouter ou soustraire 10 à un nombre.
+    qcm: true
+    sous_theme: Utiliser ses connaissances en numération pour calculer mentalement
+  - id: maths.cp.calcul-mental.05
+    libelle: Ajouter ou soustraire 20, 30, 40, 50, 60, 70, 80 ou 90 à un nombre.
+    qcm: true
+    sous_theme: Utiliser ses connaissances en numération pour calculer mentalement
+  - id: maths.cp.calcul-mental.06
+    libelle: Trouver le complément d’un nombre à la dizaine supérieure.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.cp.calcul-mental.07
+    libelle: Ajouter un nombre inférieur à 9 à un nombre.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.cp.calcul-mental.08
+    libelle: Ajouter 9 à un nombre.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.cp.calcul-mental.09
+    libelle: Ajouter deux nombres inférieurs à 100.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.cp.calcul-mental.10
+    libelle: Déterminer la moitié d’un nombre pair.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.cp.calcul-mental.11
+    libelle: Soustraire un nombre inférieur à 10 à un nombre entier de dizaines.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+- id: maths.cp.problemes
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: La résolution de problèmes
+  attendus:
+  - id: maths.cp.problemes.01
+    libelle: Résoudre des problèmes additifs en une étape du type parties-tout.
+    qcm: true
+  - id: maths.cp.problemes.02
+    libelle: Résoudre des problèmes additifs en deux étapes (champ numérique inférieur ou égal à 30).
+    qcm: true
+  - id: maths.cp.problemes.03
+    libelle: Résoudre des problèmes multiplicatifs en une étape (champ numérique inférieur ou égal à 30).
+    qcm: true
+- id: maths.cp.longueurs-masses
+  domaine: Grandeurs et mesures
+  theme: Les longueurs et les masses
+  attendus:
+  - id: maths.cp.longueurs-masses.01
+    libelle: Utiliser le lexique spécifique associé aux longueurs.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.cp.longueurs-masses.02
+    libelle: Comparer des objets selon leur longueur.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.cp.longueurs-masses.03
+    libelle: Comparer des segments selon leur longueur.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.cp.longueurs-masses.04
+    libelle: Savoir mesurer la longueur d’un segment en utilisant une règle graduée.
+    qcm: false
+    sous_theme: Les longueurs
+  - id: maths.cp.longueurs-masses.05
+    libelle: Connaitre et utiliser les unités mètre et centimètre et les symboles associés (m et cm).
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.cp.longueurs-masses.06
+    libelle: Connaitre quelques longueurs de référence.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.cp.longueurs-masses.07
+    libelle: Savoir qu’un mètre est égal à cent centimètres.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.cp.longueurs-masses.08
+    libelle: Utiliser le lexique associé aux masses.
+    qcm: true
+    sous_theme: Les masses
+  - id: maths.cp.longueurs-masses.09
+    libelle: Comparer des objets selon leur masse.
+    qcm: true
+    sous_theme: Les masses
+- id: maths.cp.monnaie
+  domaine: Grandeurs et mesures
+  theme: La monnaie
+  attendus:
+  - id: maths.cp.monnaie.01
+    libelle: Utiliser le lexique spécifique lié à la monnaie.
+    qcm: true
+  - id: maths.cp.monnaie.02
+    libelle: Comparer les valeurs de deux ensembles constitués de pièces de monnaie ou de deux ensembles constitués de pièces
+      et de billets.
+    qcm: true
+  - id: maths.cp.monnaie.03
+    libelle: Déterminer la valeur en euro d’un ensemble constitué de pièces et de billets.
+    qcm: true
+  - id: maths.cp.monnaie.04
+    libelle: Constituer une somme d’argent donnée avec des pièces et des billets.
+    qcm: true
+  - id: maths.cp.monnaie.05
+    libelle: Simuler des achats en manipulant des pièces et des billets fictifs. Rendre la monnaie.
+    qcm: true
+- id: maths.cp.durees
+  domaine: Grandeurs et mesures
+  theme: Le repérage dans le temps
+  attendus:
+  - id: maths.cp.durees.01
+    libelle: Lire sur une horloge à aiguilles une heure donnée en heures entières.
+    qcm: true
+  - id: maths.cp.durees.02
+    libelle: Positionner les aiguilles d’une horloge correspondant à une heure donnée (uniquement des heures entières inférieures
+      ou égales à douze).
+    qcm: false
+  - id: maths.cp.durees.03
+    libelle: Associer une heure à un moment de la journée.
+    qcm: true
+- id: maths.cp.solides
+  domaine: Espace et géométrie
+  theme: Les solides
+  attendus:
+  - id: maths.cp.solides.01
+    libelle: 'Reconnaitre les solides usuels suivants : cube, boule, cône, cylindre, pavé.'
+    qcm: true
+  - id: maths.cp.solides.02
+    libelle: Nommer un cube, un pavé et une boule.
+    qcm: true
+  - id: maths.cp.solides.03
+    libelle: Décrire un cube ou un pavé en utilisant le terme « face ». Connaitre le nombre et la nature des faces d’un cube
+      et d’un pavé.
+    qcm: true
+  - id: maths.cp.solides.04
+    libelle: Construire des cubes et des pavés.
+    qcm: false
+- id: maths.cp.geometrie-plane
+  domaine: Espace et géométrie
+  theme: La géométrie plane
+  attendus:
+  - id: maths.cp.geometrie-plane.01
+    libelle: Reconnaitre des formes planes (disque, carré, rectangle et triangle) dans un assemblage et dans son environnement
+      proche.
+    qcm: true
+  - id: maths.cp.geometrie-plane.02
+    libelle: Nommer le disque, le carré, le rectangle et le triangle.
+    qcm: true
+  - id: maths.cp.geometrie-plane.03
+    libelle: Donner une première description du carré, du rectangle, du triangle en utilisant les termes « sommet » et « côté
+      ».
+    qcm: true
+  - id: maths.cp.geometrie-plane.04
+    libelle: Repérer visuellement des alignements.
+    qcm: true
+  - id: maths.cp.geometrie-plane.05
+    libelle: Utiliser la règle pour repérer ou vérifier des alignements.
+    qcm: false
+  - id: maths.cp.geometrie-plane.06
+    libelle: Utiliser la règle comme instrument de tracé.
+    qcm: false
+  - id: maths.cp.geometrie-plane.07
+    libelle: Construire un carré, un rectangle, un triangle ou un assemblage de ces figures sur du papier quadrillé ou pointé.
+    qcm: false
+- id: maths.cp.reperage-espace
+  domaine: Espace et géométrie
+  theme: Le repérage dans l’espace
+  attendus:
+  - id: maths.cp.reperage-espace.01
+    libelle: Connaitre et utiliser le vocabulaire lié aux positions relatives.
+    qcm: true
+  - id: maths.cp.reperage-espace.02
+    libelle: Situer des personnes ou des objets les uns par rapport aux autres ou par rapport à d’autres repères dans la classe.
+    qcm: false
+  - id: maths.cp.reperage-espace.03
+    libelle: Construire et utiliser des représentations de la classe pour localiser, mémoriser et communiquer un emplacement.
+    qcm: false
+  - id: maths.cp.reperage-espace.04
+    libelle: Construire et reproduire des assemblages de solides à partir d’un modèle en trois dimensions ou de représentations
+      planes.
+    qcm: false
+  - id: maths.cp.reperage-espace.05
+    libelle: Se déplacer et décrire des déplacements dans la classe en s’orientant et en utilisant des repères.
+    qcm: false
+  - id: maths.cp.reperage-espace.06
+    libelle: Construire et utiliser un plan de la classe pour communiquer un déplacement.
+    qcm: false
+  - id: maths.cp.reperage-espace.07
+    libelle: Utiliser et produire une suite d’instructions qui codent un déplacement en utilisant un vocabulaire spatial précis.
+    qcm: true
+- id: maths.cp.donnees
+  domaine: Organisation et gestion de données
+  theme: Organisation et gestion de données
+  attendus:
+  - id: maths.cp.donnees.01
+    libelle: Collecter des données et présenter ces données sous forme d’un tableau ou d’un diagramme en barres.
+    qcm: false
+  - id: maths.cp.donnees.02
+    libelle: Construire et compléter un tableau à double entrée.
+    qcm: false
