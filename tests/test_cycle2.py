@@ -226,8 +226,8 @@ def test_les_generateurs_ranges_par_matiere():
 
 @pytest.mark.parametrize("demande, generateur", [
     ({"notion": "le calcul mental", "niveau": "6e"}, "calcul_mental"),
-    ({"notion": "le calcul mental", "niveau": "CP"}, None),        # pas le calcul mental de 6e pour des CP
-    ({"notion": "le calcul mental", "matiere": "maths", "niveau": "CE2"}, None),
+    ({"notion": "le calcul mental", "niveau": "CP"}, "calcul"),    # pas celui de 6e : celui du cycle 2 (lot 5)
+    ({"notion": "le calcul mental", "matiere": "maths", "niveau": "CE2"}, "calcul"),
     ({"notion": "le théorème de Pythagore", "matiere": "maths", "niveau": "3e"}, "pythagore"),
     ({"notion": "les fractions", "matiere": "francais"}, None),    # aucun générateur de français, pour l'instant
     ({"attendu": "maths.6e.fractions", "matiere": "maths", "niveau": "CP"}, None),

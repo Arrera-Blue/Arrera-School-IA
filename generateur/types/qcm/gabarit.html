@@ -868,7 +868,7 @@
       g: "gramme", t: "tonne", dL: "décilitre", cL: "centilitre", mL: "millilitre", L: "litre" };
     function unite(nom, nombre) { return /^[01](,\d+)?$/.test(nombre) ? nom : nom + "s"; }
     function mathsEnMots(texte) {
-      return texte.replace(/(?<=\d)\s*<\s*(?=\d)/g, " est plus petit que ").replace(/(?<=\d)\s*>\s*(?=\d)/g, " est plus grand que ")
+      return texte.replace(/(?<=[+−×÷] )…(?= ?=)/g, "combien").replace(/(?<=\d)\s*<\s*(?=\d)/g, " est plus petit que ").replace(/(?<=\d)\s*>\s*(?=\d)/g, " est plus grand que ")
         .replace(/(?<![\d/])(\d+)\/(2|3|4|5|6|7|8|9|10|11|12|100|1000)(?![\d/])/g, function (_, n, d) {
           return n + " " + FRACTIONS[d][n === "1" ? 0 : 1];
         })

@@ -101,6 +101,7 @@ def _euros(m: re.Match) -> str:
 def maths_en_mots(texte: str) -> str:
     """Les écritures des maths du cycle 2, en mots (le gabarit fait de même pour la voix du navigateur). « < » et « > »
     seulement entre deux nombres (une comparaison : « 49 < 53 », « 1/3 > 1/6 »), avant les fractions."""
+    texte = re.sub(r"(?<=[+−×÷] )…(?= ?=)", "combien", texte)  # « 5 + … = 13 » : 5 plus combien égale 13
     texte = re.sub(r"(?<=\d)\s*<\s*(?=\d)", " est plus petit que ", texte)
     texte = re.sub(r"(?<=\d)\s*>\s*(?=\d)", " est plus grand que ", texte)
     texte = re.sub(r"(?<![\d/])(\d+)/(2|3|4|5|6|7|8|9|10|11|12|100|1000)(?![\d/])",
