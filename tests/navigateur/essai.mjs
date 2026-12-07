@@ -122,6 +122,25 @@ try {
     const valeurs = [...document.querySelector("#matiere").options].map((o) => o.value);
     return valeurs.includes("sciences-et-technologie") && valeurs.includes("histoire-geo")
       && !valeurs.includes("questionner-le-monde"); })()`));
+  // une nouvelle demande, d'une autre classe ; l'analyse et le programme de la classe ralentis ici : tant que le formulaire
+  // n'est pas complet, « Générer » ne peut pas produire la demande d'avant, ni son attendu (répétition de l'essai, phase 7)
+  await js(`(() => { const f = window.fetch; window.__programmes = 0;
+    window.fetch = (u, o) => {
+      const s = String(u), lent = () => new Promise((r) => setTimeout(r, 800)).then(() => f(u, o));
+      if (s.includes("/api/analyser")) return lent();
+      if (s.includes("/api/programmes")) { window.__programmes++; return lent().finally(() => { window.__programmes--; }); }
+      return f(u, o);
+    }; })()`);
+  await saisir("#phrase", "un QCM de 5 questions sur la conjugaison au présent pour des CE1");
+  await js(`document.querySelector("#btn-analyser").click()`);
+  verifier("analyse en cours : « Générer » désactivé", await js(`document.querySelector("#btn-generer").disabled`));
+  await jusqua(`document.querySelector("#analyse-etat").textContent.startsWith("Analyse terminée")`);
+  verifier("analyse finie : le programme de la nouvelle classe chargé, puis « Générer » de nouveau actif", await js(`
+    document.querySelector("#niveau").value === "CE1" && window.__programmes === 0 && !document.querySelector("#btn-generer").disabled`),
+    await js(`JSON.stringify({ niveau: document.querySelector("#niveau").value, programmes: window.__programmes })`));
+  await saisir("#phrase", "un QCM de 5 questions de calcul mental pour des 6e");
+  await js(`document.querySelector("#btn-analyser").click()`);
+  await jusqua(`document.querySelector("#analyse-etat").textContent.startsWith("Analyse terminée")`);
   await js(`document.querySelector("#btn-generer").click()`);
   await jusqua(`location.hash.startsWith("#/exercice/") && document.querySelectorAll("#ex-questions .question").length === 5`, 60000);
   const ident = await js(`location.hash.slice("#/exercice/".length)`);
