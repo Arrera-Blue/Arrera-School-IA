@@ -149,7 +149,7 @@ def section_banques(instances: list[dict], lot: list[dict]) -> list[str]:
 
 
 def section_relecteurs(dossier_relecture: Path | None) -> tuple[list[str], int]:
-    """Les résultats des relecteurs extérieurs (étape 7.2), et combien d'avis ils ont donnés."""
+    """Les résultats des relecteurs extérieurs (étapes 7.2 et 7.4), et combien d'avis ils ont donnés."""
     resultats = relecture_externe.bilan(dossier_relecture) if dossier_relecture else None
     if not resultats:
         return [], 0
@@ -161,7 +161,7 @@ def section_relecteurs(dossier_relecture: Path | None) -> tuple[list[str], int]:
 
 
 def section_essai(dossier_essai: Path | None, dossier_banque: Path) -> tuple[list[str], int]:
-    """Les séances d'essai de l'application (étape 7.3), et combien il y en a."""
+    """Les séances d'essai de l'application (étapes 7.3 et 7.4), et combien il y en a."""
     resultats = essai_enseignant.bilan(dossier_essai, dossier_banque) if dossier_essai else None
     if not resultats:
         return [], 0
@@ -187,9 +187,9 @@ def rapport(racine_aveugle: Path, dossier_banque: Path, dossier_rejets: Path, do
              "## Ce qui manque", "",
              f"- Décisions prises : {juges[UTILISATEUR]} par l'utilisateur, {juges[DELEGUEE]} déléguées ; "
              + (f"{avis_exterieurs} avis de relecteurs extérieurs (§7)." if avis_exterieurs else
-                "**aucune par un relecteur extérieur au projet** (étape 7.2)."),
+                "**aucune par un relecteur extérieur au projet** (étape 7.4 : la page de relecture est prête)."),
              f"- L'essai de l'application : {nombre_de_seances} séance(s) (§8)." if nombre_de_seances else
-             "- L'essai de l'application par un enseignant : **pas encore fait** (étape 7.3).",
+             "- L'essai de l'application par un enseignant : **pas encore fait** (étape 7.4 : la séance est prête).",
              "- La sécurité de l'IA (bancs d'attaque et de contrôle) : relevée à part, `docs/etapes/etape-IA1-securite-ia.md` §3.",
              ""]
     return "\n".join(texte)

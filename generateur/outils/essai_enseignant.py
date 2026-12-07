@@ -192,19 +192,27 @@ def bilan(ici: Path, dossier_banque: Path) -> str | None:
     texte += ["", f"**Le SUS** : médiane {fmt(median(scores))} sur 100 ({len(scores)} séance(s)), "
                   f"{qualifier(median(scores))} sur l'échelle de Bangor, Kortum et Miller (2009).", "",
               "Les tâches : " + " ; ".join(f"{i}. {libelle}" for i, libelle in enumerate(TACHES.values(), start=1)) + "."]
-    # les décisions de l'enseignant sur les exercices faits pendant l'essai
+    # les exercices faits pendant l'essai : qui les a écrits (la part des demandes d'enseignants que couvrent les
+    # générateurs : les comparaisons ne la mesurent pas, leurs demandes visaient les notions couvertes), et la décision
     decisions = []
     for s in lues:
         for ident in s["exercices"]:
             fichier = dossier_banque / f"{ident}.json"
             instance = json.loads(fichier.read_text(encoding="utf-8")) if fichier.is_file() else None
-            decisions.append((s["code"], ident, banque.statut(instance) if instance else "introuvable",
-                              len((instance or {}).get("meta", {}).get("modifications") or []),
-                              len((instance or {}).get("meta", {}).get("regenerations") or [])))
+            meta = (instance or {}).get("meta", {})
+            chemin = "—" if instance is None else "le programme" if meta.get("origine") == "procedural" else "le modèle"
+            decisions.append((s["code"], ident, chemin, banque.statut(instance) if instance else "introuvable",
+                              len(meta.get("modifications") or []), len(meta.get("regenerations") or [])))
     if decisions:
+        trouves = [d for d in decisions if d[2] != "—"]
+        par_programme = sum(d[2] == "le programme" for d in trouves)
         texte += ["", "**Les exercices faits pendant l'essai, et la décision de l'enseignant** :", "",
-                  "| Séance | Exercice | Décision | Questions corrigées | Questions régénérées |", "|---|---|---|---|---|"]
-        texte += [f"| {c} | {i} | {d} | {m} | {r} |" for c, i, d, m, r in decisions]
+                  "| Séance | Exercice | Écrit par | Décision | Questions corrigées | Questions régénérées |",
+                  "|---|---|---|---|---|---|"]
+        texte += [f"| {c} | {i} | {e} | {d} | {m} | {r} |" for c, i, e, d, m, r in decisions]
+        if trouves:
+            texte += ["", f"Écrits par le programme : **{par_programme} sur {len(trouves)}** (les autres, par le modèle "
+                          "seul : la demande sortait de ce que couvrent les générateurs)."]
     for cle, titre in (("plu", "Ce qui a plu"), ("gene", "Ce qui a gêné"), ("pourquoi", "S'en servirait-il, et pourquoi")):
         reponses = [(s["code"], s["ouvertes"].get(cle)) for s in lues if s["ouvertes"].get(cle)]
         if reponses:
