@@ -83,15 +83,21 @@ def test_importer_et_bilan(tmp_path):
             ee.importer(tmp_path / "mauvais.json", ici)
     la_banque.mkdir()
     (la_banque / "qcm-essai-1.json").write_text(json.dumps({"meta": {"id": "qcm-essai-1", "statut": banque.ACCEPTE,
-                                                                     "modifications": [{}]}}), encoding="utf-8")
-    for code, sus in (("E1", [4, 2] * 5), ("E2", [5, 1] * 5)):
-        (tmp_path / f"{code}.json").write_text(json.dumps(seance(code=code, sus=sus)), encoding="utf-8")
+                                                                     "origine": "procedural", "modifications": [{}]}}),
+                                                 encoding="utf-8")
+    (la_banque / "qcm-essai-3.json").write_text(json.dumps({"meta": {"id": "qcm-essai-3", "statut": banque.REJETE,
+                                                                     "origine": "modele"}}), encoding="utf-8")
+    for code, sus, faits in (("E1", [4, 2] * 5, ["qcm-essai-1", "qcm-essai-2"]), ("E2", [5, 1] * 5, ["qcm-essai-1", "qcm-essai-3"])):
+        (tmp_path / f"{code}.json").write_text(json.dumps(seance(code=code, sus=sus, exercices=faits)), encoding="utf-8")
         ee.importer(tmp_path / f"{code}.json", ici)
     texte = ee.bilan(ici, la_banque)
     assert ("| E1 | enseignant (CE2 ; plus de 15 ans) | 75 | réussie seul(e), 4 min | réussie avec une aide, 6,5 min | "
             "réussie seul(e), 3 min | oui | 30 min |") in texte
     assert "**Le SUS** : médiane 87,5 sur 100 (2 séance(s)), entre « excellente » (85,5) et « la meilleure" in texte
-    assert "| E1 | qcm-essai-1 | accepte | 1 | 0 |" in texte and "| E1 | qcm-essai-2 | introuvable | 0 | 0 |" in texte
+    assert "| E1 | qcm-essai-1 | le programme | accepte | 1 | 0 |" in texte
+    assert "| E1 | qcm-essai-2 | — | introuvable | 0 | 0 |" in texte
+    assert "| E2 | qcm-essai-3 | le modèle | rejete | 0 | 0 |" in texte
+    assert "Écrits par le programme : **2 sur 3**" in texte  # l'introuvable ne compte pas
     assert "<b>" not in texte and "E1, tâche 2 : Le bouton    b Modifier /b" in texte
     synthese = evaluation.rapport(tmp_path / "rien", la_banque, tmp_path / "banque", None, None, ici)
     assert "## 8. L'essai de l'application" in synthese and "- L'essai de l'application : 2 séance(s) (§8)." in synthese
