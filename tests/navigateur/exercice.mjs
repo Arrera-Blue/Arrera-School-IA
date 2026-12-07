@@ -225,9 +225,10 @@ try {
 
   await appuyer("l");
   let lu = await js(`window.__lu`);
-  const lettres = await js(`[...document.querySelectorAll(".question")[0].querySelectorAll(".reponse")].map((b, i) => "ABCD"[i] + " : " + b.querySelector(".texte").textContent.replace(/(\\d)\\/(\\d)/g, "$1 sur $2"))`);
+  const lettres = await js(`[...document.querySelectorAll(".question")[0].querySelectorAll(".reponse")].map((b, i) => "ABCD"[i] + " : " + b.querySelector(".texte").textContent
+    .replace(/(\\d+)\\/(\\d+)/g, (_, n, d) => n + " " + ({ 2: ["demi", "demis"], 3: ["tiers", "tiers"], 4: ["quart", "quarts"], 8: ["huitième", "huitièmes"] })[d][n === "1" ? 0 : 1]))`);  // une fraction par son nom (lot 5)
   verifier("L : la question 1 est lue (énoncé, puis les propositions dans l'ordre affiché)", lu.length === 1 &&
-    lu[0].texte.startsWith("Question 1 sur 4. Quelle fraction est égale à 3 sur 4 ?") && lettres.every((l) => lu[0].texte.includes(l)), lu[0]?.texte);
+    lu[0].texte.startsWith("Question 1 sur 4. Quelle fraction est égale à 3 quarts ?") && lettres.every((l) => lu[0].texte.includes(l)), lu[0]?.texte);
   verifier("L : la voix française installée, jamais la voix en ligne", lu[0]?.voix === "Thomas" && !lu[0]?.enLigne);
   const annulees = await js(`window.__annule`);
   await appuyer("l");
@@ -275,7 +276,7 @@ try {
   const r3 = await js(`(() => { const q = document.querySelector("#question-3"), b = [...q.querySelectorAll(".reponse")];
     return ["ABCD"[b.indexOf(q.querySelector(".faux"))], "ABCD"[b.indexOf(q.querySelector(".juste"))]]; })()`);
   verifier("L après la vérification : la réponse, la bonne réponse et l'explication sont lues aussi",
-    lu.at(-1)?.texte.includes(`Ta réponse : ${r3[0]}. La bonne réponse est ${r3[1]}.`) && lu.at(-1)?.texte.includes("Explication : 18 divisé par 2 = 9."), lu.at(-1)?.texte);
+    lu.at(-1)?.texte.includes(`Ta réponse : ${r3[0]}. La bonne réponse est ${r3[1]}.`) && lu.at(-1)?.texte.includes("Explication : 18 divisé par 2 égale 9."), lu.at(-1)?.texte);
   verifier("la progression suit les réponses (juste, juste, faux)", await js(`[...document.querySelectorAll("#progression .etape")].slice(0, 3).map((e) => e.className.includes("juste") ? "j" : e.className.includes("faux") ? "f" : "?").join("") === "jjf"`));
   await appuyer("Enter");
   await repondre(true, { passer: false });

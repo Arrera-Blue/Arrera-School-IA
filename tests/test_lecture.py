@@ -41,12 +41,13 @@ def lu(audio: dict, cle: str) -> str:
 
 
 @pytest.mark.parametrize("ecrit, dit", [
-    ("Quelle fraction est égale à 3/4 ?", "Quelle fraction est égale à 3 sur 4 ?"),
+    # une fraction collée se dit par son nom (lot 5) ; une division espacée, « sur »
+    ("Quelle fraction est égale à 3/4 ?", "Quelle fraction est égale à 3 quarts ?"),
     ("3 / 4 de 120", "3 sur 4 de 120"),
-    ("5² = 25", "5 au carré = 25"),
+    ("5² = 25", "5 au carré égale 25"),
     ("2³", "2 au cube"),
     ("6 × 7", "6 fois 7"),
-    ("18 ÷ 2 = 9", "18 divisé par 2 = 9"),
+    ("18 ÷ 2 = 9", "18 divisé par 2 égale 9"),
     ("le 14/07, et/ou", "le 14 sur 07, et/ou"),  # une date est lue comme une fraction : limite connue
     # étape 1.5 du lot 1 : une terminaison s'épelle (« -ent » ferait « an », et Piper n'en tirait aucun son)
     ("-ent", "e, n, t"),
@@ -54,7 +55,7 @@ def lu(audio: dict, cle: str) -> str:
      "au présent, avec « nous », les verbes en e, r se terminent par o, n, s : nous chantons."),
     ("Règle : -al → -aux. Donc cheval → chevaux.", "Règle : a, l devient a, u, x. Donc cheval devient chevaux."),
     ("in-", "in"), ("dé-", "dé"),  # un préfixe : sans son tiret
-    ("c'est-à-dire", "c'est-à-dire"), ("peut-être", "peut-être"), ("5 - 3 = 2", "5 - 3 = 2"), ("-4", "-4"),
+    ("c'est-à-dire", "c'est-à-dire"), ("peut-être", "peut-être"), ("5 - 3 = 2", "5 moins 3 égale 2"), ("-4", "-4"),
     # l'histoire (lot 2, étape 2.1)
     ("52 av. J.-C.", "52 avant Jésus-Christ"),
     ("27 av. J.-C. – 14 après J.-C.", "27 avant Jésus-Christ – 14 après Jésus-Christ"),
@@ -66,6 +67,18 @@ def lu(audio: dict, cle: str) -> str:
     ("Combien de grammes font 3\u202f000 grammes ?", "Combien de grammes font 3000 grammes ?"),
     ("12 345 678 et 2\u00a0050", "12345678 et 2050"), ("de 1 à 3 et 200", "de 1 à 3 et 200"),
     ("vers 10 000 / 9 000 av. J.-C.", "vers 10000 ou 9000 avant Jésus-Christ"),
+    # les maths du cycle 2 (lot 5, étape 5.0) : les fractions par leur nom, les signes, les heures, les euros, les unités
+    ("1/2 + 1/4", "1 demi plus 1 quart"), ("3/4 - 1/4", "3 quarts moins 1 quart"), ("2/3", "2 tiers"),
+    ("7/12", "7 douzièmes"), ("12/18", "12 sur 18"), ("3/100", "3 centièmes"), ("12 / 4 = 3", "12 sur 4 égale 3"),
+    ("Calcule 47 + 8.", "Calcule 47 plus 8."), ("5 − 3", "5 moins 3"), ("8 + ? = 12", "8 plus ? égale 12"),
+    ("49 < 53", "49 est plus petit que 53"), ("53 > 49", "53 est plus grand que 49"),
+    ("1/3 > 1/6", "1 tiers est plus grand que 1 sixième"), ("a < b", "a < b"),  # entre deux nombres seulement
+    ("8 h 30", "8 heures 30"), ("14 h 15 min", "14 heures 15 minutes"), ("1 h", "1 heure"), ("45 min", "45 minutes"),
+    ("Il est 9 h. Dans 2 heures ?", "Il est 9 heures. Dans 2 heures ?"),
+    ("3,50 €", "3 euros 50"), ("0,50 €", "50 centimes"), ("1 €", "1 euro"), ("1,20 €", "1 euro 20"), ("15 €", "15 euros"),
+    ("1 m = 100 cm", "1 mètre égale 100 centimètres"), ("2 kg", "2 kilogrammes"), ("1 kg = 1 000 g", "1 kilogramme égale 1000 grammes"),
+    ("1 L = 10 dL = 100 cL", "1 litre égale 10 décilitres égale 100 centilitres"), ("0,5 L", "0,5 litre"), ("3 km", "3 kilomètres"),
+    ("la ferme, 2 heures", "la ferme, 2 heures"), ("Mardi : 1 mètre", "Mardi : 1 mètre"),
 ])
 def test_les_maths_sont_dites_en_mots(ecrit, dit):
     assert lecture.prononcable(ecrit) == dit
@@ -186,7 +199,11 @@ def test_la_voix_du_navigateur_dit_la_meme_chose():
     code = html[html.index('    var LETTRE = "a-zàâçéèêëîïôûùüœ";'):html.index("function choisieEtBonne")]
     cas = ["52 av. J.-C.", "27 av. J.-C. – 14 après J.-C.", "vers 10000 / 9000 av. J.-C.", "XIVe-XVe siècles",
            "du Ier siècle avant J.-C. au IIe siècle", "3/4 de 120", "5² = 25", "-al → -aux", "in-", "c'est-à-dire",
-           "3\u202f000 grammes", "12 345 678 et 2\u00a0050", "de 1 à 3 et 200"]
+           "3\u202f000 grammes", "12 345 678 et 2\u00a0050", "de 1 à 3 et 200",
+           # les maths du cycle 2 (lot 5)
+           "1/2 + 1/4", "3/4 - 1/4", "7/12", "12/18", "12 / 4 = 3", "Calcule 47 + 8.", "5 − 3", "49 < 53", "53 > 49",
+           "14 h 15 min", "8 h 30", "1 h", "45 min", "3,50 €", "0,50 €", "1 €", "15 €", "1 m = 100 cm", "1 kg = 1 000 g",
+           "0,5 L", "5 - 3 = 2", "-4", "c'est-à-dire", "1/3 > 1/6", "8 + ? = 12", "a < b"]
     script = code + f"\nconsole.log(JSON.stringify({json.dumps(cas, ensure_ascii=False)}.map(prononcable)));"
     sortie = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
     assert [t.strip() for t in json.loads(sortie)] == [lecture.prononcable(c) for c in cas]

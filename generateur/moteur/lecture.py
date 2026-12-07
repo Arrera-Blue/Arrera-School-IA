@@ -70,19 +70,68 @@ def ordinal(romain: str) -> str:
     return ORDINAUX[n - 1] if 1 <= n <= len(ORDINAUX) else romain
 
 
+# les maths du cycle 2 (lot 5, étape 5.0) : une fraction se dit par son nom (« 3/4 » : trois quarts) ; les unités, les
+# heures et les euros en toutes lettres ; les signes de calcul en mots
+FRACTIONS = {"2": ("demi", "demis"), "3": ("tiers", "tiers"), "4": ("quart", "quarts"), "5": ("cinquième", "cinquièmes"),
+             "6": ("sixième", "sixièmes"), "7": ("septième", "septièmes"), "8": ("huitième", "huitièmes"),
+             "9": ("neuvième", "neuvièmes"), "10": ("dixième", "dixièmes"), "11": ("onzième", "onzièmes"),
+             "12": ("douzième", "douzièmes"), "100": ("centième", "centièmes"), "1000": ("millième", "millièmes")}
+UNITES = {"km": "kilomètre", "dm": "décimètre", "cm": "centimètre", "mm": "millimètre", "m": "mètre", "kg": "kilogramme",
+          "g": "gramme", "t": "tonne", "dL": "décilitre", "cL": "centilitre", "mL": "millilitre", "L": "litre"}
+
+
+def _singulier(nombre: str) -> bool:
+    """« 1 mètre », « 1,5 mètre », « 0,5 litre » ; mais « 21 mètres », « 2 mètres »."""
+    return bool(re.fullmatch(r"[01](,\d+)?", nombre))
+
+
+def _unite(nom: str, nombre: str) -> str:
+    return nom if _singulier(nombre) else nom + "s"
+
+
+def _euros(m: re.Match) -> str:
+    euros, centimes = m[1], m[2]
+    if centimes is None:
+        return f"{euros} {_unite('euro', euros)}"
+    if euros == "0":
+        return f"{int(centimes)} centimes"
+    return f"{euros} {_unite('euro', euros)} {centimes}"
+
+
+def maths_en_mots(texte: str) -> str:
+    """Les écritures des maths du cycle 2, en mots (le gabarit fait de même pour la voix du navigateur). « < » et « > »
+    seulement entre deux nombres (une comparaison : « 49 < 53 », « 1/3 > 1/6 »), avant les fractions."""
+    texte = re.sub(r"(?<=\d)\s*<\s*(?=\d)", " est plus petit que ", texte)
+    texte = re.sub(r"(?<=\d)\s*>\s*(?=\d)", " est plus grand que ", texte)
+    texte = re.sub(r"(?<![\d/])(\d+)/(2|3|4|5|6|7|8|9|10|11|12|100|1000)(?![\d/])",
+                   lambda m: f"{m[1]} {FRACTIONS[m[2]][0 if m[1] == '1' else 1]}", texte)
+    texte = re.sub(r"(\d+)\s*h\s*(\d{1,2})\s*min\b", lambda m: f"{m[1]} {_unite('heure', m[1])} {m[2]} {_unite('minute', m[2])}", texte)
+    texte = re.sub(r"(\d+)\s*h\s*(\d{2})\b", lambda m: f"{m[1]} {_unite('heure', m[1])} {m[2]}", texte)
+    texte = re.sub(r"(\d+)\s*h\b", lambda m: f"{m[1]} {_unite('heure', m[1])}", texte)
+    texte = re.sub(r"(\d+)\s*min\b", lambda m: f"{m[1]} {_unite('minute', m[1])}", texte)
+    texte = re.sub(r"(\d+)(?:,(\d{2}))?\s*€", _euros, texte)
+    texte = re.sub(r"(\d+(?:,\d+)?)\s*(km|dm|cm|mm|m|kg|g|t|dL|cL|mL|L)\b",
+                   lambda m: f"{m[1]} {_unite(UNITES[m[2]], m[1])}", texte)
+    texte = re.sub(r"(?<=\w)\s*\+\s*(?=[\w?…(])", " plus ", texte)
+    texte = re.sub(r"(?<=\w)\s*−\s*(?=[\w?…(])|(?<=\w)\s+-\s+(?=[\w?…(])", " moins ", texte)  # « - » espacé ; le signe moins
+    return re.sub(r"\s*=\s*", " égale ", texte)
+
+
 def prononcable(texte: str) -> str:
     """Les écritures que la synthèse lit mal (le gabarit fait de même pour la voix du navigateur) : les maths ; une
     terminaison s'épelle (« -ent » : « e, n, t » ; lue, elle ferait « an », et Piper n'en tirait aucun son), un préfixe
     se lit sans son tiret (« in- ») ; la flèche d'une règle (« -al → -aux ») se dit « devient » (étape 1.5 du lot 1).
     L'histoire (lot 2) : « av. J.-C. » se dit « avant Jésus-Christ » ; un siècle en chiffres romains, en toutes lettres
     (« XIVe-XVe siècles » : « quatorzième et quinzième siècles ») ; « 10000 / 9000 » (deux années), « 10000 ou 9000 ».
-    Les sciences (étape 2.3) : l'espace entre les milliers est retirée (« 3 000 grammes » : « 3000 », trois mille)."""
+    Les sciences (étape 2.3) : l'espace entre les milliers est retirée (« 3 000 grammes » : « 3000 », trois mille).
+    Les maths du cycle 2 (lot 5) : `maths_en_mots`."""
     texte = re.sub(r"(\d)[ \u00a0\u202f](?=\d{3}\b)", r"\1", texte)
     texte = re.sub(r"\b(?:av\.|avant) J\.-C\.", "avant Jésus-Christ", texte)
     texte = re.sub(r"\b(?:apr\.|après) J\.-C\.", "après Jésus-Christ", texte)
     texte = re.sub(r"\b([IVX]+)(?:er|e)\s*[-–]\s*([IVX]+)e\b", lambda m: f"{ordinal(m[1])} et {ordinal(m[2])}", texte)
     texte = re.sub(r"\b([IVX]+)(?:er|e)\b", lambda m: ordinal(m[1]), texte)
     texte = re.sub(r"\b(\d{4,})\s*/\s*(\d{4,})\b", r"\1 ou \2", texte)
+    texte = maths_en_mots(texte)
     texte = re.sub(r"(\d)\s*/\s*(\d)", r"\1 sur \2", texte)
     texte = texte.replace("²", " au carré").replace("³", " au cube").replace("×", " fois ").replace("÷", " divisé par ")
     texte = re.sub(rf"(^|[^{LETTRE}-])-([{LETTRE}]+)(?![{LETTRE}])", lambda m: m[1] + ", ".join(m[2]), texte, flags=re.I)

@@ -19,6 +19,9 @@ servent qu'ici.
 | `extraire_objectifs_2026.py` | les programmes de 2026 du cycle 2 : sciences et technologie, histoire-géographie ; chaque morceau de texte rangé dans sa colonne par sa position sur la page | `pypdf` |
 | `construire_referentiel_2026.py` | `sciences-et-technologie-cp.yaml`…, `histoire-geo-cp.yaml`… (identifiants, champ « qcm », colonne d'origine) | `pyyaml` |
 | `extraire_objectifs_lv.py` | le programme de langues vivantes de 2026 du cycle 2 (lot 3) : les attendus de fin d'année et les objectifs d'apprentissage, rangés par position comme en 2026 ; le niveau du CECRL de chaque libellé lu dans la couleur du texte, confronté aux marques « (A1) » | `pypdf` |
+| `extraire_objectifs_maths_c2.py` | le programme de maths du cycle 2 (lot 5) : le PDF lu en mode mise en page, la colonne des objectifs coupée à celle des exemples ; fractions en étage, sous-titres dans un tableau, tableau sans en-tête | `pypdf` |
+| `construire_referentiel_maths_c2.py` | `maths-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` (identifiants, champ « qcm », les trois objectifs sans puce du CE2) | `pyyaml` |
+| `verifier_mot_pour_mot_maths_c2.py` | chaque libellé des maths du cycle 2 retrouvé dans le texte ordinaire du PDF (une autre lecture) | `pypdf`, `pyyaml` |
 | `construire_referentiel_lv.py` | `anglais-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` (identifiants, code de la compétence, champ « qcm », colonne d'origine, niveau du CECRL) | `pyyaml` |
 
 Méthode : `docs/etapes/etape-E2-programmes.md` (6e, 5e) ; `docs/Generateur-Procedural/cycle-2-cp-ce1-ce2.md` §11.4
@@ -129,6 +132,14 @@ python -I scripts/anglais/verifier_dialogue.py <dossier des wikitextes> bo12.pdf
 python -I scripts/anglais/page_relecture_dialogue.py ../docs/Generateur-Procedural/relecture/anglais-dialogue.md
 python -I scripts/anglais/echantillons_voix.py sortie/voix-anglaises   # un MP3 par voix anglaise, et mots.html
 ```
+
+## `maths/` : les maths du cycle 2 (lot 5)
+
+| Script | Rôle | Demande |
+|---|---|---|
+| `echantillons_voix_maths.py` | une page à écouter : des phrases de maths du cycle 2, ce que la voix reçoit (`lecture.prononcable`), le son de la voix de `config.yaml` : `python -I scripts/maths/echantillons_voix_maths.py sortie/voix-maths` | `piper-tts` (celui du projet) |
+
+Méthode : `docs/Generateur-Procedural/lot-5-maths-cycle-2.md` §9.
 
 ## `lexique/` : la liste des mots de Lexique 3.83 (`generateur/moteur/validation/lexique/`)
 

@@ -1,0 +1,327 @@
+# Référentiel des attendus — maths, CE2 (générateur procédural du cycle 2, lot 5, étape 5.0). Libellés recopiés
+# MOT POUR MOT des « Objectifs d’apprentissage » du programme officiel (source ci-dessous ; le PDF de l’annexe :
+# https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf) ; seuls les identifiants et le champ « qcm »
+# (se prête ou non à un QCM, avec une figure s'il le faut : classement du projet, pas du programme) sont ajoutés. Mise en
+# page : une fraction écrite en étage s'écrit « 1/2 ». Méthode et corrections :
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.1.
+matiere: maths
+niveau: CE2
+cycle: 2
+source:
+  texte: Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté)
+  arrete: Arrêté du 22 octobre 2024 (JO du 25 octobre 2024)
+  nor: MENE2415135A
+  bo: BO n° 41 du 31 octobre 2024
+  url: https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A
+  en_vigueur: en CP, CE1 et CE2 depuis la rentrée 2025-2026 (article 3 de l’arrêté)
+  extrait: Programme de mathématiques du cycle 2 (annexe 4), « Cours élémentaire deuxième année »
+  releve: '2026-12-07'
+themes:
+- id: maths.ce2.nombres-entiers
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: Les nombres entiers
+  attendus:
+  - id: maths.ce2.nombres-entiers.01
+    libelle: Dénombrer des collections.
+    qcm: true
+  - id: maths.ce2.nombres-entiers.02
+    libelle: Construire des collections de cardinal donné.
+    qcm: false
+  - id: maths.ce2.nombres-entiers.03
+    libelle: Connaitre et utiliser les relations entre les unités de numération.
+    qcm: true
+  - id: maths.ce2.nombres-entiers.04
+    libelle: Connaitre la suite écrite et la suite orale des nombres jusqu’à dix-mille.
+    qcm: true
+  - id: maths.ce2.nombres-entiers.05
+    libelle: Connaitre et utiliser diverses représentations d’un nombre et passer de l’une à l’autre.
+    qcm: true
+  - id: maths.ce2.nombres-entiers.06
+    libelle: Connaitre la valeur des chiffres en fonction de leur position dans un nombre.
+    qcm: true
+  - id: maths.ce2.nombres-entiers.07
+    libelle: Comparer, encadrer, intercaler des nombres entiers en utilisant les symboles (=, <, >).
+    qcm: true
+  - id: maths.ce2.nombres-entiers.08
+    libelle: Ordonner des nombres dans l’ordre croissant ou décroissant.
+    qcm: true
+  - id: maths.ce2.nombres-entiers.09
+    libelle: Comprendre et savoir utiliser les expressions « égal à », « supérieur à », « inférieur à », « compris entre …
+      et … ».
+    qcm: true
+  - id: maths.ce2.nombres-entiers.10
+    libelle: Savoir placer des nombres sur une demi-droite graduée.
+    qcm: true
+- id: maths.ce2.fractions
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: Les fractions
+  attendus:
+  - id: maths.ce2.fractions.01
+    libelle: Savoir établir des égalités de fractions inférieures ou égales à 1.
+    qcm: true
+  - id: maths.ce2.fractions.02
+    libelle: Partager une unité de longueur en fractions d’unité et mesurer des longueurs non entières par rapport à cette
+      unité.
+    qcm: false
+  - id: maths.ce2.fractions.03
+    libelle: Comparer des fractions inférieures à 1.
+    qcm: true
+  - id: maths.ce2.fractions.04
+    libelle: Additionner et soustraire des fractions.
+    qcm: true
+- id: maths.ce2.operations
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: Les quatre opérations
+  attendus:
+  - id: maths.ce2.operations.01
+    libelle: Comprendre et utiliser les mots « terme », « somme » et « différence ».
+    qcm: true
+  - id: maths.ce2.operations.02
+    libelle: Poser et effectuer des additions et des soustractions en colonnes.
+    qcm: true
+  - id: maths.ce2.operations.03
+    libelle: Comprendre et utiliser les mots « facteur », « produit » et « multiple ».
+    qcm: true
+  - id: maths.ce2.operations.04
+    libelle: Comprendre le sens de la division et utiliser le symbole « ÷ ».
+    qcm: true
+  - id: maths.ce2.operations.05
+    libelle: Poser et effectuer des multiplications d’un nombre à deux ou trois chiffres par un nombre à un ou deux chiffres.
+    qcm: true
+- id: maths.ce2.calcul-mental
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: Le calcul mental
+  attendus:
+  - id: maths.ce2.calcul-mental.01
+    libelle: Connaitre dans les deux sens les tables d’addition.
+    qcm: true
+    sous_theme: Mémoriser des faits numériques
+  - id: maths.ce2.calcul-mental.02
+    libelle: Connaitre dans les deux sens les tables de multiplication.
+    qcm: true
+    sous_theme: Mémoriser des faits numériques
+  - id: maths.ce2.calcul-mental.03
+    libelle: Connaitre des faits multiplicatifs usuels.
+    qcm: true
+    sous_theme: Mémoriser des faits numériques
+  - id: maths.ce2.calcul-mental.04
+    libelle: Multiplier un nombre entier par 10 ou 100.
+    qcm: true
+    sous_theme: Utiliser ses connaissances en numération pour calculer mentalement
+  - id: maths.ce2.calcul-mental.05
+    libelle: Ajouter 8, 9, 18, 19, 28, 29, 38 ou 39 à un nombre.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.ce2.calcul-mental.06
+    libelle: Soustraire 9, 19, 29 ou 39 à un nombre.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.ce2.calcul-mental.07
+    libelle: Multiplier un nombre entier par 4 ou par 8.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.ce2.calcul-mental.08
+    libelle: Multiplier un nombre inférieur à 10 par un nombre entier de dizaines.
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+  - id: maths.ce2.calcul-mental.09
+    libelle: Calculer le produit d’un nombre compris entre 11 et 99 par un nombre inférieur à 10 en décomposant le plus grand
+      des deux facteurs en la somme de deux nombres (propriété de distributivité de la multiplication par rapport à l’addition).
+    qcm: true
+    sous_theme: Apprendre des procédures de calcul mental
+- id: maths.ce2.problemes
+  domaine: Nombres, calcul et résolution de problèmes
+  theme: La résolution de problèmes
+  attendus:
+  - id: maths.ce2.problemes.01
+    libelle: Résoudre des problèmes additifs en une étape de types parties-tout et comparaison.
+    qcm: true
+  - id: maths.ce2.problemes.02
+    libelle: Résoudre des problèmes additifs en deux étapes.
+    qcm: true
+  - id: maths.ce2.problemes.03
+    libelle: Résoudre des problèmes multiplicatifs en une étape.
+    qcm: true
+  - id: maths.ce2.problemes.04
+    libelle: Résoudre des problèmes mixtes en deux ou trois étapes.
+    qcm: true
+  - id: maths.ce2.problemes.05
+    libelle: Résoudre des problèmes de comparaison multiplicative en une étape.
+    qcm: true
+  - id: maths.ce2.problemes.06
+    libelle: Résoudre des problèmes mettant en jeu des produits cartésiens.
+    qcm: true
+- id: maths.ce2.longueurs-masses-contenances
+  domaine: Grandeurs et mesures
+  theme: Les longueurs, les masses et les contenances
+  attendus:
+  - id: maths.ce2.longueurs-masses-contenances.01
+    libelle: Connaitre et utiliser les unités mètre, décimètre, centimètre, millimètre, kilomètre et les symboles associés
+      (m, dm, cm, mm, km).
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.02
+    libelle: Connaitre les relations entre les unités de longueur.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.03
+    libelle: Choisir l’unité la mieux adaptée pour exprimer une longueur.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.04
+    libelle: Comparer des longueurs.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.05
+    libelle: Tracer un segment de longueur donnée.
+    qcm: false
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.06
+    libelle: Disposer de quelques longueurs de référence.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.07
+    libelle: Estimer la longueur d’un objet ou une distance.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.08
+    libelle: Savoir ce qu’est le périmètre d’une figure plane.
+    qcm: true
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.09
+    libelle: Comparer le périmètre de plusieurs polygones sans règle graduée, en utilisant un compas.
+    qcm: false
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.10
+    libelle: Déterminer le périmètre d’un polygone en utilisant une règle graduée.
+    qcm: false
+    sous_theme: Les longueurs
+  - id: maths.ce2.longueurs-masses-contenances.11
+    libelle: Connaitre et utiliser les unités gramme, kilogramme et tonne et les symboles associés (g, kg, t).
+    qcm: true
+    sous_theme: Les masses
+  - id: maths.ce2.longueurs-masses-contenances.12
+    libelle: Choisir l’unité la mieux adaptée pour exprimer une masse.
+    qcm: true
+    sous_theme: Les masses
+  - id: maths.ce2.longueurs-masses-contenances.13
+    libelle: Connaitre les relations entre les unités de masse usuelles.
+    qcm: true
+    sous_theme: Les masses
+  - id: maths.ce2.longueurs-masses-contenances.14
+    libelle: Comparer des masses.
+    qcm: true
+    sous_theme: Les masses
+  - id: maths.ce2.longueurs-masses-contenances.15
+    libelle: Disposer de quelques masses de référence.
+    qcm: true
+    sous_theme: Les masses
+  - id: maths.ce2.longueurs-masses-contenances.16
+    libelle: Estimer la masse d’un objet.
+    qcm: true
+    sous_theme: Les masses
+  - id: maths.ce2.longueurs-masses-contenances.17
+    libelle: Comparer les contenances de différents objets.
+    qcm: true
+    sous_theme: Les contenances
+  - id: maths.ce2.longueurs-masses-contenances.18
+    libelle: Connaitre et utiliser les unités litre, décilitre et centilitre et les symboles associés (L, dL et cL).
+    qcm: true
+    sous_theme: Les contenances
+  - id: maths.ce2.longueurs-masses-contenances.19
+    libelle: Savoir que 1 L est égal à 10 dL et également à 100 cL.
+    qcm: true
+    sous_theme: Les contenances
+- id: maths.ce2.monnaie
+  domaine: Grandeurs et mesures
+  theme: La monnaie
+  attendus:
+  - id: maths.ce2.monnaie.01
+    libelle: Simuler des achats en manipulant des pièces et des billets fictifs. Rendre la monnaie.
+    qcm: true
+  - id: maths.ce2.monnaie.02
+    libelle: Poser et effectuer des additions de montants en euro.
+    qcm: true
+  - id: maths.ce2.monnaie.03
+    libelle: Poser et effectuer des soustractions de montants en euro.
+    qcm: true
+- id: maths.ce2.durees
+  domaine: Grandeurs et mesures
+  theme: Le repérage dans le temps et les durées
+  attendus:
+  - id: maths.ce2.durees.01
+    libelle: Lire l’heure sur une horloge à aiguilles.
+    qcm: true
+  - id: maths.ce2.durees.02
+    libelle: Positionner les aiguilles d’une horloge correspondant à une heure donnée en heures entières ou en heures et minutes.
+    qcm: false
+  - id: maths.ce2.durees.03
+    libelle: Comparer et mesurer des durées écoulées entre deux instants affichés sur une horloge (pour des intervalles de
+      temps situés dans une même journée).
+    qcm: true
+  - id: maths.ce2.durees.04
+    libelle: Résoudre des problèmes à une ou deux étapes impliquant des durées.
+    qcm: true
+- id: maths.ce2.solides
+  domaine: Espace et géométrie
+  theme: Les solides
+  attendus:
+  - id: maths.ce2.solides.01
+    libelle: Nommer un cube, une boule, un pavé, un cône, une pyramide ou un cylindre.
+    qcm: true
+  - id: maths.ce2.solides.02
+    libelle: Décrire un cube, un pavé ou une pyramide en utilisant les termes « face », « sommet » et « arête ».
+    qcm: true
+  - id: maths.ce2.solides.03
+    libelle: Connaitre le nombre et la nature des faces d’un cube ou d’un pavé.
+    qcm: true
+  - id: maths.ce2.solides.04
+    libelle: Connaitre la nature des faces d’une pyramide.
+    qcm: true
+  - id: maths.ce2.solides.05
+    libelle: Construire un cube, un pavé ou une pyramide.
+    qcm: false
+  - id: maths.ce2.solides.06
+    libelle: Construire un cube à partir d’un patron.
+    qcm: false
+- id: maths.ce2.geometrie-plane
+  domaine: Espace et géométrie
+  theme: La géométrie plane
+  attendus:
+  - id: maths.ce2.geometrie-plane.01
+    libelle: Utiliser le vocabulaire géométrique approprié.
+    qcm: true
+  - id: maths.ce2.geometrie-plane.02
+    libelle: Reconnaitre, nommer et décrire le carré, le rectangle, le triangle, le triangle rectangle et le losange.
+    qcm: true
+  - id: maths.ce2.geometrie-plane.03
+    libelle: Connaitre les propriétés des angles et les égalités de longueur pour les carrés, les rectangles et les losanges.
+    qcm: true
+  - id: maths.ce2.geometrie-plane.04
+    libelle: Reproduire ou construire un carré, un rectangle, un triangle, un triangle rectangle et un cercle ou des assemblages
+      de ces figures sur tout support (papier quadrillé ou pointé ou papier uni), avec une règle graduée, une équerre ou un
+      compas.
+    qcm: false
+  - id: maths.ce2.geometrie-plane.05
+    libelle: Connaitre et utiliser le codage d’un angle droit et celui qui indique que des segments ont la même longueur.
+    qcm: true
+  - id: maths.ce2.geometrie-plane.06
+    libelle: Reconnaitre si une figure possède un ou plusieurs axes de symétrie en utilisant des pliages ou du papier calque.
+    qcm: true
+  - id: maths.ce2.geometrie-plane.07
+    libelle: Compléter, sur une feuille quadrillée ou pointée, une figure simple pour la rendre symétrique par rapport à un
+      axe donné.
+    qcm: false
+- id: maths.ce2.donnees
+  domaine: Organisation et gestion de données
+  theme: Organisation et gestion de données
+  attendus:
+  - id: maths.ce2.donnees.01
+    libelle: Produire un tableau ou un diagramme en barres pour présenter des données recueillies.
+    qcm: false
+  - id: maths.ce2.donnees.02
+    libelle: Lire et interpréter les données d’un tableau à double entrée ou d’un diagramme en barres.
+    qcm: true
+  - id: maths.ce2.donnees.03
+    libelle: Résoudre des problèmes en utilisant les données d’un tableau à double entrée ou d’un diagramme en barre.
+    qcm: true
