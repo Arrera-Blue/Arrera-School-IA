@@ -109,6 +109,7 @@ Pour essayer avec une classe fictive de 24 élèves : `.venv/bin/python -m gener
 | `python -m generateur.outils.evaluation --sortie evaluation.md` | la synthèse des mesures pour le mémoire : chaque comparaison, la banque, les durées, et qui a jugé chaque décision |
 | `python -m generateur.outils.relecture_externe preparer` | la relecture par des personnes extérieures : le tirage de 24 exercices et la page autonome à leur envoyer ; puis `importer <fichier>` et `bilan` |
 | `python -m generateur.outils.essai_enseignant preparer` | l'essai de l'application par un enseignant : la page de la séance (tâches observées, questionnaire SUS) ; puis `importer <fichier>` et `bilan` |
+| `python -m generateur.outils.couverture` | ce que couvre le générateur procédural : ses générateurs et tables relues, les attendus du programme rattachés (`--sortie f.md`) |
 | `python -m generateur.interface.api --aveugle` | relire une comparaison à l'aveugle (port 8003) |
 
 Les commandes se lancent depuis la racine du dépôt, avec le Python du projet (`.venv/bin/python`).
