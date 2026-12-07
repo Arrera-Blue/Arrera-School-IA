@@ -104,8 +104,9 @@ def test_exercice_assemble_conforme_au_schema():
     ({"notion": "Théorème de Pythagore", "matiere": "maths"}, "pythagore"),
     ({"demande_enseignant": "les soldes et les remises, pour des 5e"}, "pourcentages"),
     ({"demande_enseignant": "un QCM sur le triangle rectangle"}, "pythagore"),         # « angle » n'exclut rien
-    ({"demande_enseignant": "un QCM de 5 questions sur les fractions pour des 6e"}, "fractions"),
-    ({"demande_enseignant": "l'addition de fractions"}, "fractions"),               # pas le calcul mental
+    ({"demande_enseignant": "un QCM de 5 questions sur les fractions pour des 6e", "niveau": "6e"}, "fractions"),
+    ({"demande_enseignant": "un QCM sur les fractions"}, None),  # sans classe : celles du collège ou du cycle 2 (lot 5)
+    ({"demande_enseignant": "l'addition de fractions", "niveau": "5e"}, "fractions"),  # pas le calcul mental
     ({"demande_enseignant": "l'addition et la soustraction", "niveau": "5e"}, "calcul_mental"),
     ({"demande_enseignant": "fractions et pourcentages"}, None),                       # deux générateurs
     ({"demande_enseignant": "les fractions et les nombres décimaux"}, None),          # une notion non couverte

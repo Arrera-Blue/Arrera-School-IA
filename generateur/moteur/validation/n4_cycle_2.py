@@ -129,3 +129,110 @@ def multiple(n: int, q: dict, enonce: str) -> Verdict | None:
 
 RECONNAISSEURS = (a_trou, double_moitie, complement, produit_decompose, combien_de_fois, multiplication_egale,
                   meme_resultat, nom_d_un_nombre, multiple)
+
+
+# --- les fractions (étape 5.3) --------------------------------------------------------------------------------------
+
+from fractions import Fraction  # noqa: E402
+
+from generateur.moteur.validation.n4_numeration import en_nombre  # noqa: E402
+
+F = r"\d+/\d+"
+# le nom d'une part, relu de son côté (pas la table du générateur) ; singulier et pluriel
+PARTS = {"demi": 2, "tiers": 3, "quart": 4, "cinquième": 5, "sixième": 6, "septième": 7, "huitième": 8, "neuvième": 9,
+         "dixième": 10, "onzième": 11, "douzième": 12}
+
+
+def _part(mot: str) -> int | None:
+    return PARTS.get(mot) or PARTS.get(mot[:-1]) if mot.endswith("s") else PARTS.get(mot)
+
+
+def _f(texte: str) -> Fraction | None:
+    m = re.fullmatch(r"(\d+)/(\d+)", texte.strip())
+    return Fraction(int(m[1]), int(m[2])) if m and int(m[2]) else None
+
+
+def _ecrite(texte: str) -> tuple[int, int] | None:
+    """« 3/8 » → (3, 8) : l'écriture, pas seulement la valeur (6/16 n'est pas « trois huitièmes » écrit)."""
+    m = re.fullmatch(r"(\d+)/(\d+)", texte.strip())
+    return (int(m[1]), int(m[2])) if m else None
+
+
+def fraction_ecrite(n: int, q: dict, enonce: str) -> Verdict | None:
+    m = re.fullmatch(r"Comment s'écrit « ([a-zàâçéèêëîïôûù-]+) ([a-zéè]+) » \?", enonce)
+    if not m:
+        return None
+    a, b = en_nombre(m[1]), _part(m[2])
+    if a is None or b is None:
+        return Verdict(A_RELIRE)
+    return _selon(n, q, [_ecrite(p) for p in q["propositions"]], (a, b), f"« {m[1]} {m[2]} » s'écrit {a}/{b}")
+
+
+def parts_d_un_tout(n: int, q: dict, enonce: str) -> Verdict | None:
+    m = re.fullmatch(r"Une? [a-zâéè]+ est coupée? en (\d+) parts égales\. On en prend (\d+) : quelle fraction \?", enonce)
+    if m:
+        b, a = int(m[1]), int(m[2])
+        cible = (a, b)
+    else:
+        m = re.fullmatch(rf"On colorie (\d+)/(\d+) d'une figure\. Quelle fraction reste à colorier \?", enonce)
+        if not m:
+            return None
+        a, b = int(m[1]), int(m[2])
+        cible = (b - a, b)
+    if not 0 < cible[0] < b:
+        return Verdict(A_RELIRE)
+    return _selon(n, q, [_ecrite(p) for p in q["propositions"]], cible, f"la fraction est {cible[0]}/{cible[1]}")
+
+
+def _comparaison_de_fractions(texte: str) -> bool | None:
+    m = re.fullmatch(rf"({F}) ([<>=]) ({F})", texte.strip())
+    if not m:
+        return None
+    x, y = _f(m[1]), _f(m[3])
+    return {"<": x < y, ">": x > y, "=": x == y}[m[2]]
+
+
+def ecriture_de_fractions(n: int, q: dict, enonce: str) -> Verdict | None:
+    if not re.fullmatch(rf"Compare ({F}) et ({F}) : quelle écriture est juste \?", enonce):
+        return None
+    return _selon(n, q, [_comparaison_de_fractions(p) for p in q["propositions"]], True,
+                  "une seule de ces écritures est vraie")
+
+
+def fraction_extreme(n: int, q: dict, enonce: str) -> Verdict | None:
+    m = re.fullmatch(rf"Quelle est la plus (grande|petite) : ((?:{F}, )+{F} ou {F}) \?", enonce)
+    if not m:
+        return None
+    debut, _, dernier = m[2].rpartition(" ou ")
+    cites = [_f(x) for x in debut.split(", ") + [dernier]]
+    if None in cites or len(set(cites)) != len(cites):
+        return Verdict(A_RELIRE)
+    cible = max(cites) if m[1] == "grande" else min(cites)
+    return _selon(n, q, [_f(p) for p in q["propositions"]], cible, f"la plus {m[1]} vaut {cible}")
+
+
+def egale_a_un(n: int, q: dict, enonce: str) -> Verdict | None:
+    m = re.fullmatch(r"Quelle fraction de dénominateur (\d+) est égale à 1 \?", enonce)
+    if m:
+        b = int(m[1])
+        return _selon(n, q, [_ecrite(p) for p in q["propositions"]], (b, b), f"{b}/{b} = 1")
+    m = re.fullmatch(r"Combien de ([a-zéè]+) font (1|\d+/\d+) \?", enonce)
+    if not m:
+        return None
+    d, valeur = _part(m[1]), Fraction(1) if m[2] == "1" else _f(m[2])
+    if d is None or valeur is None or (valeur * d).denominator != 1:
+        return Verdict(A_RELIRE)
+    combien = int(valeur * d)
+    return _selon(n, q, entiers(q), combien, f"{m[2]} = {combien}/{d}")
+
+
+def numerateur_denominateur(n: int, q: dict, enonce: str) -> Verdict | None:
+    m = re.fullmatch(r"Dans la fraction (\d+)/(\d+), quel est le (numérateur|dénominateur) \?", enonce)
+    if not m:
+        return None
+    cible = int(m[1]) if m[3] == "numérateur" else int(m[2])
+    return _selon(n, q, entiers(q), cible, f"le {m[3]} de {m[1]}/{m[2]} est {cible}")
+
+
+RECONNAISSEURS = (*RECONNAISSEURS, fraction_ecrite, parts_d_un_tout, ecriture_de_fractions, fraction_extreme, egale_a_un,
+                  numerateur_denominateur)
