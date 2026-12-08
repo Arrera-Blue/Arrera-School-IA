@@ -189,8 +189,8 @@ def test_choisir_l_unite_jamais_discutable():
     ("les unités de longueur", "CE2", "grandeurs", ["conversions"]),
     ("les dizaines et les unités", "CE1", "numeration", None),         # « unités » : la numération
     ("des fractions selon le programme de CE1", "CE1", "fractions_cycle_2", None),  # « programme » n'est pas « gramme »
-    ("les durées", "CP", None, None),                                  # pas au programme du CP (l'horloge : « lire l'heure »)
-    ("estimer des longueurs", "CE1", None, None),                      # la table n'est pas relue : le modèle
+    ("les durées", "CP", "grandeurs", ["horloge"]),                    # au CP : l'heure entière sur l'horloge (durees.01)
+    ("estimer des longueurs", "CE1", "estimer", None),                 # l'autre générateur des grandeurs
 ])
 def test_l_aiguillage(notion, niveau, generateur, genres):
     demande = {"matiere": "maths", "niveau": niveau, "notion": notion}

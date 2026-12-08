@@ -75,10 +75,26 @@ const EXERCICE_ECOUTE = {
       explication: `Le mot que tu as entendu veut dire ${propositions[0]}.`, index_correct: 0 })),
   meta: { origine: "procedural", generateur: "mots", questions: [{ genre: "mots.animaux" }, { genre: "mots.animaux" }, { genre: "mots.animaux" }] },
 };
+// les figures dessinées par le programme (lot 5, étape 5.7) : la plus large (9 plaques), une horloge, une demi-droite
+const EXERCICE_FIGURES = {
+  type: "qcm", titre: "Les figures dessinées", matiere: "maths", niveau: "CE2", notion: "lire l'heure",
+  questions: [
+    { enonce: "Quelle heure indique l'horloge ?", figure: { genre: "horloge", heures: 8, minutes: 30 },
+      propositions: ["8 h 30", "6 h 40", "9 h 30", "8 h 06"], index_correct: 0,
+      explication: "La petite aiguille est entre le 8 et le 9 ; la grande est sur le 6 : il est 8 h 30." },
+    { enonce: "Quel nombre est représenté ?", figure: { genre: "base_dix", centaines: 9, dizaines: 9, unites: 9 },
+      propositions: ["999", "27", "990", "909"], index_correct: 0,
+      explication: "9 plaques de 100, 9 barres de 10 et 9 cubes : 900 + 90 + 9 = 999." },
+    { enonce: "Quel nombre la flèche montre-t-elle ?",
+      figure: { genre: "droite", debut: 0, pas: 1000, graduations: 10, etiquettes: [0, 1], fleche: 7 },
+      propositions: ["7 000", "7", "8 000", "6 000"], index_correct: 0,
+      explication: "De 1 000 en 1 000 : la flèche montre 7 000." },
+  ],
+};
 function rendre(nom, niveau, ...options) {
   const json = join(dossier, `${nom}.json`);
   writeFileSync(json, JSON.stringify(niveau === "CP" ? EXERCICE_CP : niveau === "anglais" ? EXERCICE_ANGLAIS
-    : niveau === "ecoute" ? EXERCICE_ECOUTE : { ...EXERCICE, niveau }));
+    : niveau === "ecoute" ? EXERCICE_ECOUTE : niveau === "figures" ? EXERCICE_FIGURES : { ...EXERCICE, niveau }));
   const rendu = spawnSync(python, ["-m", "generateur.moteur.rendu", json, "--sortie", join(dossier, `${nom}.html`), ...options],
     { encoding: "utf-8" });
   if (rendu.status !== 0) { console.error(rendu.stderr); process.exit(1); }
@@ -92,6 +108,7 @@ const URL_CP_VOIX = rendre("cp-voix", "CP");
 const URL_ANGLAIS = rendre("anglais", "anglais", "--sans-voix");  // la voix du navigateur, l'anglais en anglais
 const URL_ECOUTE = rendre("ecoute", "ecoute", "--sans-voix");      // l'anglais à l'écoute, au CP
 const URL_ECOUTE_VOIX = rendre("ecoute-voix", "ecoute");
+const URL_FIGURES = rendre("figures", "figures", "--sans-voix");
 const AVEC_PIPER = readFileSync(join(dossier, "voix.html"), "utf-8").includes('id="voix-rangee"');
 
 const chrome = spawn(CHROMES.find(existsSync), ["--headless=new", `--remote-debugging-port=${DEBOGAGE}`,
@@ -530,9 +547,18 @@ try {
   }
   await capture("5-cp");
 
+  // ---------- 4 bis. les figures dessinées (lot 5, étape 5.7) ----------
+  await ouvrir(URL_FIGURES);
+  verifier("figures : la question 1 montre son horloge, un dessin accessible (role=img, libellé sans la réponse)",
+    await js(`(() => { const s = document.querySelector("#question-1 .figure svg");
+      return !!s && s.getBoundingClientRect().width > 100 && s.getAttribute("role") === "img"
+        && !/\\d/.test(s.getAttribute("aria-label")); })()`));
+  verifier("figures : chaque question a la sienne", await js(`document.querySelectorAll(".question .figure svg").length === 3`));
+  await capture("4bis-figures");
+
   // ---------- 5. téléphone : pas de défilement horizontal ----------
   await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  for (const [nom, url] of [["5e", URL_COLLEGE], ["6e", URL_ENFANT]]) {
+  for (const [nom, url] of [["5e", URL_COLLEGE], ["6e", URL_ENFANT], ["figures", URL_FIGURES]]) {
     await ouvrir(url);
     await appuyer("?");
     await repondre(false, { passer: false });

@@ -53,8 +53,11 @@ PRECISIONS = (
               (("grandeur", ("monnaie",)),)),
     # avant les durées : « lire l'heure » est l'horloge (étape 5.7)
     Precision(r"horloges?|aiguilles?|lire l.?heure", "lire l'heure", ("horloge",), (("grandeur", ("duree",)),)),
+    # « comparer des durées », « calculer des durées » : les durées seules (lues avant « comparer des mesures »)
+    Precision(r"(?:compar|calcul|mesur)\w* (?:des |les |deux |une )?durees?|durees? ecoulees?|temps ecoule",
+              "les durées", ("durees",), (("grandeur", ("duree",)),)),
     Precision(r"\bl'heure\b|\bheures?\b|\bminutes?\b|\bdurees?\b|\bhoraires?\b|\bmatin\b|apres-midi",
-              "les heures et les durées", ("durees",), (("grandeur", ("duree",)),)),
+              "les heures et les durées", (), (("grandeur", ("duree",)),)),
     Precision(r"convers|convertir|relations? entre|\bunites?\b", "les conversions", ("conversions",)),
     Precision(r"compar|plus (?:grande?|petite?|longue?|courte?|lourde?|legere?)\b|\branger\b|ordonner",
               "comparer des mesures", ("comparer", "durees")),
