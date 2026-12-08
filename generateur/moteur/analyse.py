@@ -125,7 +125,11 @@ MOTS_DES_MATIERES = {
              r"pieces et (?:les |des )?billets|billets et (?:les |des )?pieces|lire l['’ ]?heure|horloge|les durees\b|"
              r"(?:calculer|mesurer|comparer) (?:des|une|les) durees?|durees? ecoulees?|heures et (?:les )?minutes|"
              r"ordres? de grandeur|unites? (?:la mieux |les mieux )?adaptees?|"
-             r"estimer (?:des|une|les|la) (?:longueur|masse|contenance|mesure)",
+             r"estimer (?:des|une|les|la) (?:longueur|masse|contenance|mesure)|"
+             # les problèmes du cycle 2 (lot 5, étape 5.5) ; « les problèmes » seuls ne tranchent pas
+             r"problemes? (?:additifs?|multiplicatifs?|mixtes?|de comparaison|de partage|(?:en|a) (?:une|deux|trois|"
+             r"plusieurs) etapes)|resolution de problemes|resoudre des problemes|produits? cartesiens?|"
+             r"fois (?:plus|moins)\b|parties?[- ]tout",
     "francais": FRANCAIS + r"|langue francaise|conjugaison|conjuguer|grammaire|orthographe|verbes?\b|passe compose|passe simple|"
                 r"imparfait|plus-que-parfait|futur|subjonctif|conditionnel|imperatif|accords?\b|"
                 r"nature des mots|classes? (?:de|des) mots|fonctions? (?:grammatical|du nom|des mots)|"

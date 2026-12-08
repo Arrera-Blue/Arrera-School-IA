@@ -1,0 +1,26 @@
+# Table de référence (générateur procédural des maths du cycle 2, lot 5, étape 5.5 : « problemes »,
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.6) : les prénoms des problèmes, pris dans les exemples du
+# programme, et le pronom que le programme leur donne (« Anna avait 43 cerises. Elle en a mangé 18. ») ; la note recopie
+# la phrase lue. Un prénom du programme sans pronom (Léo, Paul, Jérôme, Mia, Aaron) n'est pas retenu : le pronom ne se
+# devine pas d'un prénom.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire maths/prenoms --par "…"
+description: Les prénoms des problèmes, avec leur pronom, tels que le programme les emploie.
+sources:
+  programme:
+    nom: Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté du 22 octobre 2024), exemples de réussite
+    url: https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf
+    consulte: '2026-12-08'
+proprietes:
+  prenom: texte
+  pronom: [il, elle]
+cle: [prenom]
+lignes:
+  - {prenom: Anna, pronom: elle, source: programme, note: '« Anna avait 43 cerises. Elle en a mangé 18. » (CP)'}
+  - {prenom: Léa, pronom: elle, source: programme, note: '« Léa a 53 euros dans son portemonnaie. Elle achète un livre à 7 euros. » (CP)'}
+  - {prenom: Lucie, pronom: elle, source: programme, note: '« Combien Lucie a-t-elle dépensé ? » (CE1)'}
+  - {prenom: Elsa, pronom: elle, source: programme, note: '« Elsa a 15,30 € dans sa tirelire. Elle a 6 € de plus que […] son frère Noé » (CE1)'}
+  - {prenom: Abi, pronom: elle, source: programme, note: '« Abi achète sept litres d’huile à deux euros le litre. Elle donne vingt euros au vendeur. » (CE1)'}
+  - {prenom: Noé, pronom: il, source: programme, note: '« Quelle somme d’argent Noé a-t-il dans sa tirelire ? » (CE1)'}
+  - {prenom: Enzo, pronom: il, source: programme, note: '« Enzo veut partager 9,60 euros avec ses deux sœurs […] Combien doit-il donner » (CE1)'}
+  - {prenom: Jan, pronom: il, source: programme, note: '« Combien Jan a-t-il de biscuits ? » (CP)'}
+  - {prenom: Marc, pronom: il, source: programme, note: '« Marc a fait un gâteau. Il en a mangé un dixième. » (CE2)'}
