@@ -116,13 +116,22 @@ MOTS_DES_MATIERES = {
              r"nombres? (?:pairs?|impairs?)|pairs? (?:ou|et) impairs?|parite|nombres? en lettres|nombres? en chiffres|"
              r"ecrire (?:les|des) nombres|ecriture des nombres|ordre (?:croissant|decroissant)|"
              r"(?:ranger|comparer|ordonner|encadrer|intercaler) (?:les|des) nombres|ordinaux|nombres? ordinal|"
-             r"suite des nombres|compter de \d+ en|chiffres? des (?:unites|dizaines|centaines)|valeur des chiffres",
+             r"suite des nombres|compter de \d+ en|chiffres? des (?:unites|dizaines|centaines)|valeur des chiffres|"
+             # les grandeurs du cycle 2 (lot 5, étape 5.4) ; « masse volumique », « conversion d'énergie » : la physique ;
+             # « durée » seule décrit souvent l'exercice (« durée 20 minutes »), pas la notion
+             r"longueurs?\b|masses?\b(?! volumique)|contenances?\b|grandeurs? et mesures|"
+             r"conversions?\b(?! d['’ ]?energie)|convertir\b|metres?\b|centimetres?|kilometres?|millimetres?|decimetres?|"
+             r"grammes?\b|kilogrammes?|tonnes?\b|litres?\b|centilitres?|decilitres?|monnaie|euros?\b|centimes?\b|"
+             r"pieces et (?:les |des )?billets|billets et (?:les |des )?pieces|lire l['’ ]?heure|horloge|les durees\b|"
+             r"(?:calculer|mesurer|comparer) (?:des|une|les) durees?|durees? ecoulees?|heures et (?:les )?minutes|"
+             r"ordres? de grandeur|unites? (?:la mieux |les mieux )?adaptees?|"
+             r"estimer (?:des|une|les|la) (?:longueur|masse|contenance|mesure)",
     "francais": FRANCAIS + r"|langue francaise|conjugaison|conjuguer|grammaire|orthographe|verbes?\b|passe compose|passe simple|"
                 r"imparfait|plus-que-parfait|futur|subjonctif|conditionnel|imperatif|accords?\b|"
                 r"nature des mots|classes? (?:de|des) mots|fonctions? (?:grammatical|du nom|des mots)|"
                 r"complement|vocabulaire|poesie|roman|figures? de style|homophone|subordonnee|"
                 r"propositions? (?:relative|subordonnee|independante)|adjectif|adverbe|pronom|determinant|"
-                r"participe|indicatif|dictee|litterature|fable|moliere|conte|lecture|ponctuation|"
+                r"participe|indicatif|dictee|litterature|fable|moliere|contes?\b|lecture|ponctuation|"
                 r"synonyme|antonyme|champ lexical|discours|narrat|theatre|"
                 r"masculin|feminin|singulier|pluriel|ordre alphabetique|syllabe|lettres? muettes?|"
                 # le cycle 2 (critère de fin du lot 1, 13/11 : la matière n'était pas trouvée)
@@ -179,7 +188,10 @@ MOTS_DES_MATIERES = {
     # l'école au collège
     "sciences-et-technologie": r"sciences et technologie|sciences? et techno\b|vivant ou non|non vivant|"
                                r"sciences?\b(?! de la vie| physiques?| et techno)|"
-                               r"monde du vivant|monde de la matiere|monde des objets",
+                               r"monde du vivant|monde de la matiere|monde des objets|"
+                               # les masses sont aussi aux maths du cycle 2 (lot 5, étape 5.4) : seuls, ces mots ne
+                               # tranchent pas (« les grammes et les kilogrammes » : le formulaire de l'enseignant)
+                               r"masses?\b(?! volumique)|grammes?\b|kilogrammes?",
     "questionner-le-monde": r"questionner le monde|qlm\b",
     "emc": r"emc\b|enseignement moral|moral et civique|education civique|civique|citoyen|laicite|"
            r"symboles de la republique|marianne|devise de la republique|drapeau|hymne national|marseillaise|"

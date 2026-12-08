@@ -26,7 +26,7 @@ from generateur.procedural.maths.numeration import en_lettres
 NOM, TITRE, NOTION, NIVEAU = "fractions_cycle_2", "Les fractions", "les fractions", "CE1"
 MATIERE, NIVEAUX = "maths", ("CE1", "CE2")  # au CP, pas de fractions
 MOTS_CLES = ("fraction", "demi", "tiers", "quart", "numerateur", "denominateur", "cinquieme", "huitieme", "dixieme")
-EXCLUS = ("probleme", "longueur", "mesure", "monnaie", "euro", "heure", "duree", "graduee")
+EXCLUS = ("probleme", "longueur", "mesure", "monnaie", "euro", "heure", "duree", "graduee", "litre", "masse", "metre")
 DENOMINATEURS = {"CE1": (2, 3, 4, 5, 6, 8, 10), "CE2": tuple(range(2, 13))}
 NOMS = {2: ("demi", "demis"), 3: ("tiers", "tiers"), 4: ("quart", "quarts"), 5: ("cinquième", "cinquièmes"),
         6: ("sixième", "sixièmes"), 7: ("septième", "septièmes"), 8: ("huitième", "huitièmes"), 9: ("neuvième", "neuvièmes"),

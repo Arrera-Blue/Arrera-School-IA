@@ -6,7 +6,7 @@ Rangés ici depuis le générateur procédural du cycle 2 (lot 0, étape 0.2 : u
 docs/Generateur-Procedural/cycle-2-cp-ce1-ce2.md), sans rien changer à leur comportement. Ceux de l'étape 1.7 servent au
 collège seulement (`COLLEGE`). Les maths du CP au CE2 (`CYCLE_2`) : le lot 5
 (docs/Generateur-Procedural/lot-5-maths-cycle-2.md), où le modèle n'écrit rien ; la numération (étape 5.1), le calcul
-(étape 5.2), les fractions (étape 5.3).
+(étape 5.2), les fractions (étape 5.3), les grandeurs (étape 5.4).
 """
 
 import re
@@ -19,11 +19,11 @@ CYCLE_2 = ("CP", "CE1", "CE2")
 # en début de mot (« aire » n'est pas dans « scolaire », ni « angle » dans « triangle »)
 AUTRES_NOTIONS = re.compile(r"\b(?:decima|equation|relatif|proportionnal|aires?\b|perimetre|volume|"
                             r"puissance|racine|statisti|probabilit|thales|trigonometr|fonction|geometr|symetr|"
-                            r"conversion|division euclidienne)")
+                            r"division euclidienne)")
 
 
 def generateurs() -> tuple:
     """Les modules de la matière. Import local : le paquet reste léger à charger."""
-    from generateur.procedural.maths import (calcul, calcul_mental, fractions, fractions_cycle_2, numeration,
-                                             pourcentages, pythagore)
-    return (calcul_mental, fractions, pourcentages, pythagore, numeration, calcul, fractions_cycle_2)
+    from generateur.procedural.maths import (calcul, calcul_mental, estimer, fractions, fractions_cycle_2, grandeurs,
+                                             numeration, pourcentages, pythagore)
+    return (calcul_mental, fractions, pourcentages, pythagore, numeration, calcul, fractions_cycle_2, grandeurs, estimer)

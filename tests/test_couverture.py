@@ -28,7 +28,10 @@ def test_les_totaux_sont_ceux_des_lignes():
 def test_les_generateurs_et_leurs_tables():
     texte = "\n".join(couverture.section_generateurs())
     assert texte.count("\n| ") == len(procedural.notions())  # une ligne par générateur (l'en-tête ouvre le texte)
-    assert "**non**" not in texte  # toutes les tables relues : sinon le générateur ne serait pas proposé
+    # « non » : exactement les générateurs dont une table attend la relecture (ils ne sont pas proposés)
+    from generateur.procedural import tables
+    en_attente = {n for n, m in procedural.notions().items() if not tables.relues(m.MATIERE, getattr(m, "TABLES", ()))}
+    assert {l.split("|")[2].strip() for l in texte.splitlines() if "**non**" in l} == en_attente
     total = re.search(r"\*\*(\d+) générateurs, (\d+) genres de questions ; (\d+) tables", texte)
     assert int(total[1]) == len(procedural.notions())
     assert int(total[2]) == sum(len(m.GENRES) for m in procedural.notions().values())
