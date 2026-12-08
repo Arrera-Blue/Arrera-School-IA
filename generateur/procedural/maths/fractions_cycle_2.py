@@ -37,7 +37,7 @@ TOUTS = (("Un gâteau", "coupé", "du gâteau"), ("Une tarte", "coupée", "de la
 
 PRECISIONS = (
     Precision(r"\becri|\blire|lecture", "écrire les fractions", ("ecrire",)),
-    Precision(r"partag|\bparts?\b|colori|\bd.un tout\b", "les parts d'un tout", ("parts",)),
+    Precision(r"partag|\bparts?\b|colori|\bd.un tout\b", "les parts d'un tout", ("parts", "colorier")),
     Precision(r"compar|plus grande|plus petite|ranger", "comparer", ("comparer",)),
     Precision(r"\begal|egalites?|fractions egales|equivalent", "les égalités de fractions", ("egalites",)),
     Precision(r"addition|soustraction|additionner|soustraire|calcul|somme", "additionner et soustraire", ("calculer",)),
@@ -250,7 +250,24 @@ def vocabulaire(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None 
         cle=("vocabulaire", a, b, cherche))
 
 
-GENRES = (ecrire, parts, comparer, egalites, calculer, vocabulaire)
+def colorier(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None) -> Squelette:
+    """« Quelle fraction de la figure est coloriée ? » sous une bande ou un disque partagés en parts égales (étape 5.7 :
+    une figure dessinée par le programme). Les erreurs d'élève : la part qui n'est pas coloriée, les parts coloriées
+    rapportées aux autres (3/5 pour 3 parts sur 8), la fraction renversée."""
+    n = rng.choice(DENOMINATEURS[niveau])
+    k = rng.randint(1, n - 1)
+    juste = f"{k}/{n}"
+    candidats = [f"{n - k}/{n}", f"{k}/{n - k}", f"{n}/{k}", f"{k + 1}/{n}", f"{k - 1}/{n}" if k > 1 else f"{k}/{n + 1}"]
+    candidats = [c for c in candidats if int(c.split("/")[1]) in DENOMINATEURS[niveau] or c == f"{n}/{k}"]
+    forme = rng.choice(("bande", "disque"))
+    return Squelette(
+        genre=f"{NOM}.colorier", enonce="Quelle fraction de la figure est coloriée ?", reponse=juste,
+        distracteurs=distracteurs(juste, candidats),
+        explication=f"La figure est partagée en {n} parts égales et {k} sont coloriées : {juste}.",
+        cle=("colorier", forme, n, k), figure={"genre": "parts", "forme": forme, "parts": n, "coloriees": k})
+
+
+GENRES = (ecrire, parts, comparer, egalites, calculer, vocabulaire, colorier)
 CLASSES_DU_GENRE = {g.__name__: NIVEAUX for g in GENRES}
 _F = "maths.{}.fractions.{:02d}"
 ATTENDUS = {
@@ -260,4 +277,5 @@ ATTENDUS = {
     "egalites": {"CE1": (_F.format("ce1", 2),), "CE2": (_F.format("ce2", 1),)},
     "calculer": {"CE1": (_F.format("ce1", 6),), "CE2": (_F.format("ce2", 4),)},
     "vocabulaire": {"CE1": (_F.format("ce1", 3),)},
+    "colorier": {"CE1": (_F.format("ce1", 1), _F.format("ce1", 2))},
 }

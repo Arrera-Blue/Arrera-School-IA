@@ -2304,6 +2304,8 @@
       return el("li", { class: "question", id: `question-${i + 1}`, tabindex: "-1" },
         el("div", { class: "question-entete" }, el("h3", { texte: `Question ${i + 1}` }), badges),
         el("p", { class: "enonce", texte: q.enonce }),
+        // la figure dessinée par le programme (lot 5, étape 5.7) : une image, faite par le serveur à partir de nombres
+        info.figure ? el("img", { class: "figure-question", src: info.figure, alt: "Figure dessinée par le programme" }) : null,
         q.ecoute ? el("p", { class: "note a-ecouter" }, "À écouter, jamais affiché à l'élève : ",
           el("strong", { lang: "en-GB", texte: q.ecoute })) : null,
         propositions,

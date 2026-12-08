@@ -280,6 +280,8 @@ details.plus summary:hover, details.plus[open] summary { background: var(--surfa
 .propositions li.juste { color: var(--reussi); font-weight: 700; }
 .propositions .marque { width: 1.2em; flex: none; }
 .explication { color: var(--doux); font-size: .95rem; margin: 0 0 .6rem; }
+/* la figure dessinée par le programme (lot 5, étape 5.7) : sur fond blanc, quel que soit le thème */
+.figure-question { display: block; max-width: 100%; max-height: 14rem; margin: 0 0 .6rem; background: #fff; border-radius: 10px; padding: .3rem; }
 .explication strong { color: var(--texte); font-weight: 400; }
 .question-actions { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .6rem; }
 .question .question-actions button.secondaire { color: var(--doux); padding-inline: .7rem; }

@@ -70,7 +70,7 @@ def test_chaque_genre(genre, niveau):
         # les positions : jamais un mot de même sens que la réponse
         if genre is m.positions:
             assert all(POSITIONS[d]["sens"] != POSITIONS[s.reponse]["sens"] for d in s.distracteurs), s
-        cles[n3.normaliser(s.enonce)].add(s.cle)
+        cles[n3.ce_qui_est_demande(q)].add(s.cle)  # l'énoncé, et la figure s'il y en a une (étape 5.7)
     assert tires > TIRAGES * 0.9
     assert all(len(c) == 1 for c in cles.values())
 
@@ -129,8 +129,8 @@ def test_pas_propose_tant_que_les_tables_ne_sont_pas_relues():
 
 @pytest.mark.parametrize("notion, niveau, genres", [
     ("les solides", "CP", ["solides"]),
-    ("la géométrie", "CE1", ["solides", "figures", "vocabulaire", "positions"]),
-    ("le carré, le rectangle et le triangle", "CP", ["figures"]),
+    ("la géométrie", "CE1", ["solides", "figures", "vocabulaire", "positions", "reconnaitre"]),
+    ("le carré, le rectangle et le triangle", "CP", ["figures", "reconnaitre"]),
     ("les faces, sommets et arêtes", "CE1", ["solides", "figures"]),
     ("les axes de symétrie", "CE2", ["symetrie"]),
     ("le diamètre et le rayon", "CE2", ["vocabulaire"]),
@@ -170,4 +170,4 @@ def test_un_exercice_de_bout_en_bout(dossiers, tables_relues, notion, niveau, no
     instance = generation.generer(demande, "qcm", "maquette", mode="procedural", graine=4)
     valider(instance, registre.charger("qcm").schema, meta_autorise=True)
     assert (instance["meta"]["origine"], instance["meta"]["generateur"]) == ("procedural", "geometrie")
-    assert len({q["enonce"] for q in instance["questions"]}) == nombre
+    assert len({n3.ce_qui_est_demande(q) for q in instance["questions"]}) == nombre  # l'énoncé et la figure

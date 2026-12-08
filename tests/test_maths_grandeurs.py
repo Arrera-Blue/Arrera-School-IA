@@ -80,7 +80,7 @@ def test_chaque_genre_est_confirme_par_n4(genre, niveau):
         q_fausse = {**q, "index_correct": (q["index_correct"] + 1) % 4}
         assert verifier_question(1, q_fausse).statut == FAUX, q_fausse
         controles_communs(s, q, niveau)
-        cles[n3.normaliser(s.enonce)].add(s.cle)
+        cles[n3.ce_qui_est_demande(q)].add(s.cle)  # l'énoncé, et la figure s'il y en a une (étape 5.7)
     assert tires > TIRAGES * 0.6
     assert all(len(c) == 1 for c in cles.values())
 
@@ -182,13 +182,14 @@ def test_choisir_l_unite_jamais_discutable():
     ("la monnaie : rendre la monnaie", "CE1", "grandeurs", ["monnaie"]),
     ("les euros et les centimes", "CE1", "grandeurs", ["monnaie"]),
     ("additions de montants en euros", "CE2", "grandeurs", ["monnaie"]),
-    ("lire l'heure et calculer des durées", "CE1", "grandeurs", ["durees"]),
+    ("lire l'heure et calculer des durées", "CE1", "grandeurs", ["durees", "horloge"]),
+    ("lire l'heure sur une horloge", "CE2", "grandeurs", ["horloge"]),
     ("comparer des durées", "CE2", "grandeurs", ["durees"]),
     ("les contenances : litre, décilitre, centilitre", "CE2", "grandeurs", ["conversions", "comparer"]),
     ("les unités de longueur", "CE2", "grandeurs", ["conversions"]),
     ("les dizaines et les unités", "CE1", "numeration", None),         # « unités » : la numération
     ("des fractions selon le programme de CE1", "CE1", "fractions_cycle_2", None),  # « programme » n'est pas « gramme »
-    ("les durées", "CP", None, None),                                  # pas au programme du CP
+    ("les durées", "CP", None, None),                                  # pas au programme du CP (l'horloge : « lire l'heure »)
     ("estimer des longueurs", "CE1", None, None),                      # la table n'est pas relue : le modèle
 ])
 def test_l_aiguillage(notion, niveau, generateur, genres):
@@ -233,7 +234,7 @@ def test_un_exercice_de_bout_en_bout(dossiers, notion, niveau, nombre):
     instance = generation.generer(demande, "qcm", "maquette", mode="procedural", graine=10)
     valider(instance, registre.charger("qcm").schema, meta_autorise=True)
     assert (instance["meta"]["origine"], instance["meta"]["generateur"]) == ("procedural", "grandeurs")
-    assert len({q["enonce"] for q in instance["questions"]}) == nombre
+    assert len({n3.ce_qui_est_demande(q) for q in instance["questions"]}) == nombre  # l'énoncé et la figure
     assert set(instance["meta"]["validation"]["n4_questions"]) == {VERIFIE}
 
 

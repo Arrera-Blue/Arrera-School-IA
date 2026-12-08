@@ -27,8 +27,7 @@ MATIERE, NIVEAUX = "maths", CYCLE_2
 MOTS_CLES = ("longueur", "masse", "contenance", "mesure", "metre", " gramme", "kilogramme", "litre", "monnaie", "euro",
              "centime", "piece", "billet", "l'heure", "heures", "durees", "convers", "convertir")
 EXCLUS = ("probleme", "fraction", "estim", "ordre de grandeur", "ordres de grandeur", "unite adaptee", "unite la mieux",
-          "mieux adaptee", "reference", "perimetre", "horloge", "aiguille", "diametre", "geometr", "figure", "solide",
-          "angle")
+          "mieux adaptee", "reference", "perimetre", "diametre", "geometr", "figure", "solide", "angle")
 
 # les unités, en unité de base (le millimètre, le gramme, le centilitre), et leur nom au pluriel
 UNITES = {"longueur": {"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 1_000_000},
@@ -52,8 +51,10 @@ PRECISIONS = (
     Precision(r"contenances?|\blitres?\b|centilitres?|decilitres?", "les contenances", (), (("grandeur", ("contenance",)),)),
     Precision(r"monnaie|\beuros?\b|centimes?|\bpieces?\b|\bbillets?\b|\bprix\b|\bachats?\b", "la monnaie", (),
               (("grandeur", ("monnaie",)),)),
+    # avant les durées : « lire l'heure » est l'horloge (étape 5.7)
+    Precision(r"horloges?|aiguilles?|lire l.?heure", "lire l'heure", ("horloge",), (("grandeur", ("duree",)),)),
     Precision(r"\bl'heure\b|\bheures?\b|\bminutes?\b|\bdurees?\b|\bhoraires?\b|\bmatin\b|apres-midi",
-              "les heures et les durées", (), (("grandeur", ("duree",)),)),
+              "les heures et les durées", ("durees",), (("grandeur", ("duree",)),)),
     Precision(r"convers|convertir|relations? entre|\bunites?\b", "les conversions", ("conversions",)),
     Precision(r"compar|plus (?:grande?|petite?|longue?|courte?|lourde?|legere?)\b|\branger\b|ordonner",
               "comparer des mesures", ("comparer", "durees")),
@@ -357,8 +358,46 @@ def durees(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = Non
         cle=("comparer durees", tuple(sorted(choix)), plus))
 
 
-GENRES = (conversions, comparer, monnaie, durees)
-CLASSES_DU_GENRE = {"conversions": CYCLE_2, "comparer": CYCLE_2, "monnaie": CYCLE_2, "durees": ("CE1", "CE2")}
+# --- l'horloge (étape 5.7 : une figure dessinée par le programme) ------------------------------------------------------
+
+def _douze(h: int) -> int:
+    return (h - 1) % 12 + 1
+
+
+def horloge(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None) -> Squelette:
+    """« Quelle heure indique l'horloge ? » sous une horloge à aiguilles : au CP, des heures entières ; au CE1, des heures,
+    des demi-heures et des quarts d'heure ; au CE2, de 5 en 5 minutes. Les erreurs d'élève : les aiguilles inversées, la
+    petite aiguille lue sur l'heure d'après (8 h 45 : « 9 h 45 »), le nombre que montre la grande aiguille pris pour les
+    minutes (« 8 h 06 »), une heure de plus ou de moins."""
+    _seulement("duree", criteres)
+    h = rng.randint(1, 12)
+    m = 0 if niveau == "CP" else rng.choice((0, 15, 30, 45)) if niveau == "CE1" else rng.randrange(0, 60, 5)
+    juste = h * 60 + m
+    if niveau == "CP":  # des heures entières seulement : la grande aiguille, sur le 12, lue comme l'heure (« 12 h »)
+        erreurs = [12 * 60 if h != 12 else 6 * 60, _douze(h + 1) * 60, _douze(h - 1) * 60, _douze(h + 2) * 60,
+                   _douze(h + 6) * 60]
+    else:
+        erreurs = [(m // 5 or 12) * 60 + (h * 5) % 60]                   # les aiguilles inversées
+        if m >= 30:
+            erreurs.append(_douze(h + 1) * 60 + m)                       # 8 h 45 lu « 9 h 45 »
+        if m:
+            erreurs.append(h * 60 + m // 5)                              # « 8 h 06 » : le 6 lu comme des minutes
+        erreurs += [_douze(h + 1) * 60 + m, _douze(h - 1) * 60 + m,      # une heure de trop ou de moins
+                    h * 60 + (m + 30) % 60, h * 60 + (m + 15) % 60]
+    reponse = heure(juste)
+    grande = m // 5 or 12
+    petite = f"sur le {h}" if m == 0 else f"entre le {h} et le {_douze(h + 1)}"
+    return Squelette(
+        genre=f"{NOM}.horloge", enonce="Quelle heure indique l'horloge ?", reponse=reponse,
+        distracteurs=distracteurs(reponse, [heure(e) for e in erreurs if e != juste]),
+        explication=f"La petite aiguille (les heures) est {petite} ; la grande (les minutes) est sur le {grande}"
+                    f"{'' if m == 0 else f', soit {m} minutes'} : il est {reponse}.",
+        cle=("horloge", h, m), figure={"genre": "horloge", "heures": h, "minutes": m})
+
+
+GENRES = (conversions, comparer, monnaie, durees, horloge)
+CLASSES_DU_GENRE = {"conversions": CYCLE_2, "comparer": CYCLE_2, "monnaie": CYCLE_2, "durees": ("CE1", "CE2"),
+                    "horloge": CYCLE_2}
 _G = {"CP": "maths.cp.longueurs-masses.{:02d}", "CE1": "maths.ce1.longueurs-masses.{:02d}",
       "CE2": "maths.ce2.longueurs-masses-contenances.{:02d}"}
 _M, _D = "maths.{}.monnaie.{:02d}", "maths.{}.durees.{:02d}"
@@ -372,4 +411,5 @@ ATTENDUS = {
                 "CE2": tuple(_M.format("ce2", i) for i in (1, 2, 3))},
     # « Résoudre des problèmes […] impliquant des durées » (durees.04) : problemes.py
     "durees": {"CE1": tuple(_D.format("ce1", i) for i in (3, 4, 5)), "CE2": (_D.format("ce2", 3),)},
+    "horloge": {"CP": (_D.format("cp", 1),), "CE1": (_D.format("ce1", 1),), "CE2": (_D.format("ce2", 1),)},
 }

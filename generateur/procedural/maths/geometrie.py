@@ -32,14 +32,17 @@ MOTS_CLES = ("geometr", "solide", "cube", "pave", "pyramide", "cylindre", "cone"
              "devant", "derriere", "diametre", "rayon", "diagonale", "aigu", "obtus", "codage")
 # ce qui se mesure, se trace, se construit, se calcule : ailleurs, ou pas en QCM
 EXCLUS = ("perimetre", "probleme", "mesur", "longueur", "trac", "construi", "patron", "quadrill", "deplacement",
-          "fraction", "volume")
+          "fraction", "volume",
+          # la numération dessinée (étape 5.7) : la demi-droite graduée, les barres de dix et les cubes
+          "graduee", "dizaine", "barre", "plaque", "colori")
 VOYELLES = "aàâeéèêiîoôuûœ"
 
 PRECISIONS = (
     Precision(r"solides?|\bcubes?\b|\bpaves?\b|pyramides?|cylindres?|\bcones?\b|\bboules?\b|\bfaces?\b|aretes?",
               "les solides", ("solides",)),
     Precision(r"figures?|\bcarres?\b|rectangles?|triangles?|losanges?|cercles?|disques?|polygones?|quadrilateres?|"
-              r"pentagones?|hexagones?|\bcotes?\b|angles? droits?", "les figures planes", ("figures",)),
+              r"pentagones?|hexagones?|\bcotes?\b|angles? droits?", "les figures planes", ("figures", "reconnaitre")),
+    Precision(r"reconnaitre|nommer|formes?", "reconnaitre les formes", ("reconnaitre",)),
     Precision(r"\bsommets?\b", "les sommets", ("solides", "figures")),
     Precision(r"symetri", "les axes de symétrie", ("symetrie",)),
     Precision(r"vocabulaire|codage|\bcodes?\b|aigus?\b|obtus|\brayons?\b|diametres?|diagonales?|\bmilieux?\b",
@@ -190,9 +193,30 @@ def positions(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = 
         explication=f"Le contraire de « {p['mot']} », c'est « {juste['mot']} ».", cle=("contraire", p["mot"]))
 
 
-GENRES = (solides, figures, symetrie, vocabulaire, positions)
+# --- reconnaitre une forme dessinée (étape 5.7) ------------------------------------------------------------------------
+
+def reconnaitre(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None) -> Squelette:
+    """« Quelle est cette figure ? » sous une forme dessinée par le programme, tournée (« les côtés peuvent être
+    obliques » : le programme) : jamais un cas particulier ni le cas général de la réponse parmi les propositions (un
+    carré dessiné n'a pas « un rectangle » à côté) ; le triangle rectangle porte le code de l'angle droit."""
+    lignes = _lignes("figures", niveau)
+    f = rng.choice(lignes)
+    rond = f["nom"] in ("disque", "cercle")
+    rotation, variante = (0, 0) if rond else (rng.randrange(0, 360, 15), rng.randint(0, 2))
+    reponse = f"un {f['nom']}"
+    autres = [f"un {a['nom']}" for a in _compatibles(rng, f, lignes)]
+    trait = f" : {f['description']}" if f["description"] != "non demandé" else ""
+    return Squelette(
+        genre=f"{NOM}.reconnaitre", enonce="Quelle est cette figure ?", reponse=reponse,
+        distracteurs=_choix(reponse, autres),
+        explication=f"La figure dessinée est {reponse}{trait}.",
+        cle=("reconnaitre", f["nom"], rotation, variante),
+        figure={"genre": "forme", "nom": f["nom"], "rotation": rotation, "variante": variante})
+
+
+GENRES = (solides, figures, symetrie, vocabulaire, positions, reconnaitre)
 CLASSES_DU_GENRE = {"solides": CYCLE_2, "figures": CYCLE_2, "symetrie": ("CE2",), "vocabulaire": CYCLE_2,
-                    "positions": ("CP", "CE1")}
+                    "positions": ("CP", "CE1"), "reconnaitre": CYCLE_2}
 _S, _G = "maths.{}.solides.{:02d}", "maths.{}.geometrie-plane.{:02d}"
 ATTENDUS = {
     "solides": {"CP": tuple(_S.format("cp", i) for i in (1, 2, 3)), "CE1": tuple(_S.format("ce1", i) for i in (1, 2, 3, 4)),
@@ -204,4 +228,6 @@ ATTENDUS = {
                     "CE1": (_G.format("ce1", 1), _G.format("ce1", 7), _S.format("ce1", 3)),
                     "CE2": (_G.format("ce2", 1), _G.format("ce2", 5), _S.format("ce2", 2), _S.format("ce2", 4))},
     "positions": {"CP": ("maths.cp.reperage-espace.01",), "CE1": ("maths.ce1.reperage-espace.01",)},
+    "reconnaitre": {"CP": (_G.format("cp", 1), _G.format("cp", 2)), "CE1": (_G.format("ce1", 2),),
+                    "CE2": (_G.format("ce2", 2),)},
 }

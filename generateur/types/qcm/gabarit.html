@@ -66,6 +66,8 @@
     .lire-tout svg { width: 26px; height: 26px; color: var(--action); }
     .depart .principal { font-size: 1.25em; padding: 1rem 2.4rem; }
     /* le haut-parleur pendant la lecture : il bat, un clic l'arrête */
+    .figure { display: flex; justify-content: center; margin: 0 0 1rem; }
+    .figure svg { max-width: 100%; height: auto; max-height: 16rem; background: #fff; border-radius: 12px; padding: .4rem; }
     .ecouter[aria-pressed="true"] { background: var(--action); color: #fff; box-shadow: 0 3px 0 var(--action-fonce); }
     .ecouter[aria-pressed="true"] svg, .entendre[aria-pressed="true"] svg { animation: battre 1s ease-in-out infinite; }
     /* à l'écoute (l'anglais au CP et au CE1) : le bouton qui fait entendre le mot, autant de fois qu'on veut */
@@ -361,6 +363,8 @@
             <button type="button" class="bouton-rond ecouter" hidden title="Écouter (L)" aria-pressed="false"><svg aria-hidden="true"><use href="#haut-parleur"/></svg><span class="cache">Écouter la question</span></button>
           </div>
           {# à l'écoute : l'anglais n'est jamais affiché ; gardé ici pour la voix du navigateur, sans voix rangée #}
+          {# une figure dessinée par le programme, à partir de nombres (lot 5, étape 5.7 : moteur/figures.py) #}
+          {% if q.figure is defined %}<div class="figure">{{ figure(q.figure) }}</div>{% endif %}
           {% if q.ecoute is defined %}<button type="button" class="entendre" data-ecoute="{{ q.ecoute }}" aria-pressed="false"><svg aria-hidden="true"><use href="#haut-parleur"/></svg>Écouter l'anglais</button>{% endif %}
           <ul class="reponses">
           {% for p in q.propositions %}

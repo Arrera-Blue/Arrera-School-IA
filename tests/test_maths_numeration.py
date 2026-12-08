@@ -89,7 +89,7 @@ def test_chaque_genre_est_confirme_par_n4(genre, niveau):
         assert mots_hors_nombres(s.enonce) <= 12, s.enonce
         # le champ des nombres de la classe (dans l'énoncé et la bonne réponse)
         assert all(x <= m.MAXIMUM[niveau] for x in nombres_de(s.enonce) + nombres_de(s.reponse)), s
-        cles[n3.normaliser(s.enonce)].add(s.cle)
+        cles[n3.ce_qui_est_demande(q)].add(s.cle)  # l'énoncé, et la figure s'il y en a une (étape 5.7)
     assert tires > TIRAGES * 0.8
     assert all(len(c) == 1 for c in cles.values())
 

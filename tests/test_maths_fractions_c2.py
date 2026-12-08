@@ -65,7 +65,7 @@ def test_chaque_genre_est_confirme_par_n4(genre, niveau):
         # écrire une fraction, les parts d'un tout : la voix ne dit pas la réponse dans l'énoncé (« 3 huitièmes »)
         if genre in (m.ecrire, m.parts):
             assert not re.search(rf"(?<!\w){re.escape(prononcable(s.reponse))}(?!\w)", prononcable(s.enonce)), s
-        cles[n3.normaliser(s.enonce)].add(s.cle)
+        cles[n3.ce_qui_est_demande(q)].add(s.cle)  # l'énoncé, et la figure s'il y en a une (étape 5.7)
     assert tires > TIRAGES * 0.8
     assert all(len(c) == 1 for c in cles.values())
 

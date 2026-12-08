@@ -13,7 +13,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup, escape
 
-from generateur.moteur import config, lecture, registre
+from generateur.moteur import config, figures, lecture, registre
 
 
 @cache
@@ -52,6 +52,7 @@ def rendre(instance: dict, type_: str, variante: str = "gabarit", voix: bool = T
         undefined=StrictUndefined,
     )
     env.filters["anglais"] = marquer_l_anglais
+    env.globals["figure"] = figures.svg  # le dessin d'une figure (lot 5, étape 5.7), fait ici à partir de nombres
     # les champs optionnels absents valent None plutôt que de faire échouer StrictUndefined
     champs = {cle: None for cle in type_exo.schema.get("properties", {})}
     champs.update(instance)
