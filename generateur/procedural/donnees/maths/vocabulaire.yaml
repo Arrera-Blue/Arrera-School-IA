@@ -1,0 +1,116 @@
+# Table de référence (générateur procédural des maths du cycle 2, lot 5, étape 5.6 : « geometrie »,
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.7) : le vocabulaire géométrique du programme, en questions
+# entières, avec la bonne réponse, trois mauvaises (séparées par « | ») et l'explication : tout est à relire. Le mot vient du programme
+# (sa liste de vocabulaire, classe par classe) ; le sens, du programme ou du Wiktionnaire (la note recopie la phrase).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire maths/vocabulaire --par "…"
+description: Le vocabulaire géométrique du programme, en questions entières avec leurs mauvaises réponses.
+sources:
+  programme:
+    nom: 'Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté du 22 octobre 2024), « Les solides » et « La géométrie plane », exemples de réussite'
+    url: https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf
+    consulte: '2026-12-08'
+  wikt_sommet: {nom: Wiktionnaire « sommet », url: 'https://fr.wiktionary.org/wiki/sommet', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wikt_arete: {nom: Wiktionnaire « arête », url: 'https://fr.wiktionary.org/wiki/ar%C3%AAte', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wikt_milieu: {nom: Wiktionnaire « milieu », url: 'https://fr.wiktionary.org/wiki/milieu', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wikt_rayon: {nom: Wiktionnaire « rayon », url: 'https://fr.wiktionary.org/wiki/rayon', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wikt_diametre: {nom: Wiktionnaire « diamètre », url: 'https://fr.wiktionary.org/wiki/diam%C3%A8tre', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wikt_diagonale: {nom: Wiktionnaire « diagonale », url: 'https://fr.wiktionary.org/wiki/diagonale', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+proprietes:
+  question: texte
+  reponse: texte
+  mauvaises: texte
+  explication: texte
+  classe: [CP, CE1, CE2]
+cle: [question]
+lignes:
+  - question: Dans un carré, comment s’appelle le point où deux côtés se rencontrent ?
+    reponse: un sommet
+    explication: 'Un sommet est le point commun à deux côtés ; un carré en a quatre.'
+    mauvaises: un côté | une face | le centre
+    classe: CP
+    source: wikt_sommet
+    note: « En géométrie, point commun aux deux côtés d’un angle. »
+  - question: Comment s’appellent les surfaces planes qui forment un cube ?
+    reponse: des faces
+    explication: 'Un cube est limité par six faces planes, qui sont des carrés.'
+    mauvaises: des sommets | des côtés | des arêtes
+    classe: CP
+    source: programme
+    note: « Décrire un cube ou un pavé en utilisant le terme « face ». » ; « nombre de faces et nature des faces (carré ou rectangle) »
+  - question: Comment s’appellent les segments qui forment le tour d’un triangle ?
+    reponse: des côtés
+    explication: 'Un triangle a trois côtés : ce sont les segments qui le bordent.'
+    mauvaises: des sommets | des faces | des diagonales
+    classe: CP
+    source: programme
+    note: « Donner une première description du carré, du rectangle, du triangle en utilisant les termes « sommet » et « côté ». »
+  - question: Comment s’appelle le segment où deux faces d’un cube se rencontrent ?
+    reponse: une arête
+    explication: 'Une arête est la ligne commune à deux faces ; un cube en a douze.'
+    mauvaises: un sommet | une face | un côté
+    classe: CE1
+    source: wikt_arete
+    note: « Ligne formée par la réunion de deux surfaces inclinées l’une sur l’autre. »
+  - question: Comment s’appelle un angle plus petit qu’un angle droit ?
+    reponse: un angle aigu
+    explication: 'Un angle aigu est plus petit qu’un angle droit ; un angle obtus est plus grand.'
+    mauvaises: un angle obtus | un angle droit | un sommet
+    classe: CE1
+    source: programme
+    note: « Il sait alors dire si l’angle est aigu (plus petit qu’un angle droit) ou obtus (plus grand qu’un angle droit). »
+  - question: Comment s’appelle un angle plus grand qu’un angle droit ?
+    reponse: un angle obtus
+    explication: 'Un angle obtus est plus grand qu’un angle droit ; un angle aigu est plus petit.'
+    mauvaises: un angle aigu | un angle droit | un sommet
+    classe: CE1
+    source: programme
+    note: « Il sait alors dire si l’angle est aigu (plus petit qu’un angle droit) ou obtus (plus grand qu’un angle droit). »
+  - question: Comment s’appelle le point d’un segment situé à la même distance de ses deux extrémités ?
+    reponse: le milieu
+    explication: 'Le milieu partage le segment en deux segments de même longueur.'
+    mauvaises: le centre | un sommet | un côté
+    classe: CE1
+    source: wikt_milieu
+    note: « Point situé à égale distance des extrémités du segment. »
+  - question: Sur une figure, que veut dire un petit carré tracé dans un angle ?
+    reponse: l’angle est droit
+    explication: 'Le petit carré est le code de l’angle droit, qu’on vérifie avec l’équerre.'
+    mauvaises: l’angle est aigu | l’angle est obtus | la figure est un carré
+    classe: CE1
+    source: programme
+    note: « Connaitre et utiliser le code pour les angles droits. » ; « L’élève sait indiquer qu’un angle est droit en utilisant le code usuel. »
+  - question: Comment s’appelle un segment qui joint le centre d’un cercle à un point du cercle ?
+    reponse: un rayon
+    explication: 'Un rayon va du centre au cercle ; un diamètre traverse le cercle en passant par le centre.'
+    mauvaises: un diamètre | une diagonale | un côté
+    classe: CE2
+    source: wikt_rayon
+    note: « Segment de droite joignant le centre d’un cercle ou d’une sphère à tout point de la circonférence »
+  - question: Comment s’appelle un segment qui joint deux points d’un cercle en passant par son centre ?
+    reponse: un diamètre
+    explication: 'Un diamètre passe par le centre et mesure deux rayons.'
+    mauvaises: un rayon | une diagonale | un côté
+    classe: CE2
+    source: wikt_diametre
+    note: « Ligne droite qui va d’un point de la circonférence d’un cercle […] à un autre point en passant par le centre. »
+  - question: Comment s’appelle un segment qui joint deux sommets opposés d’un quadrilatère ?
+    reponse: une diagonale
+    explication: 'Une diagonale relie deux sommets qui ne sont pas voisins ; un côté relie deux sommets voisins.'
+    mauvaises: un côté | un diamètre | un rayon
+    classe: CE2
+    source: wikt_diagonale
+    note: « Ligne qui passe par deux sommets non consécutifs d’un polygone. »
+  - question: Dans une pyramide, comment s’appelle la face qui n’est pas forcément un triangle ?
+    reponse: la base
+    explication: 'Les autres faces d’une pyramide sont des triangles qui se rejoignent au sommet ; la base peut être un carré.'
+    mauvaises: le sommet | une arête | le milieu
+    classe: CE2
+    source: programme
+    note: « les faces d’une pyramide sont des triangles ayant un sommet commun, à l’exception éventuelle d’une face, appelée la base de la pyramide »
+  - question: Sur une figure, que veulent dire deux petits traits identiques sur deux segments ?
+    reponse: les deux segments ont la même longueur
+    explication: 'Des petits traits identiques sont le code des longueurs égales.'
+    mauvaises: les deux segments forment un angle droit | les deux segments sont des diagonales | les deux segments se coupent en leur milieu
+    classe: CE2
+    source: programme
+    note: « Connaitre et utiliser le codage d’un angle droit et celui qui indique que des segments ont la même longueur. »

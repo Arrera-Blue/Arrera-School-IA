@@ -129,7 +129,13 @@ MOTS_DES_MATIERES = {
              # les problèmes du cycle 2 (lot 5, étape 5.5) ; « les problèmes » seuls ne tranchent pas
              r"problemes? (?:additifs?|multiplicatifs?|mixtes?|de comparaison|de partage|(?:en|a) (?:une|deux|trois|"
              r"plusieurs) etapes)|resolution de problemes|resoudre des problemes|produits? cartesiens?|"
-             r"fois (?:plus|moins)\b|parties?[- ]tout",
+             r"fois (?:plus|moins)\b|parties?[- ]tout|"
+             # la géométrie du cycle 2 (lot 5, étape 5.6) ; « les solides » seuls : aussi les états de la matière (les
+             # sciences) ; « les pyramides » seules : l'Égypte (l'histoire)
+             r"solides? (?:usuels?|geometriques?)|\bcubes?\b|\bpaves?\b|pyramides? a base|cylindres?|\bcones?\b|"
+             r"aretes?\b|faces?,? (?:sommets|aretes)|\bcarres?\b|rectangles?\b|losanges?|pentagones?|hexagones?|"
+             r"figures? planes?|positions? relatives?|vocabulaire des positions|a gauche,? a droite|devant,? derriere|"
+             r"au-dessus,? en dessous",
     "francais": FRANCAIS + r"|langue francaise|conjugaison|conjuguer|grammaire|orthographe|verbes?\b|passe compose|passe simple|"
                 r"imparfait|plus-que-parfait|futur|subjonctif|conditionnel|imperatif|accords?\b|"
                 r"nature des mots|classes? (?:de|des) mots|fonctions? (?:grammatical|du nom|des mots)|"

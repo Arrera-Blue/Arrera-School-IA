@@ -29,7 +29,9 @@ MOTS_CLES = ("calcul", "addition", "soustraction", "multiplication", "division",
 # ce qui relève d'un autre générateur du lot (la numération, les fractions, les grandeurs, les problèmes, la géométrie)
 EXCLUS = ("fraction", "probleme", "monnaie", "euro", "mesure", "longueur", "masse", "contenance", "heure", "duree",
           "solide", "figure", "tableau", "diagramme", "en lettres", "ordinaux", "convers", "metre", " gramme", "kilogramme",
-          "litre", "centime", "cartesien", "fois plus", "fois moins")
+          "litre", "centime", "cartesien", "fois plus", "fois moins",
+          # la géométrie (« sommets » contient « somme »)
+          "geometr", "sommet", "face", "arete", "cube", "pave", "solide", "cote", "angle", "symetr")
 MAXIMUM = {"CP": 100, "CE1": 1000, "CE2": 10000}
 PLUS, MOINS, FOIS, DIVISE = "+", "−", "×", "÷"
 

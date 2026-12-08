@@ -1,0 +1,53 @@
+# Table de référence (générateur procédural des maths du cycle 2, lot 5, étape 5.6 : « geometrie »,
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.7) : les solides du programme ; chaque ligne cite sa source, et sa
+# note recopie la phrase lue. « non demandé » : le programme ne fait pas compter les faces, les sommets ni les arêtes d'un
+# solide qui n'est pas un polyèdre (le sommet d'un cône n'est pas celui d'un cube). « description » : ce qui n'appartient
+# qu'à ce solide parmi ceux de la table (« non demandé » : pas de description sûre). « exemple » : un objet du quotidien
+# qui en a la forme, celui du programme (« aucun » sinon). « jamais_avec » : jamais proposé avec ce solide, l'un étant un
+# cas particulier de l'autre (au CP, « le cube n'est pas considéré comme un pavé » : on ne les met pas face à face).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire maths/solides --par "…"
+description: Les solides du programme, le nombre de leurs faces, sommets et arêtes, ce qui les distingue, un objet qui en a la forme.
+sources:
+  programme:
+    nom: 'Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté du 22 octobre 2024), « Les solides » : « une boite à chaussures a la forme d’un pavé, […] une boite de conserve a la forme d’un cylindre, et […] une balle de tennis a la forme d’une boule »'
+    url: https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf
+    consulte: '2026-12-08'
+  wp_cube: {nom: Wikipédia « Cube », url: 'https://fr.wikipedia.org/wiki/Cube', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_pave: {nom: Wikipédia « Pavé droit », url: 'https://fr.wikipedia.org/wiki/Pav%C3%A9_droit', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_pyramide: {nom: Wikipédia « Pyramide à base carrée », url: 'https://fr.wikipedia.org/wiki/Pyramide_%C3%A0_base_carr%C3%A9e', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_tetraedre: {nom: Wikipédia « Tétraèdre », url: 'https://fr.wikipedia.org/wiki/T%C3%A9tra%C3%A8dre', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_cylindre: {nom: Wikipédia « Cylindre », url: 'https://fr.wikipedia.org/wiki/Cylindre', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_cone: {nom: Wikipédia « Cône (géométrie) », url: 'https://fr.wikipedia.org/wiki/C%C3%B4ne_(g%C3%A9om%C3%A9trie)', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+proprietes:
+  nom: texte
+  article: [un, une]
+  classe: [CP, CE1, CE2]
+  faces: texte
+  sommets: texte
+  aretes: texte
+  description: texte
+  exemple: texte
+  jamais_avec: texte
+cle: [nom]
+lignes:
+  - {nom: cube, article: un, classe: CP, faces: '6', sommets: '8', aretes: '12', description: 'a six faces, toutes carrées',
+     exemple: aucun, jamais_avec: pavé, source: wp_cube,
+     note: '« le seul des cinq solides de Platon ayant exactement 6 faces, 12 arêtes et 8 sommets » ; « dont toutes les faces sont carrées »'}
+  - {nom: pavé, article: un, classe: CP, faces: '6', sommets: '8', aretes: '12', description: 'a six faces, toutes rectangulaires',
+     exemple: une boite à chaussures, jamais_avec: cube, source: wp_pave,
+     note: '« délimitée par six faces rectangulaires » ; « Il possède huit sommets et douze arêtes » ; l’exemple : le programme'}
+  - {nom: boule, article: une, classe: CP, faces: non demandé, sommets: non demandé, aretes: non demandé,
+     description: non demandé, exemple: une balle de tennis, jamais_avec: aucun, source: programme,
+     note: '« une balle de tennis a la forme d’une boule »'}
+  - {nom: cylindre, article: un, classe: CP, faces: non demandé, sommets: non demandé, aretes: non demandé,
+     description: 'a deux faces planes, ses bases', exemple: une boite de conserve, jamais_avec: aucun, source: wp_cylindre,
+     note: '« les deux surfaces planes bordant le cylindre s’appellent ses bases » ; l’exemple : le programme'}
+  - {nom: cône, article: un, classe: CP, faces: non demandé, sommets: non demandé, aretes: non demandé,
+     description: 'a une seule face plane, sa base, et un sommet', exemple: aucun, jamais_avec: aucun, source: wp_cone,
+     note: '« La section du plan et de la surface s’appelle la base du cône » ; « un point fixe S appelé sommet »'}
+  - {nom: pyramide à base carrée, article: une, classe: CE1, faces: '5', sommets: '5', aretes: '8',
+     description: a quatre faces triangulaires et une base carrée, exemple: aucun, jamais_avec: aucun, source: wp_pyramide,
+     note: '« ayant une base carrée (et quatre faces latérales triangulaires) » ; encadré : « Sommets 5 », « Arêtes 8 », « Faces 5 »'}
+  - {nom: pyramide à base triangulaire, article: une, classe: CE2, faces: '4', sommets: '4', aretes: '6',
+     description: 'a quatre faces, toutes triangulaires', exemple: aucun, jamais_avec: aucun, source: wp_tetraedre,
+     note: '« composés de 4 faces triangulaires, 6 arêtes et 4 sommets » ; « de la famille des pyramides »'}

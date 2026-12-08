@@ -1,0 +1,29 @@
+# Table de référence (générateur procédural des maths du cycle 2, lot 5, étape 5.6 : « geometrie »,
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.7) : le vocabulaire des positions relatives, tel que le programme
+# le liste au CP et au CE1, et le contraire de chaque mot (choisi dans le projet). « sens » : deux mots de même sens
+# (« sur » et « au-dessus ») ne sont jamais proposés ensemble face à leur contraire. « entre » n'a pas de contraire : il
+# n'est pas dans la table.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire maths/positions --par "…"
+description: Les mots des positions relatives du programme, leur sens et leur contraire.
+sources:
+  programme:
+    nom: 'Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté du 22 octobre 2024), « Le repérage dans l’espace » : au CP, « gauche, droite ; sur, sous, entre, devant, derrière, au-dessus, en dessous » ; au CE1, en plus, « près, loin »'
+    url: https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf
+    consulte: '2026-12-08'
+proprietes:
+  mot: texte
+  sens: [gauche, droite, haut, bas, avant, arriere, pres, loin]
+  contraire: texte
+  classe: [CP, CE1]
+cle: [mot]
+lignes:
+  - {mot: à gauche, sens: gauche, contraire: à droite, classe: CP, source: programme, note: '« gauche, droite » (CP)'}
+  - {mot: à droite, sens: droite, contraire: à gauche, classe: CP, source: programme, note: '« gauche, droite » (CP)'}
+  - {mot: sur, sens: haut, contraire: sous, classe: CP, source: programme, note: '« sur, sous » (CP)'}
+  - {mot: sous, sens: bas, contraire: sur, classe: CP, source: programme, note: '« sur, sous » (CP)'}
+  - {mot: au-dessus, sens: haut, contraire: en dessous, classe: CP, source: programme, note: '« au-dessus, en dessous » (CP)'}
+  - {mot: en dessous, sens: bas, contraire: au-dessus, classe: CP, source: programme, note: '« au-dessus, en dessous » (CP)'}
+  - {mot: devant, sens: avant, contraire: derrière, classe: CP, source: programme, note: '« devant, derrière » (CP)'}
+  - {mot: derrière, sens: arriere, contraire: devant, classe: CP, source: programme, note: '« devant, derrière » (CP)'}
+  - {mot: près, sens: pres, contraire: loin, classe: CE1, source: programme, note: '« près, loin » (CE1)'}
+  - {mot: loin, sens: loin, contraire: près, classe: CE1, source: programme, note: '« près, loin » (CE1)'}

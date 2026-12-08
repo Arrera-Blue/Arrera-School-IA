@@ -288,9 +288,17 @@ def aiguiller(demande: dict) -> str | None:
             texte = nom_de_la_matiere.sub(" ", texte)
     couvertes = [nom for nom, module in modules.items()
                  if any(m in texte for m in module.MOTS_CLES) and not any(x in texte for x in getattr(module, "EXCLUS", ()))]
-    if len(couvertes) != 1 or matieres()[modules[couvertes[0]].MATIERE].AUTRES_NOTIONS.search(texte):
+    if len(couvertes) != 1:
         return None
-    return couvertes[0] if selection(modules[couvertes[0]], demande, niveau).genres else None
+    module = modules[couvertes[0]]
+    # une notion que le générateur couvre lui-même n'en fait pas une autre (« la géométrie », « la symétrie » : celle du
+    # cycle 2, lot 5) ; « le volume d'un cube » reste une autre notion
+    reste = texte
+    for mot in module.MOTS_CLES:
+        reste = reste.replace(mot, " ")
+    if matieres()[module.MATIERE].AUTRES_NOTIONS.search(reste):
+        return None
+    return couvertes[0] if selection(module, demande, niveau).genres else None
 
 
 # --- tirage et assemblage ------------------------------------------------------------------------
