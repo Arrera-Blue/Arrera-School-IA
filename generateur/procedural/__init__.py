@@ -138,8 +138,8 @@ def sans_accents(texte: str) -> str:
 
 def matieres() -> dict:
     """Les matières qui ont des générateurs : {matière : son paquet}. Import local : le paquet reste léger à charger."""
-    from generateur.procedural import anglais, francais, histoire_geo, maths, sciences_et_technologie
-    return {p.MATIERE: p for p in (maths, francais, histoire_geo, sciences_et_technologie, anglais)}
+    from generateur.procedural import anglais, emc, francais, histoire_geo, maths, sciences_et_technologie
+    return {p.MATIERE: p for p in (maths, francais, histoire_geo, sciences_et_technologie, anglais, emc)}
 
 
 def notions() -> dict:
@@ -394,7 +394,8 @@ def _retenir(squelette: Squelette, deja: set) -> Squelette:
 def tirer(notion: str, nombre: int, rng: random.Random, genres: list[Genre] | None = None,
           niveau: str | None = None, criteres: dict[str, dict] | None = None) -> list[Squelette]:
     """`nombre` questions de la notion, de genres variés : chaque genre une fois, dans un ordre tiré au sort,
-    avant qu'un genre revienne. `genres` : seulement ceux-là (`selection`). `niveau` : la classe, donnée aux genres qui
+    avant qu'un genre revienne ; un genre qui n'a plus de question nouvelle laisse sa place aux autres (les symboles de
+    la République au CP : 2 questions sur l'hymne, 11 sur le drapeau ; lot 4). `genres` : seulement ceux-là (`selection`). `niveau` : la classe, donnée aux genres qui
     la demandent ; seuls servent les genres de cette classe. `criteres` : ceux des notions précises, genre par genre
     (`selection`)."""
     module = notions()[notion]
@@ -406,11 +407,19 @@ def tirer(notion: str, nombre: int, rng: random.Random, genres: list[Genre] | No
         ordre += rng.sample(genres, len(genres))
     deja: set = set()
     squelettes: list[Squelette] = []
+    epuises: set = set()
     for g in ordre[:nombre]:
-        try:
-            squelettes.append(tirer_une(g, rng, deja, niveau, (criteres or {}).get(g.__name__)))
-        except PasAssezDeQuestions as e:
-            raise PasAssezDeQuestions(f"{e} ({len(squelettes)} trouvées sur {nombre})") from None
+        for essai in [g] + [x for x in dict.fromkeys(ordre) if x is not g]:
+            if essai in epuises:
+                continue
+            try:
+                squelettes.append(tirer_une(essai, rng, deja, niveau, (criteres or {}).get(essai.__name__)))
+                break
+            except PasAssezDeQuestions as e:
+                epuises.add(essai)
+                erreur = e
+        else:
+            raise PasAssezDeQuestions(f"{erreur} ({len(squelettes)} trouvées sur {nombre})") from None
     return squelettes
 
 

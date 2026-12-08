@@ -80,3 +80,5 @@
 - **Lot 4 — Le suivi de l'EMC** : le programme identifié (arrêté du 29 mai 2024, CE2 depuis la rentrée 2026), ce qui existe déjà dans le code, les 9 tâches du lot et les décisions à prendre ; l'annexe du programme à fournir : 06/09/2027 - 06/09/2027
 - **Lot 4 — Le programme d'EMC relevé (4.1)** : 35 contenus d'enseignement du CP au CE2 mot pour mot, 20 qui se prêtent à un QCM ; l'EMC dans le référentiel, le formulaire et l'analyse (15 demandes réelles sur 15) : 07/09/2027 - 08/09/2027
 - **Lot 4 — La conception de l'EMC (4.2)** : les 35 objectifs classés en faits, jugements et non-QCM ; quatre générateurs proposés (symboles, République, sécurité, droits de l'enfant) et leurs tables ; 9 décisions attendues : 09/09/2027 - 09/09/2027
+- **Lot 4 — Les décisions de l'EMC (4.3)** : les 9 décisions prises, toutes les recommandations : 10/09/2027 - 10/09/2027
+- **Lot 4 — Le générateur des symboles de la République (4.4)** : 30 questions sourcées du CP au CE2 (la Constitution, le site de la présidence), six genres, la table à relire : 13/09/2027 - 15/09/2027
