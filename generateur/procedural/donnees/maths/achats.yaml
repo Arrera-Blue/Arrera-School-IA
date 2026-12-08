@@ -1,0 +1,33 @@
+# Table de référence (générateur procédural des maths du cycle 2, lot 5, étape 5.5 : « problemes »,
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.6) : les articles des problèmes d'achat et leur prix, tels que
+# les exemples du programme les donnent (la note recopie la phrase lue) ; le prix en centimes. Les problèmes font varier
+# les quantités, la somme que l'on a et le billet donné, jamais le prix. « rayon » (choisi dans le projet) : deux
+# articles achetés ensemble viennent du même rayon (la tarte et le gâteau, le cahier et le protège-cahier : le
+# programme) ; « autre » ne s'achète que seul. Orthographe du programme (« coute »).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire maths/achats --par "…"
+description: Les articles des problèmes d'achat et leur prix (en centimes), tirés des exemples du programme.
+sources:
+  programme:
+    nom: Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté du 22 octobre 2024), exemples de réussite
+    url: https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf
+    consulte: '2026-12-08'
+proprietes:
+  article: texte
+  articles: texte
+  genre: [m, f]
+  prix: nombre
+  rayon: [ecole, boulangerie, autre]
+cle: [article]
+lignes:
+  - {article: livre, rayon: ecole, articles: livres, genre: m, prix: 700, source: programme, note: '« Elle achète un livre à 7 euros. » (CP)'}
+  - {article: pain, rayon: boulangerie, articles: pains, genre: m, prix: 120, source: programme, note: '« Lucie a acheté un pain à 1,20 € » (CE1)'}
+  - {article: croissant, rayon: boulangerie, articles: croissants, genre: m, prix: 90, source: programme, note: '« un croissant à 90 centimes » (CE1)'}
+  - {article: gâteau, rayon: boulangerie, articles: gâteaux, genre: m, prix: 1200, source: programme, note: '« et un gâteau à 12 € » (CE1)'}
+  - {article: baguette, rayon: boulangerie, articles: baguettes, genre: f, prix: 115, source: programme, note: '« monsieur Milack achète une baguette à 1,15 € » (CE1)'}
+  - {article: pain aux raisins, rayon: boulangerie, articles: pains aux raisins, genre: m, prix: 95, source: programme, note: '« et un pain aux raisins à 95 centimes » (CE1)'}
+  - {article: tarte, rayon: boulangerie, articles: tartes, genre: f, prix: 1700, source: programme, note: '« madame Martin achète une tarte à 17 € » (CE1)'}
+  - {article: litre d’huile, rayon: autre, articles: litres d’huile, genre: m, prix: 200, source: programme, note: '« sept litres d’huile à deux euros le litre » (CE1)'}
+  - {article: cahier, rayon: ecole, articles: cahiers, genre: m, prix: 400, source: programme, note: '« Un cahier coute quatre euros » (CE1)'}
+  - {article: protège-cahier, rayon: ecole, articles: protège-cahiers, genre: m, prix: 200, source: programme, note: '« et un protège-cahier deux euros » (CE1)'}
+  - {article: casque, rayon: autre, articles: casques, genre: m, prix: 3200, source: programme, note: '« Le casque coute 32 €. » (CE2)'}
+  - {article: dictionnaire, rayon: ecole, articles: dictionnaires, genre: m, prix: 1200, source: programme, note: '« six dictionnaires pour la classe. Elle a payé 72 € » (CE2)'}

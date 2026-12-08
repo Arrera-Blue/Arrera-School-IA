@@ -369,5 +369,6 @@ ATTENDUS = {
                  "CE2": tuple(_G["CE2"].format(i) for i in (4, 14, 17))},
     "monnaie": {"CP": tuple(_M.format("cp", i) for i in (2, 3, 5)), "CE1": tuple(_M.format("ce1", i) for i in (1, 3, 5, 6)),
                 "CE2": tuple(_M.format("ce2", i) for i in (1, 2, 3))},
-    "durees": {"CE1": tuple(_D.format("ce1", i) for i in (3, 4, 5)), "CE2": (_D.format("ce2", 3), _D.format("ce2", 4))},
+    # « Résoudre des problèmes […] impliquant des durées » (durees.04) : problemes.py
+    "durees": {"CE1": tuple(_D.format("ce1", i) for i in (3, 4, 5)), "CE2": (_D.format("ce2", 3),)},
 }

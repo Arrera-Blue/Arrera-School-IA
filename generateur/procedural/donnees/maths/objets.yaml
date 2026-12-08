@@ -1,0 +1,45 @@
+# Table de référence (générateur procédural des maths du cycle 2, lot 5, étape 5.5 : « problemes »,
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.6) : les objets que l'on compte dans les problèmes, pris dans
+# les exemples du programme (la note recopie la phrase lue), et ce qui les regroupe pour les problèmes multiplicatifs
+# (« 3 paquets de biscuits », « des boites de 6 œufs »). Le regroupement vient du programme quand il y est cité ; sinon,
+# il est choisi dans le projet (« choisi » dans la note). « mange » : l'objet se mange (« Elle en a mangé 18 ») ; sinon,
+# on le donne. « maximum » : le plus grand nombre de ces objets qu'un problème peut citer (choisi dans le projet : des
+# gâteaux jusqu'à 100, des timbres jusqu'à 10 000 ; le CE2 demande des nombres au-delà de 1 000). L'orthographe est
+# celle du programme (« boite »).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire maths/objets --par "…"
+description: Les objets que l'on compte dans les problèmes, et ce qui les regroupe.
+sources:
+  programme:
+    nom: Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté du 22 octobre 2024), exemples de réussite
+    url: https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf
+    consulte: '2026-12-08'
+proprietes:
+  objets: texte
+  groupes: texte
+  groupe: texte
+  mange: [oui, non]
+  maximum: nombre
+cle: [objets]
+lignes:
+  - {objets: billes, maximum: 500, groupes: sachets, groupe: sachet, mange: non, source: programme,
+     note: '« Léo a 188 billes. » ; le sachet : choisi'}
+  - {objets: cerises, maximum: 200, groupes: paniers, groupe: panier, mange: oui, source: programme,
+     note: '« Anna avait 43 cerises. Elle en a mangé 18. » ; le panier : choisi'}
+  - {objets: bonbons, maximum: 200, groupes: sachets, groupe: sachet, mange: oui, source: programme,
+     note: '« Dans la boite, il y avait des bonbons. J’en ai mangé 6 » ; le sachet : choisi'}
+  - {objets: images, maximum: 1000, groupes: paquets, groupe: paquet, mange: non, source: programme,
+     note: '« Trois enfants se partagent 18 images. » ; le paquet : choisi'}
+  - {objets: photos, maximum: 5000, groupes: pages, groupe: page, mange: non, source: programme,
+     note: '« Je veux ranger mes 189 photos dans un album. Je peux ranger 10 photos par page. »'}
+  - {objets: livres, maximum: 5000, groupes: cartons, groupe: carton, mange: non, source: programme,
+     note: '« Dans la bibliothèque de classe, il y a 83 livres. » ; le carton : choisi'}
+  - {objets: biscuits, maximum: 200, groupes: paquets, groupe: paquet, mange: oui, source: programme,
+     note: '« Paul apporte 3 paquets de biscuits. Il y a 7 biscuits dans chaque paquet. »'}
+  - {objets: gâteaux, maximum: 100, groupes: paquets, groupe: paquet, mange: oui, source: programme,
+     note: '« Un client achète 10 paquets de 25 gâteaux. »'}
+  - {objets: œufs, maximum: 500, groupes: boites, groupe: boite, mange: non, source: programme,
+     note: '« Un fermier a 75 œufs à vendre au marché. Il les vend par boites de 6 œufs. »'}
+  - {objets: timbres, maximum: 10000, groupes: carnets, groupe: carnet, mange: non, source: programme,
+     note: '« Les timbres sont vendus par plaques de cent timbres, par carnets de dix timbres ou à l’unité. »'}
+  - {objets: trombones, maximum: 1000, groupes: boites, groupe: boite, mange: non, source: programme,
+     note: '« Aaron a 49 trombones dans sa trousse » ; la boite : choisie'}
