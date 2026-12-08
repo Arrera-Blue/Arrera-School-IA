@@ -1,0 +1,84 @@
+# Référentiel des attendus — emc, CE1 (générateur procédural du cycle 2, lot 4, étape 4.1). Libellés recopiés
+# MOT POUR MOT de la colonne « Contenus d’enseignement » du programme d’enseignement moral et civique (source
+# ci-dessous ; le PDF du BO : https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2024_06_13_BO24-1718196134.pdf) ;
+# seuls les identifiants, les notions du thème (colonne « Notions abordées ») et le champ « qcm » (se prête ou non à un
+# QCM : classement du projet, pas du programme) sont ajoutés. Méthode : docs/Generateur-Procedural/lot-4-emc.md §6.2.
+matiere: emc
+niveau: CE1
+cycle: 2
+source:
+  texte: Programme d’enseignement moral et civique du cours préparatoire à la classe terminale (annexe de l’arrêté)
+  arrete: Arrêté du 29 mai 2024 (JO du 12 juin 2024)
+  nor: MENE2413934A
+  bo: BO n° 24 du 13 juin 2024
+  url: https://www.education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
+  en_vigueur: au CE1 depuis la rentrée 2025-2026 (article 3 de l’arrêté)
+  extrait: 'Programme d’enseignement moral et civique (annexe), « École élémentaire », « CE1 : Respecter les autres »'
+  releve: '2026-12-08'
+themes:
+- id: emc.ce1.alterite-sociabilite
+  domaine: Respecter les autres
+  theme: Altérité et sociabilité
+  notions:
+  - Fraternité
+  - Solidarité
+  - Dignité de la personne humaine
+  - Stéréotype
+  - Préjugé
+  attendus:
+  - id: emc.ce1.alterite-sociabilite.01
+    libelle: Reconnaitre et prendre en compte les émotions et les sentiments d’autrui ;
+    qcm: true
+  - id: emc.ce1.alterite-sociabilite.02
+    libelle: développer sa capacité d’empathie ;
+    qcm: false
+  - id: emc.ce1.alterite-sociabilite.03
+    libelle: s’entraider et partager avec les autres ;
+    qcm: false
+  - id: emc.ce1.alterite-sociabilite.04
+    libelle: reconnaitre la diversité comme richesse et ne pas faire des différences (sociales, physiques, culturelles, de
+      genre) un motif de violence ;
+    qcm: false
+  - id: emc.ce1.alterite-sociabilite.05
+    libelle: faire comprendre que la solidarité et l’entraide, en lien avec la notion de fraternité, permettent un renforcement
+      de la notion d’égalité entre les personnes.
+    qcm: false
+- id: emc.ce1.regles-initiative
+  domaine: Respecter les autres
+  theme: Règles collectives et prise d’initiative
+  notions:
+  - Responsabilité
+  - Civilité
+  attendus:
+  - id: emc.ce1.regles-initiative.01
+    libelle: 'Connaître et appliquer les règles élémentaires de vie, de communication et d’échange en collectivité : l’idée
+      de civilité ;'
+    qcm: true
+  - id: emc.ce1.regles-initiative.02
+    libelle: identifier les dangers au sein des situations dans lesquelles on se trouve ;
+    qcm: true
+  - id: emc.ce1.regles-initiative.03
+    libelle: prendre des initiatives (faire des choix, les justifier).
+    qcm: false
+- id: emc.ce1.principes-symboles
+  domaine: Respecter les autres
+  theme: Principes et symboles de la République
+  notions:
+  - République
+  - Laïcité
+  attendus:
+  - id: emc.ce1.principes-symboles.01
+    libelle: Identifier les symboles républicains ;
+    qcm: true
+  - id: emc.ce1.principes-symboles.02
+    libelle: apprendre à chanter le 1er couplet et le refrain de La Marseillaise ;
+    qcm: false
+  - id: emc.ce1.principes-symboles.03
+    libelle: comprendre la devise « Liberté, Égalité, Fraternité » ;
+    qcm: true
+  - id: emc.ce1.principes-symboles.04
+    libelle: aborder le principe de la liberté de conscience ;
+    qcm: true
+  - id: emc.ce1.principes-symboles.05
+    libelle: savoir que le français est la langue de la République.
+    qcm: true

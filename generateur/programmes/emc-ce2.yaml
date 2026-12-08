@@ -1,0 +1,54 @@
+# Référentiel des attendus — emc, CE2 (générateur procédural du cycle 2, lot 4, étape 4.1). Libellés recopiés
+# MOT POUR MOT de la colonne « Contenus d’enseignement » du programme d’enseignement moral et civique (source
+# ci-dessous ; le PDF du BO : https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2024_06_13_BO24-1718196134.pdf) ;
+# seuls les identifiants, les notions du thème (colonne « Notions abordées ») et le champ « qcm » (se prête ou non à un
+# QCM : classement du projet, pas du programme) sont ajoutés. Méthode : docs/Generateur-Procedural/lot-4-emc.md §6.2.
+matiere: emc
+niveau: CE2
+cycle: 2
+source:
+  texte: Programme d’enseignement moral et civique du cours préparatoire à la classe terminale (annexe de l’arrêté)
+  arrete: Arrêté du 29 mai 2024 (JO du 12 juin 2024)
+  nor: MENE2413934A
+  bo: BO n° 24 du 13 juin 2024
+  url: https://www.education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
+  en_vigueur: au CE2 depuis la rentrée 2026-2027 (article 3 de l’arrêté)
+  extrait: 'Programme d’enseignement moral et civique (annexe), « École élémentaire », « CE2 : Apprendre ensemble et vivre
+    ensemble »'
+  releve: '2026-12-08'
+themes:
+- id: emc.ce2.bien-commun
+  domaine: Apprendre ensemble et vivre ensemble
+  theme: L’engagement pour le bien commun
+  notions:
+  - Bien commun
+  - Responsabilité
+  - Service public
+  - Intérêt général et intérêt particulier
+  attendus:
+  - id: emc.ce2.bien-commun.01
+    libelle: Sensibiliser à la notion de bien commun et amener les élèves à prendre conscience que les actions individuelles
+      doivent tenir compte de l’intérêt collectif ;
+    qcm: true
+  - id: emc.ce2.bien-commun.02
+    libelle: savoir qu’il existe des institutions et des associations au service du bien commun ;
+    qcm: true
+  - id: emc.ce2.bien-commun.03
+    libelle: 'aborder des enjeux d’intérêt collectif : l’éducation pour tous, l’environnement, la sécurité, l’information.'
+    qcm: false
+- id: emc.ce2.republique-fonctionnement
+  domaine: Apprendre ensemble et vivre ensemble
+  theme: La République et son fonctionnement
+  notions:
+  - République
+  attendus:
+  - id: emc.ce2.republique-fonctionnement.01
+    libelle: Savoir qu’en France le chef de l’État est le président de la République et qu’il est élu ;
+    qcm: true
+  - id: emc.ce2.republique-fonctionnement.02
+    libelle: savoir que le maire est un élu local, et le représentant de l’État dans la commune ; connaître son rôle à la
+      tête de la collectivité (état civil, école, environnement) ;
+    qcm: true
+  - id: emc.ce2.republique-fonctionnement.03
+    libelle: approfondir la compréhension de la devise « Liberté, Égalité, Fraternité ».
+    qcm: true
