@@ -40,9 +40,14 @@ MENTAL = ("tables_addition", "tables_multiplication", "doubles_moities", "comple
 PRECISIONS = (
     Precision(r"posee?s?\b|en colonnes?|\bposer\b", "les opérations posées", ("posee",)),
     Precision(r"tables? d.addition", "les tables d'addition", ("tables_addition",)),
+    # des tables nommées (« les tables de 2, 3, 4 et 5 ») : celles-là seulement (critère de fin du lot 5)
+    Precision(r"\btables? (?:de multiplication )?(?:de |du |des )((?:\d+(?:, ?| et | ou ))*\d+)\b", "la table de {}",
+              ("tables_multiplication",), nombres="table"),
     Precision(r"tables? de multiplication|tables? de \d+\b|\btables\b", "les tables de multiplication",
               ("tables_multiplication",)),
     Precision(r"doubles?|moities?|moitie", "les doubles et les moitiés", ("doubles_moities",)),
+    # « les compléments à 10 » : de 1 à 9 (la dizaine supérieure, c'est 10 ; critère de fin du lot 5)
+    Precision(r"complements? (?:a|au) (\d+)\b", "les compléments à {}", ("complement",), nombres="cible"),
     Precision(r"complements?", "les compléments", ("complement",)),
     Precision(r"decompos|distributiv", "le produit par décomposition", ("decomposer_produit",)),
     Precision(r"\bdivisions?\b|\bpartag|÷", "la division", ("division",)),
@@ -166,7 +171,11 @@ def tables_multiplication(rng: random.Random, niveau: str = NIVEAU, criteres: di
     """Les tables de multiplication dans les deux sens (CE1 : 2, 3, 4, 5 et 10 ; CE2 : toutes) : « Calcule 7 × 8. »,
     « Complète : 7 × … = 56. »."""
     _operations(criteres, (FOIS,))
-    a, b = rng.choice(TABLES_MULTIPLICATION[niveau]), rng.randint(2, 10)
+    voulues = (criteres or {}).get("table")
+    tables = [t for t in TABLES_MULTIPLICATION[niveau] if not voulues or str(t) in voulues]
+    if not tables or (voulues and len(tables) < len(voulues)):
+        raise Retirer("une table demandée n'est pas au programme de la classe")
+    a, b = rng.choice(tables), rng.randint(2, 10)
     if rng.random() < 0.5:
         return _calcule(rng, a, FOIS, b, f"Dans la table de {a} : {a} × {b} = {a * b}.", "tables_multiplication",
                         MAXIMUM[niveau], ("multiplication", min(a, b), max(a, b)))
@@ -204,14 +213,19 @@ def doubles_moities(rng: random.Random, niveau: str = NIVEAU, criteres: dict | N
 
 
 def complement(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None) -> Squelette:
-    """« Combien faut-il ajouter à 37 pour arriver à 40 ? » (3) : le complément à la dizaine supérieure (CP)."""
+    """« Combien faut-il ajouter à 37 pour arriver à 40 ? » (3) : le complément à la dizaine supérieure (CP) ; « les
+    compléments à 10 » : de 1 à 9 (« Combien faut-il ajouter à 7 pour arriver à 10 ? »)."""
     _operations(criteres, (PLUS,))
-    n = rng.randint(11, 98)
+    voulue = (criteres or {}).get("cible")
+    if voulue and voulue != ("10",):
+        raise Retirer("seuls les compléments à 10 et à la dizaine supérieure sont au programme du CP")
+    n = rng.randint(1, 9) if voulue else rng.randint(11, 98)
     if n % 10 == 0:
         raise Retirer("déjà une dizaine")
     cible = n // 10 * 10 + 10
     juste = cible - n
-    erreurs = [n % 10, juste + 10, 10 - juste if 10 - juste != juste else juste + 2, juste + 1, juste - 1]
+    erreurs = ([n, juste + 1, juste - 1, juste + 2, 10 + juste] if voulue
+               else [n % 10, juste + 10, 10 - juste if 10 - juste != juste else juste + 2, juste + 1, juste - 1])
     return Squelette(
         genre=f"{NOM}.complement", enonce=f"Combien faut-il ajouter à {n} pour arriver à {cible} ?", reponse=str(juste),
         distracteurs=distracteurs(str(juste), _possibles(rng, juste, erreurs, 100)),

@@ -1,0 +1,102 @@
+[
+ {
+  "phrase": "les nombres jusqu'à 100 pour mes CP",
+  "graine": 5001,
+  "exercice": "qcm-la-numeration-cp-20261208-153031"
+ },
+ {
+  "phrase": "les compléments à 10, CP",
+  "graine": 5002,
+  "exercice": "qcm-le-calcul-cp-20261208-153032"
+ },
+ {
+  "phrase": "lire l'heure sur une horloge, CP",
+  "graine": 5003,
+  "exercice": "qcm-les-grandeurs-et-les-mesures-cp-20261208-153032"
+ },
+ {
+  "phrase": "des problèmes additifs pour des CP, 6 questions",
+  "graine": 5004,
+  "exercice": "qcm-les-problemes-cp-20261208-153033"
+ },
+ {
+  "phrase": "reconnaître le carré, le rectangle, le triangle et le disque au CP",
+  "graine": 5005,
+  "exercice": "qcm-la-geometrie-cp-20261208-153034"
+ },
+ {
+  "phrase": "les dizaines et les unités au CP",
+  "graine": 5006,
+  "exercice": "qcm-la-numeration-cp-20261208-153035"
+ },
+ {
+  "phrase": "les tables de multiplication de 2, 3, 4 et 5 pour des CE1",
+  "graine": 5007,
+  "exercice": "qcm-le-calcul-ce1-20261208-153035"
+ },
+ {
+  "phrase": "les fractions, CE1, 8 questions",
+  "graine": 5008,
+  "exercice": "qcm-les-fractions-ce1-20261208-153036"
+ },
+ {
+  "phrase": "la monnaie : euros et centimes, CE1",
+  "graine": 5009,
+  "exercice": "qcm-les-grandeurs-et-les-mesures-ce1-20261208-153037"
+ },
+ {
+  "phrase": "comparer et ranger les nombres jusqu'à 1000 au CE1",
+  "graine": 5010,
+  "exercice": "qcm-la-numeration-ce1-20261208-153038"
+ },
+ {
+  "phrase": "les problèmes de partage pour mes CE1",
+  "graine": 5011,
+  "exercice": "qcm-les-problemes-ce1-20261208-153040"
+ },
+ {
+  "phrase": "les solides : cube, pavé, pyramide, CE1",
+  "graine": 5012,
+  "exercice": "qcm-la-geometrie-ce1-20261208-153041"
+ },
+ {
+  "phrase": "la demi-droite graduée, CE1",
+  "graine": 5013,
+  "exercice": "qcm-la-numeration-ce1-20261208-153042"
+ },
+ {
+  "phrase": "les conversions de longueurs et de masses au CE2",
+  "graine": 5014,
+  "exercice": "qcm-les-grandeurs-et-les-mesures-ce2-20261208-153042"
+ },
+ {
+  "phrase": "les multiplications posées, CE2, 10 questions",
+  "graine": 5015,
+  "exercice": "qcm-le-calcul-ce2-20261208-153043"
+ },
+ {
+  "phrase": "fois plus, fois moins, CE2",
+  "graine": 5016,
+  "exercice": "qcm-les-problemes-ce2-20261208-153047"
+ },
+ {
+  "phrase": "lire l'heure et calculer des durées pour des CE2",
+  "graine": 5017,
+  "exercice": "qcm-les-grandeurs-et-les-mesures-ce2-20261208-153048"
+ },
+ {
+  "phrase": "les axes de symétrie et le losange au CE2",
+  "graine": 5018,
+  "exercice": "qcm-la-geometrie-ce2-20261208-153049"
+ },
+ {
+  "phrase": "estimer des masses et des longueurs, CE2",
+  "graine": 5019,
+  "exercice": "qcm-estimer-des-mesures-ce2-20261208-153049"
+ },
+ {
+  "phrase": "les fractions égales, CE2",
+  "graine": 5020,
+  "exercice": "qcm-les-fractions-ce2-20261208-153050"
+ }
+]
