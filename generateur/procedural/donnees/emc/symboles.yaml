@@ -1,0 +1,281 @@
+# Table de référence (générateur procédural de l'EMC du cycle 2, lot 4, étape 4.4 : « symboles »,
+# docs/Generateur-Procedural/lot-4-emc.md §6.4) : les symboles de la République, en questions entières, avec la bonne
+# réponse, des mauvaises réponses (séparées par « | » ; trois sont tirées à chaque fois) et l'explication ; chaque ligne
+# cite sa source, et sa note recopie la phrase lue. Tout est à relire.
+# La classe : la première où le programme en parle (au CP, le drapeau et La Marseillaise ; au CE1, les symboles
+# républicains et la devise). Écartés, faute d'une réponse sûre : le coq (aucune source lue ne le dit officiel), la date
+# à laquelle La Marseillaise est devenue l'hymne national (1795 ou 1879 selon la page), ce que commémore le 14 juillet
+# (la prise de la Bastille ou la fête de la Fédération) ; une mauvaise réponse n'est jamais les mêmes couleurs dans un
+# autre ordre.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire emc/symboles --par "…"
+description: Les symboles de la République (le drapeau, La Marseillaise, la devise, Marianne, la fête nationale), en questions entières.
+sources:
+  constitution:
+    nom: Constitution du 4 octobre 1958, article 2 (texte intégral en vigueur, site du Conseil constitutionnel)
+    url: https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur
+    consulte: '2026-12-08'
+  programme:
+    nom: Programme d’enseignement moral et civique (annexe de l’arrêté du 29 mai 2024, BO n° 24 du 13 juin 2024), CP, « Être élève à l’école de la République », colonne « Démarches et situations d’apprentissage possibles »
+    url: https://www.education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
+    consulte: '2026-12-08'
+  elysee_drapeau: {nom: Présidence de la République, « Le drapeau français », url: 'https://www.elysee.fr/la-presidence/le-drapeau-francais', consulte: '2026-12-08'}
+  elysee_marseillaise: {nom: Présidence de la République, « La Marseillaise de Rouget de Lisle », url: 'https://www.elysee.fr/la-presidence/la-marseillaise-de-rouget-de-lisle', consulte: '2026-12-08'}
+  elysee_devise: {nom: Présidence de la République, « Liberté, Égalité, Fraternité », url: 'https://www.elysee.fr/la-presidence/liberte-egalite-fraternite', consulte: '2026-12-08'}
+  elysee_marianne: {nom: Présidence de la République, « Marianne », url: 'https://www.elysee.fr/la-presidence/marianne', consulte: '2026-12-08'}
+  elysee_14juillet: {nom: Présidence de la République, « La fête nationale du 14 juillet », url: 'https://www.elysee.fr/la-presidence/la-fete-nationale-du-14-juillet', consulte: '2026-12-08'}
+  elysee_symboles: {nom: Présidence de la République, « Les symboles de la République française », url: 'https://www.elysee.fr/la-presidence/les-symboles-de-la-republique-francaise', consulte: '2026-12-08'}
+proprietes:
+  genre: [drapeau, hymne, symbole, devise, marianne, fete]
+  question: texte
+  reponse: texte
+  mauvaises: texte
+  explication: texte
+  classe: [CP, CE1, CE2]
+cle: [question, reponse]
+lignes:
+  # --- le drapeau ---
+  - genre: drapeau
+    question: Quelles sont les couleurs du drapeau français ?
+    reponse: bleu, blanc, rouge
+    mauvaises: bleu, blanc, vert | vert, blanc, rouge | bleu, jaune, rouge | noir, blanc, rouge
+    explication: 'La Constitution le dit : « L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Comment appelle-t-on le drapeau français, qui a trois couleurs ?
+    reponse: le drapeau tricolore
+    mauvaises: le drapeau royal | le drapeau à étoiles | le drapeau olympique
+    explication: '« Tricolore » veut dire « de trois couleurs » : le bleu, le blanc et le rouge.'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Combien de couleurs a le drapeau français ?
+    reponse: '3'
+    mauvaises: '2 | 4 | 5'
+    explication: 'Trois couleurs : le bleu, le blanc et le rouge. On l’appelle le drapeau tricolore.'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Le drapeau français a du bleu et du blanc. Quelle est sa troisième couleur ?
+    reponse: le rouge
+    mauvaises: le vert | le jaune | le noir
+    explication: 'Le drapeau tricolore est bleu, blanc, rouge.'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Le drapeau français a du bleu et du rouge. Quelle est sa troisième couleur ?
+    reponse: le blanc
+    mauvaises: le vert | le jaune | le noir
+    explication: 'Le drapeau tricolore est bleu, blanc, rouge.'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Le drapeau français a du blanc et du rouge. Quelle est sa troisième couleur ?
+    reponse: le bleu
+    mauvaises: le vert | le jaune | le noir
+    explication: 'Le drapeau tricolore est bleu, blanc, rouge.'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Laquelle de ces couleurs n’est pas sur le drapeau français ?
+    reponse: le vert
+    mauvaises: le bleu | le blanc | le rouge
+    explication: 'Le drapeau français est bleu, blanc, rouge : il n’a pas de vert.'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Le drapeau bleu, blanc, rouge est l’emblème de quel pays ?
+    reponse: la France
+    mauvaises: l’Italie | l’Allemagne | l’Espagne
+    explication: 'C’est le drapeau tricolore, l’emblème national de la France. Les drapeaux de l’Italie, de l’Allemagne et de l’Espagne n’ont pas de bleu.'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Que veut dire « tricolore », pour le drapeau français ?
+    reponse: qu’il a trois couleurs
+    mauvaises: qu’il a toutes les couleurs | qu’il n’a pas de couleur | qu’il change de couleur
+    explication: 'Le drapeau tricolore a trois couleurs : le bleu, le blanc et le rouge.'
+    classe: CP
+    source: constitution
+    note: '« L’emblème national est le drapeau tricolore, bleu, blanc, rouge. »'
+  - genre: drapeau
+    question: Quelle couleur est au milieu du drapeau français ?
+    reponse: le blanc
+    mauvaises: le bleu | le rouge | le vert
+    explication: 'Le bleu est du côté du mât, le blanc au milieu, le rouge flotte au bout.'
+    classe: CP
+    source: elysee_drapeau
+    note: '« que le bleu soit attaché à la gaule du pavillon, le blanc au milieu et le rouge flottant dans les airs » (1794)'
+  - genre: drapeau
+    question: Quelle couleur est du côté du mât, sur le drapeau français ?
+    reponse: le bleu
+    mauvaises: le blanc | le rouge | le jaune
+    explication: 'Le bleu est du côté du mât, le blanc au milieu, le rouge flotte au bout.'
+    classe: CE1
+    source: elysee_drapeau
+    note: '« que le bleu soit attaché à la gaule du pavillon, le blanc au milieu et le rouge flottant dans les airs » (1794)'
+  # --- La Marseillaise ---
+  - genre: hymne
+    question: Comment s’appelle l’hymne national de la France ?
+    reponse: La Marseillaise
+    mauvaises: Frère Jacques | Au clair de la lune | Une souris verte | Il était un petit navire
+    explication: 'La Constitution le dit : « L’hymne national est La Marseillaise. »'
+    classe: CP
+    source: constitution
+    note: '« L’hymne national est « La Marseillaise ». »'
+  - genre: hymne
+    question: La Marseillaise, qu’est-ce que c’est ?
+    reponse: l’hymne national de la France
+    mauvaises: une chanson pour s’endormir | le nom d’un drapeau | une fête de l’école
+    explication: 'La Marseillaise est l’hymne national : le chant de la France.'
+    classe: CP
+    source: constitution
+    note: '« L’hymne national est « La Marseillaise ». »'
+  - genre: hymne
+    question: Qui a écrit La Marseillaise ?
+    reponse: Rouget de Lisle
+    mauvaises: Victor Hugo | Jean de La Fontaine | Charles Perrault
+    explication: 'Rouget de Lisle, un capitaine de l’armée, l’a écrite en 1792, à Strasbourg.'
+    classe: CE1
+    source: elysee_marseillaise
+    note: 'Claude-Joseph Rouget de Lisle l’a composée « dans la nuit du 25 au 26 avril 1792 » à Strasbourg'
+  - genre: hymne
+    question: En quelle année Rouget de Lisle a-t-il écrit La Marseillaise ?
+    reponse: '1792'
+    mauvaises: '1492 | 1914 | 1958'
+    explication: 'Rouget de Lisle l’a écrite à Strasbourg, au printemps de 1792, pendant la Révolution.'
+    classe: CE2
+    source: elysee_marseillaise
+    note: '« dans la nuit du 25 au 26 avril 1792 »'
+  - genre: hymne
+    question: Dans quelle ville Rouget de Lisle a-t-il écrit La Marseillaise ?
+    reponse: à Strasbourg
+    mauvaises: à Marseille | à Paris | à Lyon
+    explication: 'Rouget de Lisle l’a écrite à Strasbourg, en avril 1792, même si elle s’appelle La Marseillaise.'
+    classe: CE2
+    source: elysee_marseillaise
+    note: 'composée « dans la nuit du 25 au 26 avril 1792 » à Strasbourg'
+  # --- les symboles ---
+  - genre: symbole
+    question: Le drapeau tricolore et La Marseillaise sont des symboles de quoi ?
+    reponse: de la République française
+    mauvaises: de l’école | de la mairie | du sport
+    explication: 'Le drapeau tricolore et La Marseillaise représentent la République française.'
+    classe: CP
+    source: programme
+    note: '« faire comprendre aux élèves qu’ils sont des symboles de la République française »'
+  - genre: symbole
+    question: Quel personnage est un symbole de la République française ?
+    reponse: Marianne
+    mauvaises: le Petit Chaperon rouge | le roi Louis XIV | le Père Noël
+    explication: 'Le drapeau, La Marseillaise, Marianne, la devise et le 14 juillet sont des symboles de la République.'
+    classe: CE1
+    source: elysee_symboles
+    note: 'la page liste : le drapeau, l’hymne national, Marianne, Liberté Égalité Fraternité, le 14 juillet…'
+  - genre: symbole
+    question: Quel objet est un symbole de la République française ?
+    reponse: le drapeau tricolore
+    mauvaises: la couronne du roi | le sapin de Noël | le ballon de football
+    explication: 'Le drapeau, La Marseillaise, Marianne, la devise et le 14 juillet sont des symboles de la République.'
+    classe: CP
+    source: elysee_symboles
+    note: 'la page liste : le drapeau, l’hymne national, Marianne, Liberté Égalité Fraternité, le 14 juillet…'
+  - genre: symbole
+    question: Quelle phrase est un symbole de la République française ?
+    reponse: la devise « Liberté, Égalité, Fraternité »
+    mauvaises: « Il était une fois » | « Bon appétit » | « Joyeux anniversaire »
+    explication: 'Le drapeau, La Marseillaise, Marianne, la devise et le 14 juillet sont des symboles de la République.'
+    classe: CE1
+    source: elysee_symboles
+    note: 'la page liste : le drapeau, l’hymne national, Marianne, Liberté Égalité Fraternité, le 14 juillet…'
+  - genre: symbole
+    question: Quel chant est un symbole de la République française ?
+    reponse: La Marseillaise
+    mauvaises: Frère Jacques | Au clair de la lune | Une souris verte
+    explication: 'Le drapeau, La Marseillaise, Marianne, la devise et le 14 juillet sont des symboles de la République.'
+    classe: CP
+    source: elysee_symboles
+    note: 'la page liste : le drapeau, l’hymne national, Marianne, Liberté Égalité Fraternité, le 14 juillet…'
+  # --- la devise ---
+  - genre: devise
+    question: Quelle est la devise de la République française ?
+    reponse: Liberté, Égalité, Fraternité
+    mauvaises: Liberté, Égalité, Solidarité | Paix, Travail, Amitié | Égalité, Justice, Courage
+    explication: 'La Constitution le dit : « La devise de la République est Liberté, Égalité, Fraternité. »'
+    classe: CE1
+    source: constitution
+    note: '« La devise de la République est « Liberté, Égalité, Fraternité ». »'
+  - genre: devise
+    question: 'Complète la devise de la République : Liberté, Égalité…'
+    reponse: Fraternité
+    mauvaises: Solidarité | Laïcité | Amitié
+    explication: 'La devise de la République est « Liberté, Égalité, Fraternité ».'
+    classe: CE1
+    source: constitution
+    note: '« La devise de la République est « Liberté, Égalité, Fraternité ». »'
+  - genre: devise
+    question: Quel est le premier mot de la devise de la République ?
+    reponse: Liberté
+    mauvaises: Égalité | Fraternité | Laïcité
+    explication: 'La devise commence par la liberté : « Liberté, Égalité, Fraternité ».'
+    classe: CE1
+    source: constitution
+    note: '« La devise de la République est « Liberté, Égalité, Fraternité ». »'
+  - genre: devise
+    question: Où la devise de la République est-elle inscrite ?
+    reponse: sur le fronton des bâtiments publics, comme les mairies
+    mauvaises: sur les boîtes aux lettres | sur les panneaux de la route | sur les paquets de céréales
+    explication: 'Depuis le 14 juillet 1880, la devise est inscrite sur le fronton des bâtiments publics.'
+    classe: CE1
+    source: elysee_devise
+    note: '« inscrite sur le fronton des édifices publics le 14 juillet 1880 »'
+  # --- Marianne ---
+  - genre: marianne
+    question: Qui est Marianne ?
+    reponse: une femme qui représente la République
+    mauvaises: une reine de France | la première présidente de la République | une héroïne de conte
+    explication: 'Marianne représente la République sous les traits d’une femme, depuis la Révolution.'
+    classe: CE1
+    source: elysee_marianne
+    note: '« La première allégorie de la République sous les traits d’une femme coiffée d’un bonnet phrygien remonte à la Révolution française »'
+  - genre: marianne
+    question: Que porte Marianne sur la tête ?
+    reponse: un bonnet phrygien
+    mauvaises: un chapeau de magicien | un casque de pompier | une casquette
+    explication: 'Marianne porte un bonnet phrygien, un symbole de la liberté.'
+    classe: CE1
+    source: elysee_marianne
+    note: '« une femme coiffée d’un bonnet phrygien » ; le bonnet phrygien, « un symbole de la liberté »'
+  - genre: marianne
+    question: Où voit-on Marianne ?
+    reponse: sur les timbres et dans les mairies
+    mauvaises: sur les panneaux de la route | dans les livres de contes | sur les maillots de football
+    explication: 'Marianne orne les timbres, et ses bustes sont dans les mairies.'
+    classe: CE1
+    source: elysee_marianne
+    note: '« les bustes de Marianne se multiplient, en particulier dans les mairies » ; « Elle orne les timbres-poste »'
+  # --- la fête nationale ---
+  - genre: fete
+    question: Quel jour est la fête nationale française ?
+    reponse: le 14 juillet
+    mauvaises: le 1er janvier | le 25 décembre | le 11 novembre
+    explication: 'Chaque année depuis 1880, la République fête la Nation le 14 juillet.'
+    classe: CE1
+    source: elysee_14juillet
+    note: '« Chaque année depuis 1880, la République fête la Nation au milieu du mois de juillet. »'
+  - genre: fete
+    question: Depuis quelle année le 14 juillet est-il la fête nationale ?
+    reponse: '1880'
+    mauvaises: '1789 | 1958 | 2000'
+    explication: 'La loi de 1880 a fait du 14 juillet la fête nationale ; 1789, c’est l’année de la prise de la Bastille.'
+    classe: CE2
+    source: elysee_14juillet
+    note: '« Chaque année depuis 1880 » ; la loi « promulguée le 6 juillet » 1880'
