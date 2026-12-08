@@ -28,7 +28,8 @@ MOTS_CLES = ("numeration", "nombre", "chiffre", "dizaine", "centaine", "millier"
 EXCLUS = ("addition", "soustraction", "multipli", "division", "calcul", "table", "double", "moitie", "fraction",
           "probleme", "mesure", "longueur", "masse", "contenance", "monnaie", "euro", "heure", "duree", "solide",
           "figure", "donnees", "diagramme", "convers", "metre", " gramme", "kilogramme", "litre", "centime", "billet",
-          "estim", "ordre de grandeur")
+          "estim", "ordre de grandeur", "geometr", "cube", "pave", "pyramide", "face", "arete", "sommet", "cote", "angle",
+          "carre", "rectangle", "triangle", "losange", "polygone", "symetr")
 
 MAXIMUM = {"CP": 100, "CE1": 1000, "CE2": 10000}
 EN_LETTRES_MAX = {"CP": 50, "CE1": 1000, "CE2": 10000}  # « à la fin du CP, … l'écriture en lettres jusqu'à cinquante »

@@ -1,0 +1,60 @@
+# Table de référence (générateur procédural des maths du cycle 2, lot 5, étape 5.6 : « geometrie »,
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.7) : les figures planes du programme ; chaque ligne cite sa
+# source, et sa note recopie la phrase lue. « non demandé » : la question ne se pose pas, ou sa réponse dépend de la
+# figure dessinée (les angles droits d'un triangle, les axes d'un triangle) ; « aucun » : la figure n'en a pas (un cercle
+# n'a aucun côté). « precision » : ce qu'il faut ajouter au nom pour que la réponse soit sûre (un rectangle qui est un
+# carré a quatre axes de symétrie). « description » : ce qui n'appartient qu'à cette figure parmi celles de la classe.
+# « jamais_avec » : jamais proposé avec cette figure, l'une étant un cas particulier de l'autre (un carré est un
+# rectangle, un losange et un quadrilatère) ou leur nom se confondant (le cercle et le disque).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire maths/figures --par "…"
+description: Les figures planes du programme, leurs côtés, sommets, angles droits et axes de symétrie, et ce qui les distingue.
+sources:
+  programme:
+    nom: 'Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté du 22 octobre 2024), « La géométrie plane », exemples de réussite'
+    url: https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf
+    consulte: '2026-12-08'
+  wp_carre: {nom: Wikipédia « Carré », url: 'https://fr.wikipedia.org/wiki/Carr%C3%A9', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_rectangle: {nom: Wikipédia « Rectangle », url: 'https://fr.wikipedia.org/wiki/Rectangle', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_losange: {nom: Wikipédia « Losange », url: 'https://fr.wikipedia.org/wiki/Losange', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_pentagone: {nom: Wikipédia « Pentagone », url: 'https://fr.wikipedia.org/wiki/Pentagone', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_hexagone: {nom: Wikipédia « Hexagone », url: 'https://fr.wikipedia.org/wiki/Hexagone', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+proprietes:
+  nom: texte
+  classe: [CP, CE1, CE2]
+  cotes: texte
+  sommets: texte
+  angles_droits: texte
+  axes: texte
+  precision: texte
+  description: texte
+  jamais_avec: texte
+cle: [nom]
+lignes:
+  - {nom: carré, classe: CP, cotes: '4', sommets: '4', angles_droits: '4', axes: '4', precision: aucune,
+     description: a quatre côtés de même longueur et quatre angles droits, jamais_avec: 'rectangle, losange, quadrilatère',
+     source: wp_carre,
+     note: 'les axes : « les symétries axiales par rapport à une diagonale ou une médiatrice d’un côté » (2 diagonales, 2 médiatrices : 4) ; le programme : « les longueurs de côtés égales pour le carré »'}
+  - {nom: rectangle, classe: CP, cotes: '4', sommets: '4', angles_droits: '4', axes: '2', precision: qui n'est pas un carré,
+     description: a quatre angles droits et ses côtés opposés de même longueur, jamais_avec: 'carré, losange, quadrilatère',
+     source: wp_rectangle,
+     note: '« il possède deux axes de symétrie, qui sont les médiatrices de ses côtés » ; le programme : « un rectangle a quatre sommets, quatre angles droits, quatre côtés et […] les côtés opposés ont la même longueur »'}
+  - {nom: triangle, classe: CP, cotes: '3', sommets: '3', angles_droits: non demandé, axes: non demandé, precision: aucune,
+     description: a trois côtés, jamais_avec: triangle rectangle, source: programme,
+     note: '« L’élève sait donner le nombre de sommets et le nombre de côtés d’un polygone » ; « en donnant son nombre de côtés »'}
+  - {nom: disque, classe: CP, cotes: aucun, sommets: aucun, angles_droits: non demandé, axes: non demandé, precision: aucune,
+     description: non demandé, jamais_avec: cercle, source: programme, note: '« Reconnaitre des formes planes (disque, carré, rectangle et triangle) »'}
+  - {nom: triangle rectangle, classe: CE1, cotes: '3', sommets: '3', angles_droits: '1', axes: non demandé, precision: aucune,
+     description: 'a trois côtés, dont deux forment un angle droit', jamais_avec: triangle, source: programme,
+     note: '« Un triangle, un triangle rectangle, un carré ou un rectangle […] l’élève sait le nommer et justifier sa réponse en s’appuyant sur le nombre de ses côtés […] et les éventuels angles droits »'}
+  - {nom: cercle, classe: CE1, cotes: aucun, sommets: aucun, angles_droits: non demandé, axes: non demandé, precision: aucune,
+     description: non demandé, jamais_avec: disque, source: programme, note: '« carré, rectangle, triangle, triangle rectangle, côté, sommet, angle, disque, cercle, centre » (le vocabulaire du CE1)'}
+  - {nom: losange, classe: CE2, cotes: '4', sommets: '4', angles_droits: non demandé, axes: '2', precision: qui n'est pas un carré,
+     description: a quatre côtés de même longueur, jamais_avec: 'carré, rectangle, quadrilatère', source: wp_losange,
+     note: '« dont les diagonales en sont des axes de symétrie » (deux diagonales : 2 axes) ; le programme : « un losange a quatre sommets et quatre côtés de même longueur »'}
+  - {nom: quadrilatère, classe: CE2, cotes: '4', sommets: '4', angles_droits: non demandé, axes: non demandé, precision: aucune,
+     description: a quatre côtés et quatre sommets, jamais_avec: 'carré, rectangle, losange', source: programme,
+     note: '« un quadrilatère est un polygone ayant quatre côtés et quatre sommets »'}
+  - {nom: pentagone, classe: CE2, cotes: '5', sommets: '5', angles_droits: non demandé, axes: non demandé, precision: aucune,
+     description: a cinq côtés, jamais_avec: aucun, source: wp_pentagone, note: '« à cinq sommets, donc cinq côtés et cinq diagonales »'}
+  - {nom: hexagone, classe: CE2, cotes: '6', sommets: '6', angles_droits: non demandé, axes: non demandé, precision: aucune,
+     description: a six côtés, jamais_avec: aucun, source: wp_hexagone, note: '« est un polygone à six sommets et six côtés »'}

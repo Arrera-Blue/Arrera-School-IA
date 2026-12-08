@@ -27,7 +27,8 @@ MATIERE, NIVEAUX = "maths", CYCLE_2
 MOTS_CLES = ("longueur", "masse", "contenance", "mesure", "metre", " gramme", "kilogramme", "litre", "monnaie", "euro",
              "centime", "piece", "billet", "l'heure", "heures", "durees", "convers", "convertir")
 EXCLUS = ("probleme", "fraction", "estim", "ordre de grandeur", "ordres de grandeur", "unite adaptee", "unite la mieux",
-          "mieux adaptee", "reference", "perimetre", "horloge", "aiguille")
+          "mieux adaptee", "reference", "perimetre", "horloge", "aiguille", "diametre", "geometr", "figure", "solide",
+          "angle")
 
 # les unités, en unité de base (le millimètre, le gramme, le centilitre), et leur nom au pluriel
 UNITES = {"longueur": {"mm": 1, "cm": 10, "dm": 100, "m": 1000, "km": 1_000_000},
