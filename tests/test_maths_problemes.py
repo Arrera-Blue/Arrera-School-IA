@@ -63,7 +63,7 @@ def test_chaque_genre_est_confirme_par_n4(genre, niveau):
         if genre is not m.durees:
             nombres = [int(re.sub(r"\D", "", n)) for t in (s.enonce, *q["propositions"]) for n in NOMBRE.findall(t)]
             assert max(nombres) <= plafond(genre.__name__, niveau), (s.enonce, q["propositions"])
-        cles[n3.normaliser(s.enonce)].add(s.cle)
+        cles[n3.ce_qui_est_demande(q)].add(s.cle)  # l'énoncé, et la figure s'il y en a une (étape 5.7)
     assert tires > TIRAGES * 0.6
     assert all(len(c) == 1 for c in cles.values())
 

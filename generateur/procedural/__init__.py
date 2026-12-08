@@ -62,6 +62,9 @@ class Squelette:
     # à l'écoute (l'anglais au CP et au CE1 : lot 3, étape 3.5) : l'anglais entendu, jamais écrit ; l'énoncé dit
     # d'écouter (« Écoute. Que veut dire ce mot ? »), les propositions sont en français
     ecoute: str | None = None
+    # une figure dessinée par le programme (lot 5, étape 5.7 : moteur/figures.py) : des nombres et des noms, que la page
+    # dessine ; l'énoncé peut être le même d'une question à l'autre (« Quelle heure indique l'horloge ? »)
+    figure: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -411,6 +414,7 @@ def question(squelette: Squelette, enonce: str, rng: random.Random) -> dict:
     propositions = [squelette.reponse, *squelette.distracteurs]
     rng.shuffle(propositions)
     return {"enonce": enonce, **({"ecoute": squelette.ecoute} if squelette.ecoute else {}),
+            **({"figure": squelette.figure} if squelette.figure else {}),
             "propositions": propositions, "index_correct": propositions.index(squelette.reponse),
             "explication": squelette.explication}
 

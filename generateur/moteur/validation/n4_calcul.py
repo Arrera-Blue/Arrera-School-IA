@@ -742,10 +742,11 @@ RECONNAISSEURS = (pythagore_cote, pythagore_hypotenuse, pythagore_reciproque, me
 
 def _cycle_2() -> tuple:
     """Les lecteurs des maths du cycle 2 (lot 5 : la numération, étape 5.1 ; le calcul, étape 5.2 ; les problèmes, étape
-    5.5, en premier : leurs énoncés sont les plus longs), ancrés sur des énoncés entiers : avant les autres. Import
-    local : ces modules s'appuient sur celui-ci."""
-    from generateur.moteur.validation import n4_cycle_2, n4_numeration, n4_problemes
-    return (*n4_problemes.RECONNAISSEURS, *n4_numeration.RECONNAISSEURS, *n4_cycle_2.RECONNAISSEURS)
+    5.5 ; les figures, étape 5.7), ancrés sur des énoncés entiers : avant les autres, les figures et les problèmes en
+    premier (leurs énoncés sont les plus précis). Import local : ces modules s'appuient sur celui-ci."""
+    from generateur.moteur.validation import n4_cycle_2, n4_figures, n4_numeration, n4_problemes
+    return (*n4_figures.RECONNAISSEURS, *n4_problemes.RECONNAISSEURS, *n4_numeration.RECONNAISSEURS,
+            *n4_cycle_2.RECONNAISSEURS)
 
 
 def verifier_question(n: int, q: dict) -> Verdict:

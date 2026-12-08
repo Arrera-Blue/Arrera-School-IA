@@ -13,6 +13,7 @@ du modèle, mot grossier, phrase recopiée du prompt système (bloquants) ; nom 
 (avertissement).
 """
 
+import json
 import math
 import re
 from functools import lru_cache
@@ -311,6 +312,8 @@ FIGURE_ABSENTE = re.compile(
 
 
 def figure_absente(n: int, q: dict) -> list[Constat]:
+    if q.get("figure"):  # dessinée par le programme (lot 5, étape 5.7)
+        return []
     m = FIGURE_ABSENTE.search(q["enonce"])
     if m:
         return [Constat(f"question {n} : l'énoncé renvoie à « {m.group(0)} », mais l'exercice ne contient "
@@ -431,10 +434,12 @@ REGLES_PAR_QUESTION = (propositions_vides, propositions_equivalentes, formules_i
                        figure_absente, reponse_hors_sujet, explication_contredit_reponse, role_du_mot, anglais_a_ecouter)
 
 
-def ce_qui_est_demande(q: dict) -> tuple[str, str]:
-    """L'énoncé et l'anglais à écouter : à l'écoute, toutes les questions ont le même énoncé (« Écoute. Que veut dire
-    ce mot ? »), c'est le mot entendu qui change."""
-    return normaliser(q["enonce"]), normaliser(q.get("ecoute") or "")
+def ce_qui_est_demande(q: dict) -> tuple[str, str, str]:
+    """L'énoncé, l'anglais à écouter et la figure : à l'écoute, toutes les questions ont le même énoncé (« Écoute. Que
+    veut dire ce mot ? »), c'est le mot entendu qui change ; avec une figure (« Quelle heure indique l'horloge ? »),
+    c'est la figure."""
+    figure = json.dumps(q.get("figure"), sort_keys=True) if q.get("figure") else ""
+    return normaliser(q["enonce"]), normaliser(q.get("ecoute") or ""), figure
 
 
 def enonces_dupliques(questions: list[dict]) -> list[Constat]:

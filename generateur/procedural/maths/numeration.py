@@ -22,13 +22,14 @@ from generateur.procedural.maths import CYCLE_2
 NOM, TITRE, NOTION, NIVEAU = "numeration", "La numération", "la numération", "CE1"
 MATIERE, NIVEAUX = "maths", CYCLE_2  # NIVEAU : la classe par défaut ; NIVEAUX : celles où il s'applique
 MOTS_CLES = ("numeration", "nombre", "chiffre", "dizaine", "centaine", "millier", "unites", "comparer", "compare",
+             "graduee", "demi-droite", "bande numerique", "barres de dix", "plaques de cent",
              "ranger", "range ", "ordre croissant", "ordre decroissant", "encadr", "intercal", "suivant", "precedent",
              "pair", "parite", "ordinal", "ordinaux", "le rang", "en lettres", "en chiffres", "decompos", "compter de")
 # ce qui relève d'un autre générateur du lot (le calcul, les fractions, les grandeurs, les problèmes, la géométrie)
 EXCLUS = ("addition", "soustraction", "multipli", "division", "calcul", "table", "double", "moitie", "fraction",
           "probleme", "mesure", "longueur", "masse", "contenance", "monnaie", "euro", "heure", "duree", "solide",
           "figure", "donnees", "diagramme", "convers", "metre", " gramme", "kilogramme", "litre", "centime", "billet",
-          "estim", "ordre de grandeur", "geometr", "cube", "pave", "pyramide", "face", "arete", "sommet", "cote", "angle",
+          "estim", "ordre de grandeur", "geometr", "pave", "pyramide", "face", "arete", "sommet", "cote", "angle",
           "carre", "rectangle", "triangle", "losange", "polygone", "symetr")
 
 MAXIMUM = {"CP": 100, "CE1": 1000, "CE2": 10000}
@@ -53,6 +54,9 @@ PRECISIONS = tuple(
               "écrire les nombres", ("lettres",)),
     Precision(r"\bpairs?\b|impairs?|parite", "pair ou impair", ("parite",)),
     Precision(r"ordina|\ble rang\b|\bles rangs\b|position dans", "les nombres ordinaux", ("rang",)),
+    # les figures dessinées (étape 5.7)
+    Precision(r"droite graduee|demi-droite|graduations?|bande numerique", "la demi-droite graduée", ("droite",)),
+    Precision(r"\bbarres?\b|\bplaques?\b|representations?|materiel", "les représentations des nombres", ("base_dix",)),
 )
 
 POSITIONS = ("unités", "dizaines", "centaines", "milliers")
@@ -495,10 +499,68 @@ def rang(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None)
         cle=("motif", motif, r))
 
 
-GENRES = (chiffre, decomposition, comparer, ranger, encadrer, suite, lettres, parite, rang)
+# --- les figures dessinées par le programme (étape 5.7) --------------------------------------------------------------
+
+PAS = {"CP": (1,), "CE1": (1, 10, 100), "CE2": (1, 10, 100, 1000)}  # « de un en un, de dix en dix… » (le programme)
+
+
+def droite(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None) -> Squelette:
+    """« Quel nombre la flèche montre-t-elle ? » sous une demi-droite graduée : deux graduations sont nommées (au CP,
+    deux voisines ; ensuite, à 1, 2 ou 5 graduations d'écart : le pas se déduit). Les erreurs d'élève : les graduations
+    comptées de un en un quel que soit le pas, une graduation de trop ou de moins, le début oublié."""
+    plafond = _plus_grand(niveau, criteres)  # « les nombres jusqu'à 50 »
+    pas = rng.choice(PAS[niveau])
+    n = rng.randint(8, 10)
+    if n * pas > plafond:
+        raise Retirer("hors du champ")
+    debut = rng.randint(0, (plafond - n * pas) // pas) * pas
+    i = rng.randint(0, n - 2)
+    j = i + 1 if niveau == "CP" else min(n, i + rng.choice((1, 2, 5)))
+    fleche = rng.choice([k for k in range(n + 1) if k not in (i, j)])
+    juste = debut + fleche * pas
+    erreurs = [debut + fleche, juste + pas, juste - pas, fleche * pas, juste + 10 * pas, juste + 2 * pas]
+    if pas > 1:  # les graduations lues de un en un à partir de la graduation nommée la plus proche
+        proche = i if abs(fleche - i) <= abs(fleche - j) else j
+        erreurs.insert(0, debut + proche * pas + (fleche - proche))
+    return Squelette(
+        genre=f"{NOM}.droite", enonce="Quel nombre la flèche montre-t-elle ?", reponse=ecrire(juste),
+        distracteurs=distracteurs(ecrire(juste), [ecrire(e) for e in erreurs if 0 <= e <= plafond and e != juste]),
+        explication=f"De {ecrire(debut + i * pas)} à {ecrire(debut + j * pas)}, il y a {j - i} graduation{'s' if j - i > 1 else ''} : "
+                    f"on avance de {ecrire(pas)} à chaque graduation. La flèche montre {ecrire(juste)}.",
+        cle=("droite", debut, pas, fleche),
+        figure={"genre": "droite", "debut": debut, "pas": pas, "graduations": n, "etiquettes": [i, j], "fleche": fleche})
+
+
+def base_dix(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None) -> Squelette:
+    """« Quel nombre est représenté ? » sous des plaques de cent, des barres de dix et des petits cubes (au CP, des
+    barres et des cubes, avec le rappel « une barre, c'est 10 cubes »). Les erreurs d'élève : chaque pièce comptée pour
+    un, les dizaines et les unités inversées, les plaques comptées comme des barres."""
+    plafond = _plus_grand(niveau, criteres)  # « les nombres jusqu'à 50 »
+    c = 0 if niveau == "CP" or plafond < 100 else rng.randint(1, min(9, plafond // 100))
+    d, u = rng.randint(1, 9), rng.randint(0, 9)
+    if d == u:
+        raise Retirer("dizaines et unités égales : l'inversion ne se voit pas")
+    juste = 100 * c + 10 * d + u
+    if juste > plafond:
+        raise Retirer("au-delà de la limite demandée")
+    erreurs = [c + d + u, 100 * c + 10 * u + d, 10 * (c + d) + u, juste + 10, juste - 10, juste + 1, juste - 1, juste + 100]
+    enonce = "Une barre, c'est 10 cubes. Quel nombre est représenté ?" if niveau == "CP" else "Quel nombre est représenté ?"
+    morceaux = (([f"{c} plaque{'s' if c > 1 else ''} de 100"] if c else []) + [f"{d} barre{'s' if d > 1 else ''} de 10"]
+                + ([f"{u} cube{'s' if u > 1 else ''}"] if u else []))
+    valeurs = [x for x in (100 * c, 10 * d, u) if x]
+    return Squelette(
+        genre=f"{NOM}.base_dix", enonce=enonce, reponse=ecrire(juste),
+        distracteurs=distracteurs(ecrire(juste), [ecrire(e) for e in erreurs if 0 < e <= plafond and e != juste]),
+        explication=(f"{', '.join(morceaux[:-1])} et {morceaux[-1]}" if len(morceaux) > 1 else morceaux[0])
+                    + (f" : {' + '.join(str(x) for x in valeurs)} = {ecrire(juste)}." if len(valeurs) > 1
+                       else f" : {ecrire(juste)}."),
+        cle=("base_dix", c, d, u), figure={"genre": "base_dix", "centaines": c, "dizaines": d, "unites": u})
+
+
+GENRES = (chiffre, decomposition, comparer, ranger, encadrer, suite, lettres, parite, rang, droite, base_dix)
 CLASSES_DU_GENRE = {"chiffre": CYCLE_2, "decomposition": CYCLE_2, "comparer": CYCLE_2, "ranger": CYCLE_2,
                     "encadrer": CYCLE_2, "suite": CYCLE_2, "lettres": CYCLE_2, "parite": ("CE1", "CE2"),
-                    "rang": ("CP", "CE1")}
+                    "rang": ("CP", "CE1"), "droite": CYCLE_2, "base_dix": CYCLE_2}
 # les objectifs du programme (maths-cp.yaml…) que chaque genre travaille
 _E = "maths.{}.nombres-entiers.{:02d}"
 ATTENDUS = {
@@ -516,4 +578,7 @@ ATTENDUS = {
     "parite": {"CE1": ("maths.ce1.operations.04",)},
     "rang": {"CP": tuple(_E.format("cp", i) for i in (9, 10, 11, 12, 13)),
              "CE1": tuple(_E.format("ce1", i) for i in (11, 12, 13, 14, 15))},
+    "droite": {"CP": (_E.format("cp", 8),), "CE1": (_E.format("ce1", 10),), "CE2": (_E.format("ce2", 10),)},
+    "base_dix": {"CP": (_E.format("cp", 1), _E.format("cp", 4)), "CE1": (_E.format("ce1", 1), _E.format("ce1", 3)),
+                 "CE2": (_E.format("ce2", 1), _E.format("ce2", 5))},
 }

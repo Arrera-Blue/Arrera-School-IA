@@ -70,8 +70,9 @@ def schema_de_sortie(schema: dict, demande: dict, sources: int = 0, ecoute: bool
     """Schéma passé au modèle : sans « meta », et resserré sur ce que la demande impose déjà. `sources` : le nombre
     d'extraits de cours donnés au modèle (plan IA, IA2.5) ; chaque question cite alors le sien (« source », en
     premier : le modèle choisit l'extrait, puis écrit la question à partir de lui). « source » ne reste pas dans
-    l'exercice : elle va dans meta.cours (la page de l'élève ne la montre pas). `ecoute` : garder ce champ (l'anglais à
-    écouter, lot 3, étape 3.5), que seul le générateur procédural écrit ; le modèle ne le voit jamais."""
+    l'exercice : elle va dans meta.cours (la page de l'élève ne la montre pas). `ecoute` : garder les champs que seul le
+    générateur procédural écrit (l'anglais à écouter, lot 3, étape 3.5 ; la figure dessinée, lot 5, étape 5.7) ; le
+    modèle ne les voit jamais."""
     s = copy.deepcopy(schema)
     s["properties"].pop("meta", None)
     # l'explication AVANT « index_correct » : le modèle écrit le calcul ou la règle, puis désigne la proposition qu'il
@@ -80,6 +81,7 @@ def schema_de_sortie(schema: dict, demande: dict, sources: int = 0, ecoute: bool
     items = s["properties"]["questions"]["items"]
     if not ecoute:
         items["properties"].pop("ecoute", None)
+        items["properties"].pop("figure", None)
     if sources:
         items["properties"]["source"] = {"type": "integer", "minimum": 1, "maximum": sources}
         items["required"] = [*items["required"], "source"]
