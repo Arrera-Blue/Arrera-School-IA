@@ -1,0 +1,96 @@
+# Référentiel des attendus — emc, CP (générateur procédural du cycle 2, lot 4, étape 4.1). Libellés recopiés
+# MOT POUR MOT de la colonne « Contenus d’enseignement » du programme d’enseignement moral et civique (source
+# ci-dessous ; le PDF du BO : https://www.education.gouv.fr/sites/default/files/Bulletin_officiel_MENJS_2024_06_13_BO24-1718196134.pdf) ;
+# seuls les identifiants, les notions du thème (colonne « Notions abordées ») et le champ « qcm » (se prête ou non à un
+# QCM : classement du projet, pas du programme) sont ajoutés. Méthode : docs/Generateur-Procedural/lot-4-emc.md §6.2.
+matiere: emc
+niveau: CP
+cycle: 2
+source:
+  texte: Programme d’enseignement moral et civique du cours préparatoire à la classe terminale (annexe de l’arrêté)
+  arrete: Arrêté du 29 mai 2024 (JO du 12 juin 2024)
+  nor: MENE2413934A
+  bo: BO n° 24 du 13 juin 2024
+  url: https://www.education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
+  en_vigueur: au CP depuis la rentrée 2024-2025 (article 3 de l’arrêté)
+  extrait: 'Programme d’enseignement moral et civique (annexe), « École élémentaire », « CP : Se reconnaitre comme individu
+    et élève »'
+  releve: '2026-12-08'
+themes:
+- id: emc.cp.maitrise-soi
+  domaine: Se reconnaitre comme individu et élève
+  theme: Connaissance et maîtrise de soi
+  notions:
+  - Liberté
+  attendus:
+  - id: emc.cp.maitrise-soi.01
+    libelle: 'Comprendre ses émotions et ses sentiments : leur origine et leurs manifestations ;'
+    qcm: true
+  - id: emc.cp.maitrise-soi.02
+    libelle: trouver les réponses appropriées aux besoins exprimés ;
+    qcm: false
+  - id: emc.cp.maitrise-soi.03
+    libelle: consolider sa confiance en soi ;
+    qcm: false
+  - id: emc.cp.maitrise-soi.04
+    libelle: acquérir une estime de soi.
+    qcm: false
+- id: emc.cp.regles-autonomie
+  domaine: Se reconnaitre comme individu et élève
+  theme: Les règles collectives et l’autonomie
+  notions:
+  - Droits et devoirs de l’élève
+  - Égalité
+  - Responsabilité
+  - Droits de l’enfant
+  attendus:
+  - id: emc.cp.regles-autonomie.01
+    libelle: S’approprier les règles de l’école (droits et devoirs), pour soi-même (son propre bien-être et sa propre sécurité)
+      ;
+    qcm: true
+  - id: emc.cp.regles-autonomie.02
+    libelle: respecter les différents adultes de l’école en identifiant leur rôle ;
+    qcm: true
+  - id: emc.cp.regles-autonomie.03
+    libelle: développer son autonomie ;
+    qcm: false
+  - id: emc.cp.regles-autonomie.04
+    libelle: prendre des initiatives personnelles et faire des choix sans craindre de se tromper ;
+    qcm: false
+  - id: emc.cp.regles-autonomie.05
+    libelle: identifier les risques et les dangers de son environnement immédiat et adopter un comportement adapté ;
+    qcm: true
+  - id: emc.cp.regles-autonomie.06
+    libelle: respecter les équipements de la collectivité, condition du partage de biens communs ;
+    qcm: false
+  - id: emc.cp.regles-autonomie.07
+    libelle: savoir que les enfants ont des droits (Convention internationale des droits de l’enfant, 1989).
+    qcm: true
+- id: emc.cp.hygiene-intimite
+  domaine: Se reconnaitre comme individu et élève
+  theme: Règles d’hygiène et exigence d’intimité
+  notions:
+  - Identité
+  - Dignité
+  attendus:
+  - id: emc.cp.hygiene-intimite.01
+    libelle: Avoir conscience de son intégrité ;
+    qcm: false
+  - id: emc.cp.hygiene-intimite.02
+    libelle: connaître et appliquer les règles élémentaires d’hygiène personnelle ;
+    qcm: true
+  - id: emc.cp.hygiene-intimite.03
+    libelle: connaître et respecter les règles élémentaires de l’intimité personnelle.
+    qcm: false
+- id: emc.cp.eleve-republique
+  domaine: Se reconnaitre comme individu et élève
+  theme: Être élève à l’école de la République
+  notions:
+  - République
+  attendus:
+  - id: emc.cp.eleve-republique.01
+    libelle: Identifier le drapeau français ;
+    qcm: true
+  - id: emc.cp.eleve-republique.02
+    libelle: reconnaitre La Marseillaise.
+    qcm: true

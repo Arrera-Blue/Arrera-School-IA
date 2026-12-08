@@ -19,9 +19,9 @@ def test_le_referentiel_est_sain():
     assert programmes.verifier() == []
 
 
-def test_dix_neuf_programmes_sources_citees():
+def test_vingt_deux_programmes_sources_citees():
     documents = {(d["matiere"], d["niveau"]): d for d in programmes.documents()}
-    cycle_2 = {(m, n) for m in ("francais", "sciences-et-technologie", "histoire-geo", "anglais", "maths")
+    cycle_2 = {(m, n) for m in ("francais", "sciences-et-technologie", "histoire-geo", "anglais", "maths", "emc")
                for n in ("CP", "CE1", "CE2")}
     assert set(documents) == {("maths", "6e"), ("maths", "5e"), ("francais", "6e"), ("francais", "5e")} | cycle_2
     for (matiere, niveau), doc in documents.items():
@@ -30,6 +30,8 @@ def test_dix_neuf_programmes_sources_citees():
             assert doc["cycle"] == 2 and source["nor"] == "MENE2611650A" and source["bo"] == "BO n° 24 du 11 juin 2026"
         elif matiere == "histoire-geo":
             assert doc["cycle"] == 2 and source["nor"] == "MENE2608631A" and source["bo"] == "BO n° 22 du 28 mai 2026"
+        elif matiere == "emc":  # lot 4 du cycle 2 (08/12) : le programme du 29 mai 2024, au CE2 depuis la rentrée 2026
+            assert doc["cycle"] == 2 and source["nor"] == "MENE2413934A" and source["bo"] == "BO n° 24 du 13 juin 2024"
         elif matiere == "anglais":  # lot 3 du cycle 2 (25/11) : le programme de langues vivantes de 2026
             assert doc["cycle"] == 2 and source["nor"] == "MENE2602911A" and source["bo"] == "BO n° 12 du 19 mars 2026"
         elif niveau == "6e":
@@ -38,16 +40,35 @@ def test_dix_neuf_programmes_sources_citees():
             assert doc["cycle"] == 2 and source["nor"] == "MENE2415135A" and source["bo"] == "BO n° 41 du 31 octobre 2024"
         else:
             assert doc["cycle"] == 4 and source["nor"] == "MENE2602912A" and source["bo"] == "BO n° 10 du 5 mars 2026"
-    # 368 libellés relevés le 21/10/2026, 182 le 10/11/2026, 163 le 16/11/2026, 259 le 25/11/2026, 226 le 07/12/2026 :
-    # tout ajout ou retrait doit être voulu (et la doc mise à jour)
-    assert len(programmes.lister()) == 1198
+    # 368 libellés relevés le 21/10/2026, 182 le 10/11/2026, 163 le 16/11/2026, 259 le 25/11/2026, 226 le 07/12/2026,
+    # 35 le 08/12/2026 : tout ajout ou retrait doit être voulu (et la doc mise à jour)
+    assert len(programmes.lister()) == 1233
     assert {(m, n): len(programmes.lister(m, n)) for m, n in documents} == {
         ("maths", "6e"): 95, ("maths", "5e"): 104, ("francais", "6e"): 85, ("francais", "5e"): 84,
         ("francais", "CP"): 70, ("francais", "CE1"): 60, ("francais", "CE2"): 52,
         ("sciences-et-technologie", "CP"): 18, ("sciences-et-technologie", "CE1"): 29,
         ("sciences-et-technologie", "CE2"): 30, ("histoire-geo", "CP"): 33, ("histoire-geo", "CE1"): 26,
         ("histoire-geo", "CE2"): 27, ("anglais", "CP"): 62, ("anglais", "CE1"): 87, ("anglais", "CE2"): 110,
-        ("maths", "CP"): 68, ("maths", "CE1"): 82, ("maths", "CE2"): 76}
+        ("maths", "CP"): 68, ("maths", "CE1"): 82, ("maths", "CE2"): 76,
+        ("emc", "CP"): 16, ("emc", "CE1"): 13, ("emc", "CE2"): 6}
+
+
+def test_l_emc_du_cycle_2():
+    """Lot 4, étape 4.1 (docs/Generateur-Procedural/lot-4-emc.md §6.2) : les contenus d'enseignement du CP au CE2, mot pour
+    mot ; le champ « qcm » : une connaissance oui, une attitude à développer non."""
+    attendus = {n: programmes.lister("emc", n) for n in ("CP", "CE1", "CE2")}
+    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CP": 8, "CE1": 7, "CE2": 5}
+    assert programmes.libelle("emc.cp.eleve-republique.01") == "Identifier le drapeau français ;"
+    assert programmes.libelle("emc.ce2.republique-fonctionnement.01") == \
+        "Savoir qu’en France le chef de l’État est le président de la République et qu’il est élu ;"
+    # une puce continuée sans nouvelle puce, dans le programme : un seul contenu
+    assert programmes.libelle("emc.ce2.republique-fonctionnement.02").endswith(
+        "connaître son rôle à la tête de la collectivité (état civil, école, environnement) ;")
+    assert not programmes.attendu("emc.ce1.principes-symboles.02").qcm  # apprendre à chanter La Marseillaise
+    assert not programmes.attendu("emc.cp.maitrise-soi.03").qcm         # consolider sa confiance en soi
+    assert programmes.attendu("emc.cp.regles-autonomie.07").qcm         # savoir que les enfants ont des droits
+    assert [t["theme"] for t in programmes.arbre("emc", "CE2", True)["themes"]] == [
+        "L’engagement pour le bien commun", "La République et son fonctionnement"]
 
 
 def test_les_maths_du_cycle_2():

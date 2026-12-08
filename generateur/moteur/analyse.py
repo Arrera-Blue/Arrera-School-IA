@@ -100,7 +100,7 @@ TYPES = {  # les mots qui désignent un type ; seuls les types présents dans ge
 
 # « français » nomme la matière, sauf quand c'est l'adjectif d'un lieu : « les fleuves français », « les massifs
 # français » sont de la géographie (étape 2.4)
-FRANCAIS = r"(?<!fleuves )(?<!fleuve )(?<!massifs )(?<!massif )(?<!territoires )francais\b"
+FRANCAIS = r"(?<!fleuves )(?<!fleuve )(?<!massifs )(?<!massif )(?<!territoires )(?<!drapeau )francais\b"
 # en début de mot, sans accents ; une matière l'emporte si elle a strictement plus de mots trouvés que les autres
 MOTS_DES_MATIERES = {
     "maths": r"maths?\b|mathemati|fraction|pourcentage|pythagore|thales|calcul|equation|geometri|aires?\b|"
@@ -209,8 +209,19 @@ MOTS_DES_MATIERES = {
                                r"masses?\b(?! volumique)|grammes?\b|kilogrammes?",
     "questionner-le-monde": r"questionner le monde|qlm\b",
     "emc": r"emc\b|enseignement moral|moral et civique|education civique|civique|citoyen|laicite|"
-           r"symboles de la republique|marianne|devise de la republique|drapeau|hymne national|marseillaise|"
-           r"droits de l'enfant|regles de vie|vivre ensemble|harcelement|discrimination|fraternite",
+           r"marianne|drapeau|hymne national|marseillaise|"
+           r"droits de l'enfant|regles de vie|vivre ensemble|harcelement|discrimination|fraternite|"
+           # le programme du 29 mai 2024, du CP au CE2 (lot 4, étape 4.1) ; « la République » d'une expression de l'EMC
+           # compte en plus (sinon l'histoire-géographie, qui a « république », fait jeu égal)
+           r"symboles?(?= (?:de la republique|republicains?))|devise\b|president(?= de la republique)|chef de l'etat|"
+           r"valeurs(?= de la republique)|principes(?= de la republique)|"
+           r"(?<=symboles de la )republique|(?<=devise de la )republique|(?<=president de la )republique|"
+           r"(?<=valeurs de la )republique|(?<=principes de la )republique|(?<=langue de la )republique|"
+           r"maire\b|conseil municipal|elus? (?:locaux|municipaux)|regles de (?:l'ecole|la classe)|regles collectives|"
+           r"droits et (?:les )?devoirs|(?<!vocabulaire des )emotions?\b|estime de soi|confiance en soi|empathie|"
+           r"regles d'hygiene|hygiene personnelle|intimite|bien commun|interet general|interet particulier|"
+           r"service public|civilite|entraide|solidarite|stereotypes?|prejuges?|liberte de conscience|"
+           r"dangers? (?:a la maison|de la maison|domestiques|de la rue)|numeros? d'urgence|premiers secours",
     "arts-plastiques": r"arts? plastiques?|dessin|peinture|peindre|couleurs? (?:primaire|secondaire|chaude|froide)|"
                        r"melange des couleurs|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
     "education-musicale": r"education musicale|musique|musical|instruments? de musique|familles? d'instruments|"
