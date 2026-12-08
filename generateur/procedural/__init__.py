@@ -22,7 +22,7 @@ import random
 import re
 import unicodedata
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from fractions import Fraction
 
 from generateur import programmes
@@ -74,11 +74,13 @@ class Precision:
     `genres` : les genres qui la travaillent (vide : elle n'en écarte aucun) ; `criteres` : ce que leurs questions
     doivent respecter ((("temps", ("imparfait",)),) : une ligne de la table dont le temps est l'imparfait), donné à
     ces genres (`genre(rng, niveau, criteres)`), à eux seuls (« l'imparfait et l'infinitif » : l'infinitif de
-    n'importe quelle forme)."""
+    n'importe quelle forme). `nombres` : le critère que remplissent les nombres que le motif a lus, dans son premier
+    groupe (« les tables de 2, 3, 4 et 5 » : table = 2, 3, 4, 5 ; lot 5) ; `titre` les reçoit à la place de « {} »."""
     motif: str
     titre: str
     genres: tuple[str, ...] = ()
     criteres: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    nombres: str = ""
 
 
 class Retirer(Exception):
@@ -182,7 +184,13 @@ def preciser(module, demande: dict) -> list[Precision]:
     texte, trouvees = texte_de(demande), []
     for precision in getattr(module, "PRECISIONS", ()):
         motif = re.compile(precision.motif)
-        if motif.search(texte):
+        if m := motif.search(texte):
+            if precision.nombres:  # les nombres lus deviennent le critère, et vont au titre
+                valeurs = tuple(dict.fromkeys(re.findall(r"\d+", m.group(1))))
+                liste = valeurs[0] if len(valeurs) == 1 else f"{', '.join(valeurs[:-1])} et {valeurs[-1]}"
+                titre = precision.titre if len(valeurs) == 1 else precision.titre.replace("la table", "les tables")
+                precision = replace(precision, titre=titre.format(liste),
+                                    criteres=(*precision.criteres, (precision.nombres, valeurs)))
             trouvees.append(precision)
             texte = motif.sub(" ", texte)
     return trouvees
@@ -278,6 +286,10 @@ def aiguiller(demande: dict) -> str | None:
         return None
     niveau = demande.get("niveau")
     if cible := demande.get("attendu"):
+        # les mots qui excluent un générateur valent aussi ici (« les conversions de longueurs » : l'objectif deviné est
+        # le thème entier des grandeurs, mais pas l'estimation ; critère de fin du lot 5)
+        texte = texte_de(demande)
+        modules = {nom: m for nom, m in modules.items() if not any(x in texte for x in getattr(m, "EXCLUS", ()))}
         scores = []
         for nom, module in modules.items():
             genres = selection(module, demande, niveau).genres

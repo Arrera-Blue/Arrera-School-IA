@@ -205,12 +205,12 @@ def reconnaitre(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None 
     rotation, variante = (0, 0) if rond else (rng.randrange(0, 360, 15), rng.randint(0, 2))
     reponse = f"un {f['nom']}"
     autres = [f"un {a['nom']}" for a in _compatibles(rng, f, lignes)]
-    trait = f" : {f['description']}" if f["description"] != "non demandé" else ""
+    trait = f" : il {f['description']}" if f["description"] != "non demandé" else ""
     return Squelette(
         genre=f"{NOM}.reconnaitre", enonce="Quelle est cette figure ?", reponse=reponse,
         distracteurs=_choix(reponse, autres),
         explication=f"La figure dessinée est {reponse}{trait}.",
-        cle=("reconnaitre", f["nom"], rotation, variante),
+        cle=("reconnaitre", f["nom"], rotation, variante), sujet=("figure", f["nom"]),
         figure={"genre": "forme", "nom": f["nom"], "rotation": rotation, "variante": variante})
 
 

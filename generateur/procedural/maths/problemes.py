@@ -26,7 +26,7 @@ import random
 
 from generateur.procedural import Precision, Retirer, Squelette, distracteurs, tables
 from generateur.procedural.maths import CYCLE_2
-from generateur.procedural.maths.grandeurs import duree, euros, heure
+from generateur.procedural.maths.grandeurs import duree, euros, heure, sans_recoupement
 from generateur.procedural.maths.numeration import ecrire
 
 NOM, TITRE, NOTION, NIVEAU = "problemes", "Résoudre des problèmes", "les problèmes", "CE1"
@@ -546,7 +546,7 @@ def durees(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = Non
             enonce=f"{P} part de chez {chez} à {heure(depart)}. {Il} rentre à {heure(arrivee)}. "
                    f"Combien de temps dure sa sortie ?",
             reponse=reponse,
-            distracteurs=distracteurs(reponse, [duree(c) for c in candidats if c > 0 and c != d]),
+            distracteurs=distracteurs(reponse, sans_recoupement(reponse, [duree(c) for c in candidats if c > 0 and c != d])),
             explication=f"De {heure(depart)} à {heure(arrivee)}, il s'écoule {reponse}.", cle=("sortie", depart, d))
     trajet = duree(d)
     if forme == "arrivee":
@@ -556,7 +556,8 @@ def durees(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = Non
             genre=f"{NOM}.durees",
             enonce=f"{P} part à {heure(depart)}. Le trajet dure {trajet}. À quelle heure arrive-t-{il} ?",
             reponse=reponse,
-            distracteurs=distracteurs(reponse, [heure(c) for c in candidats if 0 < c < 24 * 60 and c != arrivee]),
+            distracteurs=distracteurs(reponse, sans_recoupement(reponse, [heure(c) for c in candidats
+                                                                          if 0 < c < 24 * 60 and c != arrivee])),
             explication=f"{heure(depart)} + {trajet} = {reponse}.", cle=("arrivee", depart, d))
     reponse = heure(depart)
     candidats = [arrivee + d, depart + 60, depart - 60, depart + 15, depart - 15, depart + 30]
@@ -564,7 +565,8 @@ def durees(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = Non
         genre=f"{NOM}.durees",
         enonce=f"{P} doit arriver à {heure(arrivee)}. Le trajet dure {trajet}. À quelle heure doit-{il} partir ?",
         reponse=reponse,
-        distracteurs=distracteurs(reponse, [heure(c) for c in candidats if 0 < c < 24 * 60 and c != depart]),
+        distracteurs=distracteurs(reponse, sans_recoupement(reponse, [heure(c) for c in candidats
+                                                                      if 0 < c < 24 * 60 and c != depart])),
         explication=f"On remonte le temps : {heure(arrivee)} − {trajet} = {reponse}.", cle=("depart", arrivee, d))
 
 

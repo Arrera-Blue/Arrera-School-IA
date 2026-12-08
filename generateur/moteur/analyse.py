@@ -130,6 +130,10 @@ MOTS_DES_MATIERES = {
              r"problemes? (?:additifs?|multiplicatifs?|mixtes?|de comparaison|de partage|(?:en|a) (?:une|deux|trois|"
              r"plusieurs) etapes)|resolution de problemes|resoudre des problemes|produits? cartesiens?|"
              r"fois (?:plus|moins)\b|parties?[- ]tout|"
+             # le critère de fin du lot 5 : le calcul et la numération dessinée
+             r"complements? (?:a|au) \d+|complements? a la (?:dizaine|centaine)|demi-droites?|droites? graduees?|"
+             r"bandes? numeriques?|tables? de \d+|doubles? et (?:les |des )?moities?|moities?\b|"
+             r"vocabulaire(?= (?:de la )?geometri)|"  # « le vocabulaire de la géométrie » : deux mots des maths, pas un
              # la géométrie du cycle 2 (lot 5, étape 5.6) ; « les solides » seuls : aussi les états de la matière (les
              # sciences) ; « les pyramides » seules : l'Égypte (l'histoire)
              r"solides? (?:usuels?|geometriques?)|\bcubes?\b|\bpaves?\b|pyramides? a base|cylindres?|\bcones?\b|"
@@ -139,7 +143,8 @@ MOTS_DES_MATIERES = {
     "francais": FRANCAIS + r"|langue francaise|conjugaison|conjuguer|grammaire|orthographe|verbes?\b|passe compose|passe simple|"
                 r"imparfait|plus-que-parfait|futur|subjonctif|conditionnel|imperatif|accords?\b|"
                 r"nature des mots|classes? (?:de|des) mots|fonctions? (?:grammatical|du nom|des mots)|"
-                r"complement|vocabulaire|poesie|roman|figures? de style|homophone|subordonnee|"
+                r"complement(?!s? (?:a|au) \d|s? a la dizaine|s? a la centaine)|vocabulaire|poesie|roman|figures? de style|"
+                r"homophone|subordonnee|"
                 r"propositions? (?:relative|subordonnee|independante)|adjectif|adverbe|pronom|determinant|"
                 r"participe|indicatif|dictee|litterature|fable|moliere|contes?\b|lecture|ponctuation|"
                 r"synonyme|antonyme|champ lexical|discours|narrat|theatre|"

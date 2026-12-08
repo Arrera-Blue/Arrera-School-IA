@@ -16,6 +16,7 @@ Chaque énoncé est relu par N4 (validation/n4_cycle_2.py), qui refait la répon
 """
 
 import random
+import re
 
 from generateur.procedural import Precision, Retirer, Squelette, distracteurs
 from generateur.procedural.maths import CYCLE_2
@@ -289,6 +290,22 @@ def duree(minutes: int) -> str:
     return f"{m} min" if h == 0 else f"{h} h" if m == 0 else f"{h} h {m} min"
 
 
+def _recoupe(a: str, b: str) -> bool:
+    """« 45 min » se lit dans « 1 h 45 min », « 9 h » dans « 9 h 30 » : N3 le signale (deux réponses peut-être justes)."""
+    court, long = sorted((a, b), key=len)
+    return a != b and re.search(rf"(?<![\w,]){re.escape(court)}(?![\w,])", long) is not None
+
+
+def sans_recoupement(reponse: str, candidats: list[str]) -> list[str]:
+    """Les mauvaises réponses, dans l'ordre, dont aucune ne se lit dans la bonne ni dans une autre gardée (« 10 h » et
+    « 10 h 45 » : le même piège de lecture)."""
+    gardes: list[str] = []
+    for c in candidats:
+        if not any(_recoupe(c, x) for x in (reponse, *gardes)):
+            gardes.append(c)
+    return gardes
+
+
 DUREES_CE1 = {15: "un quart d'heure", 30: "une demi-heure", 45: "trois quarts d'heure", 60: "une heure",
               120: "deux heures"}
 
@@ -324,7 +341,8 @@ def durees(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = Non
         return Squelette(
             genre=f"{NOM}.durees", enonce=f"Il est {heure(depart)}. Quelle heure sera-t-il dans {mots} ?",
             reponse=heure(juste),
-            distracteurs=distracteurs(heure(juste), [heure(e) for e in erreurs if 0 < e < 24 * 60 and e != juste]),
+            distracteurs=distracteurs(heure(juste), sans_recoupement(heure(juste), [heure(e) for e in erreurs
+                                                                                    if 0 < e < 24 * 60 and e != juste])),
             explication=f"{heure(depart)} + {duree(ajout)} = {heure(juste)}.", cle=("plus tard", depart, ajout))
     if forme == "ecoule":
         debut = rng.randint(7 * 60 // pas, 16 * 60 // pas) * pas
@@ -334,7 +352,8 @@ def durees(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = Non
         return Squelette(
             genre=f"{NOM}.durees", enonce=f"Combien de temps s'écoule entre {heure(debut)} et {heure(fin)} ?",
             reponse=duree(juste),
-            distracteurs=distracteurs(duree(juste), [duree(e) for e in erreurs if e > 0 and e != juste]),
+            distracteurs=distracteurs(duree(juste), sans_recoupement(duree(juste), [duree(e) for e in erreurs
+                                                                                    if e > 0 and e != juste])),
             explication=f"De {heure(debut)} à {heure(fin)}, il s'écoule {duree(juste)}.", cle=("ecoule", debut, fin))
     if forme == "apres-midi":
         h = rng.randint(13, 23)
@@ -348,8 +367,8 @@ def durees(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = Non
     # comparer des durées (CE2)
     choix = rng.sample([60, 75, 90, 100, 110, 120, 130, 135, 150, 165, 180, 200], 4)
     ecrites = [duree(c) if rng.random() < 0.5 else f"{c} min" for c in choix]
-    if len(set(ecrites)) < 4:
-        raise Retirer("doublon")
+    if len(set(ecrites)) < 4 or any(_recoupe(a, b) for a in ecrites for b in ecrites):
+        raise Retirer("doublon, ou une durée qui se lit dans une autre (« 1 h » et « 1 h 30 min »)")
     plus = rng.random() < 0.5
     cible = max(choix) if plus else min(choix)
     juste = ecrites[choix.index(cible)]
@@ -392,7 +411,7 @@ def horloge(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = No
     petite = f"sur le {h}" if m == 0 else f"entre le {h} et le {_douze(h + 1)}"
     return Squelette(
         genre=f"{NOM}.horloge", enonce="Quelle heure indique l'horloge ?", reponse=reponse,
-        distracteurs=distracteurs(reponse, [heure(e) for e in erreurs if e != juste]),
+        distracteurs=distracteurs(reponse, sans_recoupement(reponse, [heure(e) for e in erreurs if e != juste])),
         explication=f"La petite aiguille (les heures) est {petite} ; la grande (les minutes) est sur le {grande}"
                     f"{'' if m == 0 else f', soit {m} minutes'} : il est {reponse}.",
         cle=("horloge", h, m), figure={"genre": "horloge", "heures": h, "minutes": m})
