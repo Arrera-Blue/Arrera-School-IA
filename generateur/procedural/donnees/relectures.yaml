@@ -152,6 +152,38 @@ histoire-geo/villes:
   empreinte: 56d0b29ae723b66e63fc9db929b34da3af7b1f8ae73e2279b0706a50a3d8728c
   le: '2026-11-18'
   par: Lois
+maths/achats:
+  empreinte: 0b8804b12ecd6f25198c196327548034bfc2fc46943fc79f59ce7730685c47ca
+  le: '2026-12-08'
+  par: Lois
+maths/figures:
+  empreinte: b50b5bee0f65248bde8164be7b0c1b25666a6043543c8190da417a355db534b2
+  le: '2026-12-08'
+  par: Lois
+maths/objets:
+  empreinte: dc3f09c5f8cf04b2a012b2e491a316b99826552471dbf901387bfbdffda2bbb9
+  le: '2026-12-08'
+  par: Lois
+maths/ordres-de-grandeur:
+  empreinte: 90856b73d0a8f3bfb1737c930d292c26eb8c7043086c9924c6c589490ac1dfbc
+  le: '2026-12-08'
+  par: Lois
+maths/positions:
+  empreinte: 8d168b1a3472602efda8a6678a8b577e6926b33d47cede0d3ea3b67841d08aea
+  le: '2026-12-08'
+  par: Lois
+maths/prenoms:
+  empreinte: 86c760746a34bf841a8f6e7338b7ca46cc5eff75b7a505a4b6c568ec256436ea
+  le: '2026-12-08'
+  par: Lois
+maths/solides:
+  empreinte: 25051ab069b49372f9eb3c4b9499868fb7ec37623336ea3a250a3af7de2feacf
+  le: '2026-12-08'
+  par: Lois
+maths/vocabulaire:
+  empreinte: af77852b152b56643365d15a031d1270198a43d3d6e57e4b9cb5a22a265469f7
+  le: '2026-12-08'
+  par: Lois
 sciences-et-technologie/aliments:
   empreinte: a1177241588272cdf3e83e8fc906c408987b59211879e2eac2208d6020b1ea6f
   le: '2026-11-18'

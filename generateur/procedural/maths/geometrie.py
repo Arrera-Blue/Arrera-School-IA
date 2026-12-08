@@ -29,7 +29,7 @@ TABLES = ("solides", "figures", "vocabulaire", "positions")
 MOTS_CLES = ("geometr", "solide", "cube", "pave", "pyramide", "cylindre", "cone", "boule", "figure", "carre", "rectangle",
              "triangle", "losange", "cercle", "disque", "polygone", "quadrilatere", "pentagone", "hexagone", "face",
              "arete", "sommet", "cote", "angle", "symetr", " position", "gauche", "droite", "dessus", "dessous",
-             "devant", "derriere", "diametre", "rayon", "diagonale", "aigu", "obtus", "codage")
+             "devant", "derriere", "diametre", "rayon", "diagonale", "aigu", "obtus", "codage", "formes")
 # ce qui se mesure, se trace, se construit, se calcule : ailleurs, ou pas en QCM
 EXCLUS = ("perimetre", "probleme", "mesur", "longueur", "trac", "construi", "patron", "quadrill", "deplacement",
           "fraction", "volume",

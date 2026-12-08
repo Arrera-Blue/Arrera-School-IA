@@ -37,7 +37,8 @@ TOUTS = (("Un gâteau", "coupé", "du gâteau"), ("Une tarte", "coupée", "de la
 
 PRECISIONS = (
     Precision(r"\becri|\blire|lecture", "écrire les fractions", ("ecrire",)),
-    Precision(r"partag|\bparts?\b|colori|\bd.un tout\b", "les parts d'un tout", ("parts", "colorier")),
+    Precision(r"colori", "les fractions coloriées", ("colorier",)),  # une figure dessinée (étape 5.7)
+    Precision(r"partag|\bparts?\b|\bd.un tout\b", "les parts d'un tout", ("parts", "colorier")),
     Precision(r"compar|plus grande|plus petite|ranger", "comparer", ("comparer",)),
     Precision(r"\begal|egalites?|fractions egales|equivalent", "les égalités de fractions", ("egalites",)),
     Precision(r"addition|soustraction|additionner|soustraire|calcul|somme", "additionner et soustraire", ("calculer",)),

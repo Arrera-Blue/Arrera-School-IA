@@ -105,7 +105,8 @@ def test_exercice_assemble_conforme_au_schema():
     ({"demande_enseignant": "un QCM de 5 questions sur le théorème de Pythagore pour des 4e"}, "pythagore"),
     ({"notion": "Théorème de Pythagore", "matiere": "maths"}, "pythagore"),
     ({"demande_enseignant": "les soldes et les remises, pour des 5e"}, "pourcentages"),
-    ({"demande_enseignant": "un QCM sur le triangle rectangle"}, "pythagore"),         # « angle » n'exclut rien
+    # « angle » n'exclut rien ; sans classe, le triangle rectangle est aussi la géométrie du cycle 2 (lot 5, 5.6)
+    ({"demande_enseignant": "un QCM sur le triangle rectangle", "niveau": "4e"}, "pythagore"),
     ({"demande_enseignant": "un QCM de 5 questions sur les fractions pour des 6e", "niveau": "6e"}, "fractions"),
     ({"demande_enseignant": "un QCM sur les fractions"}, None),  # sans classe : celles du collège ou du cycle 2 (lot 5)
     ({"demande_enseignant": "l'addition de fractions", "niveau": "5e"}, "fractions"),  # pas le calcul mental

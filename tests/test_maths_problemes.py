@@ -136,7 +136,8 @@ def test_deux_achats_du_meme_rayon():
 
 # --- l'aiguillage et l'analyse ----------------------------------------------------------------------------------------
 
-def test_pas_propose_tant_que_les_tables_ne_sont_pas_relues():
+def test_pas_propose_tant_que_les_tables_ne_sont_pas_relues(monkeypatch):
+    monkeypatch.setattr(tables, "relues", lambda matiere, noms: matiere != "maths")
     assert procedural.aiguiller({"matiere": "maths", "niveau": "CE1", "notion": "les problèmes"}) is None
 
 

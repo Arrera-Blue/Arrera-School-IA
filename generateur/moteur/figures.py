@@ -81,40 +81,42 @@ def droite(f: dict) -> str:
         x = gauche + ecart * i
         c.append(_ligne(x, y - 10, x, y + 10, 3))
         if i in f["etiquettes"]:
-            c.append(_texte(x, y + 28, _ecrire(debut + i * pas), 16))
+            c.append(_texte(x, y + 32, _ecrire(debut + i * pas), 21))
     x = gauche + ecart * fleche  # la flèche, au-dessus de la graduation cherchée
     c.append(_ligne(x, 12, x, y - 22, 3))
     c.append(f'<path d="M{_n(x)} {y - 13} l-8 -13 h16 z" fill="{TRAIT}"/>')
-    return _svg(largeur, 110, "droite", c)
+    return _svg(largeur, 116, "droite", c)
 
 
 # --- les plaques, les barres et les cubes -----------------------------------------------------------------------------
 
 def base_dix(f: dict) -> str:
-    cote = 9  # un petit cube
-    c, x = [], 6
-    teintes = ("#fde68a", "#bfdbfe", "#bbf7d0")
-    for _ in range(int(f["centaines"])):  # une plaque : 10 × 10 cubes
-        c.append(f'<rect x="{x}" y="6" width="{10 * cote}" height="{10 * cote}" fill="{teintes[0]}" stroke="{TRAIT}" stroke-width="1.5"/>')
-        for k in range(1, 10):
-            c.append(f'<line x1="{x + k * cote}" y1="6" x2="{x + k * cote}" y2="{6 + 10 * cote}" stroke="{TRAIT}" stroke-width="0.6"/>')
-            c.append(f'<line x1="{x}" y1="{6 + k * cote}" x2="{x + 10 * cote}" y2="{6 + k * cote}" stroke="{TRAIT}" stroke-width="0.6"/>')
-        x += 10 * cote + 10
-    if f["centaines"]:
-        x += 10
-    for _ in range(int(f["dizaines"])):  # une barre : 10 cubes
-        c.append(f'<rect x="{x}" y="6" width="{cote}" height="{10 * cote}" fill="{teintes[1]}" stroke="{TRAIT}" stroke-width="1.5"/>')
-        for k in range(1, 10):
-            c.append(f'<line x1="{x}" y1="{6 + k * cote}" x2="{x + cote}" y2="{6 + k * cote}" stroke="{TRAIT}" stroke-width="0.6"/>')
+    """Les plaques par rangées de cinq (la figure reste lisible jusqu'à 9 plaques), puis les barres, puis les cubes."""
+    cote, haut = 9, 10 * 9  # un petit cube ; la hauteur d'une plaque et d'une barre
+    c, teintes = [], ("#fde68a", "#bfdbfe", "#bbf7d0")
+    centaines, dizaines, unites = int(f["centaines"]), int(f["dizaines"]), int(f["unites"])
+    for k in range(centaines):  # une plaque : 10 × 10 cubes
+        rangee, rang = divmod(k, 5)
+        x, y = 6 + rang * (haut + 10), 6 + rangee * (haut + 10)
+        c.append(f'<rect x="{x}" y="{y}" width="{haut}" height="{haut}" fill="{teintes[0]}" stroke="{TRAIT}" stroke-width="1.5"/>')
+        for i in range(1, 10):
+            c.append(f'<line x1="{x + i * cote}" y1="{y}" x2="{x + i * cote}" y2="{y + haut}" stroke="{TRAIT}" stroke-width="0.6"/>')
+            c.append(f'<line x1="{x}" y1="{y + i * cote}" x2="{x + haut}" y2="{y + i * cote}" stroke="{TRAIT}" stroke-width="0.6"/>')
+    x = 6 + (min(centaines, 5) * (haut + 10) + 10 if centaines else 0)
+    for _ in range(dizaines):  # une barre : 10 cubes
+        c.append(f'<rect x="{x}" y="6" width="{cote}" height="{haut}" fill="{teintes[1]}" stroke="{TRAIT}" stroke-width="1.5"/>')
+        for i in range(1, 10):
+            c.append(f'<line x1="{x}" y1="{6 + i * cote}" x2="{x + cote}" y2="{6 + i * cote}" stroke="{TRAIT}" stroke-width="0.6"/>')
         x += cote + 7
-    if f["dizaines"]:
+    if dizaines:
         x += 12
-    for k in range(int(f["unites"])):  # les cubes, en colonnes de cinq, posés en bas
+    for k in range(unites):  # les cubes, en colonnes de cinq, posés en bas de la première rangée
         colonne, rang = divmod(k, 5)
-        c.append(f'<rect x="{x + colonne * (cote + 5)}" y="{6 + 10 * cote - (rang + 1) * (cote + 4) + 4}" width="{cote}" '
+        c.append(f'<rect x="{x + colonne * (cote + 5)}" y="{6 + haut - (rang + 1) * (cote + 4) + 4}" width="{cote}" '
                  f'height="{cote}" fill="{teintes[2]}" stroke="{TRAIT}" stroke-width="1.5"/>')
-    x += 2 * (cote + 5) if f["unites"] else 0
-    return _svg(max(x + 6, 40), 10 * cote + 12, "base_dix", c)
+    x += 2 * (cote + 5) if unites else 0
+    rangees = max(1, -(-centaines // 5))
+    return _svg(max(x + 6, 40), rangees * (haut + 10) + 2, "base_dix", c)
 
 
 # --- les formes planes ------------------------------------------------------------------------------------------------
@@ -125,9 +127,11 @@ FORMES = {
     "rectangle": [[(-x, -y), (x, -y), (x, y), (-x, y)] for x, y in ((72, 36), (64, 30), (75, 42))],
     "triangle": [[(-70, 45), (62, 52), (8, -60)], [(-60, 50), (70, 30), (-20, -62)], [(-72, 30), (55, 55), (40, -58)]],
     "triangle rectangle": [[(-60, 45), (65, 45), (-60, -45)], [(-55, 50), (55, 50), (-55, -60)], [(-70, 40), (60, 40), (-70, -35)]],
-    "losange": [[(0, -y), (x, 0), (0, y), (-x, 0)] for x, y in ((72, 40), (60, 45), (40, 70))],
-    "quadrilatère": [[(-70, -30), (55, -55), (66, 45), (-45, 52)], [(-60, -50), (70, -20), (40, 55), (-68, 30)],
-                     [(-50, -60), (62, -42), (70, 50), (-72, 20)]],
+    # des diagonales bien différentes : jamais un losange qui passe pour un carré penché
+    "losange": [[(0, -y), (x, 0), (0, y), (-x, 0)] for x, y in ((72, 40), (38, 70), (40, 75))],
+    # un quadrilatère quelconque : aucun angle à moins de 14° d'un angle droit (il ne passe pas pour un rectangle)
+    "quadrilatère": [[(-45, -34), (68, -50), (44, 30), (-60, 60)], [(-41, -60), (40, -33), (72, 60), (-40, 33)],
+                     [(-69, -48), (44, -36), (62, 67), (-43, 31)]],
     "pentagone": [[(65 * math.sin(math.radians(72 * k)), -65 * math.cos(math.radians(72 * k))) for k in range(5)]] * 3,
     "hexagone": [[(65 * math.sin(math.radians(60 * k)), -65 * math.cos(math.radians(60 * k))) for k in range(6)]] * 3,
 }
