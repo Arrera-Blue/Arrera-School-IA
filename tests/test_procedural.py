@@ -20,7 +20,9 @@ from generateur.procedural.maths import pourcentages, pythagore
 from generateur.procedural.habillage import controler
 
 # les genres des maths (le français, à tables : tests/test_conjugaison.py…)
-GENRES = [g for module in procedural.matieres()["maths"].generateurs() for g in module.GENRES]
+# les réponses lues dans une table relue (l'estimation, lot 5) ne se recalculent pas : tests/test_maths_grandeurs.py
+GENRES = [g for module in procedural.matieres()["maths"].generateurs() if not getattr(module, "TABLES", ())
+          for g in module.GENRES]
 # N3 demande au moins deux questions pour certaines règles : une seconde, neutre
 AUTRE = {"enonce": "Quelle est la capitale de la France ?", "propositions": ["Paris", "Lyon", "Marseille"],
          "index_correct": 0, "explication": "Paris est la capitale de la France."}

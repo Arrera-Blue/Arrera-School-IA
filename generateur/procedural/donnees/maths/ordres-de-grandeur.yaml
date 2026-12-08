@@ -1,0 +1,96 @@
+# Table de référence (générateur procédural des maths du cycle 2, lot 5, étape 5.4 : « estimer »,
+# docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.5) ; chaque ligne cite sa source, et sa note recopie la phrase
+# lue. Seul l'ordre de grandeur compte : les mauvaises réponses sont au moins 10 fois trop grandes ou trop petites (« la
+# longueur d'une trousse est plutôt 2 cm, 20 cm ou 2 m » : l'exemple du programme). Une valeur que la source donne en
+# fourchette est arrondie dans cette fourchette (le terrain de football : 90 à 120 m → 100 m).
+# La classe : la première où l'unité est au programme et où le nombre tient dans le champ numérique (CP jusqu'à 100,
+# CE1 jusqu'à 1 000, CE2 jusqu'à 10 000) ; les masses à partir du CE1, le millimètre, la tonne et les contenances au CE2.
+# Écartés faute de valeur sûre : la canette, la brique de lait, la baignoire, le seau, la porte, le crayon, la pomme, la
+# fourmi (de 0,75 à 52 mm selon l'espèce : « 5 cm » serait parfois juste), le bus (phrase non lue mot pour mot).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire maths/ordres-de-grandeur --par "…"
+description: Des objets et des distances du quotidien, et l'ordre de grandeur de leur longueur, de leur masse ou de leur contenance.
+sources:
+  programme:
+    nom: 'Programme de mathématiques du cycle 2 (annexe 4 de l’arrêté du 22 octobre 2024), exemples de réussite : « la longueur d’une trousse est plutôt 2 cm, 20 cm ou 2 m » ; « un paquet de sucre pèse 1 kg et un sachet de levure pèse environ 10 g » ; « une bouteille d’un litre ou d’un demi-litre »'
+    url: https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf
+    consulte: '2026-12-07'
+  wp_football: {nom: Wikipédia « Loi 1 du football », url: 'https://fr.wikipedia.org/wiki/Loi_1_du_football', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_format: {nom: Wikipédia « Format de papier », url: 'https://fr.wikipedia.org/wiki/Format_de_papier', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_piscine: {nom: Wikipédia « Piscine olympique », url: 'https://fr.wikipedia.org/wiki/Piscine_olympique', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_girafe: {nom: Wikipédia « Girafe », url: 'https://fr.wikipedia.org/wiki/Girafe', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_baleine: {nom: Wikipédia « Baleine bleue », url: 'https://fr.wikipedia.org/wiki/Baleine_bleue', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_lit: {nom: Wikipédia « Lit (mobilier) », url: 'https://fr.wikipedia.org/wiki/Lit_(mobilier)', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_piste: {nom: Wikipédia « Piste d’athlétisme », url: 'https://fr.wikipedia.org/wiki/Piste_d%27athl%C3%A9tisme', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_eiffel: {nom: Wikipédia « Tour Eiffel », url: 'https://fr.wikipedia.org/wiki/Tour_Eiffel', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_marathon: {nom: Wikipédia « Marathon (sport) », url: 'https://fr.wikipedia.org/wiki/Marathon_(sport)', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_montblanc: {nom: Wikipédia « Mont Blanc », url: 'https://fr.wikipedia.org/wiki/Mont_Blanc', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_grammage: {nom: Wikipédia « Grammage », url: 'https://fr.wikipedia.org/wiki/Grammage', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_baguette: {nom: Wikipédia « Baguette (pain) », url: 'https://fr.wikipedia.org/wiki/Baguette_(pain)', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_oeuf: {nom: Wikipédia « Œuf (aliment) », url: 'https://fr.wikipedia.org/wiki/%C5%92uf_(aliment)', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_chat: {nom: Wikipédia « Chat », url: 'https://fr.wikipedia.org/wiki/Chat', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_ballon: {nom: Wikipédia « Ballon de football », url: 'https://fr.wikipedia.org/wiki/Ballon_de_football', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_elephant: {nom: Wikipédia « Éléphant de savane d’Afrique », url: 'https://fr.wikipedia.org/wiki/%C3%89l%C3%A9phant_de_savane_d%27Afrique', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_auto: {nom: Wikipédia « Automobile », url: 'https://fr.wikipedia.org/wiki/Automobile', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_verre: {nom: Wikipédia « Verre (récipient) », url: 'https://fr.wikipedia.org/wiki/Verre_(r%C3%A9cipient)', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+  wp_arrosoir: {nom: Wikipédia « Arrosoir », url: 'https://fr.wikipedia.org/wiki/Arrosoir', consulte: '2026-12-08', licence: CC BY-SA 4.0}
+proprietes:
+  phrase: texte
+  grandeur: [longueur, masse, contenance]
+  valeur: nombre
+  unite: [mm, cm, dm, m, km, g, kg, t, cL, dL, L]
+  classe: [CP, CE1, CE2]
+cle: [phrase]
+lignes:
+  # les longueurs
+  - {phrase: La longueur d’une trousse, grandeur: longueur, valeur: 20, unite: cm, classe: CP, source: programme,
+     note: '« la longueur d’une trousse est plutôt 2 cm, 20 cm ou 2 m »'}
+  - {phrase: La longueur d’un terrain de football, grandeur: longueur, valeur: 100, unite: m, classe: CP, source: wp_football,
+     note: '« Longueur (ligne de touche) : minimum 90 m, maximum 120 m. »'}
+  - {phrase: La longueur d’une feuille A4, grandeur: longueur, valeur: 30, unite: cm, classe: CP, source: wp_format,
+     note: '« le format A4 (21 × 29,7 cm) »'}
+  - {phrase: La longueur d’une piscine olympique, grandeur: longueur, valeur: 50, unite: m, classe: CP, source: wp_piscine,
+     note: '« longueur : 50 mètres »'}
+  - {phrase: La hauteur d’une girafe, grandeur: longueur, valeur: 4, unite: m, classe: CP, source: wp_girafe,
+     note: '« Les girafes femelles mesurent, à l’âge adulte, entre 4,00 et 4,60 mètres de hauteur »'}
+  - {phrase: La longueur d’une baleine bleue, grandeur: longueur, valeur: 25, unite: m, classe: CP, source: wp_baleine,
+     note: '« Sa longueur moyenne est de 25 à 27 m pour une masse de 130 tonnes »'}
+  - {phrase: La longueur d’un lit, grandeur: longueur, valeur: 2, unite: m, classe: CP, source: wp_lit,
+     note: '« un lit à une personne fait généralement 0,90 m en largeur et 1,90 ou 2,00 m en longueur »'}
+  - {phrase: La longueur d’un tour de piste d’athlétisme, grandeur: longueur, valeur: 400, unite: m, classe: CE1, source: wp_piste,
+     note: '« La longueur officielle du tour de piste est de 400 m »'}
+  - {phrase: La hauteur de la tour Eiffel, grandeur: longueur, valeur: 330, unite: m, classe: CE1, source: wp_eiffel,
+     note: '« 330 m en 2022 (avec l’antenne) »'}
+  - {phrase: La longueur d’un marathon, grandeur: longueur, valeur: 42, unite: km, classe: CE1, source: wp_marathon,
+     note: '« sur une distance de 42,195 kilomètres »'}
+  - {phrase: L’altitude du mont Blanc, grandeur: longueur, valeur: 4807, unite: m, classe: CE2, source: wp_montblanc,
+     note: '« Avec une altitude de 4 807 mètres »'}
+  # les masses
+  - {phrase: La masse d’un paquet de sucre, grandeur: masse, valeur: 1, unite: kg, classe: CE1, source: programme,
+     note: '« un paquet de sucre pèse 1 kg »'}
+  - {phrase: La masse d’un sachet de levure, grandeur: masse, valeur: 10, unite: g, classe: CE1, source: programme,
+     note: '« un sachet de levure pèse environ 10 g »'}
+  - {phrase: La masse d’une feuille A4, grandeur: masse, valeur: 5, unite: g, classe: CE1, source: wp_grammage,
+     note: '« une feuille au format A4 […] a une masse de 5 g » (papier de 80 g/m²)'}
+  - {phrase: La masse d’une baguette de pain, grandeur: masse, valeur: 250, unite: g, classe: CE1, source: wp_baguette,
+     note: '« Elle pèse environ 250 g. »'}
+  - {phrase: La masse d’un œuf de poule, grandeur: masse, valeur: 60, unite: g, classe: CE1, source: wp_oeuf,
+     note: '« la masse de l’œuf de poule est passée à 60 voire 70 g »'}
+  - {phrase: La masse d’un chat, grandeur: masse, valeur: 4, unite: kg, classe: CE1, source: wp_chat,
+     note: '« Un chat pèse en moyenne entre 2,5 et 4,5 kg »'}
+  - {phrase: La masse d’un ballon de football, grandeur: masse, valeur: 430, unite: g, classe: CE1, source: wp_ballon,
+     note: '« une masse de 400 g minimum et de 450 g au plus » ; fiche : « Poids 430 g »'}
+  - {phrase: La masse d’un éléphant d’Afrique, grandeur: masse, valeur: 6, unite: t, classe: CE2, source: wp_elephant,
+     note: '« pèse environ 6 tonnes pour le mâle et 4 tonnes pour la femelle »'}
+  - {phrase: La masse d’une voiture, grandeur: masse, valeur: 1, unite: t, classe: CE2, source: wp_auto,
+     note: '« Poids à vide : entre 700 et 2000 kg »'}
+  - {phrase: La masse d’une baleine bleue, grandeur: masse, valeur: 130, unite: t, classe: CE2, source: wp_baleine,
+     note: '« pour une masse de 130 tonnes »'}
+  # les contenances
+  - {phrase: La contenance d’une grande bouteille d’eau, grandeur: contenance, valeur: 1, unite: L, classe: CE2, source: programme,
+     note: '« une bouteille d’un litre »'}
+  - {phrase: La contenance d’une petite bouteille d’eau, grandeur: contenance, valeur: 50, unite: cL, classe: CE2, source: programme,
+     note: '« une bouteille […] d’un demi-litre »'}
+  - {phrase: La contenance d’un verre d’eau, grandeur: contenance, valeur: 25, unite: cL, classe: CE2, source: wp_verre,
+     note: '« [verre à eau] généralement de 26 cl » ; « grand verre à bords droits de 20 à 25 cl »'}
+  - {phrase: La contenance d’un arrosoir de jardin, grandeur: contenance, valeur: 10, unite: L, classe: CE2, source: wp_arrosoir,
+     note: '« jusqu’à 13 litres pour un usage en extérieur »'}

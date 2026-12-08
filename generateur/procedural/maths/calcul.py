@@ -28,7 +28,8 @@ MOTS_CLES = ("calcul", "addition", "soustraction", "multiplication", "division",
              "ajouter", "soustraire", "multiplier", "partag")
 # ce qui relève d'un autre générateur du lot (la numération, les fractions, les grandeurs, les problèmes, la géométrie)
 EXCLUS = ("fraction", "probleme", "monnaie", "euro", "mesure", "longueur", "masse", "contenance", "heure", "duree",
-          "solide", "figure", "tableau", "diagramme", "en lettres", "ordinaux")
+          "solide", "figure", "tableau", "diagramme", "en lettres", "ordinaux", "convers", "metre", " gramme", "kilogramme",
+          "litre", "centime")
 MAXIMUM = {"CP": 100, "CE1": 1000, "CE2": 10000}
 PLUS, MOINS, FOIS, DIVISE = "+", "−", "×", "÷"
 
