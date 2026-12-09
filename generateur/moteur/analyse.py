@@ -210,7 +210,7 @@ MOTS_DES_MATIERES = {
     "questionner-le-monde": r"questionner le monde|qlm\b",
     "emc": r"emc\b|enseignement moral|moral et civique|education civique|civique|citoyen|laicite|"
            r"marianne|drapeau|hymne national|marseillaise|"
-           r"droits de l'enfant|regles de vie|vivre ensemble|harcelement|discrimination|fraternite|"
+           r"droits de l'enfant|droits? des enfants|regles de vie|vivre ensemble|harcelement|discrimination|fraternite|"
            # le programme du 29 mai 2024, du CP au CE2 (lot 4, étape 4.1) ; « la République » d'une expression de l'EMC
            # compte en plus (sinon l'histoire-géographie, qui a « république », fait jeu égal)
            r"symboles?(?= (?:de la republique|republicains?))|devise\b|president(?= de la republique)|chef de l'etat|"
@@ -220,7 +220,7 @@ MOTS_DES_MATIERES = {
            r"maire\b|conseil municipal|elus? (?:locaux|municipaux)|regles de (?:l'ecole|la classe)|regles collectives|"
            r"droits et (?:les )?devoirs|(?<!vocabulaire des )emotions?\b|estime de soi|confiance en soi|empathie|"
            r"regles d'hygiene|hygiene personnelle|intimite|bien commun|interet general|interet particulier|"
-           r"service public|civilite|entraide|solidarite|stereotypes?|prejuges?|liberte de conscience|"
+           r"service public|civilite|politesse|entraide|solidarite|stereotypes?|prejuges?|liberte de conscience|"
            r"dangers? (?:a la maison|de la maison|domestiques|de la rue)|numeros? d'urgence|premiers secours|"
            # les générateurs de la République, de la sécurité et des droits de l'enfant (lot 4, étape 4.5)
            r"langue(?= de la republique)|republique(?= et son fonctionnement)|(?<=republique )et son fonctionnement|"

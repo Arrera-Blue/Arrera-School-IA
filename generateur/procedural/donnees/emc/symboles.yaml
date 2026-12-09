@@ -237,6 +237,38 @@ lignes:
     classe: CE1
     source: elysee_devise
     note: '« inscrite sur le fronton des édifices publics le 14 juillet 1880 »'
+  - genre: devise
+    question: 'Quel est le deuxième mot de la devise de la République ?'
+    reponse: 'Égalité'
+    mauvaises: 'Liberté | Fraternité | Laïcité'
+    explication: 'La devise est « Liberté, Égalité, Fraternité » : Égalité vient en deuxième.'
+    classe: CE1
+    source: constitution
+    note: '« La devise de la République est « Liberté, Égalité, Fraternité ». » (article 2)'
+  - genre: devise
+    question: 'Quel est le dernier mot de la devise de la République ?'
+    reponse: 'Fraternité'
+    mauvaises: 'Liberté | Égalité | Solidarité'
+    explication: 'La devise est « Liberté, Égalité, Fraternité » : elle finit par Fraternité.'
+    classe: CE1
+    source: constitution
+    note: '« La devise de la République est « Liberté, Égalité, Fraternité ». » (article 2)'
+  - genre: devise
+    question: 'Quel texte dit que la devise de la République est « Liberté, Égalité, Fraternité » ?'
+    reponse: 'la Constitution'
+    mauvaises: 'le règlement de l’école | le Code de la route | un livre de contes'
+    explication: 'C’est l’article 2 de la Constitution, qui dit aussi quels sont le drapeau et l’hymne.'
+    classe: CE1
+    source: constitution
+    note: '« La devise de la République est « Liberté, Égalité, Fraternité ». » (article 2)'
+  - genre: devise
+    question: 'Depuis quelle année la devise est-elle inscrite sur le fronton des bâtiments publics ?'
+    reponse: '1880'
+    mauvaises: '1789 | 1958 | 2000'
+    explication: 'La devise a été inscrite sur le fronton des édifices publics le 14 juillet 1880.'
+    classe: CE2
+    source: elysee_devise
+    note: '« inscrite sur le fronton des édifices publics le 14 juillet 1880 »'
   # --- Marianne ---
   - genre: marianne
     question: Qui est Marianne ?
@@ -262,6 +294,14 @@ lignes:
     classe: CE1
     source: elysee_marianne
     note: '« les bustes de Marianne se multiplient, en particulier dans les mairies » ; « Elle orne les timbres-poste »'
+  - genre: marianne
+    question: 'Le bonnet phrygien de Marianne est un symbole de quoi ?'
+    reponse: 'de la liberté'
+    mauvaises: 'de la royauté | de l’hiver | du sport'
+    explication: 'Le bonnet phrygien, porté par les esclaves affranchis en Grèce et à Rome, est un symbole de la liberté.'
+    classe: CE1
+    source: elysee_marianne
+    note: 'le bonnet phrygien, « un symbole de la liberté », porté « par les esclaves affranchis en Grèce et à Rome »'
   # --- la fête nationale ---
   - genre: fete
     question: Quel jour est la fête nationale française ?
@@ -279,3 +319,11 @@ lignes:
     classe: CE2
     source: elysee_14juillet
     note: '« Chaque année depuis 1880 » ; la loi « promulguée le 6 juillet » 1880'
+  - genre: fete
+    question: 'Que fête la République chaque 14 juillet ?'
+    reponse: 'la Nation : c’est la fête nationale'
+    mauvaises: 'le Nouvel An | Noël | la rentrée des classes'
+    explication: 'Chaque année depuis 1880, la République fête la Nation le 14 juillet : c’est la fête nationale.'
+    classe: CE1
+    source: elysee_14juillet
+    note: '« Chaque année depuis 1880, la République fête la Nation au milieu du mois de juillet. »'
