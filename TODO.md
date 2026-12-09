@@ -85,3 +85,4 @@
 - **Lot 4 — La République, la sécurité et les droits de l'enfant (4.5)** : trois générateurs de l'EMC et leurs tables sourcées (54 questions du CP au CE2), à relire ; l'analyse reconnait le piéton, les services publics, les élections : 16/09/2027 - 20/09/2027
 - **Lot 4 — Les demandes de jugement de l'EMC (4.6)** : au modèle, avec une consigne de l'EMC dans le prompt, essayée sur 7 demandes réelles (9 questions fautives sur 35 avant, 2 après) : 21/09/2027 - 22/09/2027
 - **Lot 4 — Les tables de l'EMC relues (4.7)** : symboles, République, sécurité, droits de l'enfant ; les quatre générateurs sont proposés : 23/09/2027 - 23/09/2027
+- **Lot 4 — Le critère de fin de l'EMC, en répétition (4.8)** : 20 demandes réelles, 20 au bon générateur, aucune réponse fausse ; 5 jugements au modèle ; 8 lignes ajoutées, deux tables à relire de nouveau : 24/09/2027 - 27/09/2027

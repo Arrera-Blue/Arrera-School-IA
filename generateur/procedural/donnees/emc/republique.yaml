@@ -233,3 +233,19 @@ lignes:
     classe: CE2
     source: sp_urgences
     note: '« Signaler une infraction : le 17 (Police secours) »'
+  - genre: service_public
+    question: 'Comme les pompiers et la police, l’école est au service de qui ?'
+    reponse: 'de tous : de l’intérêt général'
+    mauvaises: 'seulement des parents qui paient | seulement des maîtres | seulement des meilleurs élèves'
+    explication: 'Le programme le dit : l’école est, elle aussi, au service de l’intérêt général, donc de tous les enfants.'
+    classe: CE2
+    source: programme_ce2
+    note: '« Montrer que la fonction de l’école est d’être elle aussi au service de l’intérêt général. »'
+  - genre: service_public
+    question: 'Partout dans l’Union européenne, qui répond quand on appelle le 112 ?'
+    reponse: 'un service d’urgence'
+    mauvaises: 'la Poste | la bibliothèque | la cantine'
+    explication: '« Le 112 est utilisable dans tous les pays de l’Union européenne » : on est orienté vers le bon service.'
+    classe: CE2
+    source: sp_urgences
+    note: '« Le 112 est utilisable dans tous les pays de l’Union européenne » ; « Vous serez alors orienté vers le bon service selon votre cas. »'
