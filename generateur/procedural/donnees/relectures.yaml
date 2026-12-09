@@ -64,6 +64,10 @@ emc/securite:
   empreinte: 08ceae1078cbd6c6e6471d1c96773a78f2d80184d69841218a87ceaafcfbfcb9
   le: '2026-12-09'
   par: Lois
+emc/symboles:
+  empreinte: b44c114bfb252c590b38bbe2e38b531404e56cf85c342b3e0858fad79dede4d6
+  le: '2026-12-09'
+  par: Lois
 francais/adjectifs:
   empreinte: 96388706bd77a231ad1362da0c321baa76543dc6eb9eeae158ab571562aadbf7
   le: '2026-11-12'
