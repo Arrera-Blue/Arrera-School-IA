@@ -1,0 +1,176 @@
+# Table de référence (générateur procédural de l'EMC du cycle 2, lot 4, étape 4.5 : « securite »,
+# docs/Generateur-Procedural/lot-4-emc.md §6.5) : le piéton (l'attestation de première éducation à la route, CP et CE1),
+# les numéros d'urgence et le numéro national contre le harcèlement (CE1 ; décision 6 du 08/12). Des questions entières,
+# avec la bonne réponse, des mauvaises réponses (séparées par « | » ; trois sont tirées) et l'explication ; chaque ligne
+# cite sa source, et sa note recopie la phrase lue. Tout est à relire.
+# Écarté, faute d'une source lue : les dangers de la maison, ce qu'on dit quand on appelle les secours (la page lue ne le
+# dit que pour le 114). Une mauvaise réponse n'est jamais un numéro qui répondrait aussi : le 112 n'est jamais une
+# mauvaise réponse, ni le 17 pour un enfant victime de violences.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire emc/securite --par "…"
+description: 'La sécurité : le piéton, les numéros d’urgence, le numéro contre le harcèlement.'
+sources:
+  dsr_pietons:
+    nom: 'Délégation à la sécurité routière, dépliant « Être piéton sur la voie publique » (octobre 2024, DEP202403)'
+    url: https://www.securite-routiere.gouv.fr/sites/default/files/2024-09/depliant_pietons.pdf
+    consulte: '2026-12-09'
+  sp_urgences:
+    nom: 'Service-public.fr, « Quels sont les numéros en cas d’urgence (Samu, pompiers...) et les numéros d’écoute ? » (vérifié le 3 décembre 2026)'
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F33954
+    consulte: '2026-12-09'
+  sp_harcelement:
+    nom: 'Service-public.fr, « Harcèlement scolaire à l’école primaire » (vérifié le 15 octobre 2026)'
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F38054
+    consulte: '2026-12-09'
+proprietes:
+  genre: [pieton, urgence]
+  question: texte
+  reponse: texte
+  mauvaises: texte
+  explication: texte
+  classe: [CP, CE1, CE2]
+cle: [question]
+lignes:
+  - genre: pieton
+    question: 'Il y a un passage piéton tout près. Où traverses-tu ?'
+    reponse: 'sur le passage piéton'
+    mauvaises: 'entre deux voitures garées | au milieu du carrefour | là où je suis, en courant'
+    explication: 'S’il y a un passage piéton à moins de 50 mètres, on l’emprunte pour traverser.'
+    classe: CP
+    source: dsr_pietons
+    note: '« Si un passage piéton se trouve à moins de 50 mètres, je l’emprunte pour traverser. »'
+  - genre: pieton
+    question: 'Au feu pour les piétons, quand traverses-tu ?'
+    reponse: 'quand le bonhomme est vert'
+    mauvaises: 'quand le bonhomme est rouge | dès que j’arrive au feu | quand le feu des voitures est vert'
+    explication: 'On traverse quand le feu des piétons est vert : le bonhomme vert.'
+    classe: CP
+    source: dsr_pietons
+    note: '« Je traverse quand le feu piéton est vert. » ; « Le bonhomme vert est en effet toujours synchronisé avec le passage au rouge des feux tricolores des usagers motorisés. »'
+  - genre: pieton
+    question: 'Avant de traverser, où regardes-tu ?'
+    reponse: 'à gauche, à droite, puis encore à gauche'
+    mauvaises: 'seulement devant moi, sans tourner la tête | à droite, puis je traverse tout de suite | nulle part : je traverse en courant'
+    explication: 'On regarde à gauche, à droite, puis encore à gauche : un geste à apprendre dès le plus jeune âge.'
+    classe: CP
+    source: dsr_pietons
+    note: '« regarder à gauche et à droite puis encore à gauche » : des gestes qui « doivent être transmis aux enfants dès le plus jeune âge »'
+  - genre: pieton
+    question: 'En ville, où marches-tu ?'
+    reponse: 'sur le trottoir'
+    mauvaises: 'au milieu de la route | sur les rails du tramway | entre les voitures'
+    explication: 'En ville, le piéton marche sur le trottoir.'
+    classe: CP
+    source: dsr_pietons
+    note: '« En ville : j’emprunte le trottoir ou l’accotement pour me déplacer. »'
+  - genre: pieton
+    question: 'Il fait sombre. Comment être bien vu sur la route ?'
+    reponse: 'avec des vêtements clairs ou des bandes réfléchissantes'
+    mauvaises: 'avec des vêtements noirs | en marchant plus vite | en me cachant derrière les voitures'
+    explication: 'Quand on voit mal (la nuit, la pluie, le brouillard), des vêtements clairs et des bandes réfléchissantes aident à être vu.'
+    classe: CP
+    source: dsr_pietons
+    note: '« Dès que la visibilité est insuffisante (pluie, nuit, brouillard…), vêtements clairs et bandes rétro-réfléchissantes sont conseillés. »'
+  - genre: pieton
+    question: 'Pourquoi les enfants sont-ils moins visibles sur la route ?'
+    reponse: 'parce qu’ils sont petits'
+    mauvaises: 'parce qu’ils courent vite | parce qu’ils portent un cartable | parce qu’ils parlent fort'
+    explication: 'Les enfants sont petits : les conducteurs les voient moins bien.'
+    classe: CP
+    source: dsr_pietons
+    note: '« En raison de leur petite taille, les enfants sont moins visibles sur la route. »'
+  - genre: pieton
+    question: 'Tu descends du bus. Que fais-tu avant de traverser ?'
+    reponse: 'j’attends que le bus redémarre'
+    mauvaises: 'je passe vite devant le bus | je passe vite derrière le bus | je traverse en courant'
+    explication: 'On attend que le bus redémarre, pour bien voir les véhicules qui arrivent.'
+    classe: CP
+    source: dsr_pietons
+    note: '« Si je descends du bus, j’attends qu’il redémarre pour bien voir les véhicules qui arrivent en face avant de m’engager. »'
+  - genre: pieton
+    question: 'Pourquoi faire très attention aux vélos et aux voitures électriques ?'
+    reponse: 'on ne les entend pas arriver'
+    mauvaises: 'ils roulent toujours sur le trottoir | ils s’arrêtent tout seuls devant les piétons | ils vont toujours très lentement'
+    explication: 'Les vélos et les véhicules électriques ne font presque pas de bruit : on ne les entend pas approcher.'
+    classe: CE1
+    source: dsr_pietons
+    note: '« particulièrement aux vélos et aux véhicules électriques, car on ne les entend pas approcher »'
+  - genre: pieton
+    question: 'Hors de la ville, sans trottoir, de quel côté de la route marches-tu ?'
+    reponse: 'à gauche, face aux voitures'
+    mauvaises: 'à droite, dos aux voitures | au milieu de la route | sur la ligne blanche'
+    explication: 'Hors de la ville, on marche à gauche de la chaussée, face aux véhicules (sauf si c’est dangereux ou impossible).'
+    classe: CE1
+    source: dsr_pietons
+    note: '« En dehors de la ville : je me place à gauche de la chaussée, face aux véhicules qui circulent (sauf si c’est dangereux ou impossible) »'
+  - genre: pieton
+    question: 'Un train arrive au passage à niveau. Que fais-tu ?'
+    reponse: 'je ne m’engage pas : j’attends'
+    mauvaises: 'je traverse vite | je marche le long des voies | je passe sous la barrière'
+    explication: 'Si le train approche, on ne s’engage pas ; et il est interdit de marcher le long des voies.'
+    classe: CE1
+    source: dsr_pietons
+    note: '« Aux passages à niveau, je ne m’engage pas si le train est à l’approche et je ne marche pas le long des voies (c’est interdit). »'
+  - genre: urgence
+    question: 'Quel est le numéro du SAMU, pour une urgence médicale ?'
+    reponse: 'le 15'
+    mauvaises: 'le 17 | le 18 | le 119'
+    explication: '« Urgence médicale : le 15 (Samu) ».'
+    classe: CE1
+    source: sp_urgences
+    note: '« Urgence médicale : le 15 (Samu) »'
+  - genre: urgence
+    question: 'Quel est le numéro des pompiers ?'
+    reponse: 'le 18'
+    mauvaises: 'le 15 | le 17 | le 119'
+    explication: '« Situation de péril ou accident : le 18 (Pompiers) ».'
+    classe: CE1
+    source: sp_urgences
+    note: '« Situation de péril ou accident : le 18 (Pompiers) »'
+  - genre: urgence
+    question: 'Quel est le numéro de Police secours ?'
+    reponse: 'le 17'
+    mauvaises: 'le 15 | le 18 | le 119'
+    explication: '« Signaler une infraction : le 17 (Police secours) ».'
+    classe: CE1
+    source: sp_urgences
+    note: '« Signaler une infraction : le 17 (Police secours) »'
+  - genre: urgence
+    question: 'Quel numéro d’urgence marche dans tous les pays de l’Union européenne ?'
+    reponse: 'le 112'
+    mauvaises: 'le 15 | le 17 | le 18'
+    explication: '« Le 112 est utilisable dans tous les pays de l’Union européenne » : il oriente vers le bon service.'
+    classe: CE1
+    source: sp_urgences
+    note: '« Le 112 est utilisable dans tous les pays de l’Union européenne » ; « Vous serez alors orienté vers le bon service selon votre cas. »'
+  - genre: urgence
+    question: 'Quel numéro d’urgence est fait pour les personnes sourdes ou malentendantes ?'
+    reponse: 'le 114'
+    mauvaises: 'le 15 | le 17 | le 18'
+    explication: 'Le 114 est le numéro d’urgence des personnes sourdes, sourdaveugles, malentendantes et aphasiques (par SMS, visio, tchat).'
+    classe: CE1
+    source: sp_urgences
+    note: '« Pour les personnes sourdes, sourdaveugles, malentendantes et aphasiques : le 114 »'
+  - genre: urgence
+    question: 'Quel numéro peut appeler un enfant victime de violences ?'
+    reponse: 'le 119'
+    mauvaises: 'le 114 | le 115 | le 18'
+    explication: 'Le 119 est destiné à tout enfant ou adolescent victime de violences ; l’appel est gratuit et confidentiel.'
+    classe: CE1
+    source: sp_urgences
+    note: '« Numéro d’appel destiné à tout enfant ou adolescent victime de violences » ; « 119 (appel gratuit et confidentiel) »'
+  - genre: urgence
+    question: 'Quel est le numéro national pour les victimes de harcèlement ?'
+    reponse: 'le 3018'
+    mauvaises: 'le 15 | le 18 | le 115'
+    explication: 'Le 3018 est le « numéro national pour les victimes de harcèlement » ; l’appel est gratuit et anonyme.'
+    classe: CE1
+    source: sp_harcelement
+    note: '« Vous pouvez également contacter le 3018, numéro national pour les victimes de harcèlement. » ; « Appel gratuit et anonyme »'
+  - genre: urgence
+    question: 'Faut-il payer pour appeler le 15, le 17 ou le 18 ?'
+    reponse: 'non, l’appel est gratuit'
+    mauvaises: 'oui, toujours | oui, la nuit | oui, depuis un téléphone portable'
+    explication: 'Tous les appels vers les numéros d’urgence sont gratuits.'
+    classe: CE1
+    source: sp_urgences
+    note: '« Tous les appels vers ces numéros sont gratuits et géolocalisés. »'

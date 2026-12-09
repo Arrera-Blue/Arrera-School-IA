@@ -82,3 +82,4 @@
 - **Lot 4 — La conception de l'EMC (4.2)** : les 35 objectifs classés en faits, jugements et non-QCM ; quatre générateurs proposés (symboles, République, sécurité, droits de l'enfant) et leurs tables ; 9 décisions attendues : 09/09/2027 - 09/09/2027
 - **Lot 4 — Les décisions de l'EMC (4.3)** : les 9 décisions prises, toutes les recommandations : 10/09/2027 - 10/09/2027
 - **Lot 4 — Le générateur des symboles de la République (4.4)** : 30 questions sourcées du CP au CE2 (la Constitution, le site de la présidence), six genres, la table à relire : 13/09/2027 - 15/09/2027
+- **Lot 4 — La République, la sécurité et les droits de l'enfant (4.5)** : trois générateurs de l'EMC et leurs tables sourcées (54 questions du CP au CE2), à relire ; l'analyse reconnait le piéton, les services publics, les élections : 16/09/2027 - 20/09/2027

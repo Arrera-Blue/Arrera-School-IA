@@ -1,0 +1,130 @@
+# Table de référence (générateur procédural de l'EMC du cycle 2, lot 4, étape 4.5 : « droits »,
+# docs/Generateur-Procedural/lot-4-emc.md §6.5) : la Convention internationale des droits de l'enfant (CP ; en révision
+# au CE1 et au CE2). Des questions entières, avec la bonne réponse, des mauvaises réponses (séparées par « | » ; trois
+# sont tirées) et l'explication ; chaque ligne cite sa source, et sa note recopie la phrase lue. Tout est à relire.
+# Jamais un droit discuté : seulement ce que disent les articles lus (1, 7, 12, 19, 24, 28, 31). Écarté, faute d'une
+# source lue : la date de la ratification par la France, la journée du 20 novembre.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire emc/droits-enfant --par "…"
+description: 'Les droits de l’enfant : la Convention internationale de 1989 et ses articles.'
+sources:
+  cide:
+    nom: 'Convention internationale des droits de l’enfant, texte reproduit par le Défenseur des droits'
+    url: https://www.defenseurdesdroits.fr/la-convention-internationale-des-droits-de-lenfant-cide-170
+    consulte: '2026-12-09'
+  programme_cp:
+    nom: 'Programme d’enseignement moral et civique (annexe de l’arrêté du 29 mai 2024, BO n° 24 du 13 juin 2024), CP, « Les règles collectives et l’autonomie »'
+    url: https://www.education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
+    consulte: '2026-12-09'
+proprietes:
+  genre: [droits]
+  question: texte
+  reponse: texte
+  mauvaises: texte
+  explication: texte
+  classe: [CP, CE1, CE2]
+cle: [question]
+lignes:
+  - genre: droits
+    question: 'Que dit la Convention internationale des droits de l’enfant ?'
+    reponse: 'que tous les enfants ont des droits'
+    mauvaises: 'que seuls les adultes ont des droits | que les enfants n’ont que des devoirs | que les enfants doivent travailler'
+    explication: 'La Convention de 1989 dit que chaque enfant, sans distinction, a des droits.'
+    classe: CP
+    source: programme_cp
+    note: '« savoir que les enfants ont des droits (Convention internationale des droits de l’enfant, 1989) » ; « chaque enfant sans distinction a des droits »'
+  - genre: droits
+    question: 'En quelle année la Convention internationale des droits de l’enfant a-t-elle été adoptée ?'
+    reponse: '1989'
+    mauvaises: '1789 | 1958 | 2020'
+    explication: 'Elle a été adoptée le 20 novembre 1989 par l’Assemblée générale de l’ONU.'
+    classe: CP
+    source: cide
+    note: '« Adoptée le 20 novembre 1989 par l’Assemblée générale de l’ONU »'
+  - genre: droits
+    question: 'Quel droit permet à chaque enfant d’apprendre à lire et à écrire ?'
+    reponse: 'le droit à l’éducation'
+    mauvaises: 'le droit de conduire | le droit de voter | le droit de travailler'
+    explication: 'Article 28 : les États « reconnaissent le droit de l’enfant à l’éducation ».'
+    classe: CP
+    source: cide
+    note: '« Les Etats parties reconnaissent le droit de l’enfant à l’éducation » (article 28)'
+  - genre: droits
+    question: 'Un enfant est malade. Quel est son droit ?'
+    reponse: 'être soigné'
+    mauvaises: 'conduire une voiture | voter | travailler à l’usine'
+    explication: 'Article 24 : l’enfant a le droit « de jouir du meilleur état de santé possible ».'
+    classe: CP
+    source: cide
+    note: '« Les Etats parties reconnaissent le droit de l’enfant de jouir du meilleur état de santé possible » (article 24)'
+  - genre: droits
+    question: 'Dès sa naissance, chaque enfant a le droit d’avoir quoi ?'
+    reponse: 'un nom'
+    mauvaises: 'une voiture | un téléphone | un métier'
+    explication: 'Article 7 : dès sa naissance, l’enfant a « le droit à un nom, le droit d’acquérir une nationalité ».'
+    classe: CP
+    source: cide
+    note: '« L’enfant est enregistré aussitôt sa naissance et a dès celle-ci le droit à un nom, le droit d’acquérir une nationalité » (article 7)'
+  - genre: droits
+    question: 'Les enfants ont-ils le droit de jouer ?'
+    reponse: 'oui : c’est le droit au repos et aux loisirs'
+    mauvaises: 'non, jamais | seulement le dimanche | seulement à partir de 18 ans'
+    explication: 'Article 31 : l’enfant a « le droit au repos et aux loisirs, de se livrer au jeu ».'
+    classe: CP
+    source: cide
+    note: '« le droit au repos et aux loisirs, de se livrer au jeu et à des activités récréatives propres à son âge » (article 31)'
+  - genre: droits
+    question: 'Les enfants ont-ils le droit d’être protégés de la violence ?'
+    reponse: 'oui, toujours'
+    mauvaises: 'non, jamais | seulement à l’école | seulement les grands enfants'
+    explication: 'Article 19 : les États protègent l’enfant « contre toute forme de violence ».'
+    classe: CP
+    source: cide
+    note: '« pour protéger l’enfant contre toute forme de violence, d’atteinte ou de brutalités physiques ou mentales » (article 19)'
+  - genre: droits
+    question: 'Les droits de l’enfant sont-ils pour tous les enfants ?'
+    reponse: 'oui, pour chaque enfant, sans distinction'
+    mauvaises: 'non, seulement pour les enfants français | non, seulement pour les garçons | non, seulement pour les grands enfants'
+    explication: 'Le programme le dit : « chaque enfant sans distinction a des droits », et sa protection dépasse le cadre de son pays.'
+    classe: CP
+    source: programme_cp
+    note: '« comprendre que sa protection dépasse le cadre national comme celui de l’école et que chaque enfant sans distinction a des droits »'
+  - genre: droits
+    question: 'Dès sa naissance, l’enfant a le droit à un nom, et aussi le droit d’acquérir quoi ?'
+    reponse: 'une nationalité'
+    mauvaises: 'un métier | une maison | une voiture'
+    explication: 'Article 7 : dès sa naissance, l’enfant a « le droit à un nom, le droit d’acquérir une nationalité ».'
+    classe: CE1
+    source: cide
+    note: '« L’enfant est enregistré aussitôt sa naissance et a dès celle-ci le droit à un nom, le droit d’acquérir une nationalité » (article 7)'
+  - genre: droits
+    question: 'Qui a adopté la Convention internationale des droits de l’enfant ?'
+    reponse: 'l’ONU'
+    mauvaises: 'le maire de Paris | le directeur de l’école | le roi de France'
+    explication: 'Elle a été adoptée le 20 novembre 1989 par l’Assemblée générale de l’ONU.'
+    classe: CE1
+    source: cide
+    note: '« Adoptée le 20 novembre 1989 par l’Assemblée générale de l’ONU »'
+  - genre: droits
+    question: 'Pour la Convention, jusqu’à quel âge est-on un enfant ?'
+    reponse: 'jusqu’à 18 ans'
+    mauvaises: 'jusqu’à 6 ans | jusqu’à 10 ans | jusqu’à 30 ans'
+    explication: 'Article 1 : un enfant est « tout être humain âgé de moins de dix-huit ans ».'
+    classe: CE1
+    source: cide
+    note: '« un enfant s’entend de tout être humain âgé de moins de dix-huit ans » (article 1)'
+  - genre: droits
+    question: 'Un enfant a-t-il le droit de donner son avis sur ce qui le concerne ?'
+    reponse: 'oui, il peut exprimer son opinion'
+    mauvaises: 'non, jamais | seulement à 18 ans | seulement s’il est d’accord avec les adultes'
+    explication: 'Article 12 : l’enfant a « le droit d’exprimer librement son opinion sur toute question l’intéressant ».'
+    classe: CE1
+    source: cide
+    note: '« le droit d’exprimer librement son opinion sur toute question l’intéressant » (article 12)'
+  - genre: droits
+    question: 'D’après la Convention, l’école primaire doit être…'
+    reponse: 'obligatoire et gratuite pour tous'
+    mauvaises: 'payante | réservée aux garçons | interdite aux enfants malades'
+    explication: 'Article 28 : les États « rendent l’enseignement primaire obligatoire et gratuit pour tous ».'
+    classe: CE1
+    source: cide
+    note: '« Ils rendent l’enseignement primaire obligatoire et gratuit pour tous » (article 28)'

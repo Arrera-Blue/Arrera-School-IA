@@ -52,6 +52,10 @@ anglais/vetements:
   empreinte: b968cc436fba9447967775c4bab61971439dec0f6dbeed1fb50e09267b2813c3
   le: '2026-12-04'
   par: Lois
+emc/republique:
+  empreinte: 71ac6ac5d8edbbfe2948521983150564d0baa8225d9b652d84ba977cf12ee100
+  le: '2026-12-09'
+  par: Lois
 francais/adjectifs:
   empreinte: 96388706bd77a231ad1362da0c321baa76543dc6eb9eeae158ab571562aadbf7
   le: '2026-11-12'

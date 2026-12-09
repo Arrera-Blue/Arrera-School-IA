@@ -104,7 +104,7 @@ def test_les_objectifs_du_generateur_sont_ceux_du_programme():
     ("les règles de l'école, CP", None),
     ("le sens de la devise au CE1", None),
     ("la devise de la République, CE2", None),  # « approfondir la compréhension de la devise » : un jugement
-    ("le président de la République CE2", None),
+    ("le président de la République CE2", "republique"),  # un autre générateur (étape 4.5)
     ("les règles d'hygiène, CP", None),
 ])
 def test_l_aiguillage(relues, phrase, generateur):
