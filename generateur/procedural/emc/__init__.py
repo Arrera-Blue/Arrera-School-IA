@@ -23,10 +23,11 @@ NOM_DE_LA_MATIERE = re.compile(r"\bemc\b|\benseignement moral et civique\b|\bedu
 AUTRES_NOTIONS = re.compile(r"\b(?:emotions?|sentiments?|regles? (?:de l'ecole|de la classe|de vie|collectives)|"
                             r"civilite|politesse|harcelement|hygiene|intimite|bien commun|interet general|"
                             r"stereotypes?|prejuges?|empathie|entraide|confiance en soi|estime de soi|"
-                            r"adultes de l'ecole|sens de la devise)")
+                            r"adultes de l'ecole|sens de la devise|dangers? (?:a la maison|domestiques?|de la maison)|"
+                            r"premiers secours|gestes qui sauvent|message d'alerte)")
 
 
 def generateurs() -> tuple:
     """Les modules de la matière. Import local : le paquet reste léger à charger."""
-    from generateur.procedural.emc import symboles
-    return (symboles,)
+    from generateur.procedural.emc import droits, republique, securite, symboles
+    return (symboles, republique, securite, droits)

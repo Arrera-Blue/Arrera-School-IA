@@ -1,0 +1,235 @@
+# Table de référence (générateur procédural de l'EMC du cycle 2, lot 4, étape 4.5 : « republique »,
+# docs/Generateur-Procedural/lot-4-emc.md §6.5) : la langue de la République, la laïcité comme liberté de conscience
+# (CE1) ; le président de la République, le maire et le conseil municipal, les services au service de tous (CE2). Des
+# questions entières, avec la bonne réponse, des mauvaises réponses (séparées par « | » ; trois sont tirées) et
+# l'explication ; chaque ligne cite sa source, et sa note recopie la phrase lue. Tout est à relire.
+# Écarté, faute d'une source lue : le rôle du maire pour l'environnement (nommé par le programme, absent des pages lues) ;
+# une mauvaise réponse n'est jamais un autre service d'urgence (le SAMU et les pompiers se relaient).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire emc/republique --par "…"
+description: 'La République : la langue, la laïcité, le président, le maire et le conseil municipal, les services au service de tous.'
+sources:
+  constitution:
+    nom: 'Constitution du 4 octobre 1958 (texte intégral en vigueur, site du Conseil constitutionnel)'
+    url: https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur
+    consulte: '2026-12-09'
+  programme_ce1:
+    nom: 'Programme d’enseignement moral et civique (annexe de l’arrêté du 29 mai 2024, BO n° 24 du 13 juin 2024), CE1, « Principes et symboles de la République »'
+    url: https://www.education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
+    consulte: '2026-12-09'
+  programme_ce2:
+    nom: 'Programme d’enseignement moral et civique (annexe de l’arrêté du 29 mai 2024, BO n° 24 du 13 juin 2024), CE2, « La République et son fonctionnement » et « L’engagement pour le bien commun »'
+    url: https://www.education.gouv.fr/bo/2024/Hebdo24/MENE2413934A
+    consulte: '2026-12-09'
+  dgcl_election:
+    nom: 'Direction générale des collectivités locales, « L’élection du maire »'
+    url: https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/elus-locaux/le-maire/lelection-du-maire
+    consulte: '2026-12-09'
+  dgcl_etat_civil:
+    nom: 'Direction générale des collectivités locales, « Le maire, officier d’état civil »'
+    url: https://www.collectivites-locales.gouv.fr/animer-les-territoires/services-la-population/le-maire-officier-detat-civil
+    consulte: '2026-12-09'
+  dgcl_chef:
+    nom: 'Direction générale des collectivités locales, « Le maire, chef de l’administration municipale »'
+    url: https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/elus-locaux/le-maire/le-maire-chef-de-ladministration-municipale
+    consulte: '2026-12-09'
+  dgcl_conseil:
+    nom: 'Direction générale des collectivités locales, « Le conseil municipal »'
+    url: https://www.collectivites-locales.gouv.fr/connaitre-les-acteurs-et-les-institutions/structures-territoriales/les-communes/le-conseil-municipal
+    consulte: '2026-12-09'
+  sp_urgences:
+    nom: 'Service-public.fr, « Quels sont les numéros en cas d’urgence (Samu, pompiers...) et les numéros d’écoute ? » (vérifié le 3 décembre 2026)'
+    url: https://www.service-public.gouv.fr/particuliers/vosdroits/F33954
+    consulte: '2026-12-09'
+proprietes:
+  genre: [langue, laicite, president, maire, service_public]
+  question: texte
+  reponse: texte
+  mauvaises: texte
+  explication: texte
+  classe: [CP, CE1, CE2]
+cle: [question]
+lignes:
+  - genre: langue
+    question: 'Quelle est la langue de la République française ?'
+    reponse: 'le français'
+    mauvaises: 'l’anglais | le latin | l’espagnol'
+    explication: 'La Constitution le dit : « La langue de la République est le français. »'
+    classe: CE1
+    source: constitution
+    note: '« La langue de la République est le français. » (article 2)'
+  - genre: langue
+    question: 'Quel texte dit que « la langue de la République est le français » ?'
+    reponse: 'la Constitution'
+    mauvaises: 'le règlement de l’école | le Code de la route | un livre de contes'
+    explication: 'C’est l’article 2 de la Constitution, qui dit aussi quels sont le drapeau, l’hymne et la devise.'
+    classe: CE1
+    source: constitution
+    note: '« La langue de la République est le français. » (article 2)'
+  - genre: laicite
+    question: 'Qu’est-ce que la laïcité ?'
+    reponse: 'la liberté de croire, de ne pas croire ou de changer de croyance'
+    mauvaises: 'l’obligation d’avoir tous la même religion | l’interdiction de croire | le droit de choisir la religion des autres'
+    explication: 'Le programme le dit : la laïcité, c’est la « liberté de croire, de ne pas croire ou de changer de croyance ».'
+    classe: CE1
+    source: programme_ce1
+    note: '« La laïcité est abordée comme liberté de croire, de ne pas croire ou de changer de croyance »'
+  - genre: laicite
+    question: 'Que permet la laïcité ?'
+    reponse: 'la diversité des croyances et des opinions'
+    mauvaises: 'une seule religion pour tout le monde | l’interdiction de toutes les croyances | que l’école choisisse la religion des élèves'
+    explication: 'Le programme le dit : la laïcité, liberté de croire ou de ne pas croire, « permet donc la diversité des croyances et des opinions philosophiques ».'
+    classe: CE1
+    source: programme_ce1
+    note: '« elle permet donc la diversité des croyances et des opinions philosophiques »'
+  - genre: laicite
+    question: 'Que dit la Constitution des croyances ?'
+    reponse: 'La République respecte toutes les croyances.'
+    mauvaises: 'La République choisit une seule religion. | La République interdit de croire. | La République oblige chacun à croire.'
+    explication: 'La Constitution le dit : la République « respecte toutes les croyances ».'
+    classe: CE1
+    source: constitution
+    note: '« Elle respecte toutes les croyances. » (article 1er)'
+  - genre: laicite
+    question: 'La Constitution dit que la France est une République « indivisible, …, démocratique et sociale ». Quel mot manque ?'
+    reponse: 'laïque'
+    mauvaises: 'royale | religieuse | impériale'
+    explication: 'Article 1er de la Constitution : « La France est une République indivisible, laïque, démocratique et sociale. »'
+    classe: CE2
+    source: constitution
+    note: '« La France est une République indivisible, laïque, démocratique et sociale. » (article 1er)'
+  - genre: president
+    question: 'En France, qui est le chef de l’État ?'
+    reponse: 'le président de la République'
+    mauvaises: 'le maire | le Premier ministre | le roi'
+    explication: 'Le programme le dit : en France, le chef de l’État est le président de la République, et il est élu.'
+    classe: CE2
+    source: programme_ce2
+    note: '« Savoir qu’en France le chef de l’État est le président de la République et qu’il est élu »'
+  - genre: president
+    question: 'Comment le président de la République est-il choisi ?'
+    reponse: 'il est élu par les électeurs'
+    mauvaises: 'il est tiré au sort | il est le fils du président d’avant | il est choisi par le maire de Paris'
+    explication: 'La Constitution le dit : il est élu « au suffrage universel direct », c’est-à-dire par tous les électeurs.'
+    classe: CE2
+    source: constitution
+    note: '« Le Président de la République est élu pour cinq ans au suffrage universel direct. » (article 6)'
+  - genre: president
+    question: 'Pour combien d’années le président de la République est-il élu ?'
+    reponse: '5 ans'
+    mauvaises: '1 an | 10 ans | toute sa vie'
+    explication: 'La Constitution le dit : il « est élu pour cinq ans ».'
+    classe: CE2
+    source: constitution
+    note: '« Le Président de la République est élu pour cinq ans au suffrage universel direct. » (article 6)'
+  - genre: president
+    question: 'Combien de mandats de suite un président de la République peut-il faire, au plus ?'
+    reponse: '2'
+    mauvaises: '1 | 3 | 10'
+    explication: 'La Constitution le dit : « Nul ne peut exercer plus de deux mandats consécutifs. »'
+    classe: CE2
+    source: constitution
+    note: '« Nul ne peut exercer plus de deux mandats consécutifs. » (article 6)'
+  - genre: president
+    question: 'Qui « veille au respect de la Constitution » ?'
+    reponse: 'le président de la République'
+    mauvaises: 'le maire | le directeur de l’école | le capitaine des pompiers'
+    explication: 'Article 5 de la Constitution : « Le Président de la République veille au respect de la Constitution. »'
+    classe: CE2
+    source: constitution
+    note: '« Le Président de la République veille au respect de la Constitution. » (article 5)'
+  - genre: maire
+    question: 'Qui élit le maire ?'
+    reponse: 'le conseil municipal'
+    mauvaises: 'le président de la République | le préfet | les enfants de l’école'
+    explication: 'Le maire est élu par le conseil municipal, à sa première réunion après l’élection des conseillers municipaux.'
+    classe: CE2
+    source: dgcl_election
+    note: '« Le maire d’une commune est élu par le conseil municipal lors de la première réunion qui suit l’élection des conseillers municipaux »'
+  - genre: maire
+    question: 'Qui élit les conseillers municipaux ?'
+    reponse: 'les électeurs de la commune'
+    mauvaises: 'le maire | le président de la République | le directeur de l’école'
+    explication: 'Les conseillers municipaux sont élus au suffrage universel direct : par les électeurs de la commune.'
+    classe: CE2
+    source: dgcl_election
+    note: '« tous les conseillers municipaux sont élus au suffrage universel direct »'
+  - genre: maire
+    question: 'Tous les combien d’années les conseils municipaux sont-ils élus ?'
+    reponse: 'tous les 6 ans'
+    mauvaises: 'tous les 2 ans | tous les 5 ans | tous les 10 ans'
+    explication: 'Les conseils municipaux sont renouvelés tous les six ans ; le président de la République, lui, est élu pour cinq ans.'
+    classe: CE2
+    source: dgcl_election
+    note: '« renouvellement général des conseils municipaux qui a lieu tous les six ans »'
+  - genre: maire
+    question: 'Le maire est un élu local. Qui représente-t-il aussi dans la commune ?'
+    reponse: 'l’État'
+    mauvaises: 'l’école | une entreprise | une équipe de football'
+    explication: 'Le programme le dit : le maire est « un élu local, et le représentant de l’État dans la commune ».'
+    classe: CE2
+    source: programme_ce2
+    note: '« savoir que le maire est un élu local, et le représentant de l’État dans la commune » ; « Le maire est à la fois exécutif de la commune et agent de l’Etat. » (DGCL)'
+  - genre: maire
+    question: 'Qui célèbre les mariages à la mairie ?'
+    reponse: 'le maire ou l’un de ses adjoints'
+    mauvaises: 'le directeur de l’école | le capitaine des pompiers | le médecin'
+    explication: 'Le maire et ses adjoints sont officiers d’état civil : ils célèbrent les mariages.'
+    classe: CE2
+    source: dgcl_etat_civil
+    note: '« Le maire et ses adjoints sont officiers d’état civil » ; il « procède à la célébration des mariages »'
+  - genre: maire
+    question: 'Comme officier d’état civil, que reçoit le maire ?'
+    reponse: 'les déclarations de naissance'
+    mauvaises: 'les bulletins de notes | les lettres au Père Noël | les commandes de pain'
+    explication: 'Officier d’état civil, le maire reçoit les déclarations de naissance, célèbre les mariages et dresse les actes de décès.'
+    classe: CE2
+    source: dgcl_etat_civil
+    note: 'il « reçoit les déclarations de naissance et les reconnaissances d’enfants » ; « dresse les actes de décès »'
+  - genre: maire
+    question: 'Quelles écoles le maire doit-il surveiller, dans la commune ?'
+    reponse: 'les écoles maternelles et élémentaires'
+    mauvaises: 'les collèges et les lycées | les lycées et les universités | les universités et les grandes écoles'
+    explication: 'Le maire surveille les établissements de la commune, comme les écoles maternelles et élémentaires.'
+    classe: CE2
+    source: dgcl_chef
+    note: 'le maire est chargé « de surveiller les établissements communaux (CCAS, écoles maternelles et élémentaires… »'
+  - genre: maire
+    question: 'Que fait le conseil municipal ?'
+    reponse: 'il règle les affaires de la commune'
+    mauvaises: 'il élit le président de la République | il vote les lois de la France | il dirige l’école'
+    explication: 'Le conseil municipal « règle par ses délibérations les affaires de la commune » ; il vote par exemple son budget.'
+    classe: CE2
+    source: dgcl_conseil
+    note: '« Il est chargé de régler « par ses délibérations les affaires de la commune ». » ; « Le conseil municipal représente les habitants. »'
+  - genre: service_public
+    question: 'Les pompiers, la police et les métiers de la santé sont au service de qui ?'
+    reponse: 'de tous : de l’intérêt général'
+    mauvaises: 'seulement de ceux qui les paient | seulement du maire | seulement des adultes'
+    explication: 'Ce sont des institutions au service du bien commun : elles servent l’intérêt général, donc tout le monde.'
+    classe: CE2
+    source: programme_ce2
+    note: '« savoir qu’il existe des institutions et des associations au service du bien commun » ; « servant l’intérêt général (pompiers, police, métiers de la santé, par exemple) »'
+  - genre: service_public
+    question: 'Quel service répond au 15, pour une urgence médicale ?'
+    reponse: 'le SAMU'
+    mauvaises: 'la Poste | la bibliothèque | la cantine'
+    explication: '« Urgence médicale : le 15 (Samu) ».'
+    classe: CE2
+    source: sp_urgences
+    note: '« Urgence médicale : le 15 (Samu) »'
+  - genre: service_public
+    question: 'Qui répond au 18, en cas de péril ou d’accident ?'
+    reponse: 'les pompiers'
+    mauvaises: 'la Poste | la bibliothèque | la cantine'
+    explication: '« Situation de péril ou accident : le 18 (Pompiers) ».'
+    classe: CE2
+    source: sp_urgences
+    note: '« Situation de péril ou accident : le 18 (Pompiers) »'
+  - genre: service_public
+    question: 'Qui répond au 17, pour signaler une infraction ?'
+    reponse: 'la police (Police secours)'
+    mauvaises: 'la Poste | la bibliothèque | la cantine'
+    explication: '« Signaler une infraction : le 17 (Police secours) ».'
+    classe: CE2
+    source: sp_urgences
+    note: '« Signaler une infraction : le 17 (Police secours) »'

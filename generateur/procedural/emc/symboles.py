@@ -14,8 +14,8 @@ pas à l'écoute (ses enregistrements ont des droits ; la voix de synthèse ne c
 
 import random
 
-from generateur.procedural import Precision, Retirer, Squelette, distracteurs, tables
-from generateur.procedural.emc import CYCLE_2
+from generateur.procedural import Precision, Squelette
+from generateur.procedural.emc import CYCLE_2, lecture
 
 NOM, TITRE, NOTION, NIVEAU = "symboles", "Les symboles de la République", "les symboles de la République", "CE1"
 MATIERE, NIVEAUX = "emc", CYCLE_2
@@ -34,23 +34,8 @@ PRECISIONS = (
 )
 
 
-def _lignes(genre: str, niveau: str) -> list[dict]:
-    rang = CYCLE_2.index(niveau)
-    lignes = [l for l in tables.charger(MATIERE, "symboles").filtrer(genre=genre)
-              if CYCLE_2.index(l["classe"]) <= rang]
-    if not lignes:
-        raise Retirer("pas de question de ce genre dans cette classe")
-    return lignes
-
-
 def _question(genre: str, rng: random.Random, niveau: str) -> Squelette:
-    ligne = rng.choice(_lignes(genre, niveau))
-    mauvaises = [x.strip() for x in ligne["mauvaises"].split("|")]
-    rng.shuffle(mauvaises)
-    return Squelette(
-        genre=f"{NOM}.{genre}", enonce=ligne["question"], reponse=ligne["reponse"],
-        distracteurs=distracteurs(ligne["reponse"], mauvaises),
-        explication=ligne["explication"], cle=("symboles", ligne["question"]))  # chaque énoncé est unique (N3)
+    return lecture.question("symboles", NOM, genre, rng, niveau)
 
 
 def drapeau(rng: random.Random, niveau: str = NIVEAU) -> Squelette:

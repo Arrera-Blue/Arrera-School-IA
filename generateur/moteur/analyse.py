@@ -221,7 +221,12 @@ MOTS_DES_MATIERES = {
            r"droits et (?:les )?devoirs|(?<!vocabulaire des )emotions?\b|estime de soi|confiance en soi|empathie|"
            r"regles d'hygiene|hygiene personnelle|intimite|bien commun|interet general|interet particulier|"
            r"service public|civilite|entraide|solidarite|stereotypes?|prejuges?|liberte de conscience|"
-           r"dangers? (?:a la maison|de la maison|domestiques|de la rue)|numeros? d'urgence|premiers secours",
+           r"dangers? (?:a la maison|de la maison|domestiques|de la rue)|numeros? d'urgence|premiers secours|"
+           # les générateurs de la République, de la sécurité et des droits de l'enfant (lot 4, étape 4.5)
+           r"langue(?= de la republique)|republique(?= et son fonctionnement)|(?<=republique )et son fonctionnement|"
+           r"fonctionnement(?= de la republique)|(?<=fonctionnement de la )republique|pietons?\b|securite routiere|education a la route|traverser la (?:rue|route)|"
+           r"services? publics?|pompiers|police\b|gendarmerie|samu\b|donner l'alerte|alerter les secours|"
+           r"elections?\b|reglement (?:de l'ecole|de la classe|interieur)",
     "arts-plastiques": r"arts? plastiques?|dessin|peinture|peindre|couleurs? (?:primaire|secondaire|chaude|froide)|"
                        r"melange des couleurs|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
     "education-musicale": r"education musicale|musique|musical|instruments? de musique|familles? d'instruments|"
