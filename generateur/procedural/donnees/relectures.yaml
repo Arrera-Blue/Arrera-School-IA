@@ -52,8 +52,16 @@ anglais/vetements:
   empreinte: b968cc436fba9447967775c4bab61971439dec0f6dbeed1fb50e09267b2813c3
   le: '2026-12-04'
   par: Lois
+emc/droits-enfant:
+  empreinte: d0324d17a57af597b864e9f867b7a13f5cab8bf7bbf2723a42a17d571a27218b
+  le: '2026-12-09'
+  par: Lois
 emc/republique:
   empreinte: 71ac6ac5d8edbbfe2948521983150564d0baa8225d9b652d84ba977cf12ee100
+  le: '2026-12-09'
+  par: Lois
+emc/securite:
+  empreinte: 08ceae1078cbd6c6e6471d1c96773a78f2d80184d69841218a87ceaafcfbfcb9
   le: '2026-12-09'
   par: Lois
 francais/adjectifs:
