@@ -1,0 +1,63 @@
+[
+ {
+  "cle": "emotions-cp",
+  "matiere": "emc",
+  "niveau": "CP",
+  "notion": "émotions",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur les émotions pour mes CP",
+  "attendu": "emc.cp.maitrise-soi.01"
+ },
+ {
+  "cle": "regles-ecole-cp",
+  "matiere": "emc",
+  "niveau": "CP",
+  "notion": "règles de l'école",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur les règles de l'école, CP",
+  "attendu": "emc.cp.regles-autonomie.01"
+ },
+ {
+  "cle": "emotions-autrui-ce1",
+  "matiere": "emc",
+  "niveau": "CE1",
+  "notion": "reconnaître les émotions des autres",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions pour reconnaître les émotions des autres, CE1",
+  "attendu": "emc.ce1.alterite-sociabilite.01"
+ },
+ {
+  "cle": "civilite-ce1",
+  "matiere": "emc",
+  "niveau": "CE1",
+  "notion": "politesse et la civilité",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur la politesse et la civilité, CE1"
+ },
+ {
+  "cle": "harcelement-ce1",
+  "matiere": "emc",
+  "niveau": "CE1",
+  "notion": "harcèlement",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur le harcèlement, CE1"
+ },
+ {
+  "cle": "bien-commun-ce2",
+  "matiere": "emc",
+  "niveau": "CE2",
+  "notion": "bien commun",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur le bien commun, CE2",
+  "attendu": "emc.ce2.bien-commun"
+ },
+ {
+  "cle": "devise-ce2",
+  "matiere": "emc",
+  "niveau": "CE2",
+  "notion": "comprendre la devise de la République",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions pour comprendre la devise de la République, CE2",
+  "attendu": "emc.ce2.republique-fonctionnement.03"
+ }
+]

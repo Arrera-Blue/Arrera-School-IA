@@ -83,3 +83,4 @@
 - **Lot 4 — Les décisions de l'EMC (4.3)** : les 9 décisions prises, toutes les recommandations : 10/09/2027 - 10/09/2027
 - **Lot 4 — Le générateur des symboles de la République (4.4)** : 30 questions sourcées du CP au CE2 (la Constitution, le site de la présidence), six genres, la table à relire : 13/09/2027 - 15/09/2027
 - **Lot 4 — La République, la sécurité et les droits de l'enfant (4.5)** : trois générateurs de l'EMC et leurs tables sourcées (54 questions du CP au CE2), à relire ; l'analyse reconnait le piéton, les services publics, les élections : 16/09/2027 - 20/09/2027
+- **Lot 4 — Les demandes de jugement de l'EMC (4.6)** : au modèle, avec une consigne de l'EMC dans le prompt, essayée sur 7 demandes réelles (9 questions fautives sur 35 avant, 2 après) : 21/09/2027 - 22/09/2027
