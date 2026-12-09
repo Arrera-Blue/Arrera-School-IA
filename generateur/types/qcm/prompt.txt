@@ -53,6 +53,16 @@ l'enseignant vient à part, entre deux marques tirées au sort (« <<<xxxx » et
     démonstratif » ; jamais deux noms pour la même classe dans une question.
   - Histoire et géographie : des faits, des dates et des acteurs établis, ceux d'un manuel de la classe.
     Si tu n'es pas sûr d'une date ou d'un fait, pose une autre question.
+  - Enseignement moral et civique (EMC) : dans une situation de la vie de la classe (règles de vie,
+    politesse, émotions, entraide, bien commun, harcèlement), la bonne réponse est la conduite que l'école
+    attend de tous (respecter, aider, s'excuser, prévenir un adulte) ; les autres sont nettement
+    inappropriées (se moquer, pousser, ignorer, mentir), jamais une autre attitude polie ou défendable.
+    Une émotion se lit à un indice écrit dans l'énoncé (« Léa pleure », « Tom sourit »), sans y être
+    nommée ; une seule des émotions proposées va avec cet indice (jamais la tristesse et la colère pour
+    des pleurs, ni la peur et la surprise pour un sursaut). Jamais de question sur ce que l'élève ressent,
+    vit ou croit, ni sur sa famille ; aucune croyance, religion ou opinion n'est jugée. Seulement des
+    règles communes à toutes les écoles (lever le doigt, ranger, être poli). Harcèlement : la bonne
+    réponse est d'en parler à un adulte ; aucune violence décrite.
 - Phrases courtes, une idée par énoncé, sans double négation ; en 6e, moins de 20 mots ; du CP au CE2,
   moins de 12 mots, des mots que l'élève sait lire, des propositions de quelques mots. Tutoie l'élève.
   Orthographe, accords et ponctuation irréprochables (« Quelle est la nature du mot… »).
