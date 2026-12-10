@@ -97,3 +97,4 @@
 - **Lot 6 — Les tables d'arts plastiques relues (6.6)** : les couleurs et les techniques : 15/10/2027 - 15/10/2027
 - **Lot 6 — Le critère de fin des arts plastiques, en répétition (6.7)** : 20 demandes réelles, 20 au bon générateur, aucune réponse fausse ; 5 demandes de pratique au modèle ; 13 lignes ajoutées, deux tables à relire de nouveau : 18/10/2027 - 20/10/2027
 - **Lot 6 — Les arts plastiques terminés (critère de fin)** : les 20 exercices acceptés ; la comparaison au modèle seul : 20 sur 20 contre 8 sur 20 : 21/10/2027 - 22/10/2027
+- **Lot 7 — Le suivi de l'éducation musicale** : le programme du cycle 2 lu (le même texte que les arts plastiques), ce qui existe dans le code, les étapes et les décisions à prendre : 25/10/2027 - 25/10/2027
