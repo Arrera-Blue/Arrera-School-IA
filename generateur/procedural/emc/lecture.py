@@ -1,28 +1,16 @@
-"""Une question de l'EMC lue telle quelle dans une table sourcée et relue (donnees/emc/) : chaque ligne est une question
-entière, sa bonne réponse, ses mauvaises réponses (séparées par « | » ; trois sont tirées) et son explication, qui cite
-la source. La classe d'une ligne est la première où elle peut être posée ; elle sert aussi dans les classes suivantes
-(une révision). Chaque énoncé est unique dans sa table : N3 refuse deux énoncés identiques dans un exercice."""
+"""Une question de l'EMC lue telle quelle dans une table sourcée et relue (donnees/emc/) : la lecture commune à toutes
+les matières (procedural/lecture_de_table.py), pour l'EMC."""
 
 import random
 
-from generateur.procedural import Retirer, Squelette, distracteurs, tables
+from generateur.procedural import Squelette, lecture_de_table
 
-CYCLE_2 = ("CP", "CE1", "CE2")
+CYCLE_2 = lecture_de_table.CYCLE_2
 
 
 def lignes(table: str, genre: str, niveau: str) -> list[dict]:
-    rang = CYCLE_2.index(niveau)
-    choix = [l for l in tables.charger("emc", table).filtrer(genre=genre) if CYCLE_2.index(l["classe"]) <= rang]
-    if not choix:
-        raise Retirer("pas de question de ce genre dans cette classe")
-    return choix
+    return lecture_de_table.lignes("emc", table, genre, niveau)
 
 
 def question(table: str, nom: str, genre: str, rng: random.Random, niveau: str) -> Squelette:
-    ligne = rng.choice(lignes(table, genre, niveau))
-    mauvaises = [x.strip() for x in ligne["mauvaises"].split("|")]
-    rng.shuffle(mauvaises)
-    return Squelette(
-        genre=f"{nom}.{genre}", enonce=ligne["question"], reponse=ligne["reponse"],
-        distracteurs=distracteurs(ligne["reponse"], mauvaises),
-        explication=ligne["explication"], cle=(table, ligne["question"]))
+    return lecture_de_table.question("emc", table, nom, genre, rng, niveau)
