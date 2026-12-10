@@ -47,7 +47,12 @@
             { "type": "object", "additionalProperties": false, "required": ["genre", "forme", "parts", "coloriees"],
               "properties": { "genre": { "const": "parts" }, "forme": { "enum": ["bande", "disque"] },
                               "parts": { "type": "integer", "minimum": 2, "maximum": 12 },
-                              "coloriees": { "type": "integer", "minimum": 1, "maximum": 11 } } }
+                              "coloriees": { "type": "integer", "minimum": 1, "maximum": 11 } } },
+            { "type": "object", "additionalProperties": false, "required": ["genre", "couleurs"],
+              "properties": { "genre": { "const": "melange" },
+                              "couleurs": { "type": "array", "minItems": 3, "maxItems": 3,
+                                            "items": { "enum": ["jaune", "rouge magenta", "bleu cyan", "vert", "orange",
+                                                                "violet", "?"] } } } }
           ] },
           "propositions":  { "type": "array", "minItems": 3, "maxItems": 4,
                              "items": { "type": "string", "maxLength": 150 } },

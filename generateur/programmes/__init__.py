@@ -178,7 +178,10 @@ def arbre(matiere: str, niveau: str, qcm: bool | None = True) -> dict | None:
 MOTS_VIDES = {"les", "des", "une", "aux", "sur", "pour", "par", "avec", "dans", "son", "ses", "qui", "que", "est",
               "exercice", "exercices", "qcm", "question", "questions", "classe", "niveau", "eleves", "notion", "cours",
               "travail", "travailler", "revoir", "reviser", "entrainement", "maths", "mathematiques", "francais",
-              "anglais", "english", "sixieme", "cinquieme", "facile", "difficile", "moyen"}
+              "anglais", "english", "sixieme", "cinquieme", "facile", "difficile", "moyen",
+              # le nom de la matière : « arts plastiques » est dans le titre d'un thème (« Se repérer dans les domaines liés
+              # aux arts plastiques… »), qui ne doit pas l'emporter pour autant (lot 6, étape 6.4)
+              "arts", "plastique", "plastiques"}
 
 
 def _racines(texte: str) -> set[str]:

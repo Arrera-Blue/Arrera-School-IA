@@ -82,13 +82,15 @@ def test_les_arts_plastiques_du_cycle_2():
     attendus = {n: programmes.lister("arts-plastiques", n) for n in ("CP", "CE1", "CE2")}
     assert {n: len(liste) for n, liste in attendus.items()} == {"CP": 29, "CE1": 29, "CE2": 29}
     assert [a.libelle for a in attendus["CP"]] == [a.libelle for a in attendus["CE1"]] == [a.libelle for a in attendus["CE2"]]
-    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CP": 3, "CE1": 3, "CE2": 3}
+    # 4 sur 29 : les œuvres (2), les effets des couleurs, le vocabulaire des domaines (décision 10 du 10/12)
+    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CP": 4, "CE1": 4, "CE2": 4}
+    assert programmes.attendu("arts-plastiques.cp.experimenter-produire-creer.04").qcm
     assert programmes.libelle("arts-plastiques.cp.expression-emotions.02") == (
         "Expérimenter les effets des couleurs, des matériaux, des supports… en explorant l’organisation et la "
         "composition plastiques.")
     assert not programmes.attendu("arts-plastiques.ce1.attendus-fin-de-cycle.05").qcm  # comparer des œuvres : une image
     assert [t["theme"] for t in programmes.arbre("arts-plastiques", "CE2", True)["themes"]] == [
-        "Se repérer dans les domaines liés aux arts plastiques, être sensible aux questions de l’art.",
+        "Expérimenter, produire, créer", "Se repérer dans les domaines liés aux arts plastiques, être sensible aux questions de l’art.",
         "La représentation du monde", "L’expression des émotions"]
 
 

@@ -143,7 +143,7 @@ MOTS_DES_MATIERES = {
     "francais": FRANCAIS + r"|langue francaise|conjugaison|conjuguer|grammaire|orthographe|verbes?\b|passe compose|passe simple|"
                 r"imparfait|plus-que-parfait|futur|subjonctif|conditionnel|imperatif|accords?\b|"
                 r"nature des mots|classes? (?:de|des) mots|fonctions? (?:grammatical|du nom|des mots)|"
-                r"complement(?!s? (?:a|au) \d|s? a la dizaine|s? a la centaine)|vocabulaire|poesie|roman|figures? de style|"
+                r"complement(?!s? (?:a|au) \d|s? a la dizaine|s? a la centaine|aires?\b)|vocabulaire|poesie|roman|figures? de style|"
                 r"homophone|subordonnee|"
                 r"propositions? (?:relative|subordonnee|independante)|adjectif|adverbe|pronom|determinant|"
                 r"participe|indicatif|dictee|litterature|fable|moliere|contes?\b|lecture|ponctuation|"
@@ -230,7 +230,8 @@ MOTS_DES_MATIERES = {
            r"services? publics?|pompiers|police\b|gendarmerie|samu\b|donner l'alerte|alerter les secours|"
            r"elections?\b|reglement (?:de l'ecole|de la classe|interieur)",
     "arts-plastiques": r"arts? plastiques?|dessin|peinture|peindre|couleurs? (?:primaire|secondaire|chaude|froide)|"
-                       r"melang\w* (?:les |des |de )?couleurs|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
+                       r"melang\w* (?:les |des |de )?couleurs|couleurs? complementaires?|"
+                       r"(?:eclairc|fonc)\w* (?:une |la |les |des )?couleurs?|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
     "education-musicale": r"education musicale|musique|musical|instruments? de musique|familles? d'instruments|"
                           r"chanson|chorale|rythme|melodie|notes? de musique|solfege|orchestre|compositeur|tempo|"
                           r"percussions?\b|partition",

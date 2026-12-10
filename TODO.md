@@ -91,3 +91,5 @@
 - **Lot 6 — Le programme d'arts plastiques fourni (6.0)** : l'annexe 1 du BO n° 31 du 30 juillet 2020 (le cycle 2 en entier) ; il ne nomme pas les couleurs primaires : 01/10/2027 - 01/10/2027
 - **Lot 6 — Le programme d'arts plastiques relevé (6.1)** : 29 libellés mot pour mot (un programme de cycle, les mêmes dans les trois classes), 3 qui se prêtent à un QCM ; l'analyse reconnait les mélanges de couleurs : 04/10/2027 - 05/10/2027
 - **Lot 6 — La conception des arts plastiques (6.2)** : les 29 libellés classés ; deux générateurs proposés (les couleurs, les techniques) ; les couleurs primaires, une convention ; 10 décisions attendues : 06/10/2027 - 06/10/2027
+- **Lot 6 — Les décisions des arts plastiques (6.3)** : les 10 décisions prises, toutes les recommandations : 07/10/2027 - 07/10/2027
+- **Lot 6 — Le générateur des couleurs (6.4)** : 29 questions sourcées du CP au CE2 (primaires, mélanges, secondaires, éclaircir et foncer, chaudes et froides), les pastilles d'un mélange, la table à relire : 08/10/2027 - 12/10/2027

@@ -1,0 +1,289 @@
+# Table de référence (générateur procédural des arts plastiques du cycle 2, lot 6, étape 6.4 : « couleurs »,
+# docs/Generateur-Procedural/lot-6-arts-plastiques.md §6.6) : les couleurs primaires, les mélanges, les couleurs secondaires,
+# éclaircir et foncer, les couleurs chaudes et froides. Des questions entières, avec la bonne réponse, des mauvaises
+# réponses (séparées par « | » ; trois sont tirées), l'explication et, pour les mélanges, une figure (des pastilles :
+# « jaune + bleu cyan = ? ») ou « non » ; chaque ligne cite sa source, et sa note recopie la phrase lue. Tout est à relire.
+# Les couleurs primaires sont une convention (décision 3 du 10/12) : celles de la peinture à l'école, magenta, cyan et
+# jaune primaire selon la source, écrites « le rouge magenta », « le bleu cyan », « le jaune » ; « en peinture » est
+# toujours dit ; jamais la lumière. Les couleurs chaudes et froides (décision 4) : les cas nets seulement (le rouge,
+# l'orange, le jaune ; le bleu), jamais le vert ni le violet. Écarté : le mélange des trois primaires (du brun selon la
+# source, du noir selon la théorie des pigments) ; les mots « rabattu » et « rompu » (la source se contredit) ; jamais
+# « du noir » à ajouter pour obtenir du vert (le jaune et le noir donnent un vert sombre).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire arts-plastiques/couleurs --par "…"
+description: 'Les couleurs en peinture : primaires, mélanges, secondaires, éclaircir et foncer, chaudes et froides.'
+sources:
+  nice:
+    nom: 'Direction des services départementaux de l’éducation nationale des Alpes-Maritimes (académie de Nice), éducation artistique et culturelle, « Arts plastiques et couleurs : vocabulaire » (2016)'
+    url: https://www.pedagogie.ac-nice.fr/dsden06/eac/wp-content/uploads/sites/5/2022/12/arts_plastiques_et_couleurs.pdf
+    consulte: '2026-12-10'
+proprietes:
+  genre: [primaires, melanges, secondaires, nuances, chaudes_froides]
+  question: texte
+  reponse: texte
+  mauvaises: texte
+  explication: texte
+  figure: texte
+  classe: [CP, CE1, CE2]
+cle: [question]
+lignes:
+  - genre: primaires
+    question: 'En peinture, combien y a-t-il de couleurs primaires ?'
+    reponse: '3'
+    mauvaises: '2 | 4 | 7'
+    explication: 'Il y en a trois : le jaune, le rouge magenta et le bleu cyan.'
+    figure: 'non'
+    classe: CP
+    source: nice
+    note: '« COULEURS PRIMAIRES Cyan, magenta, jaune primaire. »'
+  - genre: primaires
+    question: 'En peinture, quelles sont les trois couleurs primaires ?'
+    reponse: 'le jaune, le rouge magenta et le bleu cyan'
+    mauvaises: 'le vert, l’orange et le violet | le noir, le blanc et le gris | le jaune, le vert et le violet'
+    explication: 'Les trois couleurs primaires sont le jaune, le rouge magenta et le bleu cyan ; les autres se font en les mélangeant.'
+    figure: 'non'
+    classe: CP
+    source: nice
+    note: '« COULEURS PRIMAIRES Cyan, magenta, jaune primaire. »'
+  - genre: primaires
+    question: 'En peinture, laquelle est une couleur primaire ?'
+    reponse: 'le jaune'
+    mauvaises: 'le vert | l’orange | le violet'
+    explication: 'Le jaune est une couleur primaire ; le vert, l’orange et le violet s’obtiennent par des mélanges.'
+    figure: 'non'
+    classe: CP
+    source: nice
+    note: '« COULEURS PRIMAIRES Cyan, magenta, jaune primaire. » ; « COULEURS SECONDAIRES Mélanges des primaires deux à deux : violet : magenta + cyan ; orange : magenta + jaune primaire ; vert : cyan + jaune primaire »'
+  - genre: primaires
+    question: 'En peinture, laquelle n’est pas une couleur primaire ?'
+    reponse: 'le vert'
+    mauvaises: 'le jaune | le rouge magenta | le bleu cyan'
+    explication: 'Le vert n’est pas primaire : on l’obtient en mélangeant le jaune et le bleu cyan.'
+    figure: 'non'
+    classe: CP
+    source: nice
+    note: '« COULEURS PRIMAIRES Cyan, magenta, jaune primaire. » ; « vert : cyan + jaune primaire »'
+  - genre: primaires
+    question: 'En peinture, le rouge magenta est une couleur… ?'
+    reponse: 'primaire'
+    mauvaises: 'secondaire | grise | transparente'
+    explication: 'Le rouge magenta est une des trois couleurs primaires, avec le jaune et le bleu cyan.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« COULEURS PRIMAIRES Cyan, magenta, jaune primaire. »'
+  - genre: primaires
+    question: 'Quelle couleur primaire n’entre pas dans le mélange qui donne du vert ?'
+    reponse: 'le rouge magenta'
+    mauvaises: 'le jaune | le bleu cyan | le vert'
+    explication: 'Le vert, c’est le jaune et le bleu cyan : le rouge magenta n’y est pas.'
+    figure: 'non'
+    classe: CE2
+    source: nice
+    note: '« vert : cyan + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, que donne le mélange du jaune et du bleu cyan ?'
+    reponse: 'du vert'
+    mauvaises: 'de l’orange | du violet | du noir'
+    explication: 'Le jaune et le bleu cyan mélangés donnent du vert.'
+    figure: 'jaune + bleu cyan = ?'
+    classe: CP
+    source: nice
+    note: '« vert : cyan + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, que donne le mélange du rouge magenta et du jaune ?'
+    reponse: 'de l’orange'
+    mauvaises: 'du vert | du violet | du noir'
+    explication: 'Le rouge magenta et le jaune mélangés donnent de l’orange.'
+    figure: 'rouge magenta + jaune = ?'
+    classe: CP
+    source: nice
+    note: '« orange : magenta + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, que donne le mélange du rouge magenta et du bleu cyan ?'
+    reponse: 'du violet'
+    mauvaises: 'du vert | de l’orange | du noir'
+    explication: 'Le rouge magenta et le bleu cyan mélangés donnent du violet.'
+    figure: 'rouge magenta + bleu cyan = ?'
+    classe: CP
+    source: nice
+    note: '« violet : magenta + cyan »'
+  - genre: melanges
+    question: 'En peinture, quelles couleurs primaires mélange-t-on pour obtenir du vert ?'
+    reponse: 'le jaune et le bleu cyan'
+    mauvaises: 'le jaune et le rouge magenta | le rouge magenta et le bleu cyan | le noir et le blanc'
+    explication: 'Le vert s’obtient en mélangeant le jaune et le bleu cyan.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« vert : cyan + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, quelles couleurs primaires mélange-t-on pour obtenir de l’orange ?'
+    reponse: 'le rouge magenta et le jaune'
+    mauvaises: 'le jaune et le bleu cyan | le rouge magenta et le bleu cyan | le noir et le blanc'
+    explication: 'L’orange s’obtient en mélangeant le rouge magenta et le jaune.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« orange : magenta + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, quelles couleurs primaires mélange-t-on pour obtenir du violet ?'
+    reponse: 'le rouge magenta et le bleu cyan'
+    mauvaises: 'le jaune et le bleu cyan | le rouge magenta et le jaune | le noir et le blanc'
+    explication: 'Le violet s’obtient en mélangeant le rouge magenta et le bleu cyan.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« violet : magenta + cyan »'
+  - genre: melanges
+    question: 'En peinture, que faut-il ajouter au jaune pour obtenir du vert ?'
+    reponse: 'du bleu cyan'
+    mauvaises: 'du rouge magenta | du blanc | de l’eau'
+    explication: 'Le jaune et le bleu cyan mélangés donnent du vert.'
+    figure: 'jaune + ? = vert'
+    classe: CE1
+    source: nice
+    note: '« vert : cyan + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, que faut-il ajouter au jaune pour obtenir de l’orange ?'
+    reponse: 'du rouge magenta'
+    mauvaises: 'du bleu cyan | du blanc | de l’eau'
+    explication: 'Le jaune et le rouge magenta mélangés donnent de l’orange.'
+    figure: 'jaune + ? = orange'
+    classe: CE1
+    source: nice
+    note: '« orange : magenta + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, que faut-il ajouter au bleu cyan pour obtenir du violet ?'
+    reponse: 'du rouge magenta'
+    mauvaises: 'du jaune | du blanc | de l’eau'
+    explication: 'Le bleu cyan et le rouge magenta mélangés donnent du violet.'
+    figure: 'bleu cyan + ? = violet'
+    classe: CE1
+    source: nice
+    note: '« violet : magenta + cyan »'
+  - genre: melanges
+    question: 'En peinture, que faut-il ajouter au bleu cyan pour obtenir du vert ?'
+    reponse: 'du jaune'
+    mauvaises: 'du rouge magenta | du blanc | de l’eau'
+    explication: 'Le bleu cyan et le jaune mélangés donnent du vert.'
+    figure: 'bleu cyan + ? = vert'
+    classe: CE1
+    source: nice
+    note: '« vert : cyan + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, que faut-il ajouter au rouge magenta pour obtenir de l’orange ?'
+    reponse: 'du jaune'
+    mauvaises: 'du bleu cyan | du blanc | de l’eau'
+    explication: 'Le rouge magenta et le jaune mélangés donnent de l’orange.'
+    figure: 'rouge magenta + ? = orange'
+    classe: CE1
+    source: nice
+    note: '« orange : magenta + jaune primaire »'
+  - genre: melanges
+    question: 'En peinture, que faut-il ajouter au rouge magenta pour obtenir du violet ?'
+    reponse: 'du bleu cyan'
+    mauvaises: 'du jaune | du blanc | de l’eau'
+    explication: 'Le rouge magenta et le bleu cyan mélangés donnent du violet.'
+    figure: 'rouge magenta + ? = violet'
+    classe: CE1
+    source: nice
+    note: '« violet : magenta + cyan »'
+  - genre: secondaires
+    question: 'En peinture, laquelle est une couleur secondaire ?'
+    reponse: 'l’orange'
+    mauvaises: 'le jaune | le rouge magenta | le bleu cyan'
+    explication: 'L’orange est une couleur secondaire : on l’obtient en mélangeant deux couleurs primaires.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« COULEURS SECONDAIRES Mélanges des primaires deux à deux : violet : magenta + cyan ; orange : magenta + jaune primaire ; vert : cyan + jaune primaire »'
+  - genre: secondaires
+    question: 'En peinture, laquelle n’est pas une couleur secondaire ?'
+    reponse: 'le jaune'
+    mauvaises: 'le vert | l’orange | le violet'
+    explication: 'Le jaune est une couleur primaire ; le vert, l’orange et le violet sont des couleurs secondaires.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« COULEURS PRIMAIRES Cyan, magenta, jaune primaire. » ; « COULEURS SECONDAIRES Mélanges des primaires deux à deux : violet : magenta + cyan ; orange : magenta + jaune primaire ; vert : cyan + jaune primaire »'
+  - genre: secondaires
+    question: 'En peinture, comment obtient-on une couleur secondaire ?'
+    reponse: 'en mélangeant deux couleurs primaires'
+    mauvaises: 'en ajoutant de l’eau | en mélangeant du noir et du blanc | en frottant le papier'
+    explication: 'Une couleur secondaire est le mélange de deux couleurs primaires.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« COULEURS SECONDAIRES Mélanges des primaires deux à deux »'
+  - genre: secondaires
+    question: 'En peinture, quelles sont les trois couleurs secondaires ?'
+    reponse: 'le vert, l’orange et le violet'
+    mauvaises: 'le jaune, le rouge magenta et le bleu cyan | le noir, le blanc et le gris | le vert, le jaune et le bleu cyan'
+    explication: 'Les trois couleurs secondaires sont le vert, l’orange et le violet.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« COULEURS SECONDAIRES Mélanges des primaires deux à deux : violet : magenta + cyan ; orange : magenta + jaune primaire ; vert : cyan + jaune primaire »'
+  - genre: nuances
+    question: 'Pour rendre une couleur plus foncée, que peut-on lui ajouter ?'
+    reponse: 'du noir'
+    mauvaises: 'du blanc | du jaune | de l’eau'
+    explication: 'Une couleur à laquelle on ajoute du noir devient plus foncée.'
+    figure: 'non'
+    classe: CP
+    source: nice
+    note: '« RABATTU On dit d''une couleur qu''elle est rabattue lorsqu''on lui ajoute du noir en plus ou moins grande proportion. » ; « dégradé du rouge au noir »'
+  - genre: nuances
+    question: 'Pour rendre une couleur plus claire, que peut-on lui ajouter ?'
+    reponse: 'du blanc'
+    mauvaises: 'du noir | du marron | du violet'
+    explication: 'Une couleur à laquelle on ajoute du blanc devient plus claire, comme un pastel.'
+    figure: 'non'
+    classe: CP
+    source: nice
+    note: '« couleur rabattue : elle est mélangée à du blanc (ton éteint, ton pastel) » ; « PASTEL Couleurs de la craie pastel : ensemble des couleurs fraîches, douces, peu saturées et claires. »'
+  - genre: nuances
+    question: 'Parmi ces couleurs, laquelle est la plus claire ?'
+    reponse: 'le jaune'
+    mauvaises: 'le violet | le bleu cyan | le rouge magenta'
+    explication: 'Le jaune est la couleur la plus claire.'
+    figure: 'non'
+    classe: CE2
+    source: nice
+    note: '« Le jaune est la couleur dont la valeur est la plus claire. »'
+  - genre: chaudes_froides
+    question: 'Laquelle est une couleur froide ?'
+    reponse: 'le bleu'
+    mauvaises: 'le rouge | l’orange | le jaune'
+    explication: 'Le bleu est une couleur froide ; le rouge, l’orange et le jaune sont des couleurs chaudes.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« Sont considérées comme couleurs chaudes : jaune, jaune orangé, orange, rouge orangé, rouge et violet rouge. Sont considérées comme couleurs froides : jaune vert, vert, bleu-vert, bleu, bleu violet et violet. »'
+  - genre: chaudes_froides
+    question: 'Laquelle n’est pas une couleur chaude ?'
+    reponse: 'le bleu'
+    mauvaises: 'le rouge | l’orange | le jaune'
+    explication: 'Le bleu est une couleur froide ; le rouge, l’orange et le jaune sont des couleurs chaudes.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« Sont considérées comme couleurs chaudes : jaune, jaune orangé, orange, rouge orangé, rouge et violet rouge. Sont considérées comme couleurs froides : jaune vert, vert, bleu-vert, bleu, bleu violet et violet. »'
+  - genre: chaudes_froides
+    question: 'Le rouge, l’orange et le jaune sont des couleurs… ?'
+    reponse: 'chaudes'
+    mauvaises: 'froides | grises | transparentes'
+    explication: 'Ils font partie des couleurs chaudes ; le bleu, à l’opposé, est une couleur froide.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« Sont considérées comme couleurs chaudes : jaune, jaune orangé, orange, rouge orangé, rouge et violet rouge. Sont considérées comme couleurs froides : jaune vert, vert, bleu-vert, bleu, bleu violet et violet. »'
+  - genre: chaudes_froides
+    question: 'Le bleu est une couleur… ?'
+    reponse: 'froide'
+    mauvaises: 'chaude | grise | transparente'
+    explication: 'Le bleu est une couleur froide.'
+    figure: 'non'
+    classe: CE1
+    source: nice
+    note: '« Sont considérées comme couleurs chaudes : jaune, jaune orangé, orange, rouge orangé, rouge et violet rouge. Sont considérées comme couleurs froides : jaune vert, vert, bleu-vert, bleu, bleu violet et violet. »'

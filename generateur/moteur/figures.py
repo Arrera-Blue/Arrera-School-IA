@@ -1,4 +1,5 @@
-"""Les figures dessinées par le programme (lot 5, étape 5.7 : docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.8).
+"""Les figures dessinées par le programme (lot 5, étape 5.7 : docs/Generateur-Procedural/lot-5-maths-cycle-2.md §9.8 ;
+les pastilles d'un mélange de couleurs : lot 6, étape 6.4, docs/Generateur-Procedural/lot-6-arts-plastiques.md).
 
 Une question peut porter une figure (`figure` dans le schéma du QCM) : jamais du dessin, seulement des nombres et des
 noms, décrits et bornés par le schéma (une horloge : l'heure et les minutes ; une demi-droite graduée : le début, le pas,
@@ -18,7 +19,13 @@ from markupsafe import Markup
 TRAIT, FOND, COULEUR, TEXTE = "#1f2937", "#ffffff", "#bfdbfe", "#1f2937"
 LIBELLES = {"horloge": "Une horloge à aiguilles.", "droite": "Une demi-droite graduée, avec une flèche.",
             "base_dix": "Des plaques de cent, des barres de dix et des petits cubes.",
-            "forme": "Une figure géométrique.", "parts": "Une figure partagée en parts égales, dont certaines sont coloriées."}
+            "forme": "Une figure géométrique.", "parts": "Une figure partagée en parts égales, dont certaines sont coloriées.",
+            "melange": "Un mélange de couleurs de peinture : deux pastilles de couleur et leur mélange."}
+# les pastilles d'un mélange (lot 6, étape 6.4 : les arts plastiques) : les couleurs de la peinture à l'école (la source
+# de la table : cyan, magenta, jaune primaire, et leurs mélanges), chacune toujours avec son nom écrit (un élève
+# daltonien lit le nom) ; « ? » : la couleur à trouver, une pastille vide
+TEINTES = {"jaune": "#ffe600", "rouge magenta": "#e5007e", "bleu cyan": "#009fe3", "vert": "#3aaa35",
+           "orange": "#f39200", "violet": "#7b2c83"}
 
 
 def _n(x: float) -> str:
@@ -180,7 +187,25 @@ def parts(f: dict) -> str:
     return _svg(200, 200, "parts", c)
 
 
-DESSINS = {"horloge": horloge, "droite": droite, "base_dix": base_dix, "forme": forme, "parts": parts}
+# --- les pastilles d'un mélange de couleurs ----------------------------------------------------------------------
+
+def melange(f: dict) -> str:
+    """« jaune + bleu cyan = ? » : trois pastilles, leurs noms dessous, « + » et « = » entre elles."""
+    c, pas = [], 150
+    for i, nom in enumerate(f["couleurs"]):
+        x = 75 + i * pas
+        if nom == "?":
+            c.append(f'<circle cx="{x}" cy="55" r="40" fill="{FOND}" stroke="{TRAIT}" stroke-width="3" stroke-dasharray="8 6"/>')
+            c.append(_texte(x, 55, "?", 34))
+        else:
+            c.append(f'<circle cx="{x}" cy="55" r="40" fill="{TEINTES[nom]}" stroke="{TRAIT}" stroke-width="3"/>')
+            c.append(_texte(x, 120, nom, 17))
+        if i < 2:
+            c.append(_texte(x + pas / 2, 55, "+" if i == 0 else "=", 34))
+    return _svg(450, 140, "melange", c)
+
+
+DESSINS = {"horloge": horloge, "droite": droite, "base_dix": base_dix, "forme": forme, "parts": parts, "melange": melange}
 
 
 def svg(figure: dict) -> Markup:

@@ -35,7 +35,7 @@ themes:
   - id: arts-plastiques.ce2.experimenter-produire-creer.04
     libelle: Représenter le monde environnant ou donner forme à son imaginaire en explorant la diversité des domaines (dessin,
       collage, modelage, sculpture, photographie …).
-    qcm: false
+    qcm: true
 - id: arts-plastiques.ce2.projet-artistique
   domaine: Compétences travaillées
   theme: Mettre en œuvre un projet artistique

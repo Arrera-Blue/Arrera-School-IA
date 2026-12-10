@@ -22,7 +22,7 @@ from generateur.moteur.validation.n2_schema import valider
     ("les couleurs chaudes et froides, CE2", "CE2", None),
     ("les œuvres d'art au CE2", "CE2", "arts-plastiques.ce2.se-reperer.03"),
     ("la peinture et le dessin, CP", "CP", None),
-    ("le modelage et la sculpture, CE1", "CE1", None),
+    ("le modelage et la sculpture, CE1", "CE1", "arts-plastiques.ce1.experimenter-produire-creer.04"),  # décision 10
     ("connaître des peintres célèbres, CE2", "CE2", None),
 ])
 def test_l_analyse_reconnait_les_arts_plastiques(phrase, niveau, attendu):

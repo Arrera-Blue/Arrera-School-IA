@@ -3,9 +3,10 @@ partir du brouillon d'extraire_objectifs_arts_c2.py. Le programme est **un progr
 les mêmes libellés (seuls les identifiants changent de classe), recopiés tels quels ; s'y ajoutent les identifiants, la
 colonne d'où vient chaque thème (« competences », « attendus », « connaissances »), les domaines du socle d'une
 compétence (« socle ») et le champ « qcm » : un classement du projet, pas du programme (docs/Generateur-Procedural/
-lot-6-arts-plastiques.md §6.3), revu à la conception (6.2). Presque tout se pratique ; se prêtent à un QCM : connaître
-des œuvres (« Connaître diverses formes artistiques… », « S’approprier quelques œuvres… ») et les effets des couleurs
-(« Expérimenter les effets des couleurs… » : leurs mélanges se vérifient).
+lot-6-arts-plastiques.md §6.3), revu à la conception (6.2, décision 10). Presque tout se pratique ; se prêtent à un
+QCM : connaître des œuvres (« Connaître diverses formes artistiques… », « S’approprier quelques œuvres… »), les effets des
+couleurs (« Expérimenter les effets des couleurs… » : leurs mélanges se vérifient) et le vocabulaire des domaines
+(« Représenter le monde environnant… (dessin, collage, modelage, sculpture, photographie …) »).
 
 Usage : python -I construire_referentiel_arts_c2.py <brouillon.json> <dossier generateur/programmes>"""
 import json
@@ -22,7 +23,9 @@ COMPETENCES = {"Expérimenter, produire, créer": "experimenter-produire-creer",
 QUESTIONS = {"La représentation du monde": "representation-monde", "L’expression des émotions": "expression-emotions",
              "La narration et le témoignage par les images": "narration-temoignage"}
 # les débuts de libellé qui se prêtent à un QCM (le classement du projet)
-QCM = ("S’approprier quelques œuvres", "Connaître diverses formes artistiques", "Expérimenter les effets des couleurs")
+# « Représenter le monde environnant… (dessin, collage, modelage…) » : le vocabulaire des domaines (décision 10 du 10/12)
+QCM = ("S’approprier quelques œuvres", "Connaître diverses formes artistiques", "Expérimenter les effets des couleurs",
+       "Représenter le monde environnant")
 ENTETE = """# Référentiel des attendus — arts-plastiques, {niveau} (générateur procédural du cycle 2, lot 6, étape 6.1). Libellés
 # recopiés MOT POUR MOT du programme du cycle 2 (annexe 1 de l'arrêté du 17 juillet 2020, volet 3, « Arts plastiques ») :
 # les compétences travaillées, les attendus de fin de cycle, les connaissances et compétences associées de chaque
