@@ -1,0 +1,157 @@
+# Référentiel des attendus — arts-plastiques, CE2 (générateur procédural du cycle 2, lot 6, étape 6.1). Libellés
+# recopiés MOT POUR MOT du programme du cycle 2 (annexe 1 de l'arrêté du 17 juillet 2020, volet 3, « Arts plastiques ») :
+# les compétences travaillées, les attendus de fin de cycle, les connaissances et compétences associées de chaque
+# question. UN PROGRAMME DE CYCLE : les mêmes libellés au CP, au CE1 et au CE2. Seuls les identifiants, la colonne, les
+# domaines du socle et le champ « qcm » (se prête ou non à un QCM : classement du projet, pas du programme) sont ajoutés.
+# Méthode : docs/Generateur-Procedural/lot-6-arts-plastiques.md §6.3.
+matiere: arts-plastiques
+niveau: CE2
+cycle: 2
+source:
+  texte: Programme d’enseignement du cycle des apprentissages fondamentaux (cycle 2), annexe 1 de l’arrêté
+  arrete: Arrêté du 17 juillet 2020 (JO du 28 juillet 2020)
+  nor: MENE2018714A
+  bo: BO n° 31 du 30 juillet 2020
+  url: https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018714A.htm
+  en_vigueur: 'depuis la rentrée 2020 ; un programme de cycle : les mêmes attendus au CP, au CE1 et au CE2'
+  extrait: Programme du cycle 2 (annexe 1), volet 3, « Enseignements artistiques », « Arts plastiques »
+  releve: '2026-12-10'
+themes:
+- id: arts-plastiques.ce2.experimenter-produire-creer
+  domaine: Compétences travaillées
+  theme: Expérimenter, produire, créer
+  colonne: competences
+  socle: 1, 2,4, 5
+  attendus:
+  - id: arts-plastiques.ce2.experimenter-produire-creer.01
+    libelle: 'S’approprier par les sens les éléments du langage plastique : matière, support, couleur…'
+    qcm: false
+  - id: arts-plastiques.ce2.experimenter-produire-creer.02
+    libelle: Observer les effets produits par ses gestes, par les outils utilisés.
+    qcm: false
+  - id: arts-plastiques.ce2.experimenter-produire-creer.03
+    libelle: Tirer parti de trouvailles fortuites, saisir les effets du hasard.
+    qcm: false
+  - id: arts-plastiques.ce2.experimenter-produire-creer.04
+    libelle: Représenter le monde environnant ou donner forme à son imaginaire en explorant la diversité des domaines (dessin,
+      collage, modelage, sculpture, photographie …).
+    qcm: false
+- id: arts-plastiques.ce2.projet-artistique
+  domaine: Compétences travaillées
+  theme: Mettre en œuvre un projet artistique
+  colonne: competences
+  socle: 2, 3, 5
+  attendus:
+  - id: arts-plastiques.ce2.projet-artistique.01
+    libelle: Respecter l’espace, les outils et les matériaux partagés.
+    qcm: false
+  - id: arts-plastiques.ce2.projet-artistique.02
+    libelle: Mener à terme une production individuelle dans le cadre d’un projet accompagné par le professeur.
+    qcm: false
+  - id: arts-plastiques.ce2.projet-artistique.03
+    libelle: Montrer sans réticence ses productions et regarder celles des autres.
+    qcm: false
+- id: arts-plastiques.ce2.s-exprimer-analyser
+  domaine: Compétences travaillées
+  theme: S’exprimer, analyser sa pratique, celle de ses pairs ; établir une relation avec celle des artistes, s’ouvrir à l’altérité
+  colonne: competences
+  socle: 1, 3
+  attendus:
+  - id: arts-plastiques.ce2.s-exprimer-analyser.01
+    libelle: Prendre la parole devant un groupe pour partager ses trouvailles, s’intéresser à celles découvertes dans des
+      œuvres d’art.
+    qcm: false
+  - id: arts-plastiques.ce2.s-exprimer-analyser.02
+    libelle: Formuler ses émotions, entendre et respecter celles des autres.
+    qcm: false
+  - id: arts-plastiques.ce2.s-exprimer-analyser.03
+    libelle: 'Repérer les éléments du langage plastique dans une production : couleurs, formes, matières, support…'
+    qcm: false
+- id: arts-plastiques.ce2.se-reperer
+  domaine: Compétences travaillées
+  theme: Se repérer dans les domaines liés aux arts plastiques, être sensible aux questions de l’art.
+  colonne: competences
+  socle: 1, 3, 5
+  attendus:
+  - id: arts-plastiques.ce2.se-reperer.01
+    libelle: Effectuer des choix parmi les images rencontrées, établir un premier lien entre son univers visuel et la culture
+      artistique.
+    qcm: false
+  - id: arts-plastiques.ce2.se-reperer.02
+    libelle: Exprimer ses émotions lors de la rencontre avec des œuvres d’art, manifester son intérêt pour la rencontre directe
+      avec des œuvres.
+    qcm: false
+  - id: arts-plastiques.ce2.se-reperer.03
+    libelle: S’approprier quelques œuvres de domaines et d’époques variés appartenant au patrimoine national et mondial.
+    qcm: true
+  - id: arts-plastiques.ce2.se-reperer.04
+    libelle: S’ouvrir à la diversité des pratiques et des cultures artistiques.
+    qcm: false
+- id: arts-plastiques.ce2.attendus-fin-de-cycle
+  domaine: Attendus de fin de cycle
+  theme: Attendus de fin de cycle
+  colonne: attendus
+  attendus:
+  - id: arts-plastiques.ce2.attendus-fin-de-cycle.01
+    libelle: Réaliser et donner à voir, individuellement ou collectivement, des productions plastiques de natures diverses.
+    qcm: false
+  - id: arts-plastiques.ce2.attendus-fin-de-cycle.02
+    libelle: Proposer des réponses inventives dans un projet individuel ou collectif.
+    qcm: false
+  - id: arts-plastiques.ce2.attendus-fin-de-cycle.03
+    libelle: Coopérer dans un projet artistique.
+    qcm: false
+  - id: arts-plastiques.ce2.attendus-fin-de-cycle.04
+    libelle: S’exprimer sur sa production, celle de ses pairs, sur l’art.
+    qcm: false
+  - id: arts-plastiques.ce2.attendus-fin-de-cycle.05
+    libelle: Comparer quelques œuvres d’art.
+    qcm: false
+- id: arts-plastiques.ce2.representation-monde
+  domaine: Connaissances et compétences associées
+  theme: La représentation du monde
+  colonne: connaissances
+  attendus:
+  - id: arts-plastiques.ce2.representation-monde.01
+    libelle: Utiliser le dessin dans toute sa diversité comme moyen d’expression.
+    qcm: false
+  - id: arts-plastiques.ce2.representation-monde.02
+    libelle: Employer divers outils, dont ceux numériques, pour représenter.
+    qcm: false
+  - id: arts-plastiques.ce2.representation-monde.03
+    libelle: Prendre en compte l’influence des outils, supports, matériaux, gestes sur la représentation en deux et en trois
+      dimensions.
+    qcm: false
+  - id: arts-plastiques.ce2.representation-monde.04
+    libelle: 'Connaître diverses formes artistiques de représentation du monde : œuvres contemporaines et du passé, occidentales
+      et extra occidentales.'
+    qcm: true
+- id: arts-plastiques.ce2.expression-emotions
+  domaine: Connaissances et compétences associées
+  theme: L’expression des émotions
+  colonne: connaissances
+  attendus:
+  - id: arts-plastiques.ce2.expression-emotions.01
+    libelle: Exprimer sa sensibilité et son imagination en s’emparant des éléments du langage plastique.
+    qcm: false
+  - id: arts-plastiques.ce2.expression-emotions.02
+    libelle: Expérimenter les effets des couleurs, des matériaux, des supports… en explorant l’organisation et la composition
+      plastiques.
+    qcm: true
+  - id: arts-plastiques.ce2.expression-emotions.03
+    libelle: Exprimer ses émotions et sa sensibilité en confrontant sa perception à celle d’autres élèves.
+    qcm: false
+- id: arts-plastiques.ce2.narration-temoignage
+  domaine: Connaissances et compétences associées
+  theme: La narration et le témoignage par les images
+  colonne: connaissances
+  attendus:
+  - id: arts-plastiques.ce2.narration-temoignage.01
+    libelle: Réaliser des productions plastiques pour raconter, témoigner.
+    qcm: false
+  - id: arts-plastiques.ce2.narration-temoignage.02
+    libelle: Transformer ou restructurer des images ou des objets.
+    qcm: false
+  - id: arts-plastiques.ce2.narration-temoignage.03
+    libelle: Articuler le texte et l’image à des fins d’illustration, de création.
+    qcm: false

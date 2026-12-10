@@ -183,7 +183,9 @@ MOTS_DES_MATIERES = {
            r"aliments?\b|squelette|articulations?|\bos\b|dents?\b|dentition|biceps|triceps|pouls|rythme cardiaque|"
            r"efforts? physiques?|pendant l'effort|activite physique",
     "physique-chimie": r"physique|chimie|electricit|circuits? electrique|tension electrique|intensite|atomes?\b|"
-                       r"molecule|masse volumique|vitesse|energie|lumiere|melange|dissolution|"
+                       r"molecule|masse volumique|vitesse|energie|lumiere|dissolution|"
+                       # « mélanger les couleurs » : les arts plastiques (lot 6, étape 6.1)
+                       r"melang(?!\w* (?:les |des |de )?couleurs)|"
                        r"etats? de la matiere|etats? de l'eau|transformation chimique|combustion|gravitation|forces?\b|"
                        r"poids\b|mouvement|optique|loi d'ohm|resistance electrique|acide|ions?\b|"
                        r"changements? d'etat|solubilit|conducteur|isolant|signal|ondes?\b|"
@@ -228,7 +230,7 @@ MOTS_DES_MATIERES = {
            r"services? publics?|pompiers|police\b|gendarmerie|samu\b|donner l'alerte|alerter les secours|"
            r"elections?\b|reglement (?:de l'ecole|de la classe|interieur)",
     "arts-plastiques": r"arts? plastiques?|dessin|peinture|peindre|couleurs? (?:primaire|secondaire|chaude|froide)|"
-                       r"melange des couleurs|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
+                       r"melang\w* (?:les |des |de )?couleurs|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
     "education-musicale": r"education musicale|musique|musical|instruments? de musique|familles? d'instruments|"
                           r"chanson|chorale|rythme|melodie|notes? de musique|solfege|orchestre|compositeur|tempo|"
                           r"percussions?\b|partition",
