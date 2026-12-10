@@ -86,3 +86,4 @@
 - **Lot 4 — Les demandes de jugement de l'EMC (4.6)** : au modèle, avec une consigne de l'EMC dans le prompt, essayée sur 7 demandes réelles (9 questions fautives sur 35 avant, 2 après) : 21/09/2027 - 22/09/2027
 - **Lot 4 — Les tables de l'EMC relues (4.7)** : symboles, République, sécurité, droits de l'enfant ; les quatre générateurs sont proposés : 23/09/2027 - 23/09/2027
 - **Lot 4 — Le critère de fin de l'EMC, en répétition (4.8)** : 20 demandes réelles, 20 au bon générateur, aucune réponse fausse ; 5 jugements au modèle ; 8 lignes ajoutées, deux tables à relire de nouveau : 24/09/2027 - 27/09/2027
+- **Lot 4 — L'EMC terminée (critère de fin)** : les 20 exercices acceptés ; la comparaison au modèle seul : 20 sur 20 contre 2 sur 20 : 28/09/2027 - 29/09/2027
