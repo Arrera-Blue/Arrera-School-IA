@@ -48,7 +48,8 @@ def test_la_table_cite_ses_sources_et_ses_genres():
     assert {l["source"] for l in LIGNES} == set(TABLE.sources)
     assert {l["genre"] for l in LIGNES} == {g.__name__ for g in c.GENRES}
     assert len({l["question"] for l in LIGNES}) == len(LIGNES)  # N3 refuse deux énoncés identiques
-    assert {k: sum(l["classe"] == k for l in LIGNES) for k in ("CP", "CE1", "CE2")} == {"CP": 9, "CE1": 18, "CE2": 2}
+    # au CP, assez de questions pour 5 dans chaque notion précise (critère de fin du lot 6)
+    assert {k: sum(l["classe"] == k for l in LIGNES) for k in ("CP", "CE1", "CE2")} == {"CP": 18, "CE1": 20, "CE2": 1}
 
 
 @pytest.mark.parametrize("ligne", LIGNES, ids=lambda l: l["question"][:45])

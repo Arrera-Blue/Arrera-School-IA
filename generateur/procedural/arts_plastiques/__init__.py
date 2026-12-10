@@ -18,8 +18,9 @@ CYCLE_2 = ("CP", "CE1", "CE2")
 NOM_DE_LA_MATIERE = re.compile(r"\barts? plastiques?\b|\barts? visuels?\b")
 
 # les notions des arts plastiques qu'aucun générateur ne couvre (sans accents, en début de mot) : une demande qui en
-# cite une part au modèle (les œuvres, les artistes, les contrastes, les complémentaires…)
-AUTRES_NOTIONS = re.compile(r"\b(?:(?:oe)?uvres?|tableaux?|peintres?|artistes?|musee|gravure|assemblage|"
+# cite une part au modèle (les œuvres, les artistes, les contrastes, les complémentaires…) ; pas « le peintre » : « les
+# outils du peintre » sont des techniques (critère de fin du lot 6)
+AUTRES_NOTIONS = re.compile(r"\b(?:(?:oe)?uvres?|tableaux?|artistes?|musee|gravure|assemblage|"
                             r"complementaires?|contrastes?|camaieu|degrade|aplat|cercle chromatique|palette)")
 
 
