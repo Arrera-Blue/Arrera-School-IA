@@ -185,7 +185,7 @@ MOTS_DES_MATIERES = {
     "physique-chimie": r"physique|chimie|electricit|circuits? electrique|tension electrique|intensite|atomes?\b|"
                        r"molecule|masse volumique|vitesse|energie|lumiere|dissolution|"
                        # « mélanger les couleurs » : les arts plastiques (lot 6, étape 6.1)
-                       r"melang(?!\w* (?:les |des |de )?couleurs)|"
+                       r"(?<!couleurs )(?<!couleur )melang(?!\w* (?:les |des |de )?couleurs)|"
                        r"etats? de la matiere|etats? de l'eau|transformation chimique|combustion|gravitation|forces?\b|"
                        r"poids\b|mouvement|optique|loi d'ohm|resistance electrique|acide|ions?\b|"
                        r"changements? d'etat|solubilit|conducteur|isolant|signal|ondes?\b|"
@@ -229,8 +229,8 @@ MOTS_DES_MATIERES = {
            r"fonctionnement(?= de la republique)|(?<=fonctionnement de la )republique|pietons?\b|securite routiere|education a la route|traverser la (?:rue|route)|"
            r"services? publics?|pompiers|police\b|gendarmerie|samu\b|donner l'alerte|alerter les secours|"
            r"elections?\b|reglement (?:de l'ecole|de la classe|interieur)",
-    "arts-plastiques": r"arts? plastiques?|dessin|peinture|peindre|couleurs? (?:primaire|secondaire|chaude|froide)|"
-                       r"melang\w* (?:les |des |de )?couleurs|couleurs? complementaires?|"
+    "arts-plastiques": r"arts? plastiques?|arts? visuels?|dessin|peinture|peindre|couleurs? (?:primaire|secondaire|chaude|froide)|"
+                       r"melang\w* (?:les |des |de )?couleurs|couleurs? (?:a |faut-il )?melang|couleurs? complementaires?|"
                        r"(?:eclairc|fonc)\w* (?:une |la |les |des )?couleurs?|"
                        # les techniques (lot 6, étape 6.5)
                        r"modelage|modeler\b|pinceaux?|superposer|photographi|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",

@@ -25,7 +25,8 @@ EXCLUS = ("couleur",)
 PRECISIONS = (
     Precision(r"gestes?|modeler\b|creuser|superposer", "les gestes", ("gestes",)),
     Precision(r"outils?|pinceaux?|craies?|argile|materiaux?", "les outils et les matériaux", ("outils",)),
-    Precision(r"domaines?|modelage|collage|sculpt|dessin|photograph|peinture", "les domaines", ("domaines",)),
+    # les noms des domaines, pas les verbes : « les outils pour peindre et dessiner » ne demande pas les domaines
+    Precision(r"domaines?|modelage|collage|sculpt|\bdessins?\b|photograph|\bpeintures?\b", "les domaines", ("domaines",)),
 )
 
 

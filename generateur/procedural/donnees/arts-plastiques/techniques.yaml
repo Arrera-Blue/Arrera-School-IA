@@ -55,6 +55,18 @@ sources:
     nom: 'Trésor de la langue française informatisé (CNRTL), « craie »'
     url: https://www.cnrtl.fr/definition/craie
     consulte: '2026-12-10'
+  tlfi_ciseaux:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « ciseaux »'
+    url: https://www.cnrtl.fr/definition/ciseaux
+    consulte: '2026-12-10'
+  tlfi_gomme:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « gomme »'
+    url: https://www.cnrtl.fr/definition/gomme
+    consulte: '2026-12-10'
+  tlfi_brosse:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « brosse »'
+    url: https://www.cnrtl.fr/definition/brosse
+    consulte: '2026-12-10'
 proprietes:
   genre: [domaines, gestes, outils]
   question: texte
@@ -101,7 +113,7 @@ lignes:
     reponse: 'photographie'
     mauvaises: 'sculpture | peinture | modelage'
     explication: 'La photographie est l’art et la technique de prendre des images.'
-    classe: CE1
+    classe: CP
     source: tlfi_photographie
     note: '« Technique, art de celui (professionnel ou amateur) qui utilise l''ensemble des procédés permettant de prendre ces images. »'
   - genre: domaines
@@ -109,7 +121,7 @@ lignes:
     reponse: 'sculpture'
     mauvaises: 'photographie | peinture | collage'
     explication: 'Une sculpture peut être taillée directement dans un matériau dur, comme la pierre.'
-    classe: CE1
+    classe: CP
     source: tlfi_sculpture
     note: '« Œuvre d''art obtenue par taille directe dans un matériau dur »'
   - genre: gestes
@@ -152,3 +164,27 @@ lignes:
     classe: CP
     source: tlfi_craie
     note: '« Bâton de craie utilisé pour écrire. » ; « dessiner une silhouette à la craie »'
+  - genre: outils
+    question: 'Avec quoi découpe-t-on du papier pour un collage ?'
+    reponse: 'des ciseaux'
+    mauvaises: 'un pinceau | une craie | une gomme'
+    explication: 'Les ciseaux servent à couper le papier, avec leurs deux lames tranchantes.'
+    classe: CP
+    source: tlfi_ciseaux
+    note: '« Instrument servant à couper, composé de deux branches métalliques mobiles autour d''un pivot, tranchantes sur une partie de leur longueur »'
+  - genre: outils
+    question: 'Avec quoi efface-t-on un trait de crayon ?'
+    reponse: 'une gomme'
+    mauvaises: 'un pinceau | des ciseaux | une craie'
+    explication: 'La gomme est un morceau de caoutchouc qui sert à effacer.'
+    classe: CP
+    source: tlfi_gomme
+    note: '« Morceau de caoutchouc servant à effacer le crayon, l''encre. »'
+  - genre: outils
+    question: 'La brosse du peintre est une sorte de… ?'
+    reponse: 'pinceau'
+    mauvaises: 'crayon | gomme | ciseaux'
+    explication: 'La brosse est un pinceau fait de soies, dont se servent les peintres.'
+    classe: CE1
+    source: tlfi_brosse
+    note: '« Pinceau fait de soies de porc ou de blaireau dont se servent les peintres. »'

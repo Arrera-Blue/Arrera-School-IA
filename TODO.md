@@ -94,3 +94,5 @@
 - **Lot 6 — Les décisions des arts plastiques (6.3)** : les 10 décisions prises, toutes les recommandations : 07/10/2027 - 07/10/2027
 - **Lot 6 — Le générateur des couleurs (6.4)** : 29 questions sourcées du CP au CE2 (primaires, mélanges, secondaires, éclaircir et foncer, chaudes et froides), les pastilles d'un mélange, la table à relire : 08/10/2027 - 12/10/2027
 - **Lot 6 — Le générateur des techniques (6.5)** : 11 questions sourcées par le TLFi (les domaines, les gestes, les outils), à relire ; la consigne du modèle essayée, sans effet, pas retenue : 13/10/2027 - 14/10/2027
+- **Lot 6 — Les tables d'arts plastiques relues (6.6)** : les couleurs et les techniques : 15/10/2027 - 15/10/2027
+- **Lot 6 — Le critère de fin des arts plastiques, en répétition (6.7)** : 20 demandes réelles, 20 au bon générateur, aucune réponse fausse ; 5 demandes de pratique au modèle ; 13 lignes ajoutées, deux tables à relire de nouveau : 18/10/2027 - 20/10/2027
