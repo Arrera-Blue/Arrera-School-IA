@@ -1,82 +1,102 @@
 [
  {
   "phrase": "le drapeau français et La Marseillaise pour mes CP",
-  "graine": 4001
+  "graine": 4001,
+  "exercice": "qcm-les-symboles-de-la-republique-cp-20261210-130340"
  },
  {
   "phrase": "les symboles de la République, CP",
-  "graine": 4002
+  "graine": 4002,
+  "exercice": "qcm-les-symboles-de-la-republique-cp-20261210-130341"
  },
  {
   "phrase": "traverser la rue en sécurité, CP",
-  "graine": 4003
+  "graine": 4003,
+  "exercice": "qcm-la-securite-du-pieton-et-les-numeros-d-u-cp-20261210-130342"
  },
  {
   "phrase": "la sécurité du piéton pour des CP, 6 questions",
-  "graine": 4004
+  "graine": 4004,
+  "exercice": "qcm-la-securite-du-pieton-et-les-numeros-d-u-cp-20261210-130343"
  },
  {
   "phrase": "les droits de l'enfant au CP",
-  "graine": 4005
+  "graine": 4005,
+  "exercice": "qcm-les-droits-de-l-enfant-cp-20261210-130343"
  },
  {
   "phrase": "la Convention internationale des droits de l'enfant pour mes CP",
-  "graine": 4006
+  "graine": 4006,
+  "exercice": "qcm-les-droits-de-l-enfant-cp-20261210-130344"
  },
  {
   "phrase": "les symboles de la République au CE1",
-  "graine": 4007
+  "graine": 4007,
+  "exercice": "qcm-les-symboles-de-la-republique-ce1-20261210-130345"
  },
  {
   "phrase": "Marianne et le 14 juillet, CE1",
-  "graine": 4008
+  "graine": 4008,
+  "exercice": "qcm-les-symboles-de-la-republique-ce1-20261210-130345-2"
  },
  {
   "phrase": "la devise de la République, CE1",
-  "graine": 4009
+  "graine": 4009,
+  "exercice": "qcm-les-symboles-de-la-republique-ce1-20261210-130346"
  },
  {
   "phrase": "les numéros d'urgence au CE1",
-  "graine": 4010
+  "graine": 4010,
+  "exercice": "qcm-la-securite-du-pieton-et-les-numeros-d-u-ce1-20261210-130347"
  },
  {
   "phrase": "le piéton et les dangers de la route, CE1",
-  "graine": 4011
+  "graine": 4011,
+  "exercice": "qcm-la-securite-du-pieton-et-les-numeros-d-u-ce1-20261210-130348"
  },
  {
   "phrase": "la laïcité et la langue de la République, CE1",
-  "graine": 4012
+  "graine": 4012,
+  "exercice": "qcm-la-republique-et-son-fonctionnement-ce1-20261210-130348"
  },
  {
   "phrase": "les droits des enfants, CE1, 8 questions",
-  "graine": 4013
+  "graine": 4013,
+  "exercice": "qcm-les-droits-de-l-enfant-ce1-20261210-130349"
  },
  {
   "phrase": "le président de la République, CE2",
-  "graine": 4014
+  "graine": 4014,
+  "exercice": "qcm-la-republique-et-son-fonctionnement-ce2-20261210-130350"
  },
  {
   "phrase": "le rôle du maire et du conseil municipal, CE2",
-  "graine": 4015
+  "graine": 4015,
+  "exercice": "qcm-la-republique-et-son-fonctionnement-ce2-20261210-130351"
  },
  {
   "phrase": "les élections : le président et le maire, CE2",
-  "graine": 4016
+  "graine": 4016,
+  "exercice": "qcm-la-republique-et-son-fonctionnement-ce2-20261210-130352"
  },
  {
   "phrase": "les services publics : pompiers, police, SAMU, CE2",
-  "graine": 4017
+  "graine": 4017,
+  "exercice": "qcm-la-republique-et-son-fonctionnement-ce2-20261210-130352-2"
  },
  {
   "phrase": "la République et son fonctionnement, CE2, 10 questions",
-  "graine": 4018
+  "graine": 4018,
+  "exercice": "qcm-la-republique-et-son-fonctionnement-ce2-20261210-130353"
  },
  {
   "phrase": "les symboles de la République, CE2",
-  "graine": 4019
+  "graine": 4019,
+  "exercice": "qcm-les-symboles-de-la-republique-ce2-20261210-130353"
  },
  {
   "phrase": "les numéros d'urgence en révision, CE2",
-  "graine": 4020
+  "graine": 4020,
+  "exercice": "qcm-la-securite-du-pieton-et-les-numeros-d-u-ce2-20261210-130353"
  }
 ]
