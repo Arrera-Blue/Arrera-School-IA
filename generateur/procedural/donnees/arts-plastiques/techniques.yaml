@@ -1,0 +1,154 @@
+# Table de référence (générateur procédural des arts plastiques du cycle 2, lot 6, étape 6.5 : « techniques »,
+# docs/Generateur-Procedural/lot-6-arts-plastiques.md §6.7) : les domaines, les gestes, les outils et les matériaux que nomme
+# le programme (« dessin, collage, modelage, sculpture, photographie … » ; « modeler, creuser » ; « coller, superposer » ;
+# « outils graphiques, craies » ; « argile »), définis par le Trésor de la langue française informatisé (TLFi, CNRTL),
+# le sens des arts plastiques. Des questions entières, avec la bonne réponse, des mauvaises réponses (séparées par « | » ;
+# trois sont tirées) et l'explication ; chaque ligne cite sa source, et sa note recopie la définition lue. Tout est à relire.
+# Jamais deux domaines qui se recouvrent face à face : le modelage n'est jamais une mauvaise réponse à côté de la sculpture
+# (le modelage est une technique du sculpteur), ni le dessin à côté de la peinture au pinceau (le TLFi : un dessin
+# « exécuté au crayon, à la plume ou au pinceau »). Écarté : l'assemblage (son sens artistique, dans le TLFi, est « le
+# mélange des couleurs », pas l'œuvre faite d'objets assemblés).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire arts-plastiques/techniques --par "…"
+description: 'Les techniques des arts plastiques : les domaines, les gestes, les outils et les matériaux.'
+sources:
+  tlfi_modelage:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « modelage »'
+    url: https://www.cnrtl.fr/definition/modelage
+    consulte: '2026-12-10'
+  tlfi_collage:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « collage »'
+    url: https://www.cnrtl.fr/definition/collage
+    consulte: '2026-12-10'
+  tlfi_dessin:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « dessin »'
+    url: https://www.cnrtl.fr/definition/dessin
+    consulte: '2026-12-10'
+  tlfi_peinture:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « peinture »'
+    url: https://www.cnrtl.fr/definition/peinture
+    consulte: '2026-12-10'
+  tlfi_photographie:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « photographie »'
+    url: https://www.cnrtl.fr/definition/photographie
+    consulte: '2026-12-10'
+  tlfi_sculpture:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « sculpture »'
+    url: https://www.cnrtl.fr/definition/sculpture
+    consulte: '2026-12-10'
+  tlfi_superposer:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « superposer »'
+    url: https://www.cnrtl.fr/definition/superposer
+    consulte: '2026-12-10'
+  tlfi_creuser:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « creuser »'
+    url: https://www.cnrtl.fr/definition/creuser
+    consulte: '2026-12-10'
+  tlfi_pinceau:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « pinceau »'
+    url: https://www.cnrtl.fr/definition/pinceau
+    consulte: '2026-12-10'
+  tlfi_argile:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « argile »'
+    url: https://www.cnrtl.fr/definition/argile
+    consulte: '2026-12-10'
+  tlfi_craie:
+    nom: 'Trésor de la langue française informatisé (CNRTL), « craie »'
+    url: https://www.cnrtl.fr/definition/craie
+    consulte: '2026-12-10'
+proprietes:
+  genre: [domaines, gestes, outils]
+  question: texte
+  reponse: texte
+  mauvaises: texte
+  explication: texte
+  classe: [CP, CE1, CE2]
+cle: [question]
+lignes:
+  - genre: domaines
+    question: 'Tu façonnes de l’argile avec tes mains pour faire un animal. Comment s’appelle ce travail ?'
+    reponse: 'le modelage'
+    mauvaises: 'le collage | la photographie | le dessin'
+    explication: 'Le modelage, c’est l’action de modeler : façonner une matière comme l’argile.'
+    classe: CP
+    source: tlfi_modelage
+    note: 'modelage : « SCULPT. Action de modeler; résultat de cette action. » ; modeler : « Façonner (dans l''argile, la cire ou le plâtre) une figure »'
+  - genre: domaines
+    question: 'Tu colles des morceaux de papier découpés sur une feuille pour faire une image. Comment s’appelle ce travail ?'
+    reponse: 'le collage'
+    mauvaises: 'le modelage | la photographie | la sculpture'
+    explication: 'Un collage est fait de matières, souvent des papiers découpés, collées sur un support.'
+    classe: CP
+    source: tlfi_collage
+    note: '« exécutée au moyen de diverses matières (le plus souvent papiers découpés) collées sur une toile ou intégrées à une partie peinte »'
+  - genre: domaines
+    question: 'Tu représentes un arbre avec des traits de crayon. Comment s’appelle ce travail ?'
+    reponse: 'le dessin'
+    mauvaises: 'le modelage | le collage | la sculpture'
+    explication: 'Le dessin représente les choses avec des traits, au crayon par exemple.'
+    classe: CP
+    source: tlfi_dessin
+    note: '« Art de représenter des objets (ou des idées, des sensations) par des moyens graphiques. » ; « Composition artistique exécutée au crayon, à la plume ou au pinceau. »'
+  - genre: domaines
+    question: 'Tu étales des couleurs sur une feuille avec un pinceau. Comment s’appelle ce travail ?'
+    reponse: 'la peinture'
+    mauvaises: 'le modelage | le collage | la photographie'
+    explication: 'La peinture, c’est l’art de peindre : on joue avec les couleurs et les formes sur une surface.'
+    classe: CP
+    source: tlfi_peinture
+    note: '« Art de peindre; moyen d''expression qui, par le jeu des couleurs et des formes sur une surface, tend à traduire la vision personnelle de l''artiste. »'
+  - genre: domaines
+    question: 'Prendre des images avec un appareil, c’est faire de la… ?'
+    reponse: 'photographie'
+    mauvaises: 'sculpture | peinture | modelage'
+    explication: 'La photographie est l’art et la technique de prendre des images.'
+    classe: CE1
+    source: tlfi_photographie
+    note: '« Technique, art de celui (professionnel ou amateur) qui utilise l''ensemble des procédés permettant de prendre ces images. »'
+  - genre: domaines
+    question: 'Une œuvre d’art taillée dans la pierre ou le bois est une… ?'
+    reponse: 'sculpture'
+    mauvaises: 'photographie | peinture | collage'
+    explication: 'Une sculpture peut être taillée directement dans un matériau dur, comme la pierre.'
+    classe: CE1
+    source: tlfi_sculpture
+    note: '« Œuvre d''art obtenue par taille directe dans un matériau dur »'
+  - genre: gestes
+    question: 'Poser des papiers les uns sur les autres, c’est les… ?'
+    reponse: 'superposer'
+    mauvaises: 'creuser | modeler | gommer'
+    explication: 'Superposer, c’est poser les choses l’une sur l’autre.'
+    classe: CE1
+    source: tlfi_superposer
+    note: '« Placer, poser, disposer des choses l''une au-dessus de l''autre ou l''une sur l''autre. » ; le programme : « coller, superposer des papiers et des images »'
+  - genre: gestes
+    question: 'Faire un trou dans l’argile en enlevant de la terre, c’est… ?'
+    reponse: 'creuser'
+    mauvaises: 'superposer | coller | dessiner'
+    explication: 'Creuser, c’est faire un trou en enlevant de la matière.'
+    classe: CE1
+    source: tlfi_creuser
+    note: '« Faire une cavité en enlevant de la matière. » ; le programme : « modeler, creuser pour explorer le volume »'
+  - genre: outils
+    question: 'Quel outil sert à étaler la peinture sur une feuille ?'
+    reponse: 'un pinceau'
+    mauvaises: 'une gomme | des ciseaux | un appareil photo'
+    explication: 'Le pinceau sert à étaler une couche de peinture sur un support.'
+    classe: CP
+    source: tlfi_pinceau
+    note: '« Touffe, souvent effilée, de poils ou de fibres souples serrés par une virole au bout d''un manche, servant à étendre en couche mince une substance liquide ou semi-liquide sur un support. »'
+  - genre: outils
+    question: 'Quelle matière peut-on modeler avec ses mains ?'
+    reponse: 'l’argile'
+    mauvaises: 'le verre | le métal | la pierre'
+    explication: 'L’argile est une terre faite pour être modelée.'
+    classe: CP
+    source: tlfi_argile
+    note: '« Argile plastique. Argile particulièrement apte à être modelée (sert aux statuaires). »'
+  - genre: outils
+    question: 'Avec quoi peut-on dessiner au tableau de la classe ?'
+    reponse: 'une craie'
+    mauvaises: 'de l’argile | des ciseaux | une gomme'
+    explication: 'La craie sert à écrire et à dessiner, au tableau par exemple.'
+    classe: CP
+    source: tlfi_craie
+    note: '« Bâton de craie utilisé pour écrire. » ; « dessiner une silhouette à la craie »'

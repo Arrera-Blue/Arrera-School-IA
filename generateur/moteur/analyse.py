@@ -231,7 +231,9 @@ MOTS_DES_MATIERES = {
            r"elections?\b|reglement (?:de l'ecole|de la classe|interieur)",
     "arts-plastiques": r"arts? plastiques?|dessin|peinture|peindre|couleurs? (?:primaire|secondaire|chaude|froide)|"
                        r"melang\w* (?:les |des |de )?couleurs|couleurs? complementaires?|"
-                       r"(?:eclairc|fonc)\w* (?:une |la |les |des )?couleurs?|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
+                       r"(?:eclairc|fonc)\w* (?:une |la |les |des )?couleurs?|"
+                       # les techniques (lot 6, étape 6.5)
+                       r"modelage|modeler\b|pinceaux?|superposer|photographi|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
     "education-musicale": r"education musicale|musique|musical|instruments? de musique|familles? d'instruments|"
                           r"chanson|chorale|rythme|melodie|notes? de musique|solfege|orchestre|compositeur|tempo|"
                           r"percussions?\b|partition",

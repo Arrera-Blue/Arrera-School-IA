@@ -144,8 +144,7 @@ def test_l_aiguillage_vers_les_couleurs(relues, phrase, titres):
     assert procedural.selection(c, requete, requete["niveau"]).titres == titres
 
 
-@pytest.mark.parametrize("phrase", ["les œuvres d'art au CE2", "la peinture et le dessin, CP", "le modelage et la sculpture, CE1",
-                                    "les couleurs complémentaires CE2", "les couleurs chaudes au CP"])
+@pytest.mark.parametrize("phrase", ["les œuvres d'art au CE2", "les couleurs complémentaires CE2", "les couleurs chaudes au CP"])
 def test_ce_que_le_generateur_ne_fait_pas_part_au_modele(relues, phrase):
     requete = analyse.analyser(phrase).requete
     assert requete["matiere"] == "arts-plastiques" and procedural.aiguiller(requete) is None
