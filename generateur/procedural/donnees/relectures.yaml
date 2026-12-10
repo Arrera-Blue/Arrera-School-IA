@@ -56,6 +56,10 @@ arts-plastiques/couleurs:
   empreinte: a1e4286fb7c27e312e5584f94cada6e7a3cf18b027f51c50fc610967ec3e89a2
   le: '2026-12-10'
   par: Lois
+arts-plastiques/techniques:
+  empreinte: 685ca223eba22ee64424f141e7e1354cbc87127e15669c37b7b8caccf64ed950
+  le: '2026-12-10'
+  par: Lois
 emc/droits-enfant:
   empreinte: d0324d17a57af597b864e9f867b7a13f5cab8bf7bbf2723a42a17d571a27218b
   le: '2026-12-09'
