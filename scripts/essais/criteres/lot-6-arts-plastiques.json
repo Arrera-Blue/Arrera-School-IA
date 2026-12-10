@@ -1,82 +1,102 @@
 [
  {
   "phrase": "les couleurs primaires pour mes CP",
-  "graine": 6001
+  "graine": 6001,
+  "exercice": "qcm-les-couleurs-en-peinture-cp-20261210-160556"
  },
  {
   "phrase": "mélanger les couleurs au CP",
-  "graine": 6002
+  "graine": 6002,
+  "exercice": "qcm-les-couleurs-en-peinture-cp-20261210-160558"
  },
  {
   "phrase": "le modelage, le collage et le dessin, CP",
-  "graine": 6003
+  "graine": 6003,
+  "exercice": "qcm-les-techniques-des-arts-plastiques-cp-20261210-160558"
  },
  {
   "phrase": "éclaircir et foncer les couleurs, CP",
-  "graine": 6004
+  "graine": 6004,
+  "exercice": "qcm-les-couleurs-en-peinture-cp-20261210-160559"
  },
  {
   "phrase": "les outils pour peindre et dessiner, CP",
-  "graine": 6005
+  "graine": 6005,
+  "exercice": "qcm-les-techniques-des-arts-plastiques-cp-20261210-160559"
  },
  {
   "phrase": "les couleurs en arts plastiques, CP, 6 questions",
-  "graine": 6006
+  "graine": 6006,
+  "exercice": "qcm-les-couleurs-en-peinture-cp-20261210-160600"
  },
  {
   "phrase": "les couleurs primaires et secondaires au CE1",
-  "graine": 6007
+  "graine": 6007,
+  "exercice": "qcm-les-couleurs-en-peinture-ce1-20261210-160600"
  },
  {
   "phrase": "les couleurs chaudes et froides, CE1",
-  "graine": 6008
+  "graine": 6008,
+  "exercice": "qcm-les-couleurs-en-peinture-ce1-20261210-160600-2"
  },
  {
   "phrase": "quelles couleurs mélanger pour obtenir du vert, de l'orange ou du violet ? CE1",
-  "graine": 6009
+  "graine": 6009,
+  "exercice": "qcm-les-couleurs-en-peinture-ce1-20261210-160601"
  },
  {
   "phrase": "les techniques des arts plastiques au CE1",
-  "graine": 6010
+  "graine": 6010,
+  "exercice": "qcm-les-techniques-des-arts-plastiques-ce1-20261210-160601"
  },
  {
   "phrase": "la sculpture et la photographie, CE1",
-  "graine": 6011
+  "graine": 6011,
+  "exercice": "qcm-les-techniques-des-arts-plastiques-ce1-20261210-160602"
  },
  {
   "phrase": "les mélanges de couleurs, CE1, 8 questions",
-  "graine": 6012
+  "graine": 6012,
+  "exercice": "qcm-les-couleurs-en-peinture-ce1-20261210-160602"
  },
  {
   "phrase": "un QCM d'arts plastiques sur les couleurs, CE1",
-  "graine": 6013
+  "graine": 6013,
+  "exercice": "qcm-les-couleurs-en-peinture-ce1-20261210-160602-2"
  },
  {
   "phrase": "les couleurs secondaires, CE2",
-  "graine": 6014
+  "graine": 6014,
+  "exercice": "qcm-les-couleurs-en-peinture-ce2-20261210-160602"
  },
  {
   "phrase": "les couleurs chaudes et froides au CE2",
-  "graine": 6015
+  "graine": 6015,
+  "exercice": "qcm-les-couleurs-en-peinture-ce2-20261210-160602-2"
  },
  {
   "phrase": "les domaines des arts plastiques : dessin, peinture, modelage, CE2",
-  "graine": 6016
+  "graine": 6016,
+  "exercice": "qcm-les-techniques-des-arts-plastiques-ce2-20261210-160603"
  },
  {
   "phrase": "révision des couleurs en arts plastiques, CE2, 10 questions",
-  "graine": 6017
+  "graine": 6017,
+  "exercice": "qcm-les-couleurs-en-peinture-ce2-20261210-160603"
  },
  {
   "phrase": "les couleurs primaires, CE2",
-  "graine": 6018
+  "graine": 6018,
+  "exercice": "qcm-les-couleurs-en-peinture-ce2-20261210-160603-2"
  },
  {
   "phrase": "les outils et les matériaux en arts plastiques, CE2",
-  "graine": 6019
+  "graine": 6019,
+  "exercice": "qcm-les-techniques-des-arts-plastiques-ce2-20261210-160603-2"
  },
  {
   "phrase": "les techniques en arts plastiques, CE2",
-  "graine": 6020
+  "graine": 6020,
+  "exercice": "qcm-les-techniques-des-arts-plastiques-ce2-20261210-160603-3"
  }
 ]
