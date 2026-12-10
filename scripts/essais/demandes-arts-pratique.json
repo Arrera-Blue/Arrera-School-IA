@@ -1,0 +1,51 @@
+[
+ {
+  "cle": "oeuvres-ce2",
+  "matiere": "arts-plastiques",
+  "niveau": "CE2",
+  "notion": "œuvres d'art",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur les œuvres d'art au CE2",
+  "attendu": "arts-plastiques.ce2.se-reperer.03"
+ },
+ {
+  "cle": "peintres-ce2",
+  "matiere": "arts-plastiques",
+  "niveau": "CE2",
+  "notion": "peintres célèbres",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur des peintres célèbres, CE2"
+ },
+ {
+  "cle": "dessin-peinture-cp",
+  "matiere": "arts-plastiques",
+  "niveau": "CP",
+  "notion": "peinture et le dessin",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur la peinture et le dessin, CP"
+ },
+ {
+  "cle": "complementaires-ce2",
+  "matiere": "arts-plastiques",
+  "niveau": "CE2",
+  "notion": "couleurs complémentaires en arts plastiques",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur les couleurs complémentaires en arts plastiques, CE2"
+ },
+ {
+  "cle": "decrire-oeuvre-ce1",
+  "matiere": "arts-plastiques",
+  "niveau": "CE1",
+  "notion": "apprendre à décrire une œuvre d'art",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions pour apprendre à décrire une œuvre d'art, CE1"
+ },
+ {
+  "cle": "emotions-oeuvre-ce1",
+  "niveau": "CE1",
+  "notion": "émotions devant une œuvre d'art",
+  "nb_questions": 5,
+  "demande_enseignant": "un QCM de 5 questions sur les émotions devant une œuvre d'art, CE1",
+  "matiere": "arts-plastiques"
+ }
+]
