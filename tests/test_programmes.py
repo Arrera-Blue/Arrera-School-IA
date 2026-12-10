@@ -19,10 +19,10 @@ def test_le_referentiel_est_sain():
     assert programmes.verifier() == []
 
 
-def test_vingt_deux_programmes_sources_citees():
+def test_vingt_cinq_programmes_sources_citees():
     documents = {(d["matiere"], d["niveau"]): d for d in programmes.documents()}
-    cycle_2 = {(m, n) for m in ("francais", "sciences-et-technologie", "histoire-geo", "anglais", "maths", "emc")
-               for n in ("CP", "CE1", "CE2")}
+    cycle_2 = {(m, n) for m in ("francais", "sciences-et-technologie", "histoire-geo", "anglais", "maths", "emc",
+                                "arts-plastiques") for n in ("CP", "CE1", "CE2")}
     assert set(documents) == {("maths", "6e"), ("maths", "5e"), ("francais", "6e"), ("francais", "5e")} | cycle_2
     for (matiere, niveau), doc in documents.items():
         source = doc["source"]
@@ -32,6 +32,8 @@ def test_vingt_deux_programmes_sources_citees():
             assert doc["cycle"] == 2 and source["nor"] == "MENE2608631A" and source["bo"] == "BO n° 22 du 28 mai 2026"
         elif matiere == "emc":  # lot 4 du cycle 2 (08/12) : le programme du 29 mai 2024, au CE2 depuis la rentrée 2026
             assert doc["cycle"] == 2 and source["nor"] == "MENE2413934A" and source["bo"] == "BO n° 24 du 13 juin 2024"
+        elif matiere == "arts-plastiques":  # lot 6 du cycle 2 (10/12) : le programme du cycle 2 de 2020, par cycle
+            assert doc["cycle"] == 2 and source["nor"] == "MENE2018714A" and source["bo"] == "BO n° 31 du 30 juillet 2020"
         elif matiere == "anglais":  # lot 3 du cycle 2 (25/11) : le programme de langues vivantes de 2026
             assert doc["cycle"] == 2 and source["nor"] == "MENE2602911A" and source["bo"] == "BO n° 12 du 19 mars 2026"
         elif niveau == "6e":
@@ -41,8 +43,9 @@ def test_vingt_deux_programmes_sources_citees():
         else:
             assert doc["cycle"] == 4 and source["nor"] == "MENE2602912A" and source["bo"] == "BO n° 10 du 5 mars 2026"
     # 368 libellés relevés le 21/10/2026, 182 le 10/11/2026, 163 le 16/11/2026, 259 le 25/11/2026, 226 le 07/12/2026,
-    # 35 le 08/12/2026 : tout ajout ou retrait doit être voulu (et la doc mise à jour)
-    assert len(programmes.lister()) == 1233
+    # 35 le 08/12/2026, 87 le 10/12/2026 (29 par classe : un programme de cycle) : tout ajout ou retrait doit être
+    # voulu (et la doc mise à jour)
+    assert len(programmes.lister()) == 1320
     assert {(m, n): len(programmes.lister(m, n)) for m, n in documents} == {
         ("maths", "6e"): 95, ("maths", "5e"): 104, ("francais", "6e"): 85, ("francais", "5e"): 84,
         ("francais", "CP"): 70, ("francais", "CE1"): 60, ("francais", "CE2"): 52,
@@ -50,7 +53,8 @@ def test_vingt_deux_programmes_sources_citees():
         ("sciences-et-technologie", "CE2"): 30, ("histoire-geo", "CP"): 33, ("histoire-geo", "CE1"): 26,
         ("histoire-geo", "CE2"): 27, ("anglais", "CP"): 62, ("anglais", "CE1"): 87, ("anglais", "CE2"): 110,
         ("maths", "CP"): 68, ("maths", "CE1"): 82, ("maths", "CE2"): 76,
-        ("emc", "CP"): 16, ("emc", "CE1"): 13, ("emc", "CE2"): 6}
+        ("emc", "CP"): 16, ("emc", "CE1"): 13, ("emc", "CE2"): 6,
+        ("arts-plastiques", "CP"): 29, ("arts-plastiques", "CE1"): 29, ("arts-plastiques", "CE2"): 29}
 
 
 def test_l_emc_du_cycle_2():
@@ -69,6 +73,23 @@ def test_l_emc_du_cycle_2():
     assert programmes.attendu("emc.cp.regles-autonomie.07").qcm         # savoir que les enfants ont des droits
     assert [t["theme"] for t in programmes.arbre("emc", "CE2", True)["themes"]] == [
         "L’engagement pour le bien commun", "La République et son fonctionnement"]
+
+
+def test_les_arts_plastiques_du_cycle_2():
+    """Lot 6, étape 6.1 (docs/Generateur-Procedural/lot-6-arts-plastiques.md §6.3) : le programme du cycle 2 de 2020,
+    mot pour mot (scripts/programmes/verifier_mot_pour_mot_arts_c2.py : 87 libellés sur 87) ; un programme de cycle :
+    les mêmes libellés dans les trois classes ; le champ « qcm » : connaître des œuvres, les effets des couleurs."""
+    attendus = {n: programmes.lister("arts-plastiques", n) for n in ("CP", "CE1", "CE2")}
+    assert {n: len(liste) for n, liste in attendus.items()} == {"CP": 29, "CE1": 29, "CE2": 29}
+    assert [a.libelle for a in attendus["CP"]] == [a.libelle for a in attendus["CE1"]] == [a.libelle for a in attendus["CE2"]]
+    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CP": 3, "CE1": 3, "CE2": 3}
+    assert programmes.libelle("arts-plastiques.cp.expression-emotions.02") == (
+        "Expérimenter les effets des couleurs, des matériaux, des supports… en explorant l’organisation et la "
+        "composition plastiques.")
+    assert not programmes.attendu("arts-plastiques.ce1.attendus-fin-de-cycle.05").qcm  # comparer des œuvres : une image
+    assert [t["theme"] for t in programmes.arbre("arts-plastiques", "CE2", True)["themes"]] == [
+        "Se repérer dans les domaines liés aux arts plastiques, être sensible aux questions de l’art.",
+        "La représentation du monde", "L’expression des émotions"]
 
 
 def test_les_maths_du_cycle_2():
