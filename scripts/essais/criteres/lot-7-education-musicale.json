@@ -1,82 +1,102 @@
 [
  {
   "phrase": "aigu ou grave ? pour mes CP",
-  "graine": 7001
+  "graine": 7001,
+  "exercice": "qcm-le-vocabulaire-du-son-cp-20261211-121358"
  },
  {
   "phrase": "les sons forts et les sons doux, CP",
-  "graine": 7002
+  "graine": 7002,
+  "exercice": "qcm-le-vocabulaire-du-son-cp-20261211-121359"
  },
  {
   "phrase": "écouter des sons aigus et graves, CP",
-  "graine": 7003
+  "graine": 7003,
+  "exercice": "qcm-ecouter-et-comparer-des-sons-cp-20261211-121400"
  },
  {
   "phrase": "la voix parlée et la voix chantée, CP",
-  "graine": 7004
+  "graine": 7004,
+  "exercice": "qcm-le-vocabulaire-du-son-cp-20261211-121400"
  },
  {
   "phrase": "reconnaître à l'oreille un son long ou un son court, CP",
-  "graine": 7005
+  "graine": 7005,
+  "exercice": "qcm-ecouter-et-comparer-des-sons-cp-20261211-121401"
  },
  {
   "phrase": "le vocabulaire du son en éducation musicale, CP, 6 questions",
-  "graine": 7006
+  "graine": 7006,
+  "exercice": "qcm-le-vocabulaire-du-son-cp-20261211-121402"
  },
  {
   "phrase": "les familles d'instruments, CE1",
-  "graine": 7007
+  "graine": 7007,
+  "exercice": "qcm-les-familles-d-instruments-ce1-20261211-121402"
  },
  {
   "phrase": "le tempo : rapide ou lent, CE1",
-  "graine": 7008
+  "graine": 7008,
+  "exercice": "qcm-le-vocabulaire-du-son-ce1-20261211-121402"
  },
  {
   "phrase": "écouter et comparer des sons, CE1, 8 questions",
-  "graine": 7009
+  "graine": 7009,
+  "exercice": "qcm-ecouter-et-comparer-des-sons-ce1-20261211-121403"
  },
  {
   "phrase": "chanter juste ou chanter faux, CE1",
-  "graine": 7010
+  "graine": 7010,
+  "exercice": "qcm-le-vocabulaire-du-son-ce1-20261211-121403"
  },
  {
   "phrase": "comment joue-t-on du violon, de la flûte ou du tambour ? CE1",
-  "graine": 7011
+  "graine": 7011,
+  "exercice": "qcm-les-familles-d-instruments-ce1-20261211-121404"
  },
  {
   "phrase": "la hauteur, l'intensité et la durée d'un son, CE1",
-  "graine": 7012
+  "graine": 7012,
+  "exercice": "qcm-le-vocabulaire-du-son-ce1-20261211-121404"
  },
  {
   "phrase": "écouter le tempo d'une musique, CE1",
-  "graine": 7013
+  "graine": 7013,
+  "exercice": "qcm-ecouter-et-comparer-des-sons-ce1-20261211-121405"
  },
  {
   "phrase": "les instruments à cordes, à vent et les percussions, CE2",
-  "graine": 7014
+  "graine": 7014,
+  "exercice": "qcm-les-familles-d-instruments-ce2-20261211-121405"
  },
  {
   "phrase": "les paramètres du son, CE2",
-  "graine": 7015
+  "graine": 7015,
+  "exercice": "qcm-le-vocabulaire-du-son-ce2-20261211-121405"
  },
  {
   "phrase": "le timbre des instruments, CE2",
-  "graine": 7016
+  "graine": 7016,
+  "exercice": "qcm-le-vocabulaire-du-son-ce2-20261211-121406"
  },
  {
   "phrase": "écouter des sons : le plus fort, le plus doux, CE2",
-  "graine": 7017
+  "graine": 7017,
+  "exercice": "qcm-ecouter-et-comparer-des-sons-ce2-20261211-121406"
  },
  {
   "phrase": "révision du vocabulaire musical, CE2, 10 questions",
-  "graine": 7018
+  "graine": 7018,
+  "exercice": "qcm-le-vocabulaire-du-son-ce2-20261211-121406-2"
  },
  {
   "phrase": "les instruments de musique et comment on en joue, CE2",
-  "graine": 7019
+  "graine": 7019,
+  "exercice": "qcm-les-familles-d-instruments-ce2-20261211-121407"
  },
  {
   "phrase": "écoute musicale : aigu, grave, long, court, CE2",
-  "graine": 7020
+  "graine": 7020,
+  "exercice": "qcm-ecouter-et-comparer-des-sons-ce2-20261211-121407"
  }
 ]
