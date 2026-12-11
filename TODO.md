@@ -99,3 +99,4 @@
 - **Lot 6 — Les arts plastiques terminés (critère de fin)** : les 20 exercices acceptés ; la comparaison au modèle seul : 20 sur 20 contre 8 sur 20 : 21/10/2027 - 22/10/2027
 - **Lot 7 — Le suivi de l'éducation musicale** : le programme du cycle 2 lu (le même texte que les arts plastiques), ce qui existe dans le code, les étapes et les décisions à prendre : 25/10/2027 - 25/10/2027
 - **Lot 7 — Le programme d'éducation musicale relevé (7.1)** : 39 libellés mot pour mot (un programme de cycle), 5 qui se prêtent à un QCM ; l'analyse reconnait le vocabulaire du son : 26/10/2027 - 27/10/2027
+- **Lot 7 — La conception de l'éducation musicale (7.2)** : les 39 libellés classés ; trois générateurs proposés (le vocabulaire du son, les instruments, des sons fabriqués à comparer) ; 8 décisions attendues : 28/10/2027 - 28/10/2027
