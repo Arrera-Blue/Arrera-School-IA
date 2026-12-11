@@ -162,7 +162,7 @@ themes:
   - id: education-musicale.cp.explorer-imaginer-associees.01
     libelle: 'Expérimenter les paramètres du son : intensité, hauteur, timbre, durée.'
     sous_theme: Compétences associées
-    qcm: false
+    qcm: true
   - id: education-musicale.cp.explorer-imaginer-associees.02
     libelle: Imaginer des représentations graphiques ou corporelles de la musique.
     sous_theme: Compétences associées
@@ -182,7 +182,7 @@ themes:
   - id: education-musicale.cp.explorer-imaginer-associees.06
     libelle: Diversité des matériaux sonores.
     sous_theme: Connaissances
-    qcm: false
+    qcm: true
 - id: education-musicale.cp.echanger-partager-associees
   domaine: Connaissances et compétences associées
   theme: Échanger, partager

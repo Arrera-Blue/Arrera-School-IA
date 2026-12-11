@@ -99,11 +99,12 @@ def test_l_education_musicale_du_cycle_2():
     """Lot 7, étape 7.1 (docs/Generateur-Procedural/lot-7-education-musicale.md §6.2) : le programme du cycle 2 de 2020,
     mot pour mot (scripts/programmes/verifier_mot_pour_mot_musique_c2.py : 117 libellés sur 117) ; un programme de cycle ;
     deux sortes de puces dans les connaissances et compétences associées (sous_theme) ; le champ « qcm » : le vocabulaire
-    que nomme le programme, les grandes œuvres du patrimoine."""
+    que nomme le programme, les grandes œuvres du patrimoine, les matériaux sonores, les paramètres du son."""
     attendus = {n: programmes.lister("education-musicale", n) for n in ("CP", "CE1", "CE2")}
     assert {n: len(liste) for n, liste in attendus.items()} == {"CP": 39, "CE1": 39, "CE2": 39}
     assert [a.libelle for a in attendus["CP"]] == [a.libelle for a in attendus["CE1"]] == [a.libelle for a in attendus["CE2"]]
-    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CP": 5, "CE1": 5, "CE2": 5}
+    # 7 sur 39 : le vocabulaire (4), les grandes œuvres, les matériaux sonores, les paramètres du son (décision 8 du 11/12)
+    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CP": 7, "CE1": 7, "CE2": 7}
     sortes = [a.sous_theme for a in attendus["CE1"] if a.sous_theme]
     assert (sortes.count("Compétences associées"), sortes.count("Connaissances")) == (14, 13)
     assert programmes.libelle("education-musicale.cp.chanter-associees.09") == (
