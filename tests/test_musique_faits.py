@@ -66,13 +66,24 @@ def test_chaque_ligne_a_une_seule_bonne_reponse(module, ligne):
     assert "faible" not in m and "doucement" not in texte and "piano" not in texte
 
 
-def test_les_cas_minimaux_d_une_demande_precise():
-    """Assez de questions pour 5 dans chaque notion précise de la classe où elle commence (le critère de fin du lot 6)."""
-    lignes = tables.charger("education-musicale", "son").lignes
-    for genre in ("hauteur", "intensite", "duree", "voix"):
-        assert sum(l["genre"] == genre and l["classe"] == "CP" for l in lignes) >= 3
-    for genre in ("hauteur", "intensite", "duree", "tempo", "parametres", "voix"):
-        assert sum(l["genre"] == genre for l in lignes) >= 5
+@pytest.mark.parametrize("module", MODULES, ids=lambda m: m.NOM)
+def test_cinq_questions_des_la_premiere_classe_de_chaque_notion(module):
+    """Une demande précise a ses 5 questions (le nombre par défaut) dès la première classe où sa notion est travaillée :
+    l'intensité, la durée et la voix au CP, les paramètres et comment on joue au CE1 en manquaient (critère de fin)."""
+    lignes = [l for t in module.TABLES for l in tables.charger("education-musicale", t).lignes]
+    for genre in module.GENRES:
+        premiere = ("CP", "CE1", "CE2").index(classes(module, genre)[0])
+        assert sum(l["genre"] == genre.__name__ and ("CP", "CE1", "CE2").index(l["classe"]) <= premiere
+                   for l in lignes) >= 5, genre.__name__
+
+
+def test_deux_questions_qui_se_repondent_ne_viennent_ensemble_que_s_il_le_faut():
+    """« Le contraire de chanter juste » et « le contraire de chanter faux » ont le même sujet : avec assez d'autres
+    sujets, jamais tous deux dans un exercice (critère de fin)."""
+    for graine in range(30):
+        squelettes = procedural.tirer("son", 4, random.Random(graine), [son.voix], "CE1")
+        sujets = [s.sujet for s in squelettes]
+        assert len(set(sujets)) == len(sujets) and all(sujets)
 
 
 # --- chaque question, lue dans sa table ----------------------------------------------------------------

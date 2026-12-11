@@ -3,7 +3,8 @@
 # doux, aigu, grave, faux, juste » ; « timbre, hauteur, intensité, tempo » ; « intensité, durée, hauteur, timbre » ; « voix
 # parlée/chantée »), défini par le Trésor de la langue française informatisé (TLFi, CNRTL). Des questions entières, avec
 # la bonne réponse, des mauvaises réponses (séparées par « | » ; trois sont tirées) et l'explication ; chaque ligne cite
-# sa source, et sa note recopie la définition lue. Tout est à relire. Les mauvaises réponses viennent d'un autre
+# sa source, et sa note recopie la définition lue. Deux questions qui se répondent l'une l'autre ont le même sujet : elles
+# ne viennent ensemble que s'il ne reste pas assez d'autres sujets. Tout est à relire. Les mauvaises réponses viennent d'un autre
 # paramètre (« fort » face à la hauteur) : jamais un synonyme de la réponse (« faible » face à « doux » n'est jamais
 # proposé), jamais « doucement » pour un tempo (lent ou peu fort ?).
 # À relire par l'utilisateur : python -m generateur.procedural.tables relire education-musicale/son --par "…"
@@ -60,6 +61,7 @@ proprietes:
   mauvaises: texte
   explication: texte
   classe: [CP, CE1, CE2]
+  sujet: texte
 cle: [question]
 lignes:
   - genre: hauteur
@@ -68,6 +70,7 @@ lignes:
     mauvaises: 'fort | court | rapide'
     explication: 'Un son grave est un son bas ; son contraire est un son aigu.'
     classe: CP
+    sujet: 'grave'
     source: tlfi_grave
     note: '« De fréquences basses, placé au bas de l''échelle musicale et du registre d''une voix ou d''un instrument. » Synonyme : « bas » ; antonymes : « aigu, haut »'
   - genre: hauteur
@@ -76,6 +79,7 @@ lignes:
     mauvaises: 'doux | long | lent'
     explication: 'Un son aigu est un son haut, élevé ; son contraire est un son grave.'
     classe: CP
+    sujet: 'aigu'
     source: tlfi_aigu
     note: '« De fréquence élevée » ; « Son élevé dans l''échelle musicale. »'
   - genre: hauteur
@@ -84,6 +88,7 @@ lignes:
     mauvaises: 'un son fort | un son long | un son rapide'
     explication: 'Aigu et grave sont contraires : l’un est haut, l’autre est bas.'
     classe: CP
+    sujet: 'aigu et grave'
     source: tlfi_grave
     note: '« De fréquences basses, placé au bas de l''échelle musicale et du registre d''une voix ou d''un instrument. » Synonyme : « bas » ; antonymes : « aigu, haut »'
   - genre: hauteur
@@ -92,6 +97,7 @@ lignes:
     mauvaises: 'aigu | fort | court'
     explication: 'Les sons du bas de l’échelle sont les sons graves.'
     classe: CP
+    sujet: 'grave'
     source: tlfi_grave
     note: '« De fréquences basses, placé au bas de l''échelle musicale et du registre d''une voix ou d''un instrument. » Synonyme : « bas » ; antonymes : « aigu, haut »'
   - genre: hauteur
@@ -100,6 +106,7 @@ lignes:
     mauvaises: 'grave | doux | long'
     explication: 'Les sons du haut de l’échelle sont les sons aigus.'
     classe: CP
+    sujet: 'aigu'
     source: tlfi_aigu
     note: '« De fréquence élevée » ; « Son élevé dans l''échelle musicale. »'
   - genre: hauteur
@@ -108,6 +115,7 @@ lignes:
     mauvaises: 'fort | long | rapide'
     explication: 'La hauteur, c’est un son aigu ou grave ; fort parle de l’intensité, long de la durée.'
     classe: CE1
+    sujet: 'la hauteur'
     source: tlfi_hauteur
     note: '« Une des quatre qualités essentielles d''un son (avec le timbre, l''intensité et la durée) » ; « perçue subjectivement comme une impression d''acuité ou de gravité »'
   - genre: intensite
@@ -116,6 +124,7 @@ lignes:
     mauvaises: 'un son grave | un son long | un son aigu'
     explication: 'Fort et doux sont contraires : un son doux a une faible intensité.'
     classe: CP
+    sujet: 'fort et doux'
     source: tlfi_doux
     note: '« Qui est agréable à l''oreille en raison de son harmonie, de sa faible intensité. » ; antonyme : « le fort »'
   - genre: intensite
@@ -124,6 +133,7 @@ lignes:
     mauvaises: 'un son aigu | un son court | un son lent'
     explication: 'Doux et fort sont contraires.'
     classe: CP
+    sujet: 'fort et doux'
     source: tlfi_doux
     note: '« Qui est agréable à l''oreille en raison de son harmonie, de sa faible intensité. » ; antonyme : « le fort »'
   - genre: intensite
@@ -132,6 +142,7 @@ lignes:
     mauvaises: 'aigu | long | grave'
     explication: 'Un son doux a une faible intensité.'
     classe: CP
+    sujet: 'doux'
     source: tlfi_doux
     note: '« Qui est agréable à l''oreille en raison de son harmonie, de sa faible intensité. » ; antonyme : « le fort »'
   - genre: intensite
@@ -140,14 +151,34 @@ lignes:
     mauvaises: 'aigu | long | lent'
     explication: 'Un son de forte intensité est un son fort ; son contraire est un son doux.'
     classe: CP
+    sujet: 'fort'
     source: programme
     note: '« Éléments de vocabulaire concernant l’usage musical de la voix : fort, doux, aigu, grave, faux, juste, etc. »'
+  - genre: intensite
+    question: 'Une voix qu’on entend à peine est une voix… ?'
+    reponse: 'douce'
+    mauvaises: 'forte | grave | aiguë'
+    explication: 'Une voix douce a une faible intensité : on l’entend à peine.'
+    classe: CP
+    sujet: 'doux'
+    source: tlfi_doux
+    note: '« Qui est agréable à l''oreille en raison de son harmonie, de sa faible intensité. » ; antonyme : « le fort »'
+  - genre: intensite
+    question: 'Un son qu’on entend très bien, même de loin, est un son… ?'
+    reponse: 'fort'
+    mauvaises: 'doux | grave | court'
+    explication: 'Un son fort a une forte intensité, une grande puissance : on l’entend de loin.'
+    classe: CP
+    sujet: 'fort'
+    source: tlfi_intensite
+    note: '« Intensité acoustique, sonore » : « Mesure de la puissance d''une onde sonore »'
   - genre: intensite
     question: 'Lequel de ces mots dit l’intensité d’un son ?'
     reponse: 'fort'
     mauvaises: 'aigu | long | rapide'
     explication: 'L’intensité, c’est un son fort ou doux ; aigu parle de la hauteur, long de la durée.'
     classe: CE1
+    sujet: 'l’intensité'
     source: tlfi_intensite
     note: '« Intensité acoustique, sonore » : « Mesure de la puissance d''une onde sonore »'
   - genre: duree
@@ -156,6 +187,7 @@ lignes:
     mauvaises: 'un son grave | un son doux | un son aigu'
     explication: 'Long et court sont contraires : ils disent la durée d’un son.'
     classe: CP
+    sujet: 'long et court'
     source: tlfi_duree
     note: '« Intervalle de temps pendant lequel une note, un son ou un silence doit être maintenu sans interruption. »'
   - genre: duree
@@ -164,6 +196,7 @@ lignes:
     mauvaises: 'un son aigu | un son fort | un son grave'
     explication: 'Court et long sont contraires : ils disent la durée d’un son.'
     classe: CP
+    sujet: 'long et court'
     source: tlfi_duree
     note: '« Intervalle de temps pendant lequel une note, un son ou un silence doit être maintenu sans interruption. »'
   - genre: duree
@@ -172,6 +205,7 @@ lignes:
     mauvaises: 'long | aigu | fort'
     explication: 'Un son tenu peu de temps est court.'
     classe: CP
+    sujet: 'court'
     source: tlfi_duree
     note: '« Intervalle de temps pendant lequel une note, un son ou un silence doit être maintenu sans interruption. »'
   - genre: duree
@@ -180,6 +214,25 @@ lignes:
     mauvaises: 'court | grave | doux'
     explication: 'Un son tenu beaucoup de temps est long.'
     classe: CP
+    sujet: 'long'
+    source: tlfi_duree
+    note: '« Intervalle de temps pendant lequel une note, un son ou un silence doit être maintenu sans interruption. »'
+  - genre: duree
+    question: 'Un son long dure… ?'
+    reponse: 'longtemps'
+    mauvaises: 'peu de temps | très fort | très haut'
+    explication: 'Un son long est tenu longtemps ; un son court, peu de temps.'
+    classe: CP
+    sujet: 'long'
+    source: tlfi_duree
+    note: '« Intervalle de temps pendant lequel une note, un son ou un silence doit être maintenu sans interruption. »'
+  - genre: duree
+    question: 'Un son court dure… ?'
+    reponse: 'peu de temps'
+    mauvaises: 'longtemps | très fort | très bas'
+    explication: 'Un son court est tenu peu de temps ; un son long, longtemps.'
+    classe: CP
+    sujet: 'court'
     source: tlfi_duree
     note: '« Intervalle de temps pendant lequel une note, un son ou un silence doit être maintenu sans interruption. »'
   - genre: duree
@@ -188,6 +241,7 @@ lignes:
     mauvaises: 'aigu | fort | doux'
     explication: 'La durée, c’est un son long ou court ; aigu parle de la hauteur, fort et doux de l’intensité.'
     classe: CE1
+    sujet: 'la durée'
     source: tlfi_duree
     note: '« Intervalle de temps pendant lequel une note, un son ou un silence doit être maintenu sans interruption. »'
   - genre: tempo
@@ -196,6 +250,7 @@ lignes:
     mauvaises: 'sa hauteur | son volume | sa longueur'
     explication: 'Le tempo est la vitesse à laquelle on joue une musique.'
     classe: CE1
+    sujet: 'le tempo'
     source: tlfi_tempo
     note: '« Vitesse d''exécution d''un morceau » ; synonyme : « mouvement »'
   - genre: tempo
@@ -204,6 +259,7 @@ lignes:
     mauvaises: 'fort | grave | faux'
     explication: 'Un tempo rapide, c’est une musique jouée vite.'
     classe: CE1
+    sujet: 'rapide'
     source: tlfi_tempo
     note: '« Vitesse d''exécution d''un morceau » ; synonyme : « mouvement »'
   - genre: tempo
@@ -212,6 +268,7 @@ lignes:
     mauvaises: 'fort | aigu | faux'
     explication: 'Un tempo lent, c’est une musique jouée lentement.'
     classe: CE1
+    sujet: 'lent'
     source: tlfi_tempo
     note: '« Vitesse d''exécution d''un morceau » ; synonyme : « mouvement »'
   - genre: tempo
@@ -220,6 +277,7 @@ lignes:
     mauvaises: 'un tempo fort | un tempo aigu | un tempo grave'
     explication: 'Le tempo est la vitesse : rapide ou lent.'
     classe: CE1
+    sujet: 'rapide et lent'
     source: tlfi_tempo
     note: '« Vitesse d''exécution d''un morceau » ; synonyme : « mouvement »'
   - genre: tempo
@@ -228,6 +286,7 @@ lignes:
     mauvaises: 'aigu | fort | court'
     explication: 'Le tempo, c’est la vitesse : rapide ou lent ; aigu, fort et court parlent d’autre chose.'
     classe: CE1
+    sujet: 'le tempo'
     source: tlfi_tempo
     note: '« Vitesse d''exécution d''un morceau » ; synonyme : « mouvement »'
   - genre: parametres
@@ -236,6 +295,7 @@ lignes:
     mauvaises: 'son intensité | sa durée | son timbre'
     explication: 'La hauteur d’un son, c’est s’il est aigu ou grave.'
     classe: CE1
+    sujet: 'la hauteur'
     source: tlfi_hauteur
     note: '« Une des quatre qualités essentielles d''un son (avec le timbre, l''intensité et la durée) » ; « perçue subjectivement comme une impression d''acuité ou de gravité »'
   - genre: parametres
@@ -244,6 +304,7 @@ lignes:
     mauvaises: 'sa hauteur | sa durée | son timbre'
     explication: 'L’intensité d’un son, c’est s’il est fort ou doux.'
     classe: CE1
+    sujet: 'l’intensité'
     source: tlfi_intensite
     note: '« Intensité acoustique, sonore » : « Mesure de la puissance d''une onde sonore »'
   - genre: parametres
@@ -252,14 +313,34 @@ lignes:
     mauvaises: 'sa hauteur | son intensité | son timbre'
     explication: 'La durée d’un son, c’est le temps pendant lequel on le tient.'
     classe: CE1
+    sujet: 'la durée'
     source: tlfi_duree
     note: '« Intervalle de temps pendant lequel une note, un son ou un silence doit être maintenu sans interruption. »'
+  - genre: parametres
+    question: 'Comment appelle-t-on la vitesse à laquelle on joue une musique ?'
+    reponse: 'son tempo'
+    mauvaises: 'sa hauteur | son intensité | son timbre'
+    explication: 'Le tempo, c’est la vitesse à laquelle on joue une musique.'
+    classe: CE1
+    sujet: 'le tempo'
+    source: tlfi_tempo
+    note: '« Vitesse d''exécution d''un morceau » ; synonyme : « mouvement »'
+  - genre: parametres
+    question: 'Un son peut être aigu ou grave, fort ou doux, long ou court : comment appelle-t-on cela ?'
+    reponse: 'les paramètres du son'
+    mauvaises: 'les familles d’instruments | les chansons de la classe | les instruments à vent'
+    explication: 'La hauteur, l’intensité et la durée sont des paramètres du son, comme le timbre.'
+    classe: CE1
+    sujet: 'les paramètres'
+    source: programme
+    note: '« Expérimenter les paramètres du son : intensité, hauteur, timbre, durée. »'
   - genre: parametres
     question: 'Deux instruments jouent la même note, aussi fort et aussi longtemps : qu’est-ce qui les distingue ?'
     reponse: 'le timbre'
     mauvaises: 'la hauteur | l’intensité | la durée'
     explication: 'Le timbre est la qualité propre d’un son, qui ne dépend ni de la hauteur, ni de la durée, ni de l’intensité.'
     classe: CE2
+    sujet: 'le timbre'
     source: tlfi_timbre
     note: '« Qualité spécifique d''un son, indépendante de la hauteur, de la durée et de l''intensité »'
   - genre: parametres
@@ -268,6 +349,7 @@ lignes:
     mauvaises: 'la couleur, la forme, le poids et la taille | la vitesse, le poids, la couleur et le prix | la hauteur, la largeur, la couleur et le poids'
     explication: 'Un son a quatre qualités : sa hauteur, son intensité, sa durée et son timbre.'
     classe: CE2
+    sujet: 'les quatre qualités'
     source: tlfi_hauteur
     note: '« Une des quatre qualités essentielles d''un son (avec le timbre, l''intensité et la durée) » ; « perçue subjectivement comme une impression d''acuité ou de gravité »'
   - genre: voix
@@ -276,6 +358,7 @@ lignes:
     mauvaises: 'chanter fort | chanter vite | chanter grave'
     explication: 'Chanter faux, c’est ne pas chanter dans le ton ; c’est le contraire de chanter juste.'
     classe: CP
+    sujet: 'juste et faux'
     source: tlfi_faux
     note: '« Qui n''est pas juste, qui n''est pas dans le ton. » ; « Chanter faux. »'
   - genre: voix
@@ -284,6 +367,7 @@ lignes:
     mauvaises: 'chantée | juste | fausse'
     explication: 'Le programme distingue la voix parlée et la voix chantée.'
     classe: CP
+    sujet: 'la voix parlée'
     source: programme
     note: '« Les principaux registres vocaux : voix parlée/chantée, aigu, grave. »'
   - genre: voix
@@ -292,14 +376,43 @@ lignes:
     mauvaises: 'ses mains | ses pieds | un tambour'
     explication: 'On parle et on chante avec sa voix : la voix parlée et la voix chantée.'
     classe: CP
+    sujet: 'la voix'
     source: programme
     note: '« Expérimenter sa voix parlée et chantée, explorer ses paramètres »'
+  - genre: voix
+    question: 'Quel est le contraire de chanter faux ?'
+    reponse: 'chanter juste'
+    mauvaises: 'chanter fort | chanter vite | chanter grave'
+    explication: 'Chanter juste, c’est chanter dans le ton ; c’est le contraire de chanter faux.'
+    classe: CP
+    sujet: 'juste et faux'
+    source: tlfi_juste
+    note: '« Qui est dans le ton; qui a l''exact degré de hauteur qui convient. »'
+  - genre: voix
+    question: 'Quand on chante une comptine, on utilise sa voix… ?'
+    reponse: 'chantée'
+    mauvaises: 'parlée | écrite | muette'
+    explication: 'Le programme distingue la voix parlée et la voix chantée : on chante une comptine avec sa voix chantée.'
+    classe: CP
+    sujet: 'la voix chantée'
+    source: programme
+    note: '« Les principaux registres vocaux : voix parlée/chantée, aigu, grave. »'
+  - genre: voix
+    question: 'Quand on récite une poésie sans la chanter, on utilise sa voix… ?'
+    reponse: 'parlée'
+    mauvaises: 'chantée | écrite | muette'
+    explication: 'Le programme distingue la voix parlée et la voix chantée : réciter sans chanter, c’est la voix parlée.'
+    classe: CP
+    sujet: 'la voix parlée'
+    source: programme
+    note: '« Les principaux registres vocaux : voix parlée/chantée, aigu, grave. »'
   - genre: voix
     question: 'Chanter juste, c’est chanter… ?'
     reponse: 'dans le ton'
     mauvaises: 'très fort | très vite | sans respirer'
     explication: 'Chanter juste, c’est être dans le ton, à la bonne hauteur.'
     classe: CE1
+    sujet: 'dans le ton'
     source: tlfi_juste
     note: '« Qui est dans le ton; qui a l''exact degré de hauteur qui convient. »'
   - genre: voix
@@ -308,5 +421,6 @@ lignes:
     mauvaises: 'forte | douce | grave'
     explication: 'Une voix qui n’est pas dans le ton est fausse.'
     classe: CE1
+    sujet: 'dans le ton'
     source: tlfi_faux
     note: '« Qui n''est pas juste, qui n''est pas dans le ton. » ; « voix fausse »'
