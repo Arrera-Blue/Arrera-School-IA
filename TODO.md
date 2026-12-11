@@ -106,3 +106,4 @@
 - **Lot 7 — Les sons fabriqués par le programme (7.5)** : trois sons à écouter et comparer, N4 qui refait la réponse, la page qui les joue : 05/11/2027 - 08/11/2027
 - **Lot 7 — Le critère de fin en répétition (7.7)** : les 20 demandes réelles au bon générateur, 13 lignes ajoutées, un sujet par ligne : 09/11/2027 - 10/11/2027
 - **Lot 7 — Le critère de fin (7.6, 7.7)** : les tables relues, les 20 exercices dans la banque, la comparaison à l'aveugle : 20 sur 20 contre 2 sur 20 ; lot 7 terminé : 11/11/2027 - 12/11/2027
+- **Générateur procédural — La suite décidée** : le CM1 et le CM2, toutes les matières, puis le collège ; le document de la suite et les plans à jour : 13/11/2027 - 13/11/2027
