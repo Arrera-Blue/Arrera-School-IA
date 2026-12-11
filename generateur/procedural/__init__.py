@@ -138,9 +138,10 @@ def sans_accents(texte: str) -> str:
 
 def matieres() -> dict:
     """Les matières qui ont des générateurs : {matière : son paquet}. Import local : le paquet reste léger à charger."""
-    from generateur.procedural import (anglais, arts_plastiques, emc, francais, histoire_geo, maths,
+    from generateur.procedural import (anglais, arts_plastiques, education_musicale, emc, francais, histoire_geo, maths,
                                        sciences_et_technologie)
-    return {p.MATIERE: p for p in (maths, francais, histoire_geo, sciences_et_technologie, anglais, emc, arts_plastiques)}
+    return {p.MATIERE: p for p in (maths, francais, histoire_geo, sciences_et_technologie, anglais, emc, arts_plastiques,
+                                   education_musicale)}
 
 
 def notions() -> dict:

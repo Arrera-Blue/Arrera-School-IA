@@ -244,7 +244,10 @@ MOTS_DES_MATIERES = {
                           r"fort et doux|doux et fort|"
                           r"(?:hauteur|duree|intensite|timbre)s? (?:des|du|d'un) sons?|parametres? du son|timbres?\b(?!-)|"
                           r"sons? (?:forts?|doux|longs?|courts?)|sons? de la nature|voix (?:chantee|parlee)|"
-                          r"chanter|chante juste|juste ou faux|pulsation",
+                          r"chanter|chante juste|juste ou faux|pulsation|"
+                          # les instruments (lot 7, étape 7.4) ; jamais « le triangle » seul (la géométrie)
+                          r"violons?\b|violoncelles?|flutes?\b|trompettes?|clarinettes?|xylophones?|guitares?|harpes?\b|"
+                          r"tambours?\b|cymbales?|maracas|archets?\b",
 }
 MATIERES_RE = {m: re.compile(r"\b(?:" + motifs + ")") for m, motifs in MOTS_DES_MATIERES.items()}
 # le nom de la matière, quand l'enseignant le cite, l'emporte sur un mot-clé d'une autre matière : « verbes
