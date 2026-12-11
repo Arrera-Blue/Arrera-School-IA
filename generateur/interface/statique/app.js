@@ -2306,6 +2306,10 @@
         el("p", { class: "enonce", texte: q.enonce }),
         // la figure dessinée par le programme (lot 5, étape 5.7) : une image, faite par le serveur à partir de nombres
         info.figure ? el("img", { class: "figure-question", src: info.figure, alt: "Figure dessinée par le programme" }) : null,
+        // les sons fabriqués par le programme (lot 7, étape 7.5), dans l'ordre où l'élève les entend
+        info.sons ? el("div", { class: "sons-question" }, ...info.sons.map((src, k) => el("figure", {},
+          el("figcaption", { texte: ["Premier son", "Deuxième son", "Troisième son"][k] }),
+          el("audio", { controls: true, preload: "none", src })))) : null,
         q.ecoute ? el("p", { class: "note a-ecouter" }, "À écouter, jamais affiché à l'élève : ",
           el("strong", { lang: "en-GB", texte: q.ecoute })) : null,
         propositions,

@@ -321,6 +321,24 @@ def figure_absente(n: int, q: dict) -> list[Constat]:
     return []
 
 
+# « Écoute ces deux sons », « écoute l'extrait » : l'exercice du modèle n'est que du texte, aucun son n'existe (seul le
+# générateur procédural en fabrique : lot 7, étape 7.5). « Si on écoute un son aigu… » ne renvoie à rien : passe.
+SONS_ABSENTS = re.compile(r"\b(?:écoute|écoutez)(?: bien| attentivement)? (?:les |ces |ce |cet |cette |le |la |l')"
+                          r"(?:(?:deux|trois|quatre|cinq) )?(?:sons?|notes?|extraits?|enregistrements?|morceaux?|musiques?"
+                          r"|bruits?|instruments?)\b|\b(?:sons?|extraits?|enregistrements?) (?:suivants?|ci-dessous)\b",
+                          re.IGNORECASE)
+
+
+def sons_absents(n: int, q: dict) -> list[Constat]:
+    if q.get("sons"):  # fabriqués par le programme
+        return []
+    m = SONS_ABSENTS.search(q["enonce"])
+    if m:
+        return [Constat(f"question {n} : l'énoncé fait écouter (« {m.group(0)} »), mais l'exercice ne contient aucun "
+                        "son ; décrire le son en mots", True, n)]
+    return []
+
+
 # « Quel est le numérateur… », « quel est le plus petit dénominateur possible… » : un nombre est demandé
 TERME_DEMANDE = re.compile(r"\bquel(?:le)? est (?:le |son )?(?:\S+ ){0,3}?(?P<terme>numérateur|dénominateur)\b",
                            re.IGNORECASE)
@@ -431,7 +449,8 @@ def anglais_a_ecouter(n: int, q: dict) -> list[Constat]:
 
 REGLES_PAR_QUESTION = (propositions_vides, propositions_equivalentes, formules_interdites,
                        explication_recopiee, bonne_reponse_trop_longue, bonne_reponse_contenue, enonce_flou,
-                       figure_absente, reponse_hors_sujet, explication_contredit_reponse, role_du_mot, anglais_a_ecouter)
+                       figure_absente, sons_absents, reponse_hors_sujet, explication_contredit_reponse, role_du_mot,
+                       anglais_a_ecouter)
 
 
 def ce_qui_est_demande(q: dict) -> tuple[str, str, str]:
@@ -439,6 +458,8 @@ def ce_qui_est_demande(q: dict) -> tuple[str, str, str]:
     veut dire ce mot ? »), c'est le mot entendu qui change ; avec une figure (« Quelle heure indique l'horloge ? »),
     c'est la figure."""
     figure = json.dumps(q.get("figure"), sort_keys=True) if q.get("figure") else ""
+    # les sons fabriqués (lot 7, étape 7.5) : « Écoute les trois sons. Lequel est le plus aigu ? », d'autres sons
+    figure += json.dumps(q.get("sons"), sort_keys=True) if q.get("sons") else ""
     return normaliser(q["enonce"]), normaliser(q.get("ecoute") or ""), figure
 
 

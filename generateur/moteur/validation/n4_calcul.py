@@ -769,6 +769,9 @@ def verifier(instance: dict) -> list[Verdict]:
     if instance.get("matiere") == "francais":
         from generateur.moteur.validation import n4_francais  # import local : n4_francais s'appuie sur ce module
         return n4_francais.verifier(instance)
+    if instance.get("matiere") == "education-musicale":  # les sons fabriqués (lot 7, étape 7.5), relus ; le reste à relire
+        from generateur.moteur.validation import n4_sons  # import local : n4_sons s'appuie sur ce module
+        return n4_sons.verifier(instance)
     if instance.get("matiere") != "maths":
         return [Verdict(A_RELIRE) for _ in instance["questions"]]
     return [verifier_question(n, q) for n, q in enumerate(instance["questions"], start=1)]

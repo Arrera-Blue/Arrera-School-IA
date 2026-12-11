@@ -12,8 +12,9 @@
 // utilisée. Puis la page avec la voix de Piper rangée dedans (si elle est installée) : les morceaux joués dans
 // l'ordre affiché, et un vrai morceau MP3 décodé par Chrome (CSP media-src data:). Un exercice d'anglais du
 // générateur (lot 3, étape 3.4) : l'anglais marqué dans la page, lu par une voix anglaise ; à l'écoute, au CP (étape
-// 3.5) : le mot entendu autant de fois qu'on veut, jamais affiché. Aucune erreur JavaScript ni
-// violation de CSP. Code de sortie : 0 si tous les contrôles passent, 1 sinon.
+// 3.5) : le mot entendu autant de fois qu'on veut, jamais affiché. Les sons fabriqués par le programme (lot 7, étape
+// 7.5) : chacun à son bouton, les trois à la suite (S), après l'énoncé dans la voix rangée, un vrai son décodé par
+// Chrome ; les propositions dans l'ordre des sons. Aucune erreur JavaScript ni violation de CSP. Code de sortie : 0 si tous les contrôles passent, 1 sinon.
 import { spawn, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, existsSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -91,10 +92,25 @@ const EXERCICE_FIGURES = {
       explication: "De 1 000 en 1 000 : la flèche montre 7 000." },
   ],
 };
+// les sons fabriqués par le programme (lot 7, étape 7.5) : le plus aigu, le plus rapide
+const SON = (frequence, ecart = 0, battements = 1, duree = 0.5) => ({ frequence, volume: 0.7, duree, battements, ecart });
+const EXERCICE_SONS = {
+  type: "qcm", titre: "Écouter les sons", matiere: "education-musicale", niveau: "CP", notion: "écouter et comparer des sons",
+  questions: [
+    { enonce: "Écoute les trois sons. Lequel est le plus aigu ?", sons: [SON(330), SON(740), SON(220)],
+      propositions: ["le premier son", "le deuxième son", "le troisième son"], index_correct: 1,
+      explication: "Le deuxième son est le plus aigu : c'est le plus haut des trois." },
+    { enonce: "Écoute les trois sons. Lequel est le plus rapide ?",
+      sons: [SON(440, 0.4, 6, 0.1), SON(440, 0.9, 6, 0.1), SON(440, 0.15, 6, 0.1)],
+      propositions: ["le premier son", "le deuxième son", "le troisième son"], index_correct: 2,
+      explication: "Le troisième son est le plus rapide : ses battements sont les plus rapprochés." },
+  ],
+};
 function rendre(nom, niveau, ...options) {
   const json = join(dossier, `${nom}.json`);
   writeFileSync(json, JSON.stringify(niveau === "CP" ? EXERCICE_CP : niveau === "anglais" ? EXERCICE_ANGLAIS
-    : niveau === "ecoute" ? EXERCICE_ECOUTE : niveau === "figures" ? EXERCICE_FIGURES : { ...EXERCICE, niveau }));
+    : niveau === "ecoute" ? EXERCICE_ECOUTE : niveau === "figures" ? EXERCICE_FIGURES : niveau === "sons" ? EXERCICE_SONS
+    : { ...EXERCICE, niveau }));
   const rendu = spawnSync(python, ["-m", "generateur.moteur.rendu", json, "--sortie", join(dossier, `${nom}.html`), ...options],
     { encoding: "utf-8" });
   if (rendu.status !== 0) { console.error(rendu.stderr); process.exit(1); }
@@ -109,6 +125,8 @@ const URL_ANGLAIS = rendre("anglais", "anglais", "--sans-voix");  // la voix du 
 const URL_ECOUTE = rendre("ecoute", "ecoute", "--sans-voix");      // l'anglais à l'écoute, au CP
 const URL_ECOUTE_VOIX = rendre("ecoute-voix", "ecoute");
 const URL_FIGURES = rendre("figures", "figures", "--sans-voix");
+const URL_SONS = rendre("sons", "sons", "--sans-voix");          // les sons fabriqués, la voix du navigateur
+const URL_SONS_VOIX = rendre("sons-voix", "sons");
 const AVEC_PIPER = readFileSync(join(dossier, "voix.html"), "utf-8").includes('id="voix-rangee"');
 
 const chrome = spawn(CHROMES.find(existsSync), ["--headless=new", `--remote-debugging-port=${DEBOGAGE}`,
@@ -153,7 +171,7 @@ const verifier = (nom, ok, detail = "") => resultats.push({ nom, ok: Boolean(ok)
 // les touches, comme les envoie le clavier du système (donc un Stream Deck) : jamais d'événement de souris
 const TOUCHES = {
   a: ["a", "KeyA", 65], b: ["b", "KeyB", 66], c: ["c", "KeyC", 67], d: ["d", "KeyD", 68],
-  e: ["e", "KeyE", 69], l: ["l", "KeyL", 76], r: ["r", "KeyR", 82], 1: ["1", "Digit1", 49], 2: ["2", "Digit2", 50],
+  e: ["e", "KeyE", 69], l: ["l", "KeyL", 76], r: ["r", "KeyR", 82], s: ["s", "KeyS", 83], 1: ["1", "Digit1", 49], 2: ["2", "Digit2", 50],
   3: ["3", "Digit3", 51], 4: ["4", "Digit4", 52], "&": ["&", "Digit1", 49], // le « 1 » d'un clavier AZERTY, sans Maj
   "?": ["?", "Slash", 191, 8], Enter: ["Enter", "Enter", 13], Escape: ["Escape", "Escape", 27],
   ArrowRight: ["ArrowRight", "ArrowRight", 39], Tab: ["Tab", "Tab", 9],
@@ -556,6 +574,43 @@ try {
   verifier("figures : chaque question a la sienne", await js(`document.querySelectorAll(".question .figure svg").length === 3`));
   await capture("4bis-figures");
 
+  // ---------- 4 ter. les sons fabriqués (lot 7, étape 7.5) ----------
+  const SONS_DE = (q) => `JSON.parse(document.getElementById("sons-ranges").textContent)[${q}]`;
+  await ouvrir(URL_SONS, { audio: "faux" });
+  await appuyer("Enter");
+  await jusqua(`!document.querySelector("#question-1").hidden`);
+  verifier("sons : trois boutons et « les trois à la suite », par question",
+    await js(`[...document.querySelectorAll(".question")].every((q) => q.querySelectorAll(".son").length === 4)`));
+  verifier("sons : les propositions dans l'ordre où on entend les sons (jamais mélangées), lettres A, B, C",
+    await js(`[...document.querySelectorAll(".question")].every((q) => [...q.querySelectorAll(".reponse")].map((b) =>
+      b.querySelector(".lettre").textContent + " " + b.querySelector(".texte").textContent).join("|")
+      === "A le premier son|B le deuxième son|C le troisième son")`));
+  await js(`window.__joue = []; document.querySelector("#question-1 .son[data-son='1']").click()`);
+  await jusqua(`window.__joue.length === 1`);
+  verifier("sons : « Deuxième son » joue le deuxième son, lui seul",
+    await js(`window.__joue[0] === ${SONS_DE(0)}[1] && window.__joue[0].startsWith("data:audio/")`));
+  await js(`window.__joue = []`);
+  await appuyer("s");
+  await jusqua(`window.__joue.length === 3`);
+  verifier("sons : S joue les trois sons à la suite, dans l'ordre",
+    await js(`JSON.stringify(window.__joue) === JSON.stringify(${SONS_DE(0)})`));
+  verifier("sons : l'aide dit la touche S", await js(`[...document.querySelectorAll("#touches kbd")].some((k) => k.textContent === "S")`));
+  await ouvrir(URL_SONS);  // le vrai lecteur de sons de Chrome
+  verifier("sons : un vrai son fabriqué, décodé par Chrome (CSP media-src data:)", await js(`new Promise((ok) => {
+    const a = new Audio(${SONS_DE(1)}[0]); a.addEventListener("loadedmetadata", () => ok(a.duration > 1));
+    a.addEventListener("error", () => ok(false)); setTimeout(() => ok(false), 4000); })`));
+  await appuyer("Enter");
+  await jusqua(`!document.querySelector("#question-1").hidden`);
+  await capture("4ter-sons");
+  if (AVEC_PIPER) {
+    await ouvrir(URL_SONS_VOIX, { audio: "faux" });
+    await js(`window.__joue = []`);
+    await appuyer("Enter");
+    await jusqua(`window.__joue.length >= 6`);
+    verifier("sons, voix rangée : le titre, l'énoncé, puis les trois sons, avant les propositions",
+      await js(`JSON.stringify(window.__joue.slice(2, 5)) === JSON.stringify(${SONS_DE(0)})`));
+  }
+
   // ---------- 5. téléphone : pas de défilement horizontal ----------
   await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   for (const [nom, url] of [["5e", URL_COLLEGE], ["6e", URL_ENFANT], ["figures", URL_FIGURES]]) {
@@ -566,6 +621,9 @@ try {
   }
   await ouvrir(URL_CP);
   verifier("téléphone, CP : l'écran « Commencer » sans défilement horizontal", await js(`document.documentElement.scrollWidth <= window.innerWidth`));
+  await ouvrir(URL_SONS, { audio: "faux" });
+  await appuyer("Enter");
+  verifier("téléphone, les sons : les quatre boutons sans défilement horizontal", await js(`document.documentElement.scrollWidth <= window.innerWidth`));
   await capture("6-telephone");
 } catch (e) {
   verifier("parcours interrompu", false, e.message);

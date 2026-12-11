@@ -12,6 +12,7 @@ hauteur), jamais un synonyme de la réponse. Les sons eux-mêmes (aigu ou grave 
 
 import random
 
+from generateur.procedural.education_musicale.ecoute import MOTS_CLES as _ECOUTE
 from generateur.procedural import Precision, Squelette, lecture_de_table
 from generateur.procedural.education_musicale import CYCLE_2
 
@@ -21,7 +22,8 @@ TABLES = ("son",)
 MOTS_CLES = ("aigu", "grave", "fort et doux", "doux et fort", "intensite", "hauteur", "duree", "tempo", "timbre",
              "juste", "faux", "voix", "parametres du son", "qualites du son", "vocabulaire du son", "son", "lent", "rapide")
 # les familles d'instruments : leur générateur (« le timbre des instruments » reste ici)
-EXCLUS = ("instruments de musique", "familles d'instruments", "instruments a ", "instrument a ")
+# écouter des sons : le générateur `ecoute` (les sons fabriqués, étape 7.5)
+EXCLUS = ("instruments de musique", "familles d'instruments", "instruments a ", "instrument a ", *_ECOUTE)
 
 PRECISIONS = (
     Precision(r"aigue?s?|graves?|hauteur", "aigu et grave", ("hauteur",)),

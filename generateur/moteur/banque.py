@@ -30,7 +30,7 @@ from datetime import datetime
 from pathlib import Path
 
 from generateur import programmes
-from generateur.moteur import ancrage, config, contre_verification, figures, registre, rendu
+from generateur.moteur import ancrage, config, contre_verification, figures, registre, rendu, sons
 from generateur.moteur.validation import ErreurValidation, numero_de_question
 from generateur.moteur.validation.fond import controler, tolerant
 from generateur.moteur.validation.n2_schema import valider as valider_le_format
@@ -171,8 +171,8 @@ def modifier_question(ident: str, numero: int, question: dict, par: str | None =
             raise ValueError(f"question {numero} inexistante : l'exercice en compte {len(questions)}")
         ancienne = questions[numero - 1]
         nouvelle = {cle: valeur for cle, valeur in question.items() if valeur is not None}
-        # l'anglais à écouter et la figure ne se modifient pas à la main : ils font la réponse
-        for cle in ("difficulte", "ecoute", "figure"):
+        # l'anglais à écouter, la figure et les sons ne se modifient pas à la main : ils font la réponse
+        for cle in ("difficulte", "ecoute", "figure", "sons"):
             if cle in ancienne and cle not in nouvelle:
                 nouvelle[cle] = ancienne[cle]
         if nouvelle == ancienne:
@@ -369,6 +369,8 @@ def relecture(instance: dict, fond: dict | None = None) -> dict:
             "source": sources.get(n),
             # la figure dessinée par le programme (lot 5, étape 5.7), en image : l'enseignant la voit à la relecture
             "figure": figures.data_uri(q["figure"]) if isinstance(q, dict) and q.get("figure") else None,
+            # les sons fabriqués par le programme (lot 7, étape 7.5) : l'enseignant les écoute à la relecture
+            "sons": [sons.data_uri(s) for s in q["sons"]] if isinstance(q, dict) and q.get("sons") else None,
         })
     return {"questions": questions, "avertissements": generaux, "erreurs": erreurs_generales,
             "procedural": procedural, "valide": not fond["erreurs"],

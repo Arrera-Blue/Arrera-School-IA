@@ -67,6 +67,14 @@
     .depart .principal { font-size: 1.25em; padding: 1rem 2.4rem; }
     /* le haut-parleur pendant la lecture : il bat, un clic l'arrête */
     .figure { display: flex; justify-content: center; margin: 0 0 1rem; }
+    /* les sons fabriqués par le programme (lot 7, étape 7.5) : trois boutons, et un pour les trois à la suite */
+    .sons { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0 0 1.5rem; }
+    .son { display: flex; align-items: center; gap: .5rem; padding: .8rem 1.2rem; border: 0; border-radius: 18px;
+      background: var(--action); color: #fff; font-size: 1.05em; font-weight: 700; box-shadow: 0 4px 0 var(--action-fonce); }
+    .son.tous { background: transparent; color: var(--action-fonce); box-shadow: inset 0 0 0 3px var(--action); }
+    .son svg { width: 28px; height: 28px; }
+    .son:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--action-fonce); }
+    .son[aria-pressed="true"] svg { animation: battre 1s ease-in-out infinite; }
     .figure svg { max-width: 100%; height: auto; max-height: 16rem; background: #fff; border-radius: 12px; padding: .4rem; }
     .ecouter[aria-pressed="true"] { background: var(--action); color: #fff; box-shadow: 0 3px 0 var(--action-fonce); }
     .ecouter[aria-pressed="true"] svg, .entendre[aria-pressed="true"] svg { animation: battre 1s ease-in-out infinite; }
@@ -289,6 +297,9 @@
           {% if questions|selectattr("ecoute", "defined")|list %}
           <tr><th scope="row"><kbd>E</kbd></th><td>écouter encore l'anglais</td></tr>
           {% endif %}
+          {% if questions|selectattr("sons", "defined")|list %}
+          <tr><th scope="row"><kbd>S</kbd></th><td>écouter encore les trois sons ; encore <kbd>S</kbd> : arrêter</td></tr>
+          {% endif %}
           <tr><th scope="row"><kbd>R</kbd></th><td>rejouer, à la fin</td></tr>
           <tr><th scope="row"><kbd>?</kbd></th><td>afficher ou cacher cette aide ; <kbd>Échap</kbd> la ferme</td></tr>
         </tbody>
@@ -356,7 +367,7 @@
       {% if consigne %}<p class="numero">{{ consigne }}</p>{% endif %}
       {% for q in questions %}
         {% set en_anglais = propositions_en_anglais[loop.index0] %}
-        <section class="question" id="question-{{ loop.index }}"{% if not classe %} data-correct="{{ q.index_correct }}"{% endif %} aria-labelledby="enonce-{{ loop.index }}" hidden>
+        <section class="question" id="question-{{ loop.index }}"{% if not classe %} data-correct="{{ q.index_correct }}"{% endif %}{% if q.sons is defined %} data-ordre="fixe"{% endif %} aria-labelledby="enonce-{{ loop.index }}" hidden>
           <p class="numero">Question {{ loop.index }} sur {{ questions|length }}</p>
           <div class="question-tete">
             <h2 class="enonce" id="enonce-{{ loop.index }}" tabindex="-1">{{ q.enonce|anglais(anglais) }}</h2>
@@ -365,6 +376,11 @@
           {# à l'écoute : l'anglais n'est jamais affiché ; gardé ici pour la voix du navigateur, sans voix rangée #}
           {# une figure dessinée par le programme, à partir de nombres (lot 5, étape 5.7 : moteur/figures.py) #}
           {% if q.figure is defined %}<div class="figure">{{ figure(q.figure) }}</div>{% endif %}
+          {# trois sons fabriqués par le programme (lot 7, étape 7.5 : moteur/sons.py), dans l'ordre des propositions #}
+          {% if q.sons is defined %}<div class="sons" role="group" aria-label="Les trois sons">
+            {% for nom in ["Premier son", "Deuxième son", "Troisième son"] %}<button type="button" class="son" data-son="{{ loop.index0 }}" aria-pressed="false"><svg aria-hidden="true"><use href="#haut-parleur"/></svg>{{ nom }}</button>{% endfor %}
+            <button type="button" class="son tous" aria-pressed="false"><svg aria-hidden="true"><use href="#haut-parleur"/></svg>Les trois à la suite</button>
+          </div>{% endif %}
           {% if q.ecoute is defined %}<button type="button" class="entendre" data-ecoute="{{ q.ecoute }}" aria-pressed="false"><svg aria-hidden="true"><use href="#haut-parleur"/></svg>Écouter l'anglais</button>{% endif %}
           <ul class="reponses">
           {% for p in q.propositions %}
@@ -402,6 +418,10 @@
   <!-- servie par le serveur de classe : l'exercice à qui envoyer les réponses -->
   <script type="application/json" id="serveur">{{ {"exercice": exercice_id}|tojson }}</script>
   {% endif %}
+  {% if sons_ranges %}
+  <!-- les sons fabriqués par le programme (lot 7, étape 7.5) : ceux de chaque question, à jouer tels quels -->
+  <script type="application/json" id="sons-ranges">{{ sons_ranges|tojson }}</script>
+  {% endif %}
   {% if audio %}
   <!-- la voix de l'exercice (Piper, fabriquée sur le PC enseignant) : des morceaux MP3 que la page enchaîne -->
   <script type="application/json" id="voix-rangee">{{ audio|tojson }}</script>
@@ -425,7 +445,7 @@
     var ecranQuestion = $("#ecran-question"), ecranFin = $("#ecran-fin"), principal = $("#btn-principal");
     var annonce = $("#annonce"), touches = $("#touches"), btnTouches = $("#btn-touches");
     var synthese = window.speechSynthesis || null;
-    var rangee = voixRangee();
+    var rangee = voixRangee(), sonsRanges = sonsRangesDeLaPage();
     var lecteur = null, enLecture = null, anglaisSeul = false;
     var depart = $("#ecran-depart"), auto = false, minuteurLecture = null;
     var etat;
@@ -434,9 +454,10 @@
     function courante() { return questions[etat.rang]; }
 
     // mélange l'ordre des propositions : neutralise le biais de position des modèles
+    // sauf l'ordre des sons (« le premier son », « le deuxième son »…) : celui où on les entend
     function melanger(q) {
       var liste = q.querySelector(".reponses"), items = Array.prototype.slice.call(liste.children);
-      for (var i = items.length - 1; i > 0; i--) {
+      if (!q.hasAttribute("data-ordre")) for (var i = items.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1)), t = items[i]; items[i] = items[j]; items[j] = t;
       }
       items.forEach(function (li, k) {
@@ -785,6 +806,12 @@
     // --- lecture à voix haute (E5) : la voix rangée dans la page (Piper), sinon une voix française installée sur
     // l'ordinateur ; jamais une voix en ligne ---
 
+    function sonsRangesDeLaPage() {
+      var element = document.getElementById("sons-ranges");
+      if (!element) return null;
+      try { return JSON.parse(element.textContent); } catch (e) { return null; }
+    }
+
     function voixRangee() {
       var element = document.getElementById("voix-rangee");
       if (!element) return null;
@@ -942,7 +969,7 @@
     // les morceaux à enchaîner, dans l'ordre affiché des propositions
     function morceauxALire(q, correction) {
       var voix = rangee.questions[questions.indexOf(q)], fixes = rangee.fixes;
-      var morceaux = correction ? [] : [voix.titre, voix.enonce, voix.ecoute];
+      var morceaux = correction ? [] : [voix.titre, voix.enonce, voix.ecoute].concat(sonsDe(q));
       if (!correction) boutons(q).forEach(function (b, i) {
         morceaux.push(fixes["lettre_" + LETTRES.charAt(i)], voix.propositions[Number(b.getAttribute("data-index"))]);
       });
@@ -955,12 +982,23 @@
       return morceaux;
     }
 
+    // les sons fabriqués d'une question (lot 7, étape 7.5), déjà prêts à jouer (« data:audio/… ») ; aucun : []
+    function sonsDe(q) {
+      return (sonsRanges && sonsRanges[questions.indexOf(q)]) || [];
+    }
+
+    // un morceau : la clé d'un morceau de voix rangé, ou un son fabriqué, déjà prêt à jouer
+    function source(k) {
+      if (k && k.indexOf("data:") === 0) return k;
+      return k && rangee && rangee.clips[k] ? "data:audio/mpeg;base64," + rangee.clips[k] : null;
+    }
+
     function jouer(q, cles, bouton) {
-      var morceaux = cles.filter(function (k) { return k && rangee.clips[k]; }), rang = 0, son = new Audio();
+      var morceaux = cles.filter(source), rang = 0, son = new Audio();
       function suite() {
         if (lecteur !== son) return;
         if (rang >= morceaux.length) { arreterLecture(); return; }
-        son.src = "data:audio/mpeg;base64," + rangee.clips[morceaux[rang++]];
+        son.src = source(morceaux[rang++]);
         var essai = son.play();
         if (essai && essai.catch) essai.catch(function () { if (lecteur === son) arreterLecture(); });
       }
@@ -975,7 +1013,7 @@
     function marquer(q, bouton) {
       enLecture = q;
       anglaisSeul = Boolean(q && bouton);
-      document.querySelectorAll(".ecouter, .entendre").forEach(function (b) {
+      document.querySelectorAll(".ecouter, .entendre, .son").forEach(function (b) {
         b.setAttribute("aria-pressed", String(Boolean(q) && (bouton ? b === bouton : b.matches(".ecouter") && q.contains(b))));
       });
     }
@@ -1080,9 +1118,20 @@
       else if (enJeu && k === "ArrowRight" && etat.verifie) suivant();
       else if ((k === "l" || k === "L") && enJeu && !evt.repeat) ecouter();
       else if ((k === "e" || k === "E") && enJeu && !evt.repeat && aEcouter(courante())) entendre();
+      else if ((k === "s" || k === "S") && enJeu && !evt.repeat && sonsDe(courante()).length) entendreSon(courante().querySelector(".son.tous"));
       else if ((k === "r" || k === "R") && !ecranFin.hidden && !evt.repeat) commencer();
       else return;
       evt.preventDefault();
+    }
+
+    // un son, ou les trois à la suite (lot 7, étape 7.5) ; encore le même bouton : il s'arrête
+    function entendreSon(bouton) {
+      var q = courante(), uris = sonsDe(q);
+      if (!q || !uris.length) return;
+      var deja = enLecture === q && bouton.getAttribute("aria-pressed") === "true";
+      arreterLecture();
+      if (deja) return;
+      jouer(q, bouton.classList.contains("tous") ? uris : [uris[Number(bouton.getAttribute("data-son"))]], bouton);
     }
 
     document.getElementById("contenu").addEventListener("click", function (evt) {
@@ -1090,6 +1139,7 @@
       if (b && !b.disabled) choisir(boutons(courante()).indexOf(b));
       if (evt.target.closest(".ecouter")) ecouter();
       if (evt.target.closest(".entendre")) entendre();
+      if (evt.target.closest(".son")) entendreSon(evt.target.closest(".son"));
     });
     principal.addEventListener("click", avancer);
     $("#recommencer").addEventListener("click", commencer);

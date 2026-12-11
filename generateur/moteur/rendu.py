@@ -13,7 +13,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from markupsafe import Markup, escape
 
-from generateur.moteur import config, figures, lecture, registre
+from generateur.moteur import config, figures, lecture, registre, sons
 
 
 @cache
@@ -59,6 +59,8 @@ def rendre(instance: dict, type_: str, variante: str = "gabarit", voix: bool = T
     # la voix fabriquée par Piper (E5), rangée dans la page ; None : la page utilisera la voix du navigateur
     champs["audio"] = lecture.pour_la_page(instance, explications=mode == "fichier") if voix else None
     champs["classe"] = mode == "classe"
+    # les sons fabriqués par le programme (lot 7, étape 7.5) : à écouter, avec ou sans la voix ; None : aucun
+    champs["sons_ranges"] = sons.pour_la_page(instance)
     # l'anglais d'un exercice d'anglais du générateur : marqué dans la page (lang="en-GB"), lu par une voix anglaise
     champs["anglais"] = lecture.anglais_entre_guillemets(instance)
     champs["propositions_en_anglais"] = lecture.propositions_en_anglais(instance)

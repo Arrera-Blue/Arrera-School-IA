@@ -14,6 +14,9 @@ dans des tables de référence (tables.py). Un genre peut recevoir la classe (`g
 CP n'est pas celle du CE2) et ne servir qu'à certaines classes (`CLASSES_DU_GENRE = {nom du genre: (classes…)}`).
 Un générateur large (la conjugaison, le vocabulaire) déclare ses notions précises (`PRECISIONS`, `Precision`) : « les
 contraires » ne tire que des contraires, « l'imparfait » que l'imparfait (critère de fin du lot 1, 13/11).
+Un générateur qui est une façon de faire plutôt qu'une notion (écouter des sons fabriqués : lot 7, étape 7.5) déclare
+`SUR_DEMANDE = True` : il n'est choisi que si l'un de ses `MOTS_CLES` est dans la demande, jamais sur un objectif du
+programme seul (« le tempo » : le vocabulaire du son, en texte ; « écouter le tempo » : les sons).
 Ce paquet-ci est commun : le squelette d'une question, les distracteurs, l'aiguillage, le tirage, l'assemblage.
 """
 
@@ -65,6 +68,11 @@ class Squelette:
     # une figure dessinée par le programme (lot 5, étape 5.7 : moteur/figures.py) : des nombres et des noms, que la page
     # dessine ; l'énoncé peut être le même d'une question à l'autre (« Quelle heure indique l'horloge ? »)
     figure: dict | None = None
+    # trois sons fabriqués par le programme, à écouter puis comparer (lot 7, étape 7.5 : moteur/sons.py) : des nombres
+    sons: tuple[dict, ...] | None = None
+    # les propositions dans cet ordre, jamais mélangées (« le premier son », « le deuxième son », « le troisième son » :
+    # l'ordre où on les entend) ; la place de la bonne réponse varie avec les sons (`equilibre`)
+    ordre: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -291,7 +299,10 @@ def aiguiller(demande: dict) -> str | None:
         # les mots qui excluent un générateur valent aussi ici (« les conversions de longueurs » : l'objectif deviné est
         # le thème entier des grandeurs, mais pas l'estimation ; critère de fin du lot 5)
         texte = texte_de(demande)
-        modules = {nom: m for nom, m in modules.items() if not any(x in texte for x in getattr(m, "EXCLUS", ()))}
+        modules = {nom: m for nom, m in modules.items() if not any(x in texte for x in getattr(m, "EXCLUS", ()))
+                   and (not getattr(m, "SUR_DEMANDE", False) or any(x in texte for x in m.MOTS_CLES))}
+        if not modules:
+            return None
         scores = []
         for nom, module in modules.items():
             genres = selection(module, demande, niveau).genres
@@ -433,11 +444,15 @@ def empreintes_des_tables(module) -> dict[str, str]:
 
 
 def question(squelette: Squelette, enonce: str, rng: random.Random) -> dict:
-    """La question QCM : les propositions mélangées, la position de la bonne réponse retenue."""
+    """La question QCM : les propositions mélangées (sauf un `ordre` imposé), la position de la bonne réponse retenue."""
     propositions = [squelette.reponse, *squelette.distracteurs]
-    rng.shuffle(propositions)
+    if squelette.ordre:
+        propositions.sort(key=squelette.ordre.index)
+    else:
+        rng.shuffle(propositions)
     return {"enonce": enonce, **({"ecoute": squelette.ecoute} if squelette.ecoute else {}),
             **({"figure": squelette.figure} if squelette.figure else {}),
+            **({"sons": [dict(s) for s in squelette.sons]} if squelette.sons else {}),
             "propositions": propositions, "index_correct": propositions.index(squelette.reponse),
             "explication": squelette.explication}
 

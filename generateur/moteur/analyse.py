@@ -245,6 +245,8 @@ MOTS_DES_MATIERES = {
                           r"(?:hauteur|duree|intensite|timbre)s? (?:des|du|d'un) sons?|parametres? du son|timbres?\b(?!-)|"
                           r"sons? (?:forts?|doux|longs?|courts?)|sons? de la nature|voix (?:chantee|parlee)|"
                           r"chanter|chante juste|juste ou faux|pulsation|"
+                          # écouter et comparer des sons (lot 7, étape 7.5) ; jamais les sons d'un mot (la phonologie)
+                          r"(?:ecouter|comparer) (?:des|les|deux|trois) sons\b(?! (?:dans|des mots|du mot|de la langue|\[))|"
                           # les instruments (lot 7, étape 7.4) ; jamais « le triangle » seul (la géométrie)
                           r"violons?\b|violoncelles?|flutes?\b|trompettes?|clarinettes?|xylophones?|guitares?|harpes?\b|"
                           r"tambours?\b|cymbales?|maracas|archets?\b",

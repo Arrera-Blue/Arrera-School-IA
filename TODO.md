@@ -103,3 +103,4 @@
 - **Lot 7 — Les décisions de l'éducation musicale (7.3)** : les 8 décisions prises, toutes les recommandations : 29/10/2027 - 29/10/2027
 - **La documentation des lots 3 à 7** : l'architecture (l'anglais, les maths du cycle 2, l'EMC, les arts plastiques, l'éducation musicale), le README du dépôt, le README des scripts : 01/11/2027 - 01/11/2027
 - **Lot 7 — Le vocabulaire du son et les instruments (7.4)** : deux générateurs et leurs tables sourcées par le TLFi (50 questions), à relire : 02/11/2027 - 04/11/2027
+- **Lot 7 — Les sons fabriqués par le programme (7.5)** : trois sons à écouter et comparer, N4 qui refait la réponse, la page qui les joue : 05/11/2027 - 08/11/2027

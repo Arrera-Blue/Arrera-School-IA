@@ -3,7 +3,8 @@ docs/Generateur-Procedural/lot-7-education-musicale.md). Le programme : celui du
 17 juillet 2020, BO n° 31 du 30 juillet 2020), un programme de cycle.
 
 Seuls les **faits** vont au générateur, lus dans des tables sourcées et relues (donnees/education-musicale/) : le
-vocabulaire du son et les familles d'instruments (décision 2 du 11/12). Les œuvres, les comparaisons de musiques
+vocabulaire du son et les familles d'instruments (décision 2 du 11/12) ; et des sons fabriqués par le programme, à écouter
+et comparer (décision 3), dont la réponse se calcule. Les œuvres, les comparaisons de musiques
 entières et la pratique (chanter, inventer, exprimer ses émotions) restent au modèle, sans consigne, avec la relecture
 de l'enseignant (décisions 4 et 5).
 
@@ -26,5 +27,5 @@ AUTRES_NOTIONS = re.compile(r"\b(?:(?:oe)?uvres?|compositeurs?|chansons?|comptin
 
 def generateurs() -> tuple:
     """Les modules de la matière. Import local : le paquet reste léger à charger."""
-    from generateur.procedural.education_musicale import instruments, son
-    return (son, instruments)
+    from generateur.procedural.education_musicale import ecoute, instruments, son
+    return (son, instruments, ecoute)
