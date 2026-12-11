@@ -236,7 +236,15 @@ MOTS_DES_MATIERES = {
                        r"modelage|modeler\b|pinceaux?|superposer|photographi|sculpture|collage|(?:oe)?uvres? d'art|peintres?\b|artistes?\b|musee",
     "education-musicale": r"education musicale|musique|musical|instruments? de musique|familles? d'instruments|"
                           r"chanson|chorale|rythme|melodie|notes? de musique|solfege|orchestre|compositeur|tempo|"
-                          r"percussions?\b|partition",
+                          r"percussions?\b|partition|"
+                          # le vocabulaire du son que nomme le programme (lot 7, étape 7.1) : « aigu » et « grave » seulement
+                          # pour un son, une voix, une note (jamais « l'accent aigu », « une maladie grave ») ; jamais « les sons »
+                          # seuls (la phonologie du CP), « la hauteur » d'un triangle, « l'intensité » électrique, un timbre-poste
+                          r"aigue?s? (?:et|ou) graves?|graves? (?:et|ou) aigue?s?|(?:sons?|voix|notes?) (?:aigue?s?|graves?)|"
+                          r"fort et doux|doux et fort|"
+                          r"(?:hauteur|duree|intensite|timbre)s? (?:des|du|d'un) sons?|parametres? du son|timbres?\b(?!-)|"
+                          r"sons? (?:forts?|doux|longs?|courts?)|sons? de la nature|voix (?:chantee|parlee)|"
+                          r"chanter|chante juste|juste ou faux|pulsation",
 }
 MATIERES_RE = {m: re.compile(r"\b(?:" + motifs + ")") for m, motifs in MOTS_DES_MATIERES.items()}
 # le nom de la matière, quand l'enseignant le cite, l'emporte sur un mot-clé d'une autre matière : « verbes
