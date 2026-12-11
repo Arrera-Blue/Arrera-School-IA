@@ -60,6 +60,14 @@ arts-plastiques/techniques:
   empreinte: db79ddf4c0b3643499c169c63e957cd80d24670cbdb1cedccb7778c4a0cb14c5
   le: '2026-12-10'
   par: Lois
+education-musicale/instruments:
+  empreinte: 889849d223d2cd8fe7ca839e02f143d6d43e5aa811907397a402f248b6cf34b0
+  le: '2026-12-11'
+  par: Lois
+education-musicale/son:
+  empreinte: 319dfb7c749abe3c603f87a00f15b51591ca4b952650013e36965330ab9b90d2
+  le: '2026-12-11'
+  par: Lois
 emc/droits-enfant:
   empreinte: d0324d17a57af597b864e9f867b7a13f5cab8bf7bbf2723a42a17d571a27218b
   le: '2026-12-09'
