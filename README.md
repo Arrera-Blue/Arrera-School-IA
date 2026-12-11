@@ -16,11 +16,11 @@ Projet de master, prévu pour s'intégrer à **Arrera Blue Education**, un logic
 | | |
 |---|---|
 | ✍️ **Écrire** | des QCM à partir d'une phrase, du CP à la 3e, avec Gemma 4 E4B (4 bits) sur le PC de l'enseignant, via llama.cpp |
-| 🧮 **Juste par construction** | pour les notions couvertes, le **générateur procédural** tire la question et connaît la réponse : il la **calcule** (maths du collège : calcul mental, pourcentages, Pythagore, fractions) ou la **lit dans des tables relues par l'enseignant** (français du CP au CE2 : conjugaison, accords, phrase, vocabulaire ; le temps et l'histoire du CP au CE2 : calendrier, siècles, grandes périodes, repères datés, Préhistoire ; le vivant du CP au CE2 : vivant ou non, régimes, sens, plante, classification, larves, locomotion, chaînes alimentaires ; le corps humain : aliments, squelette, dents, muscles ; la matière et les objets : états de l'eau, conducteurs et isolants, circuit, objets techniques et électriques, ordinateur, grammes et kilogrammes ; la géographie sans carte : continents et océans, points cardinaux, lieux du monde, relief, végétation, fleuve et rivière, zones climatiques, massifs et fleuves de France ; l'anglais du CP au CE2 : nombres, jours, mois, date et heure, mots familiers, dialogue, **à l'écoute** au CP et au CE1) |
+| 🧮 **Juste par construction** | pour les notions couvertes, le **générateur procédural** tire la question et connaît la réponse : il la **calcule** (maths du collège : calcul mental, pourcentages, Pythagore, fractions ; maths du CP au CE2 : numération, calcul, fractions, grandeurs, avec des figures dessinées par le programme) ou la **lit dans des tables relues par l'enseignant** (français du CP au CE2 : conjugaison, accords, phrase, vocabulaire ; le temps et l'histoire du CP au CE2 : calendrier, siècles, grandes périodes, repères datés, Préhistoire ; le vivant du CP au CE2 : vivant ou non, régimes, sens, plante, classification, larves, locomotion, chaînes alimentaires ; le corps humain : aliments, squelette, dents, muscles ; la matière et les objets : états de l'eau, conducteurs et isolants, circuit, objets techniques et électriques, ordinateur, grammes et kilogrammes ; la géographie sans carte : continents et océans, points cardinaux, lieux du monde, relief, végétation, fleuve et rivière, zones climatiques, massifs et fleuves de France ; l'anglais du CP au CE2 : nombres, jours, mois, date et heure, mots familiers, dialogue, **à l'écoute** au CP et au CE1 ; les maths du CP au CE2 : estimer, géométrie, problèmes ; l'EMC du CP au CE2 : symboles de la République, République et commune, sécurité du piéton et numéros d'urgence, droits de l'enfant ; les arts plastiques du CP au CE2 : couleurs et mélanges, techniques) |
 | 🔍 **Contrôler** | quatre niveaux de validation (N1 → N4) : le JSON, le schéma, la cohérence pédagogique, le **recalcul** (les maths ; en français, les formes verbales inventées et l'ordre alphabétique), puis une **contre-vérification** par le modèle ; une question refusée est reprise |
-| 📚 **Suivre le programme** | 972 objectifs des programmes officiels, recopiés mot pour mot (maths et français de 6e et 5e ; du CP au CE2, le français, les sciences et technologie, l'histoire-géographie et l'anglais de 2026) |
+| 📚 **Suivre le programme** | 1 437 objectifs des programmes officiels, recopiés mot pour mot (maths et français de 6e et 5e ; du CP au CE2, le français et les maths, les sciences et technologie, l'histoire-géographie et l'anglais de 2026, l'EMC, les arts plastiques et l'éducation musicale) |
 | 👩‍🏫 **Relire** | rien n'est publié sans l'enseignant : accepter, modifier, régénérer une question, rejeter ; une banque d'exercices filtrable |
-| 🎮 **Faire** | une page HTML autonome, hors ligne, un jeu : une question à la fois, un style « enfant » du CP à la 6e, « collège » de la 5e à la 3e ; tout au clavier ; la voix de Piper ; au CP et au CE1, les questions lues d'office |
+| 🎮 **Faire** | une page HTML autonome, hors ligne, un jeu : une question à la fois, un style « enfant » du CP à la 6e, « collège » de la 5e à la 3e ; tout au clavier ; la voix de Piper ; au CP et au CE1, les questions lues d'office ; des figures dessinées par le programme (horloges, droites graduées, formes, pastilles de couleur) |
 | 🧑‍🤝‍🧑 **Suivre les élèves** | classes, élèves (connexion par 4 images du CP à la 6e, par un mot de passe de la 5e à la 3e), réussites et besoins par objectif, groupes, exercices proposés |
 | 📄 **S'appuyer sur ses cours** | le modèle lit les passages des cours déposés par l'enseignant (PDF, DOCX, ODT) ; chaque question cite le sien |
 
@@ -44,7 +44,8 @@ flowchart LR
 **Pourquoi un générateur procédural ?** Un petit modèle se trompe : sur 20 demandes réelles de français du CP au CE2,
 3 exercices sur 20 écrits par le modèle seul ont été jugés acceptables, contre 20 sur 20 pour le générateur procédural
 (les contrôles automatiques avaient laissé passer les 20 du modèle) ; en sciences et en histoire-géographie, 4 sur 20
-contre 20 sur 20 ; en anglais, 3 sur 20 contre 20 sur 20. Là où c'est possible, le programme fixe la réponse, et le modèle n'est jamais seul juge.
+contre 20 sur 20 ; en anglais, 3 sur 20 contre 20 sur 20 ; en maths du cycle 2, 4 sur 20 ; en EMC, 2 sur 20 ; en arts
+plastiques, 8 sur 20 (contre 20 sur 20 à chaque fois). Là où c'est possible, le programme fixe la réponse, et le modèle n'est jamais seul juge.
 
 ---
 
@@ -135,7 +136,7 @@ node tests/navigateur/seance.mjs            # la répétition d'une séance d'es
 generateur/
 ├── moteur/          la chaîne : analyse de la demande, génération, validation (N1 → N4), banque, rendu, voix
 ├── procedural/      le générateur procédural : maths/, francais/, histoire_geo/, sciences_et_technologie/, anglais/,
-│                    et les tables de référence relues (donnees/)
+│                    emc/, arts_plastiques/, et les tables de référence relues (donnees/)
 ├── programmes/      les programmes officiels, recopiés mot pour mot
 ├── types/qcm/       le type « QCM » : schéma, prompt, exemple, gabarit de la page d'exercice
 ├── interface/       l'interface enseignant (FastAPI) et ses pages

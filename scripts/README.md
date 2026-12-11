@@ -23,11 +23,21 @@ servent qu'ici.
 | `construire_referentiel_maths_c2.py` | `maths-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` (identifiants, champ « qcm », les trois objectifs sans puce du CE2) | `pyyaml` |
 | `verifier_mot_pour_mot_maths_c2.py` | chaque libellé des maths du cycle 2 retrouvé dans le texte ordinaire du PDF (une autre lecture) | `pypdf`, `pyyaml` |
 | `construire_referentiel_lv.py` | `anglais-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` (identifiants, code de la compétence, champ « qcm », colonne d'origine, niveau du CECRL) | `pyyaml` |
+| `extraire_objectifs_emc_c2.py` | le programme d'EMC du CP au CE2 (lot 4 : annexe de l'arrêté du 29 mai 2024, BO n° 24) : les « Contenus d'enseignement » de chaque classe, les puces « » (U+F0B7) terminées par « ; » ou « . », une puce continuée sans nouvelle puce, les notions du thème | `pypdf` |
+| `construire_referentiel_emc_c2.py` | `emc-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` (identifiants, notions du thème, champ « qcm » : une connaissance oui, une attitude à développer non) | `pyyaml` |
+| `verifier_mot_pour_mot_emc_c2.py` | chaque libellé d'EMC retrouvé dans le texte ordinaire du PDF | `pypdf`, `pyyaml` |
+| `extraire_objectifs_arts_c2.py` | les arts plastiques du cycle 2 (lot 6 : annexe 1 de l'arrêté du 17 juillet 2020, BO n° 31, **un programme de cycle**) : les compétences travaillées (avec les domaines du socle), les attendus de fin de cycle, les connaissances de chaque question ; signale un mot coupé par une espace | `pypdf` |
+| `construire_referentiel_arts_c2.py` | `arts-plastiques-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` : les mêmes libellés dans les trois classes (identifiants, colonne, socle, champ « qcm ») | `pyyaml` |
+| `verifier_mot_pour_mot_arts_c2.py` | chaque libellé des arts plastiques retrouvé dans le texte ordinaire du PDF | `pypdf`, `pyyaml` |
+| `extraire_objectifs_musique_c2.py` | l'éducation musicale du cycle 2 (lot 7 : le même PDF que les arts plastiques) : les compétences, les attendus, et les connaissances et compétences associées avec leurs deux sortes de puces, « - » et « » (U+F0A7) | `pypdf` |
+| `construire_referentiel_musique_c2.py` | `education-musicale-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` : les mêmes libellés dans les trois classes (identifiants, colonne, socle, la sorte de puce dans `sous_theme`, champ « qcm ») | `pyyaml` |
+| `verifier_mot_pour_mot_musique_c2.py` | chaque libellé de l'éducation musicale retrouvé dans le texte ordinaire du PDF | `pypdf`, `pyyaml` |
 
 Méthode : `docs/etapes/etape-E2-programmes.md` (6e, 5e) ; `docs/Generateur-Procedural/cycle-2-cp-ce1-ce2.md` §11.4
 (français du cycle 2) ; `docs/Generateur-Procedural/lot-2-questionner-le-monde.md` §11.1 (sciences et
-histoire-géographie du cycle 2) ; `docs/Generateur-Procedural/lot-3-anglais.md` §11.1 (langues vivantes du cycle 2).
-(`docs/` est à côté du dépôt, non versionné.)
+histoire-géographie du cycle 2) ; `docs/Generateur-Procedural/lot-3-anglais.md` §11.1 (langues vivantes du cycle 2) ;
+`lot-5-maths-cycle-2.md` §9.1 (maths du cycle 2) ; `lot-4-emc.md` §6.2 (EMC) ; `lot-6-arts-plastiques.md` §6.3 (arts
+plastiques) ; `lot-7-education-musicale.md` §6.2 (éducation musicale). (`docs/` est à côté du dépôt, non versionné.)
 
 Les programmes de 2026, de bout en bout (les PDF téléchargés à part, dans un dossier vide) :
 
@@ -44,6 +54,21 @@ Le programme de langues vivantes (le PDF du BO n° 12 du 19 mars 2026, annexe 1 
 python -I scripts/programmes/extraire_objectifs_lv.py bo12.pdf 14 47 > anglais.json
 python -I scripts/programmes/construire_referentiel_lv.py anglais.json generateur/programmes
 python -I scripts/programmes/verifier_mot_pour_mot_c2.py <texte officiel.txt> generateur/programmes/anglais-cp.yaml
+```
+
+L'EMC (le PDF du BO n° 24 du 13 juin 2024, téléchargé à la main : `cache/emc-sources/bo/bo24.pdf`) ; les arts plastiques
+et l'éducation musicale (l'annexe 1 du BO n° 31 du 30 juillet 2020 : `cache/arts-sources/bo/`) :
+
+```bash
+python -I scripts/programmes/extraire_objectifs_emc_c2.py bo24.pdf > emc.json
+python -I scripts/programmes/construire_referentiel_emc_c2.py emc.json generateur/programmes
+python -I scripts/programmes/verifier_mot_pour_mot_emc_c2.py bo24.pdf generateur/programmes/emc-c*.yaml
+python -I scripts/programmes/extraire_objectifs_arts_c2.py annexe1.pdf > arts.json
+python -I scripts/programmes/construire_referentiel_arts_c2.py arts.json generateur/programmes
+python -I scripts/programmes/verifier_mot_pour_mot_arts_c2.py annexe1.pdf generateur/programmes/arts-plastiques-c*.yaml
+python -I scripts/programmes/extraire_objectifs_musique_c2.py annexe1.pdf > musique.json
+python -I scripts/programmes/construire_referentiel_musique_c2.py musique.json generateur/programmes
+python -I scripts/programmes/verifier_mot_pour_mot_musique_c2.py annexe1.pdf generateur/programmes/education-musicale-c*.yaml
 ```
 
 ## `conjugaison/` : les tables de conjugaison (`generateur/procedural/donnees/francais/`)
@@ -159,3 +184,8 @@ Méthode et mesure : `docs/Generateur-Procedural/controle-du-modele.md`.
 | `criteres/lot-1-francais.json` | les 20 demandes réelles du critère de fin du lot 1 (et la graine de chaque exercice accepté), pour `python -m generateur.entrainement aveugle chemins --demandes …` : `docs/Generateur-Procedural/lot-1-francais.md` §11.5 |
 | `criteres/lot-2-questionner-le-monde.json` | les 20 demandes réelles du critère de fin du lot 2 (10 en sciences, 10 en histoire-géographie), ce que l'enseignant complète dans le formulaire, la graine et l'exercice de chacune, pour la même comparaison : `docs/Generateur-Procedural/lot-2-questionner-le-monde.md` §11.6 |
 | `criteres/lot-3-anglais.json` | les 20 demandes réelles du critère de fin du lot 3 (12 au CE2, 4 au CE1, 4 au CP) et la graine de chacune, pour la même comparaison : `docs/Generateur-Procedural/lot-3-anglais.md` §11.7 |
+| `criteres/lot-5-maths.json` | les 20 demandes réelles du critère de fin du lot 5 (6 au CP, 7 au CE1, 7 au CE2), la graine et l'exercice de chacune : `docs/Generateur-Procedural/lot-5-maths-cycle-2.md` §9.9 |
+| `criteres/lot-4-emc.json` | les 20 demandes réelles du critère de fin du lot 4 (6 au CP, 7 au CE1, 7 au CE2), la graine et l'exercice de chacune : `docs/Generateur-Procedural/lot-4-emc.md` §6.8 |
+| `criteres/lot-6-arts-plastiques.json` | les 20 demandes réelles du critère de fin du lot 6 (6 au CP, 7 au CE1, 7 au CE2), la graine et l'exercice de chacune : `docs/Generateur-Procedural/lot-6-arts-plastiques.md` §6.8 |
+| `demandes-emc-jugement.json` | 7 demandes de jugement en EMC (les émotions, les règles de l'école, la politesse, le harcèlement, le bien commun, la devise), pour le banc du prompt : la consigne de l'EMC, `docs/Generateur-Procedural/lot-4-emc.md` §6.6 |
+| `demandes-arts-pratique.json` | 6 demandes d'arts plastiques qui partent au modèle (les œuvres, les peintres, décrire une œuvre, les émotions devant une œuvre, les couleurs complémentaires), pour le banc du prompt : une consigne essayée et non retenue, `docs/Generateur-Procedural/lot-6-arts-plastiques.md` §6.7 |
