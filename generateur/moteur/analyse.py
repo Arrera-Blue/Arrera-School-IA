@@ -243,6 +243,9 @@ MOTS_DES_MATIERES = {
                           r"aigue?s? (?:et|ou) graves?|graves? (?:et|ou) aigue?s?|(?:sons?|voix|notes?) (?:aigue?s?|graves?)|"
                           r"fort et doux|doux et fort|"
                           r"(?:hauteur|duree|intensite|timbre)s? (?:des|du|d'un) sons?|parametres? du son|timbres?\b(?!-)|"
+                          # « la hauteur, l'intensité et la durée d'un son » : deux paramètres cités ensemble (pas
+                          # l'intensité électrique, la physique)
+                          r"(?:hauteur|intensite|duree|timbre)\W+(?:et )?(?:l'|la |le )?(?:hauteur|intensite|duree|timbre)\b|"
                           r"sons? (?:forts?|doux|longs?|courts?)|sons? de la nature|voix (?:chantee|parlee)|"
                           r"chanter|chante juste|juste ou faux|pulsation|"
                           # écouter et comparer des sons (lot 7, étape 7.5) ; jamais les sons d'un mot (la phonologie)
@@ -260,7 +263,8 @@ NOMS_DES_MATIERES = {m: re.compile(r"\b(?:" + motifs + ")") for m, motifs in {
     "technologie": r"(?<!sciences et )(?<!science et )(?:technologi|techno\b)", "questionner-le-monde": r"questionner le monde|qlm\b",
     "sciences-et-technologie": r"sciences et technologie|sciences? et techno\b",
     "emc": r"emc\b|enseignement moral et civique|education civique", "arts-plastiques": r"arts? plastiques?",
-    "education-musicale": r"education musicale|musique\b"}.items()}
+    # « le vocabulaire musical » : la musique, pas le vocabulaire du français (critère de fin du lot 7)
+    "education-musicale": r"education musicale|musique\b|musica(?:le?s?|ux)\b"}.items()}
 POIDS_DU_NOM = 3
 
 

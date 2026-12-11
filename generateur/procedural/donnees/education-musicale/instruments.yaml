@@ -3,7 +3,8 @@
 # percussion) et comment on en joue, que le programme ne nomme pas (il parle de « diversité des matériaux sonores » et
 # de « petites percussions » : décision 2 du 11/12), définies par le Trésor de la langue française informatisé (TLFi,
 # CNRTL). Des questions entières, avec la bonne réponse, des mauvaises réponses (séparées par « | » ; trois sont tirées)
-# et l'explication ; chaque ligne cite sa source, et sa note recopie la définition lue. Tout est à relire. Écarté : le
+# et l'explication ; chaque ligne cite sa source, et sa note recopie la définition lue ; son sujet est l'instrument (deux
+# questions sur le même instrument ne viennent ensemble que s'il le faut). Tout est à relire. Écarté : le
 # piano (à cordes et frappé : sa famille se discute) ; « on frappe toujours une percussion » (les maracas s'agitent).
 # À relire par l'utilisateur : python -m generateur.procedural.tables relire education-musicale/instruments --par "…"
 description: 'Les familles d’instruments (à cordes, à vent, à percussion) et comment on en joue.'
@@ -67,6 +68,7 @@ proprietes:
   mauvaises: texte
   explication: texte
   classe: [CP, CE1, CE2]
+  sujet: texte
 cle: [question]
 lignes:
   - genre: familles
@@ -75,6 +77,7 @@ lignes:
     mauvaises: 'vent | percussion | clavier'
     explication: 'Le violon a quatre cordes, que l’on joue avec un archet.'
     classe: CE1
+    sujet: 'violon'
     source: tlfi_violon
     note: '« Instrument de musique à quatre cordes accordées par quintes » ; « dont on joue avec un archet »'
   - genre: familles
@@ -83,6 +86,7 @@ lignes:
     mauvaises: 'vent | percussion | clavier'
     explication: 'La guitare est un instrument à cordes pincées.'
     classe: CE1
+    sujet: 'guitare'
     source: tlfi_guitare
     note: '« Instrument à cordes pincées »'
   - genre: familles
@@ -91,6 +95,7 @@ lignes:
     mauvaises: 'cordes | percussion | clavier'
     explication: 'La flûte est un instrument à vent : c’est le souffle qui fait le son.'
     classe: CE1
+    sujet: 'flûte'
     source: tlfi_flute
     note: '« Instrument à vent généralement constitué d''un tube en bois ou en métal percé de trous »'
   - genre: familles
@@ -99,6 +104,7 @@ lignes:
     mauvaises: 'cordes | percussion | clavier'
     explication: 'La trompette est un instrument à vent, de la famille des cuivres.'
     classe: CE1
+    sujet: 'trompette'
     source: tlfi_trompette
     note: '« Instrument à vent de sonorité éclatante et brillante, muni d''une embouchure »'
   - genre: familles
@@ -107,6 +113,7 @@ lignes:
     mauvaises: 'cordes | vent | clavier'
     explication: 'Le tambour est un instrument à percussion : on frappe sa peau avec des baguettes.'
     classe: CE1
+    sujet: 'tambour'
     source: tlfi_tambour
     note: '« Instrument à percussion constitué d''une caisse cylindrique dont les fonds sont formés d''une peau tendue »'
   - genre: familles
@@ -115,6 +122,7 @@ lignes:
     mauvaises: 'cordes | vent | clavier'
     explication: 'Le triangle est un instrument à percussion, que l’on frappe avec une baguette.'
     classe: CE1
+    sujet: 'triangle'
     source: tlfi_triangle
     note: '« Instrument à percussion en acier, en forme de triangle »'
   - genre: familles
@@ -123,6 +131,7 @@ lignes:
     mauvaises: 'la flûte | le tambour | la trompette'
     explication: 'La harpe a des cordes que l’on pince avec les doigts.'
     classe: CE1
+    sujet: 'harpe'
     source: tlfi_harpe
     note: '« Instrument de musique, de forme triangulaire ou arquée, muni de cordes de longueur décroissante que l''on pince avec les doigts. »'
   - genre: familles
@@ -131,6 +140,7 @@ lignes:
     mauvaises: 'le violon | le triangle | la harpe'
     explication: 'La clarinette est un instrument à vent.'
     classe: CE1
+    sujet: 'clarinette'
     source: tlfi_clarinette
     note: '« Instrument à vent, à bec et à anche. »'
   - genre: familles
@@ -139,6 +149,7 @@ lignes:
     mauvaises: 'le violon | la flûte | la clarinette'
     explication: 'Le xylophone est un instrument à percussion : on frappe ses lames de bois.'
     classe: CE1
+    sujet: 'xylophone'
     source: tlfi_xylophone
     note: '« Instrument à percussion comportant une série de lames de bois de longueurs croissantes »'
   - genre: familles
@@ -147,6 +158,7 @@ lignes:
     mauvaises: 'vent | percussion | clavier'
     explication: 'Le violoncelle a quatre cordes, que l’on joue avec un archet.'
     classe: CE2
+    sujet: 'violoncelle'
     source: tlfi_violoncelle
     note: '« Instrument à quatre cordes accordées par quintes (do, sol, ré, la) et à archet »'
   - genre: familles
@@ -155,6 +167,7 @@ lignes:
     mauvaises: 'le tambour | les maracas | le xylophone'
     explication: 'La cymbale est un disque de métal ; le tambour a une peau, le xylophone des lames de bois.'
     classe: CE2
+    sujet: 'cymbale'
     source: tlfi_cymbale
     note: '« Instrument à percussion formé d''un disque de métal sonore »'
   - genre: jeu
@@ -163,6 +176,7 @@ lignes:
     mauvaises: 'on frappe dessus | on pince des cordes | on frotte un archet'
     explication: 'La flûte est un instrument à vent : c’est le souffle qui produit le son.'
     classe: CE1
+    sujet: 'flûte'
     source: tlfi_flute
     note: '« dans lequel l''impact du souffle sur l''arête de l''embouchure […] produit le son »'
   - genre: jeu
@@ -171,6 +185,7 @@ lignes:
     mauvaises: 'avec des baguettes | avec des mailloches | avec ses lèvres'
     explication: 'On joue du violon avec un archet, que l’on frotte sur les cordes.'
     classe: CE1
+    sujet: 'violon'
     source: tlfi_violon
     note: '« dont on joue avec un archet »'
   - genre: jeu
@@ -179,6 +194,7 @@ lignes:
     mauvaises: 'on souffle dedans | on frappe avec des baguettes | on la secoue'
     explication: 'Les cordes de la harpe se pincent avec les doigts.'
     classe: CE1
+    sujet: 'harpe'
     source: tlfi_harpe
     note: '« muni de cordes de longueur décroissante que l''on pince avec les doigts »'
   - genre: jeu
@@ -187,14 +203,34 @@ lignes:
     mauvaises: 'avec un archet | avec ses lèvres | avec une anche'
     explication: 'On fait résonner le tambour en frappant sa peau avec des baguettes.'
     classe: CE1
+    sujet: 'tambour'
     source: tlfi_tambour
     note: '« que l''on fait résonner en frappant la peau supérieure avec des baguettes »'
+  - genre: jeu
+    question: 'Comment joue-t-on de la guitare ?'
+    reponse: 'on pince ses cordes'
+    mauvaises: 'on souffle dedans | on la frappe avec des baguettes | on l’agite'
+    explication: 'La guitare est un instrument à cordes pincées : on pince ses cordes.'
+    classe: CE1
+    sujet: 'guitare'
+    source: tlfi_guitare
+    note: '« Instrument à cordes pincées »'
+  - genre: jeu
+    question: 'Avec quoi frappe-t-on les lames d’un xylophone ?'
+    reponse: 'avec des mailloches'
+    mauvaises: 'avec un archet | avec ses lèvres | avec une anche'
+    explication: 'On frappe les lames de bois du xylophone avec des mailloches.'
+    classe: CE1
+    sujet: 'xylophone'
+    source: tlfi_xylophone
+    note: '« comportant une série de lames de bois de longueurs croissantes » ; « que l''on frappe au moyen de mailloches »'
   - genre: jeu
     question: 'Comment joue-t-on des maracas ?'
     reponse: 'on les agite'
     mauvaises: 'on souffle dedans | on pince des cordes | on frotte un archet'
     explication: 'Les maracas sont des boules remplies de petits corps durs, que l’on agite pour marquer le rythme.'
     classe: CE2
+    sujet: 'maracas'
     source: tlfi_maracas
     note: '« que l''on utilise généralement par paire en les agitant pour marquer le rythme »'
   - genre: jeu
@@ -203,6 +239,7 @@ lignes:
     mauvaises: 'verre | tissu | papier'
     explication: 'Le xylophone a des lames de bois, que l’on frappe avec des mailloches.'
     classe: CE2
+    sujet: 'xylophone'
     source: tlfi_xylophone
     note: '« comportant une série de lames de bois de longueurs croissantes » ; « que l''on frappe au moyen de mailloches »'
   - genre: jeu
@@ -211,6 +248,7 @@ lignes:
     mauvaises: 'bois | verre | carton'
     explication: 'Le triangle est en acier, un métal.'
     classe: CE2
+    sujet: 'triangle'
     source: tlfi_triangle
     note: '« Instrument à percussion en acier, en forme de triangle »'
   - genre: jeu
@@ -219,5 +257,6 @@ lignes:
     mauvaises: 'à dire les paroles | à remplacer la voix | à accorder les violons'
     explication: 'Les percussions ont surtout un rôle rythmique.'
     classe: CE2
+    sujet: 'percussion'
     source: tlfi_percussion
     note: '« Instrument dont on joue en le frappant et dont le rôle est surtout rythmique »'

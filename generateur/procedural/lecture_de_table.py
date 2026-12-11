@@ -2,7 +2,10 @@
 ligne est une question entière, sa bonne réponse, ses mauvaises réponses (séparées par « | » ; trois sont tirées) et son
 explication, qui cite la source. La classe d'une ligne est la première où elle peut être posée ; elle sert aussi dans les
 classes suivantes (une révision). Chaque énoncé est unique dans sa table : N3 refuse deux énoncés identiques dans un
-exercice. Une ligne peut décrire une figure (des pastilles de couleur : moteur/figures.py), que `figure` traduit."""
+exercice. Une ligne peut décrire une figure (des pastilles de couleur : moteur/figures.py), que `figure` traduit. Une
+table peut donner à chaque ligne un `sujet` : deux lignes du même sujet (« le contraire de chanter juste », « le contraire
+de chanter faux » : l'une donne la réponse de l'autre) ne viennent ensemble que s'il ne reste pas assez d'autres sujets
+(`Squelette.sujet` ; l'éducation musicale, lot 7)."""
 
 import random
 from collections.abc import Callable
@@ -29,4 +32,5 @@ def question(matiere: str, table: str, nom: str, genre: str, rng: random.Random,
         genre=f"{nom}.{genre}", enonce=ligne["question"], reponse=ligne["reponse"],
         distracteurs=distracteurs(ligne["reponse"], mauvaises),
         explication=ligne["explication"], cle=(table, ligne["question"]),
+        sujet=(table, ligne["sujet"]) if ligne.get("sujet") else None,
         figure=figure(ligne) if figure else None)
