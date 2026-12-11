@@ -209,7 +209,7 @@ def test_les_generateurs_ranges_par_matiere():
     from generateur import procedural
     paquets = procedural.matieres()
     assert list(paquets) == ["maths", "francais", "histoire-geo", "sciences-et-technologie", "anglais",
-                             "emc", "arts-plastiques"]  # lots 1, 2, 3, 4, 6
+                             "emc", "arts-plastiques", "education-musicale"]  # lots 1 à 7
     noms = [m.NOM for p in paquets.values() for m in p.generateurs()]
     assert len(noms) == len(set(noms)) == len(procedural.notions())  # un nom n'est jamais pris deux fois
     for matiere, paquet in paquets.items():
