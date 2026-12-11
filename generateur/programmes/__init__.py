@@ -37,8 +37,9 @@ _SEGMENTS = "|".join(n.lower() for n in NIVEAUX)
 # (lot 3, programme de langues vivantes de 2026 : docs/Generateur-Procedural/lot-3-anglais.md) ; l'EMC du cycle 2 (lot 4,
 # programme du 29 mai 2024, au CE2 depuis la rentrée 2026 : docs/Generateur-Procedural/lot-4-emc.md) ; les arts plastiques
 # du cycle 2 (lot 6, programme du cycle 2 de 2020 : un programme de cycle, les mêmes attendus dans les trois classes ;
-# docs/Generateur-Procedural/lot-6-arts-plastiques.md)
-_MATIERES = "maths|francais|sciences-et-technologie|histoire-geo|anglais|emc|arts-plastiques"
+# docs/Generateur-Procedural/lot-6-arts-plastiques.md) ; l'éducation musicale du cycle 2 (lot 7, le même programme de
+# cycle : docs/Generateur-Procedural/lot-7-education-musicale.md)
+_MATIERES = "maths|francais|sciences-et-technologie|histoire-geo|anglais|emc|arts-plastiques|education-musicale"
 ID_THEME = re.compile(rf"^({_MATIERES})\.({_SEGMENTS})\.[a-z0-9]+(?:-[a-z0-9]+)*$")
 ID_ATTENDU = re.compile(rf"^({_MATIERES})\.({_SEGMENTS})\.[a-z0-9]+(?:-[a-z0-9]+)*\.\d{{2}}$")
 CHAMPS_SOURCE = ("texte", "arrete", "nor", "bo", "url", "en_vigueur", "extrait", "releve")
@@ -181,7 +182,7 @@ MOTS_VIDES = {"les", "des", "une", "aux", "sur", "pour", "par", "avec", "dans", 
               "anglais", "english", "sixieme", "cinquieme", "facile", "difficile", "moyen",
               # le nom de la matière : « arts plastiques » est dans le titre d'un thème (« Se repérer dans les domaines liés
               # aux arts plastiques… »), qui ne doit pas l'emporter pour autant (lot 6, étape 6.4)
-              "arts", "plastique", "plastiques"}
+              "arts", "plastique", "plastiques", "education", "musicale", "musical"}
 
 
 def _racines(texte: str) -> set[str]:

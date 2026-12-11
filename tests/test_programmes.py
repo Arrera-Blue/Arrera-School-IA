@@ -19,10 +19,10 @@ def test_le_referentiel_est_sain():
     assert programmes.verifier() == []
 
 
-def test_vingt_cinq_programmes_sources_citees():
+def test_vingt_huit_programmes_sources_citees():
     documents = {(d["matiere"], d["niveau"]): d for d in programmes.documents()}
     cycle_2 = {(m, n) for m in ("francais", "sciences-et-technologie", "histoire-geo", "anglais", "maths", "emc",
-                                "arts-plastiques") for n in ("CP", "CE1", "CE2")}
+                                "arts-plastiques", "education-musicale") for n in ("CP", "CE1", "CE2")}
     assert set(documents) == {("maths", "6e"), ("maths", "5e"), ("francais", "6e"), ("francais", "5e")} | cycle_2
     for (matiere, niveau), doc in documents.items():
         source = doc["source"]
@@ -32,7 +32,7 @@ def test_vingt_cinq_programmes_sources_citees():
             assert doc["cycle"] == 2 and source["nor"] == "MENE2608631A" and source["bo"] == "BO n° 22 du 28 mai 2026"
         elif matiere == "emc":  # lot 4 du cycle 2 (08/12) : le programme du 29 mai 2024, au CE2 depuis la rentrée 2026
             assert doc["cycle"] == 2 and source["nor"] == "MENE2413934A" and source["bo"] == "BO n° 24 du 13 juin 2024"
-        elif matiere == "arts-plastiques":  # lot 6 du cycle 2 (10/12) : le programme du cycle 2 de 2020, par cycle
+        elif matiere in ("arts-plastiques", "education-musicale"):  # lots 6 et 7 (10/12) : le programme du cycle 2 de 2020
             assert doc["cycle"] == 2 and source["nor"] == "MENE2018714A" and source["bo"] == "BO n° 31 du 30 juillet 2020"
         elif matiere == "anglais":  # lot 3 du cycle 2 (25/11) : le programme de langues vivantes de 2026
             assert doc["cycle"] == 2 and source["nor"] == "MENE2602911A" and source["bo"] == "BO n° 12 du 19 mars 2026"
@@ -43,9 +43,9 @@ def test_vingt_cinq_programmes_sources_citees():
         else:
             assert doc["cycle"] == 4 and source["nor"] == "MENE2602912A" and source["bo"] == "BO n° 10 du 5 mars 2026"
     # 368 libellés relevés le 21/10/2026, 182 le 10/11/2026, 163 le 16/11/2026, 259 le 25/11/2026, 226 le 07/12/2026,
-    # 35 le 08/12/2026, 87 le 10/12/2026 (29 par classe : un programme de cycle) : tout ajout ou retrait doit être
-    # voulu (et la doc mise à jour)
-    assert len(programmes.lister()) == 1320
+    # 35 le 08/12/2026, 87 et 117 le 10/12/2026 (29 et 39 par classe : des programmes de cycle) : tout ajout ou retrait
+    # doit être voulu (et la doc mise à jour)
+    assert len(programmes.lister()) == 1437
     assert {(m, n): len(programmes.lister(m, n)) for m, n in documents} == {
         ("maths", "6e"): 95, ("maths", "5e"): 104, ("francais", "6e"): 85, ("francais", "5e"): 84,
         ("francais", "CP"): 70, ("francais", "CE1"): 60, ("francais", "CE2"): 52,
@@ -54,7 +54,8 @@ def test_vingt_cinq_programmes_sources_citees():
         ("histoire-geo", "CE2"): 27, ("anglais", "CP"): 62, ("anglais", "CE1"): 87, ("anglais", "CE2"): 110,
         ("maths", "CP"): 68, ("maths", "CE1"): 82, ("maths", "CE2"): 76,
         ("emc", "CP"): 16, ("emc", "CE1"): 13, ("emc", "CE2"): 6,
-        ("arts-plastiques", "CP"): 29, ("arts-plastiques", "CE1"): 29, ("arts-plastiques", "CE2"): 29}
+        ("arts-plastiques", "CP"): 29, ("arts-plastiques", "CE1"): 29, ("arts-plastiques", "CE2"): 29,
+        ("education-musicale", "CP"): 39, ("education-musicale", "CE1"): 39, ("education-musicale", "CE2"): 39}
 
 
 def test_l_emc_du_cycle_2():
@@ -92,6 +93,23 @@ def test_les_arts_plastiques_du_cycle_2():
     assert [t["theme"] for t in programmes.arbre("arts-plastiques", "CE2", True)["themes"]] == [
         "Expérimenter, produire, créer", "Se repérer dans les domaines liés aux arts plastiques, être sensible aux questions de l’art.",
         "La représentation du monde", "L’expression des émotions"]
+
+
+def test_l_education_musicale_du_cycle_2():
+    """Lot 7, étape 7.1 (docs/Generateur-Procedural/lot-7-education-musicale.md §6.2) : le programme du cycle 2 de 2020,
+    mot pour mot (scripts/programmes/verifier_mot_pour_mot_musique_c2.py : 117 libellés sur 117) ; un programme de cycle ;
+    deux sortes de puces dans les connaissances et compétences associées (sous_theme) ; le champ « qcm » : le vocabulaire
+    que nomme le programme, les grandes œuvres du patrimoine."""
+    attendus = {n: programmes.lister("education-musicale", n) for n in ("CP", "CE1", "CE2")}
+    assert {n: len(liste) for n, liste in attendus.items()} == {"CP": 39, "CE1": 39, "CE2": 39}
+    assert [a.libelle for a in attendus["CP"]] == [a.libelle for a in attendus["CE1"]] == [a.libelle for a in attendus["CE2"]]
+    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CP": 5, "CE1": 5, "CE2": 5}
+    sortes = [a.sous_theme for a in attendus["CE1"] if a.sous_theme]
+    assert (sortes.count("Compétences associées"), sortes.count("Connaissances")) == (14, 13)
+    assert programmes.libelle("education-musicale.cp.chanter-associees.09") == (
+        "Éléments de vocabulaire concernant l’usage musical de la voix : fort, doux, aigu, grave, faux, juste, etc.")
+    assert programmes.attendu("education-musicale.ce2.ecouter-comparer-associees.04").qcm  # le lexique : timbre, tempo…
+    assert not programmes.attendu("education-musicale.cp.chanter.01").qcm  # chanter une mélodie : une pratique
 
 
 def test_les_maths_du_cycle_2():
