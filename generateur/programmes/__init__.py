@@ -28,9 +28,12 @@ import yaml
 
 DOSSIER = Path(__file__).parent
 # les classes, dans l'ordre de la scolarité (`rang`) ; le cycle 2 depuis le générateur procédural du cycle 2 (lot 0,
-# docs/Generateur-Procedural/cycle-2-cp-ce1-ce2.md) ; le cycle 3 n'a pas encore le CM1 ni le CM2
-NIVEAUX = ("CP", "CE1", "CE2", "6e", "5e", "4e", "3e")
-CYCLES = {"CP": 2, "CE1": 2, "CE2": 2, "6e": 3, "5e": 4, "4e": 4, "3e": 4}
+# docs/Generateur-Procedural/cycle-2-cp-ce1-ce2.md) ; le CM1 et le CM2 depuis le lot 8
+# (docs/Generateur-Procedural/cycle-3-cm1-cm2.md)
+NIVEAUX = ("CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e")
+CYCLES = {"CP": 2, "CE1": 2, "CE2": 2, "CM1": 3, "CM2": 3, "6e": 3, "5e": 4, "4e": 4, "3e": 4}
+# l'école élémentaire, du CP au CM2 : ses matières de 2026 (« sciences et technologie », « histoire-géographie »)
+ECOLE = ("CP", "CE1", "CE2", "CM1", "CM2")
 _SEGMENTS = "|".join(n.lower() for n in NIVEAUX)
 # les matières du référentiel : les maths et le français (E2, étape 0.4) ; les sciences et l'histoire-géographie du
 # cycle 2 (lot 2, programmes de 2026 : docs/Generateur-Procedural/lot-2-questionner-le-monde.md) ; l'anglais du cycle 2

@@ -1,11 +1,11 @@
-{%- set enfant = niveau in ("CP", "CE1", "CE2", "6e") -%}
+{%- set enfant = niveau in ("CP", "CE1", "CE2", "CM1", "CM2", "6e") -%}
 {#- cycle 2, décision 9 : au CP et au CE1, « Écouter » ouvert d'office ; un écran « Commencer » d'abord (un navigateur
     refuse le son avant un premier clic) -#}
 {%- set lire_d_office = niveau in ("CP", "CE1") -%}
 {%- set libelles = {"maths": "Mathématiques", "francais": "Français", "histoire-geo": "Histoire-géographie", "svt": "SVT",
      "physique-chimie": "Physique-chimie", "anglais": "Anglais", "technologie": "Technologie",
      "sciences-et-technologie": "Sciences et technologie", "questionner-le-monde": "Questionner le monde", "emc": "Enseignement moral et civique",
-     "arts-plastiques": "Arts plastiques", "education-musicale": "Éducation musicale"} -%}
+     "arts-plastiques": "Arts plastiques", "education-musicale": "Éducation musicale", "histoire-des-arts": "Histoire des arts"} -%}
 <!DOCTYPE html>
 <html lang="fr">
 <head>

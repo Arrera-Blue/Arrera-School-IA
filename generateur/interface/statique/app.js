@@ -9,6 +9,7 @@
     "physique-chimie": "Physique-chimie", "anglais": "Anglais", "technologie": "Technologie",
     "sciences-et-technologie": "Sciences et technologie", "questionner-le-monde": "Questionner le monde", "emc": "Enseignement moral et civique",
     "arts-plastiques": "Arts plastiques", "education-musicale": "Éducation musicale",
+    "histoire-des-arts": "Histoire des arts",
   };
   // « questionner le monde » (2020) est devenu « sciences et technologie » et « histoire-géographie » (programmes de
   // 2026, lot 2 du cycle 2) : gardé pour les exercices déjà faits (la banque), plus proposé pour en faire de nouveaux

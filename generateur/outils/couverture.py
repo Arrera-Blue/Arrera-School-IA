@@ -64,7 +64,8 @@ def section_couverture() -> list[str]:
             lie = lies.get((matiere, classe), set())
             ligne = (len(tous), len(qcm), sum(a.id in lie for a in tous), sum(a.id in lie for a in qcm))
             lignes.append(f"| {NOMS.get(matiere, matiere)} | {classe} | " + " | ".join(map(str, ligne)) + " |")
-            groupe = "le cycle 2 (CP à CE2)" if programmes.cycle(classe) == 2 else "le collège"
+            groupe = ("le cycle 2 (CP à CE2)" if programmes.cycle(classe) == 2 else
+                      "le CM1 et le CM2" if classe in ("CM1", "CM2") else "le collège")
             totaux[groupe] = [t + v for t, v in zip(totaux[groupe], ligne)]
     lignes.append("")
     for groupe, (tous, qcm, lie, qcm_lie) in totaux.items():
