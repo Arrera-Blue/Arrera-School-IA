@@ -25,7 +25,7 @@ UTILISATEUR, DELEGUEE, PAS_DECIDE = "l'utilisateur", "déléguée", "pas décid�
 MARQUES_DELEGUEES = (aveugle.PAR_CLAUDE, aveugle.DELEGUEE, "Accepté par Claude")
 MATIERES = {"francais": "français", "histoire-geo": "histoire-géographie", "sciences-et-technologie": "sciences",
             "maths": "maths", "anglais": "anglais"}
-CLASSES = ("CP", "CE1", "CE2", "6e", "5e", "4e", "3e")
+CLASSES = ("CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e")
 # au CP et au CE1, l'anglais s'entend (lot 3, étape 3.5) : le modèle seul l'écrit, et ne pouvait pas réussir
 A_L_ECOUTE = ("CP", "CE1")
 

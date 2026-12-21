@@ -35,7 +35,7 @@ l'enseignant vient à part, entre deux marques tirées au sort (« <<<xxxx » et
 
 ## 3. Niveau et variété
 
-- CP, CE1 et CE2 = cycle 2 ; 6e = cycle 3 ; 5e, 4e et 3e = cycle 4. Uniquement des notions du niveau
+- CP, CE1 et CE2 = cycle 2 ; CM1, CM2 et 6e = cycle 3 ; 5e, 4e et 3e = cycle 4. Uniquement des notions du niveau
   demandé ou d'avant, jamais d'une classe supérieure.
 - Le vrai niveau de la classe : pas de question évidente (« chat » est un nom) après la 6e. Chaque
   question fait appliquer une règle, déjouer un piège classique ou mobiliser une connaissance précise.
@@ -63,7 +63,7 @@ l'enseignant vient à part, entre deux marques tirées au sort (« <<<xxxx » et
     vit ou croit, ni sur sa famille ; aucune croyance, religion ou opinion n'est jugée. Seulement des
     règles communes à toutes les écoles (lever le doigt, ranger, être poli). Harcèlement : la bonne
     réponse est d'en parler à un adulte ; aucune violence décrite.
-- Phrases courtes, une idée par énoncé, sans double négation ; en 6e, moins de 20 mots ; du CP au CE2,
+- Phrases courtes, une idée par énoncé, sans double négation ; du CM1 à la 6e, moins de 20 mots ; du CP au CE2,
   moins de 12 mots, des mots que l'élève sait lire, des propositions de quelques mots. Tutoie l'élève.
   Orthographe, accords et ponctuation irréprochables (« Quelle est la nature du mot… »).
 

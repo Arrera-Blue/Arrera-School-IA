@@ -76,7 +76,7 @@ def test_lecture_du_nombre_et_de_la_classe():
     assert [lire_nombre_de_questions(t) for t in ("8 questions", "dix questions", "une douzaine de questions",
                                                   "une question", "sans nombre")] == [8, 10, 12, None, None]
     assert [lire_classe(t) for t in ("pour des 4e", "en 6ème", "classe de troisième", "en CM2")] == \
-        ["4e", "6e", "3e", None]
+        ["4e", "6e", "3e", "CM2"]  # le CM2 depuis le lot 8 (docs/Generateur-Procedural/cycle-3-cm1-cm2.md)
     # l'école (cycle 2) ; « ce 2 » en minuscules n'est pas une classe
     assert [lire_classe(t) for t in ("au CP", "pour des ce1", "en CE 2", "cours préparatoire", "cours elementaire 1re annee",
                                      "cours élémentaire deuxième année", "à rendre pour ce 2 mai", "un cp")] == \

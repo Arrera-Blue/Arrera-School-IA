@@ -45,8 +45,10 @@ NOMBRE_DE_QUESTIONS = re.compile(
 # 2e année ») : « ce 2 » en minuscules n'est pas une classe (« pour ce 2 mai »)
 CLASSE = re.compile(
     r"\b([3-6])(?:e|è|ème|eme)\b|\b(sixième|cinquième|quatrième|troisième)s?\b|"
-    r"\b(cp|ce[12]|(?-i:CE [12]))\b|"
-    r"\b(cours pr[ée]paratoire|cours [ée]l[ée]mentaire (?:1re|1ère|premi[èe]re|2e|deuxi[èe]me) ann[ée]e)\b",
+    # « cm2 » en minuscules est aussi l'unité d'aire (« 4 cm2 », « convertir en cm2 ») : la classe en majuscules, ou sans
+    # nombre ni « en » devant
+    r"\b((?-i:CM[12])|cp|ce[12]|cm1|(?<!\d)(?<!\d )(?<!\ben )cm2|(?-i:C[EM] [12]))\b|"
+    r"\b(cours pr[ée]paratoire|cours (?:[ée]l[ée]mentaire|moyen) (?:1re|1ère|premi[èe]re|2e|deuxi[èe]me) ann[ée]e)\b",
     re.IGNORECASE)
 CLASSES_EN_LETTRES = {"sixième": "6e", "cinquième": "5e", "quatrième": "4e", "troisième": "3e"}
 
@@ -61,7 +63,7 @@ def lire_nombre_de_questions(texte: str) -> int | None:
 
 def lire_classe(texte: str) -> str | None:
     """« pour des 4e », « en 4ème », « classe de quatrième » → « 4e » ; « au CP », « des ce1 », « cours élémentaire
-    2e année » → « CP », « CE1 », « CE2 »."""
+    2e année », « des CM2 », « cours moyen 1re année » → « CP », « CE1 », « CE2 », « CM2 », « CM1 »."""
     m = CLASSE.search(texte or "")
     if not m:
         return None
@@ -72,7 +74,12 @@ def lire_classe(texte: str) -> str | None:
     if m[3]:
         return m[3].upper().replace(" ", "")
     long = sans_accents(m[4])
-    return "CP" if "preparatoire" in long else "CE1" if ("1re" in long or "premiere" in long) else "CE2"
+    if "preparatoire" in long:
+        return "CP"
+    premiere = "1re" in long or "premiere" in long
+    if "moyen" in long:
+        return "CM1" if premiere else "CM2"
+    return "CE1" if premiere else "CE2"
 
 
 # --- la difficulté, le type, la matière ----------------------------------------------------------
@@ -153,7 +160,7 @@ MOTS_DES_MATIERES = {
                 r"types? de phrases?|formes? (?:negative|affirmative|exclamative)|"
                 r"phrases? (?:negative|affirmative|exclamative|interrogative|declarative|imperative)|"
                 r"contraires?\b|familles? de mots|niveaux? de langue|prefixe|mots? generiques?",
-    "histoire-geo": r"histoire|hist-geo|geographi|revolution|guerres?\b|moyen age|antiquite|rois?\b|empire|"
+    "histoire-geo": r"histoire(?! des arts)|hist-geo|geographi|revolution|guerres?\b|moyen age|antiquite|rois?\b|empire|"
                     r"napoleon|louis xiv|renaissance|republique|colonis|decolonis|mondialisation|continent|"
                     r"capitale|urbanisation|chretiente|croisade|egypte|grece|grecs?\b|rome\b|romains?\b|"
                     r"1789|shoah|guerre froide|union europeenne|mediterranee|seigneur|feodal|chateau fort|"
@@ -253,16 +260,19 @@ MOTS_DES_MATIERES = {
                           # les instruments (lot 7, étape 7.4) ; jamais « le triangle » seul (la géométrie)
                           r"violons?\b|violoncelles?|flutes?\b|trompettes?|clarinettes?|xylophones?|guitares?|harpes?\b|"
                           r"tambours?\b|cymbales?|maracas|archets?\b",
+    # le CM1 et le CM2 (lot 8) : l'histoire des arts, nommée ; ses notions viendront avec son lot
+    "histoire-des-arts": r"histoire des arts",
 }
 MATIERES_RE = {m: re.compile(r"\b(?:" + motifs + ")") for m, motifs in MOTS_DES_MATIERES.items()}
 # le nom de la matière, quand l'enseignant le cite, l'emporte sur un mot-clé d'une autre matière : « verbes
 # irréguliers anglais » est de l'anglais, pas du français
 NOMS_DES_MATIERES = {m: re.compile(r"\b(?:" + motifs + ")") for m, motifs in {
-    "maths": r"maths?\b|mathemati", "francais": FRANCAIS + r"|langue francaise", "histoire-geo": r"histoire|geographi",
+    "maths": r"maths?\b|mathemati", "francais": FRANCAIS + r"|langue francaise", "histoire-geo": r"histoire(?! des arts)|geographi",
     "svt": r"svt\b|sciences de la vie", "physique-chimie": r"physique|chimie", "anglais": r"anglais|english",
     "technologie": r"(?<!sciences et )(?<!science et )(?:technologi|techno\b)", "questionner-le-monde": r"questionner le monde|qlm\b",
     "sciences-et-technologie": r"sciences et technologie|sciences? et techno\b",
     "emc": r"emc\b|enseignement moral et civique|education civique", "arts-plastiques": r"arts? plastiques?",
+    "histoire-des-arts": r"histoire des arts",
     # « le vocabulaire musical » : la musique, pas le vocabulaire du français (critère de fin du lot 7)
     "education-musicale": r"education musicale|musique\b|musica(?:le?s?|ux)\b"}.items()}
 POIDS_DU_NOM = 3
@@ -288,11 +298,11 @@ ANCIEN_NOM = ("« questionner le monde » est devenu « sciences et technologie 
 
 
 def matiere_de_la_classe(matiere: str | None, niveau: str | None, permises: list[str], texte: str = "") -> str | None:
-    """La matière d'une demande, dans les noms de sa classe. Au cycle 2 : les SVT, la physique-chimie et la technologie
+    """La matière d'une demande, dans les noms de sa classe. À l'école (du CP au CM2) : les SVT, la physique-chimie et la technologie
     deviennent « sciences et technologie » ; « questionner le monde », l'ancien nom (2020), devient l'une des deux
     matières de 2026 selon les mots de la demande (« les saisons » : histoire-géographie ; « les animaux » : sciences),
     ou None si rien ne les départage."""
-    if programmes.cycle(niveau) != 2 or "sciences-et-technologie" not in permises:
+    if niveau not in programmes.ECOLE or "sciences-et-technologie" not in permises:
         return matiere
     if matiere in VERS_SCIENCES:
         return "sciences-et-technologie"

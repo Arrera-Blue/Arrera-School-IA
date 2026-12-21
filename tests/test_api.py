@@ -135,7 +135,7 @@ def test_la_page_et_sa_politique_de_securite(client):
     csp = page.headers["content-security-policy"]
     assert "script-src 'self'" in csp and "frame-ancestors 'none'" in csp and "unsafe-inline" not in csp
     assert client.get("/statique/app.js").status_code == 200
-    assert client.get("/api/types").json()["types"][0]["niveaux"] == ["CP", "CE1", "CE2", "6e", "5e", "4e", "3e"]
+    assert client.get("/api/types").json()["types"][0]["niveaux"] == ["CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e"]
 
 
 def test_analyser(client):
@@ -219,7 +219,7 @@ def test_un_echec_est_explique(client):
 
 @pytest.mark.parametrize("demande, message", [
     ({"matiere": "cuisine"}, "matiere « cuisine » inconnue"),
-    ({"niveau": "CM2"}, "niveau « CM2 » inconnue"),
+    ({"niveau": "CM3"}, "niveau « CM3 » inconnue"),  # le CM2 existe depuis le lot 8
     ({"nb_questions": 40}, "de 3 à 15"),
     ({"notion": " ", "demande_enseignant": None}, "indiquer la notion"),
     ({"type": "dissertation"}, "type « dissertation » inconnu"),

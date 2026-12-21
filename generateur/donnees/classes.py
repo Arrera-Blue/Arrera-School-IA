@@ -22,7 +22,7 @@ from generateur import programmes
 from generateur.donnees import codes, images, journal
 from generateur.donnees.base import Base, maintenant_iso
 
-NIVEAUX = programmes.NIVEAUX  # du CP à la 3e (le CM1 et le CM2 pas encore)
+NIVEAUX = programmes.NIVEAUX  # du CP à la 3e (le CM1 et le CM2 depuis le lot 8 du générateur procédural)
 ELEVES_MAX = 40
 NOM_MAX = 60
 NOM_CLASSE_MAX = 30
@@ -146,7 +146,7 @@ def _vue_eleve(ligne: sqlite3.Row) -> dict:
 
 
 # les élèves qui se connectent avec 4 images : un enfant de CP ne tape pas un mot de passe (choix du 10/11)
-CLASSES_AUX_IMAGES = ("CP", "CE1", "CE2", "6e")
+CLASSES_AUX_IMAGES = ("CP", "CE1", "CE2", "CM1", "CM2", "6e")
 
 
 def connexion_du_niveau(niveau: str) -> str:

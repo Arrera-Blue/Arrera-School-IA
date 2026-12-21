@@ -21,7 +21,10 @@ MATIERE, NIVEAUX = "education-musicale", CYCLE_2
 TABLES = ("son",)
 MOTS_CLES = ("aigu", "grave", "fort et doux", "doux et fort", "intensite", "hauteur", "duree", "tempo", "timbre",
              "juste", "faux", "voix", "parametres du son", "qualites du son", "vocabulaire du son",
-             "vocabulaire musical", "vocabulaire de la musique", "son", "lent", "rapide")
+             "vocabulaire musical", "vocabulaire de la musique",
+             # « son » et « lent » : des mots entiers, jamais dans « conjugaison », « chanson », « saison » ni
+             # « excellent » (la demande sans matière les cherchait partout ; trouvé au lot 8)
+             "le son", "un son", "du son", "des sons", "les sons", "sons ", " lent", "rapide")
 # les familles d'instruments : leur générateur (« le timbre des instruments » reste ici)
 # écouter des sons : le générateur `ecoute` (les sons fabriqués, étape 7.5)
 EXCLUS = ("instruments de musique", "familles d'instruments", "instruments a ", "instrument a ", *_ECOUTE)

@@ -50,7 +50,9 @@ def base_avant_006(dossier: Path) -> sqlite3.Connection:
 
 def test_la_migration_006_garde_tout_et_ouvre_le_cycle_2(tmp_path):
     conn = base_avant_006(tmp_path)
-    assert module_base.migrer(conn, MIGRATIONS) == ["006_classes_cycle2"]
+    # la 006 seule (la 007, le CM1 et le CM2 : tests/test_cm1_cm2.py)
+    shutil.copy(MIGRATIONS / "006_classes_cycle2.sql", tmp_path / "migrations")
+    assert module_base.migrer(conn, tmp_path / "migrations") == ["006_classes_cycle2"]
     assert conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1  # remises comme avant
     assert conn.execute("SELECT id, nom, niveau, connexion, dernier_numero FROM classe").fetchall() == \
         [(7, "6e B", "6e", "images", 2)]
@@ -93,15 +95,16 @@ def test_une_migration_qui_casse_une_cle_etrangere_est_annulee(tmp_path):
 # --- les classes et les matières, d'accord partout ------------------------------------------------
 
 def test_les_classes_sont_les_memes_partout():
+    """Le CP, le CE1 et le CE2 (lot 0) ; le CM1 et le CM2 depuis le lot 8 (docs/Generateur-Procedural/cycle-3-cm1-cm2.md)."""
     schema = registre.charger("qcm").schema["properties"]
-    attendues = ["CP", "CE1", "CE2", "6e", "5e", "4e", "3e"]
+    attendues = ["CP", "CE1", "CE2", "CM1", "CM2", "6e", "5e", "4e", "3e"]
     assert list(programmes.NIVEAUX) == list(classes.NIVEAUX) == schema["niveau"]["enum"] == attendues
     assert list(typing.get_args(api.NouvelleClasse.model_fields["niveau"].annotation)) == attendues
     page = (RACINE / "generateur/interface/statique/index.html").read_text(encoding="utf-8")
     assert all(f'<option value="{n}"' in page for n in attendues)
-    assert classes.CLASSES_AUX_IMAGES == ("CP", "CE1", "CE2", "6e")
+    assert classes.CLASSES_AUX_IMAGES == ("CP", "CE1", "CE2", "CM1", "CM2", "6e")
     eleve = (RACINE / "generateur/classe/statique/eleve.js").read_text(encoding="utf-8")
-    assert 'const ENFANT = ["CP", "CE1", "CE2", "6e"]' in eleve
+    assert 'const ENFANT = ["CP", "CE1", "CE2", "CM1", "CM2", "6e"]' in eleve
 
 
 def test_chaque_matiere_a_son_nom_partout():
@@ -143,14 +146,14 @@ def test_un_exercice_du_cycle_2_entre_dans_la_banque(tmp_path, monkeypatch, nive
 # --- le référentiel ---------------------------------------------------------------------------------
 
 def test_cycle_segment_et_ordre_des_classes():
-    assert [programmes.cycle(n) for n in ("CP", "CE1", "CE2", "6e", "5e", "3e", "CM1", None)] == \
-        [2, 2, 2, 3, 4, 4, None, None]
+    assert [programmes.cycle(n) for n in ("CP", "CE1", "CE2", "6e", "5e", "3e", "CM1", "CM3", None)] == \
+        [2, 2, 2, 3, 4, 4, 3, None, None]  # le CM1 depuis le lot 8
     assert [programmes.segment(n) for n in ("CP", "CE1", "6e")] == ["cp", "ce1", "6e"]
     assert programmes.rang("CP") < programmes.rang("CE2") < programmes.rang("6e") < programmes.rang("3e")
     assert programmes.ID_ATTENDU.match("francais.ce1.conjugaison.03")
     assert programmes.ID_THEME.match("francais.cp.lecture")
     assert not programmes.ID_ATTENDU.match("francais.CE1.conjugaison.03")  # en minuscules dans un identifiant
-    assert not programmes.ID_ATTENDU.match("francais.cm1.conjugaison.03")
+    assert not programmes.ID_ATTENDU.match("francais.cm3.conjugaison.03")
     assert programmes.verifier() == []
 
 
