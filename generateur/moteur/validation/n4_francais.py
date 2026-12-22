@@ -35,9 +35,24 @@ def mots() -> frozenset[str]:
     return frozenset(m for m in gzip.decompress(LEXIQUE.read_bytes()).decode("utf-8").split("\n") if m)
 
 
+@cache
+def formes_des_conjugaisons() -> frozenset[str]:
+    """Les mots des tables de conjugaison du générateur, chaque forme comparée à Verbiste : Lexique ne donne pas toutes
+    les formes rares (« vous vîntes », « ils nettoieront », « tu cèdes » : lot 9, étape 9.4)."""
+    from generateur.procedural import tables  # import local : le générateur s'appuie lui-même sur la validation
+    formes: set[str] = set()
+    for nom in ("conjugaisons", "conjugaisons_cm"):
+        try:
+            lignes = tables.charger("francais", nom).lignes
+        except (OSError, ValueError, LookupError):  # une table absente ou illisible : Lexique seul, comme avant
+            continue
+        formes.update(mot for ligne in lignes for mot in ligne["forme"].lower().split())
+    return frozenset(formes)
+
+
 def connu(mot: str) -> bool:
     m = mot.lower()
-    return m in mots() or m.replace("œ", "oe").replace("æ", "ae") in mots()
+    return (m in mots() or m.replace("œ", "oe").replace("æ", "ae") in mots()) or m in formes_des_conjugaisons()
 
 
 # Lexique ne donne pas toutes les formes des verbes rares (« ils étayent » y manque) : un mot qui s'explique comme le

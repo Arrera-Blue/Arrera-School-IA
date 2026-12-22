@@ -1,0 +1,88 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.4 : le CM1 et le CM2), écrite avec
+# scripts/conjugaison/construire_conjugaisons_cm.py ; chaque forme comparée à Verbiste.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/marques --par "…"
+description: 'Les marques de temps et de personne de l''imparfait et du futur (CM1) : la terminaison est la marque de temps
+  (-ai- ou -i- à l''imparfait, -r- au futur), puis la marque de personne.'
+sources:
+  programme:
+    nom: Programme de français pour le cycle 3 (annexe de l’arrêté du 10 avril 2025, BO n° 16 du 17 avril 2025), « Cours moyen
+      première année », « Approfondir sa maîtrise de la conjugaison »
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-22'
+proprietes:
+  temps:
+  - imparfait
+  - futur
+  personne:
+  - je
+  - tu
+  - il
+  - nous
+  - vous
+  - ils
+  marque_de_temps: texte
+  marque_de_personne: texte
+cle:
+- temps
+- personne
+lignes:
+- temps: imparfait
+  personne: je
+  marque_de_temps: -ai-
+  marque_de_personne: -s
+  source: programme
+- temps: imparfait
+  personne: tu
+  marque_de_temps: -ai-
+  marque_de_personne: -s
+  source: programme
+- temps: imparfait
+  personne: il
+  marque_de_temps: -ai-
+  marque_de_personne: -t
+  source: programme
+- temps: imparfait
+  personne: nous
+  marque_de_temps: -i-
+  marque_de_personne: -ons
+  source: programme
+- temps: imparfait
+  personne: vous
+  marque_de_temps: -i-
+  marque_de_personne: -ez
+  source: programme
+- temps: imparfait
+  personne: ils
+  marque_de_temps: -ai-
+  marque_de_personne: -ent
+  source: programme
+- temps: futur
+  personne: je
+  marque_de_temps: -r-
+  marque_de_personne: -ai
+  source: programme
+- temps: futur
+  personne: tu
+  marque_de_temps: -r-
+  marque_de_personne: -as
+  source: programme
+- temps: futur
+  personne: il
+  marque_de_temps: -r-
+  marque_de_personne: -a
+  source: programme
+- temps: futur
+  personne: nous
+  marque_de_temps: -r-
+  marque_de_personne: -ons
+  source: programme
+- temps: futur
+  personne: vous
+  marque_de_temps: -r-
+  marque_de_personne: -ez
+  source: programme
+- temps: futur
+  personne: ils
+  marque_de_temps: -r-
+  marque_de_personne: -ont
+  source: programme

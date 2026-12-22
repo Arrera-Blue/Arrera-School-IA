@@ -70,7 +70,9 @@ def _ligne(infinitif: str, temps: str, pronom: str) -> dict:
     return lignes[0]
 
 
-@pytest.mark.parametrize("genre, niveau", [(g, n) for g in c.GENRES for n in c.CLASSES_DU_GENRE[g.__name__]],
+# du CP au CE2 (le CM1 et le CM2 : tests/test_conjugaison_cm.py)
+@pytest.mark.parametrize("genre, niveau", [(g, n) for g in c.GENRES for n in c.CLASSES_DU_GENRE[g.__name__]
+                                           if n in ("CP", "CE1", "CE2")],
                          ids=lambda x: getattr(x, "__name__", x))
 def test_chaque_genre_est_juste_par_construction(genre, niveau):
     table = tables.charger("francais", "conjugaisons")
@@ -94,7 +96,9 @@ def test_chaque_genre_est_juste_par_construction(genre, niveau):
             assert set(s.distracteurs) <= toutes_les_formes                  # jamais une forme inventée
             assert all(d != s.reponse for d in s.distracteurs)
         elif nom == "temps":
-            assert s.reponse == c.TEMPS[temps][1] and set(s.distracteurs) == {v[1] for v in c.TEMPS.values()} - {s.reponse}
+            # les quatre temps du cycle 2, jamais le passé simple ni le plus-que-parfait (le CM2)
+            assert s.reponse == c.TEMPS[temps][1] and set(s.distracteurs) == {
+                c.TEMPS[t][1] for t in ("present", "imparfait", "futur", "passe_compose")} - {s.reponse}
             # la forme montrée n'est celle d'aucun autre temps, pour cette personne
             forme = _ligne(infinitif, temps, qui)["forme"]
             assert [l["temps"] for l in table.filtrer(infinitif=infinitif, personne=qui) if l["forme"] == forme] == [temps]

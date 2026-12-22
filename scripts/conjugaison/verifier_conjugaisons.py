@@ -10,7 +10,9 @@ import yaml
 from verbecc import CompleteConjugator
 
 logging.disable(logging.CRITICAL)
-TEMPS = {"present": "présent", "imparfait": "imparfait", "futur": "futur-simple", "passe_compose": "passé-composé"}
+TEMPS = {"present": "présent", "imparfait": "imparfait", "futur": "futur-simple", "passe_compose": "passé-composé",
+         # le CM2 (lot 9, étape 9.4)
+         "passe_simple": "passé-simple", "plus_que_parfait": "plus-que-parfait"}
 PRONOMS = {"je": "1s", "tu": "2s", "il": "3s", "nous": "1p", "vous": "2p", "ils": "3p"}
 
 def champ(entree, nom):
