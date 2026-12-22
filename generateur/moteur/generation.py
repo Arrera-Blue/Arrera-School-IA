@@ -679,7 +679,7 @@ def generer_procedural(demande: dict, notion: str, fournisseur, graine: int | No
         instance["meta"]["precision"] = {"titres": choix.titres, "genres": [g.__name__ for g in choix.genres],
                                          "criteres": {g: {k: list(v) for k, v in c.items()}
                                                       for g, c in choix.criteres.items()}}
-    if tables_lues := procedural.empreintes_des_tables(module):
+    if tables_lues := procedural.empreintes_des_tables(module, niveau):
         instance["meta"]["tables"] = tables_lues  # la version des tables d'où viennent les réponses
     travailles = [a for s in squelettes for a in procedural.attendus_du_genre(module, s.genre.split(".")[-1], niveau)]
     if programme := programme_de(demande, travailles):

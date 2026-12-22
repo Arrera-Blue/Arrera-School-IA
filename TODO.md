@@ -112,3 +112,5 @@
 - **Lot 8 — Le CM1 et le CM2 dans l'application (8.1)** : les classes partout (migration 007), l'histoire des arts, l'analyse de la demande : 16/11/2027 - 17/11/2027
 - **Lot 9 — Le français du CM1 et du CM2 relevé (9.0, 9.1)** : 176 libellés mot pour mot (94 au CM1, 82 au CM2), le champ « qcm », l'analyse : 18/11/2027 - 19/11/2027
 - **Lot 9 — La conception du français du CM1 et du CM2 (9.2)** : les 80 objectifs « qcm » rattachés à 5 générateurs, les tables à compléter, 9 décisions à prendre : 20/11/2027 - 20/11/2027
+- **Lot 9 — Les décisions du français du CM1 et du CM2 (9.3)** : les 9 décisions prises, toutes les recommandations : 21/11/2027 - 21/11/2027
+- **Lot 9 — La conjugaison prolongée au CM1 et au CM2 (9.4)** : le 2e groupe, les radicaux qui changent, le passé simple et le plus-que-parfait, 3 tables à relire : 22/11/2027 - 24/11/2027

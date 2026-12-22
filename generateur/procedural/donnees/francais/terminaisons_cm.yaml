@@ -1,0 +1,183 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.4 : le CM1 et le CM2), écrite avec
+# scripts/conjugaison/construire_conjugaisons_cm.py ; chaque forme comparée à Verbiste.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/terminaisons_cm --par "…"
+description: 'Les terminaisons du CM1 et du CM2 : le passé simple des verbes en -er (CM2) ; les verbes du 2e groupe (en -ir,
+  « nous finissons »), pour les explications.'
+sources:
+  verbiste:
+    nom: 'Verbiste (par verbecc 2.1.0) : chaque forme comparée, identique'
+    url: https://github.com/bretttolbert/verbecc
+    consulte: '2026-12-22'
+    licence: LGPL (données de Verbiste) ; seules des formes de la langue sont reprises
+proprietes:
+  groupe:
+  - '1'
+  - '2'
+  temps:
+  - present
+  - imparfait
+  - futur
+  - passe_simple
+  personne:
+  - je
+  - tu
+  - il
+  - nous
+  - vous
+  - ils
+  terminaison: texte
+cle:
+- groupe
+- temps
+- personne
+lignes:
+- groupe: '1'
+  temps: passe_simple
+  personne: je
+  terminaison: -ai
+  source: verbiste
+- groupe: '1'
+  temps: passe_simple
+  personne: tu
+  terminaison: -as
+  source: verbiste
+- groupe: '1'
+  temps: passe_simple
+  personne: il
+  terminaison: -a
+  source: verbiste
+- groupe: '1'
+  temps: passe_simple
+  personne: nous
+  terminaison: -âmes
+  source: verbiste
+- groupe: '1'
+  temps: passe_simple
+  personne: vous
+  terminaison: -âtes
+  source: verbiste
+- groupe: '1'
+  temps: passe_simple
+  personne: ils
+  terminaison: -èrent
+  source: verbiste
+- groupe: '2'
+  temps: present
+  personne: je
+  terminaison: -is
+  source: verbiste
+- groupe: '2'
+  temps: present
+  personne: tu
+  terminaison: -is
+  source: verbiste
+- groupe: '2'
+  temps: present
+  personne: il
+  terminaison: -it
+  source: verbiste
+- groupe: '2'
+  temps: present
+  personne: nous
+  terminaison: -issons
+  source: verbiste
+- groupe: '2'
+  temps: present
+  personne: vous
+  terminaison: -issez
+  source: verbiste
+- groupe: '2'
+  temps: present
+  personne: ils
+  terminaison: -issent
+  source: verbiste
+- groupe: '2'
+  temps: imparfait
+  personne: je
+  terminaison: -issais
+  source: verbiste
+- groupe: '2'
+  temps: imparfait
+  personne: tu
+  terminaison: -issais
+  source: verbiste
+- groupe: '2'
+  temps: imparfait
+  personne: il
+  terminaison: -issait
+  source: verbiste
+- groupe: '2'
+  temps: imparfait
+  personne: nous
+  terminaison: -issions
+  source: verbiste
+- groupe: '2'
+  temps: imparfait
+  personne: vous
+  terminaison: -issiez
+  source: verbiste
+- groupe: '2'
+  temps: imparfait
+  personne: ils
+  terminaison: -issaient
+  source: verbiste
+- groupe: '2'
+  temps: futur
+  personne: je
+  terminaison: -irai
+  source: verbiste
+- groupe: '2'
+  temps: futur
+  personne: tu
+  terminaison: -iras
+  source: verbiste
+- groupe: '2'
+  temps: futur
+  personne: il
+  terminaison: -ira
+  source: verbiste
+- groupe: '2'
+  temps: futur
+  personne: nous
+  terminaison: -irons
+  source: verbiste
+- groupe: '2'
+  temps: futur
+  personne: vous
+  terminaison: -irez
+  source: verbiste
+- groupe: '2'
+  temps: futur
+  personne: ils
+  terminaison: -iront
+  source: verbiste
+- groupe: '2'
+  temps: passe_simple
+  personne: je
+  terminaison: -is
+  source: verbiste
+- groupe: '2'
+  temps: passe_simple
+  personne: tu
+  terminaison: -is
+  source: verbiste
+- groupe: '2'
+  temps: passe_simple
+  personne: il
+  terminaison: -it
+  source: verbiste
+- groupe: '2'
+  temps: passe_simple
+  personne: nous
+  terminaison: -îmes
+  source: verbiste
+- groupe: '2'
+  temps: passe_simple
+  personne: vous
+  terminaison: -îtes
+  source: verbiste
+- groupe: '2'
+  temps: passe_simple
+  personne: ils
+  terminaison: -irent
+  source: verbiste

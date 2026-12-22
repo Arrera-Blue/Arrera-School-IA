@@ -88,8 +88,10 @@ python -I scripts/programmes/verifier_mot_pour_mot_francais_c3.py textes/<annexe
 | Script | Rôle | Demande |
 |---|---|---|
 | `construire_conjugaisons.py` | `conjugaisons.yaml` et `terminaisons.yaml` ; **la source de ces tables** : pour ajouter un verbe, le modifier et le relancer | `pyyaml` |
-| `verifier_conjugaisons.py` | le second contrôle : chaque forme comparée à Verbiste | `verbecc` (LGPL, environnement séparé) |
+| `verifier_conjugaisons.py` | le second contrôle : chaque forme comparée à Verbiste (les deux tables : `conjugaisons.yaml`, `conjugaisons_cm.yaml`) | `verbecc` (LGPL, environnement séparé) |
 | `page_relecture_conjugaisons.py` | la page de relecture en grilles, pour l'enseignant | `pyyaml` |
+| `construire_conjugaisons_cm.py` | le CM1 et le CM2 (lot 9, étape 9.4) : `conjugaisons_cm.yaml`, `terminaisons_cm.yaml`, `marques.yaml`, à part des tables du cycle 2 | `pyyaml` |
+| `page_relecture_conjugaisons_cm.py` | leur page de relecture, en grilles | `pyyaml` |
 
 Après une modification, la table n'est plus relue : la faire relire et valider
 (`python -m generateur.procedural.tables relire francais/conjugaisons --par "…"`). Méthode :

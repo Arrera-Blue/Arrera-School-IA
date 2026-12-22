@@ -10,7 +10,8 @@ Un sous-dossier par matière (`maths/` ; le cycle 2 : docs/Generateur-Procedural
 `__init__` déclare `MATIERE`, `AUTRES_NOTIONS` (les notions de la matière qu'aucun générateur ne couvre) et
 `generateurs()` ; chaque module de générateur, `NOM` (unique, toutes matières), `MATIERE`, `NIVEAU` (la classe par
 défaut), `NIVEAUX` (celles où il s'applique), `MOTS_CLES`, `GENRES`, `ATTENDUS`, et `TABLES` s'il lit ses réponses
-dans des tables de référence (tables.py). Un genre peut recevoir la classe (`genre(rng, niveau)` : la conjugaison du
+dans des tables de référence (tables.py) ; `TABLES_PAR_CLASSE` ({classe: (tables…)}), celles qu'une classe lit en plus
+(le CM1 et le CM2 : des tables à eux, relues à part ; le CP-CE2 n'attend pas leur relecture). Un genre peut recevoir la classe (`genre(rng, niveau)` : la conjugaison du
 CP n'est pas celle du CE2) et ne servir qu'à certaines classes (`CLASSES_DU_GENRE = {nom du genre: (classes…)}`).
 Un générateur large (la conjugaison, le vocabulaire) déclare ses notions précises (`PRECISIONS`, `Precision`) : « les
 contraires » ne tire que des contraires, « l'imparfait » que l'imparfait (critère de fin du lot 1, 13/11).
@@ -164,7 +165,15 @@ def candidats(demande: dict) -> dict:
     matiere, niveau = demande.get("matiere"), demande.get("niveau")
     return {nom: m for nom, m in notions().items()
             if (matiere is None or m.MATIERE == matiere) and (niveau is None or niveau in m.NIVEAUX)
-            and tables.relues(m.MATIERE, getattr(m, "TABLES", ()))}
+            and tables.relues(m.MATIERE, tables_du_module(m, niveau))}
+
+
+def tables_du_module(module, niveau: str | None = None, toutes: bool = False) -> tuple[str, ...]:
+    """Les tables qu'un générateur lit dans cette classe : `TABLES`, et celles de la classe (`TABLES_PAR_CLASSE`) ;
+    `toutes` : celles de toutes les classes."""
+    par_classe = getattr(module, "TABLES_PAR_CLASSE", {})
+    en_plus = [t for c, ts in par_classe.items() if toutes or c == niveau for t in ts]
+    return tuple(dict.fromkeys((*getattr(module, "TABLES", ()), *en_plus)))
 
 
 # --- programmes officiels (évolution E2.5) ----------------------------------------------------------
@@ -436,11 +445,11 @@ def tirer(notion: str, nombre: int, rng: random.Random, genres: list[Genre] | No
     return squelettes
 
 
-def empreintes_des_tables(module) -> dict[str, str]:
+def empreintes_des_tables(module, niveau: str | None = None) -> dict[str, str]:
     """{« francais/conjugaisons » : empreinte} : de quelle version des tables l'exercice est tiré."""
     from generateur.procedural import tables
     return {f"{module.MATIERE}/{nom}": tables.charger(module.MATIERE, nom).empreinte
-            for nom in getattr(module, "TABLES", ())}
+            for nom in tables_du_module(module, niveau)}
 
 
 def question(squelette: Squelette, enonce: str, rng: random.Random) -> dict:

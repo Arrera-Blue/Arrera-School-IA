@@ -36,9 +36,14 @@ def section_generateurs() -> list[str]:
     total_genres = 0
     for matiere, paquet in procedural.matieres().items():
         for m in paquet.generateurs():
-            noms = tuple(getattr(m, "TABLES", ()) or ())
+            noms = procedural.tables_du_module(m, toutes=True)
             total_genres += len(m.GENRES)
-            relue = "oui" if tables.relues(m.MATIERE, noms) else "**non**"
+            # les tables de toutes ses classes ; « non » : celles qu'il lit partout ne sont pas relues (il n'est jamais
+            # proposé) ; celles d'une classe (le CM1 et le CM2), dites à part
+            communes = tuple(getattr(m, "TABLES", ()) or ())
+            relue = "oui" if tables.relues(m.MATIERE, communes) else "**non**"
+            if relue == "oui" and not tables.relues(m.MATIERE, tuple(t for t in noms if t not in communes)):
+                relue += " (CM1-CM2 : à relire)"
             lignes.append(f"| {NOMS.get(matiere, matiere)} | {m.NOM} | {', '.join(m.NIVEAUX)} | {len(m.GENRES)} | "
                           f"{len(noms) or '— (calculé)'} | {relue if noms else '—'} |")
     toutes = tables.lister()

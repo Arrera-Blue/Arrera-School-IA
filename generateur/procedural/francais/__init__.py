@@ -13,6 +13,9 @@ from generateur.procedural import Retirer
 
 MATIERE = "francais"
 CYCLE_2 = ("CP", "CE1", "CE2")
+# l'école, du CP au CM2 : les générateurs du cycle 2 prolongés au CM1 et au CM2 (lot 9 :
+# docs/Generateur-Procedural/lot-9-francais-cm1-cm2.md)
+ECOLE = CYCLE_2 + ("CM1", "CM2")
 
 # les notions de français qu'aucun générateur ne couvre : une demande qui en cite une part au modèle (sans accents,
 # en début de mot) ; les synonymes : pas de générateur (décision 6 du lot 1 : un piège pourrait être juste)
@@ -42,4 +45,4 @@ def une(rng: random.Random, lignes: list):
 
 def avant_ou_egale(classe: str, depuis: str) -> bool:
     """La ligne d'une table (« depuis » : sa première classe) sert-elle à cette classe ?"""
-    return CYCLE_2.index(depuis) <= CYCLE_2.index(classe)
+    return ECOLE.index(depuis) <= ECOLE.index(classe)
