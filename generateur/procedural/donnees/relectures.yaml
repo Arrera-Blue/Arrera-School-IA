@@ -96,6 +96,10 @@ francais/conjugaisons:
   empreinte: d77ff7152a3baa21892329bfa79c2dd4b2e1d5993f57933a7136c98d044af0d2
   le: '2026-11-11'
   par: Lois
+francais/conjugaisons_cm:
+  empreinte: 8e8be1e0b72a117689c204b81c072b65cafbcbaad4b6dacb803ad2303902fc18
+  le: '2026-12-22'
+  par: Lois
 francais/contraires:
   empreinte: 7eba34b79b9b9e6ce6eaab292fffc2cb8b3a993745b9909688dab8321eefc185
   le: '2026-11-13'
@@ -111,6 +115,10 @@ francais/feminins:
 francais/lettres_muettes:
   empreinte: 69e47ec5794c00ea566929662310c0dfd1bfc51426893a55da80b4b7bab70312
   le: '2026-11-13'
+  par: Lois
+francais/marques:
+  empreinte: 5f72e8e2762e6dd9bbf9ea0da54f24f15116d5e551533bb6469b8bcce3aa94a8
+  le: '2026-12-22'
   par: Lois
 francais/niveaux_de_langue:
   empreinte: ee3d322560af3a1d9e2a5f81582e6f9a804da2ce8c4a44cf32191e1f5b056a8d
@@ -135,6 +143,10 @@ francais/prefixes:
 francais/terminaisons:
   empreinte: 179b277b037a920948a486ece30232879ce8db68f07136bcbfae689c561e7d9b
   le: '2026-11-11'
+  par: Lois
+francais/terminaisons_cm:
+  empreinte: bfc3103ad1ccf0337c0e14bfc4fed60a936ed540b81b610e136e35fc9955bb5b
+  le: '2026-12-22'
   par: Lois
 histoire-geo/calendrier:
   empreinte: c34562f0fe9b736cd1d5d78e6c3b3f3eaaea65f742f069adecca4c520c30c628
