@@ -69,7 +69,9 @@ def test_les_tables_sont_coherentes():
 
 # --- chaque genre, juste par construction -------------------------------------------------------------
 
-@pytest.mark.parametrize("genre, niveau", [(g, n) for g in a.GENRES for n in a.CLASSES_DU_GENRE[g.__name__]],
+# du CP au CE2 (le CM1 et le CM2 : tests/test_accords_cm.py)
+@pytest.mark.parametrize("genre, niveau", [(g, n) for g in a.GENRES for n in a.CLASSES_DU_GENRE[g.__name__]
+                                           if n in ("CP", "CE1", "CE2")],
                          ids=lambda x: getattr(x, "__name__", x))
 def test_chaque_genre_est_juste_par_construction(genre, niveau):
     noms = {n["nom"]: n for n in table("noms").lignes}

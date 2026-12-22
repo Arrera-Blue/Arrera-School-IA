@@ -331,7 +331,8 @@ def aiguiller(demande: dict) -> str | None:
     # une notion que le générateur couvre lui-même n'en fait pas une autre (« la géométrie », « la symétrie » : celle du
     # cycle 2, lot 5) ; « le volume d'un cube » reste une autre notion
     reste = texte
-    for mot in module.MOTS_CLES:
+    # les plus longs d'abord : « accord » ne doit pas couper « accord du participe » (lot 9, étape 9.5)
+    for mot in sorted(module.MOTS_CLES, key=len, reverse=True):
         reste = reste.replace(mot, " ")
     if matieres()[module.MATIERE].AUTRES_NOTIONS.search(reste):
         return None

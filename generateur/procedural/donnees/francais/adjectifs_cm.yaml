@@ -1,0 +1,128 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.5 : le CM1 et le CM2), écrite avec
+# scripts/accords/construire_accords_cm.py, puis comparée (verifier_accords_cm.py).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/adjectifs_cm --par "…"
+description: Des adjectifs du CM1 aux accords particuliers (-f/-ve, -er/-ère, -et/-ette, -el/-elle, -c/-che, -c/-que, -en/-enne,
+  -on/-onne), quatre formes toutes différentes ; leur place (avant ou après le nom) et les sortes de noms qu'ils qualifient,
+  comme la table du cycle 2.
+sources:
+  lexique:
+    nom: Liste écrite pour le projet ; chaque forme, son genre et son nombre comparés à Lexique 3.83
+    url: http://www.lexique.org
+    consulte: '2026-12-22'
+proprietes:
+  ms: texte
+  fs: texte
+  mp: texte
+  fp: texte
+  place:
+  - avant
+  - apres
+  pour: texte
+cle:
+- ms
+lignes:
+- ms: actif
+  fs: active
+  mp: actifs
+  fp: actives
+  place: apres
+  pour: personne animal
+  source: lexique
+- ms: sportif
+  fs: sportive
+  mp: sportifs
+  fp: sportives
+  place: apres
+  pour: personne
+  source: lexique
+- ms: fier
+  fs: fière
+  mp: fiers
+  fp: fières
+  place: apres
+  pour: personne animal
+  source: lexique
+- ms: inquiet
+  fs: inquiète
+  mp: inquiets
+  fp: inquiètes
+  place: apres
+  pour: personne animal
+  source: lexique
+- ms: muet
+  fs: muette
+  mp: muets
+  fp: muettes
+  place: apres
+  pour: personne animal
+  source: lexique
+- ms: cruel
+  fs: cruelle
+  mp: cruels
+  fp: cruelles
+  place: apres
+  pour: personne animal
+  source: lexique
+- ms: léger
+  fs: légère
+  mp: légers
+  fp: légères
+  place: apres
+  pour: objet aliment
+  source: lexique
+- ms: neuf
+  fs: neuve
+  mp: neufs
+  fp: neuves
+  place: apres
+  pour: objet
+  source: lexique
+- ms: sec
+  fs: sèche
+  mp: secs
+  fp: sèches
+  place: apres
+  pour: objet nature aliment
+  source: lexique
+- ms: naturel
+  fs: naturelle
+  mp: naturels
+  fp: naturelles
+  place: apres
+  pour: aliment nature
+  source: lexique
+- ms: public
+  fs: publique
+  mp: publics
+  fp: publiques
+  place: apres
+  pour: lieu
+  source: lexique
+- ms: ancien
+  fs: ancienne
+  mp: anciens
+  fp: anciennes
+  place: apres
+  pour: objet lieu
+  source: lexique
+- ms: premier
+  fs: première
+  mp: premiers
+  fp: premières
+  place: avant
+  pour: tout
+  source: lexique
+- ms: dernier
+  fs: dernière
+  mp: derniers
+  fp: dernières
+  place: avant
+  pour: tout
+  source: lexique
+- ms: bon
+  fs: bonne
+  mp: bons
+  fp: bonnes
+  place: avant
+  pour: aliment
+  source: lexique

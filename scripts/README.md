@@ -104,6 +104,9 @@ Après une modification, la table n'est plus relue : la faire relire et valider
 | `construire_accords.py` | `noms.yaml`, `adjectifs.yaml`, `pluriels_irreguliers.yaml`, `feminins.yaml` ; **la source de ces tables** | `pyyaml` |
 | `verifier_accords.py` | le second contrôle : genres, pluriels, formes et erreurs typiques comparés à Lexique 3.83 | `Lexique383.tsv` (lexique.org, CC BY-SA 4.0, téléchargé à part) |
 | `page_relecture_accords.py` | la page de relecture des quatre tables, pour l'enseignant | `pyyaml` |
+| `construire_accords_cm.py` | le CM1 et le CM2 (lot 9, étape 9.5) : `determinants.yaml`, `adjectifs_cm.yaml`, `participes.yaml`, `participes_avoir.yaml`, à part des tables du cycle 2 | `pyyaml` |
+| `verifier_accords_cm.py` | leur second contrôle : `lexique` (adjectifs et déterminants comparés à Lexique 3.83), `verbiste` (les participes) | `Lexique383.tsv` ; `verbecc` (environnement séparé) |
+| `page_relecture_accords_cm.py` | leur page de relecture | `pyyaml` |
 
 Méthode : `docs/Generateur-Procedural/lot-1-francais.md` §11.2.
 
