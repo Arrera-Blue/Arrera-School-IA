@@ -152,6 +152,9 @@ MOTS_DES_MATIERES = {
                 r"nature des mots|classes? (?:de|des) mots|fonctions? (?:grammatical|du nom|des mots)|"
                 r"complement(?!s? (?:a|au) \d|s? a la dizaine|s? a la centaine|aires?\b)|vocabulaire|poesie|roman|figures? de style|"
                 r"homophone|subordonnee|"
+                # la grammaire du CM1 et du CM2 (lot 9, étape 9.1 : le programme du cycle 3)
+                r"prepositions?|attributs? du sujet|polysemi|conjonctions?\b|phrases? (?:simples?|complexes?)|"
+                r"epithetes?|nom noyau|groupes? nomina(?:l|ux)|"
                 r"propositions? (?:relative|subordonnee|independante)|adjectif|adverbe|pronom|determinant|"
                 r"participe|indicatif|dictee|litterature|fable|moliere|contes?\b|lecture|ponctuation|"
                 r"synonyme|antonyme|champ lexical|discours|narrat|theatre|"

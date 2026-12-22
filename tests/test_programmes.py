@@ -23,7 +23,9 @@ def test_vingt_huit_programmes_sources_citees():
     documents = {(d["matiere"], d["niveau"]): d for d in programmes.documents()}
     cycle_2 = {(m, n) for m in ("francais", "sciences-et-technologie", "histoire-geo", "anglais", "maths", "emc",
                                 "arts-plastiques", "education-musicale") for n in ("CP", "CE1", "CE2")}
-    assert set(documents) == {("maths", "6e"), ("maths", "5e"), ("francais", "6e"), ("francais", "5e")} | cycle_2
+    # le français du CM1 et du CM2 : lot 9 (22/12)
+    assert set(documents) == {("maths", "6e"), ("maths", "5e"), ("francais", "6e"), ("francais", "5e"),
+                              ("francais", "CM1"), ("francais", "CM2")} | cycle_2
     for (matiere, niveau), doc in documents.items():
         source = doc["source"]
         if matiere == "sciences-et-technologie":  # lot 2 du cycle 2 (16/11) : les programmes de 2026
@@ -36,19 +38,20 @@ def test_vingt_huit_programmes_sources_citees():
             assert doc["cycle"] == 2 and source["nor"] == "MENE2018714A" and source["bo"] == "BO n° 31 du 30 juillet 2020"
         elif matiere == "anglais":  # lot 3 du cycle 2 (25/11) : le programme de langues vivantes de 2026
             assert doc["cycle"] == 2 and source["nor"] == "MENE2602911A" and source["bo"] == "BO n° 12 du 19 mars 2026"
-        elif niveau == "6e":
+        elif niveau in ("CM1", "CM2", "6e"):  # le même arrêté, classe par classe
             assert doc["cycle"] == 3 and source["nor"] == "MENE2504620A" and source["bo"] == "BO n° 16 du 17 avril 2025"
         elif niveau in ("CP", "CE1", "CE2"):  # le cycle 2 : le français (étape 0.4, 10/11), les maths (lot 5, 07/12)
             assert doc["cycle"] == 2 and source["nor"] == "MENE2415135A" and source["bo"] == "BO n° 41 du 31 octobre 2024"
         else:
             assert doc["cycle"] == 4 and source["nor"] == "MENE2602912A" and source["bo"] == "BO n° 10 du 5 mars 2026"
     # 368 libellés relevés le 21/10/2026, 182 le 10/11/2026, 163 le 16/11/2026, 259 le 25/11/2026, 226 le 07/12/2026,
-    # 35 le 08/12/2026, 87 et 117 le 10/12/2026 (29 et 39 par classe : des programmes de cycle) : tout ajout ou retrait
-    # doit être voulu (et la doc mise à jour)
-    assert len(programmes.lister()) == 1437
+    # 35 le 08/12/2026, 87 et 117 le 10/12/2026 (29 et 39 par classe : des programmes de cycle), 176 le 22/12/2026 : tout
+    # ajout ou retrait doit être voulu (et la doc mise à jour)
+    assert len(programmes.lister()) == 1613
     assert {(m, n): len(programmes.lister(m, n)) for m, n in documents} == {
         ("maths", "6e"): 95, ("maths", "5e"): 104, ("francais", "6e"): 85, ("francais", "5e"): 84,
         ("francais", "CP"): 70, ("francais", "CE1"): 60, ("francais", "CE2"): 52,
+        ("francais", "CM1"): 94, ("francais", "CM2"): 82,
         ("sciences-et-technologie", "CP"): 18, ("sciences-et-technologie", "CE1"): 29,
         ("sciences-et-technologie", "CE2"): 30, ("histoire-geo", "CP"): 33, ("histoire-geo", "CE1"): 26,
         ("histoire-geo", "CE2"): 27, ("anglais", "CP"): 62, ("anglais", "CE1"): 87, ("anglais", "CE2"): 110,
@@ -111,6 +114,28 @@ def test_l_education_musicale_du_cycle_2():
         "Éléments de vocabulaire concernant l’usage musical de la voix : fort, doux, aigu, grave, faux, juste, etc.")
     assert programmes.attendu("education-musicale.ce2.ecouter-comparer-associees.04").qcm  # le lexique : timbre, tempo…
     assert not programmes.attendu("education-musicale.cp.chanter.01").qcm  # chanter une mélodie : une pratique
+
+
+def test_le_francais_du_cm1_et_du_cm2():
+    """Lot 9, étape 9.1 (docs/Generateur-Procedural/lot-9-francais-cm1-cm2.md §6.1) : l'annexe de français du cycle 3
+    (BO n° 16 du 17 avril 2025), la même que pour la 6e (ses 85 libellés de 6e y sont tous), relevée mot pour mot
+    (scripts/programmes/verifier_mot_pour_mot_francais_c3.py : 176 libellés sur 176) ; le champ « qcm » : la règle du
+    cycle 2 et de la 6e (le vocabulaire et la grammaire, jamais une production)."""
+    attendus = {n: programmes.lister("francais", n) for n in ("CM1", "CM2")}
+    assert {n: sum(a.qcm for a in liste) for n, liste in attendus.items()} == {"CM1": 45, "CM2": 35}
+    assert all(a.cycle == 3 and a.source == "BO n° 16 du 17 avril 2025" for l in attendus.values() for a in l)
+    assert {a.domaine for a in attendus["CM1"] if a.qcm} == {"Vocabulaire", "Grammaire et orthographe grammaticale"}
+    # recollés : l'objectif coupé en deux lignes, le mot coupé en fin de ligne
+    assert programmes.libelle("francais.cm1.groupe-nominal.01").endswith("Dét. + Nom ; Dét. + Nom + Adj. ; Dét. + Adj.+ Nom")
+    assert "plus-que-parfait)" in programmes.libelle("francais.cm2.conjugaison.01")
+    # le programme les met là : la liste des conjugaisons du CM2 dans « Accorder le sujet et le verbe » (page 19)
+    assert programmes.libelle("francais.cm2.accord-sujet-verbe.03").startswith("Conjugaisons à mémoriser et à maîtriser : passé simple")
+    # ni les titres des rubriques, ni la remarque du CM2
+    libelles = {a.libelle for l in attendus.values() for a in l}
+    assert not libelles & {"Acquérir l’orthographe grammaticale", "Se repérer dans la phrase complexe",
+                           "Cette compétence se consolide en parallèle avec la compétence Analyser une phrase simple"}
+    assert not programmes.attendu("francais.cm2.vocabulaire.03").qcm  # utiliser des dictionnaires : un geste
+    assert programmes.attendu("francais.cm1.conjugaison.07").qcm
 
 
 def test_les_maths_du_cycle_2():

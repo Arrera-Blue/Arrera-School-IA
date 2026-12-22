@@ -41,7 +41,8 @@ _SEGMENTS = "|".join(n.lower() for n in NIVEAUX)
 # programme du 29 mai 2024, au CE2 depuis la rentrée 2026 : docs/Generateur-Procedural/lot-4-emc.md) ; les arts plastiques
 # du cycle 2 (lot 6, programme du cycle 2 de 2020 : un programme de cycle, les mêmes attendus dans les trois classes ;
 # docs/Generateur-Procedural/lot-6-arts-plastiques.md) ; l'éducation musicale du cycle 2 (lot 7, le même programme de
-# cycle : docs/Generateur-Procedural/lot-7-education-musicale.md)
+# cycle : docs/Generateur-Procedural/lot-7-education-musicale.md) ; le français du CM1 et du CM2 (lot 9, le
+# programme du cycle 3 de 2025, comme en 6e : docs/Generateur-Procedural/lot-9-francais-cm1-cm2.md)
 _MATIERES = "maths|francais|sciences-et-technologie|histoire-geo|anglais|emc|arts-plastiques|education-musicale"
 ID_THEME = re.compile(rf"^({_MATIERES})\.({_SEGMENTS})\.[a-z0-9]+(?:-[a-z0-9]+)*$")
 ID_ATTENDU = re.compile(rf"^({_MATIERES})\.({_SEGMENTS})\.[a-z0-9]+(?:-[a-z0-9]+)*\.\d{{2}}$")

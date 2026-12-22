@@ -124,7 +124,7 @@ def test_le_cm1_et_le_cm2_dans_le_referentiel():
     assert [programmes.segment(n) for n in ("CM1", "CM2")] == ["cm1", "cm2"]
     assert programmes.ID_ATTENDU.match("francais.cm1.conjugaison.03")
     assert not programmes.ID_ATTENDU.match("francais.CM1.conjugaison.03")
-    assert programmes.lister("francais", "CM1") == []  # relevé au lot 9
+    assert len(programmes.lister("francais", "CM1")) == 94  # relevé au lot 9 (test_programmes.py)
     assert programmes.verifier() == []
 
 
@@ -150,6 +150,10 @@ def test_la_classe_lue_dans_la_phrase(phrase, niveau):
     ("l'histoire des arts au CM2", "histoire-des-arts", "CM2"), ("l'histoire de France au CM1", "histoire-geo", "CM1"),
     # au collège, rien ne change
     ("la digestion en 6e", "svt", "6e"),
+    # la grammaire du cycle 3 (lot 9, étape 9.1)
+    ("les prépositions, CM2", "francais", "CM2"), ("l'attribut du sujet au CM2", "francais", "CM2"),
+    ("la polysémie au CM2", "francais", "CM2"), ("les conjonctions de coordination, CM1", "francais", "CM1"),
+    ("phrase simple et phrase complexe, CM2", "francais", "CM2"), ("l'épithète, CM1", "francais", "CM1"),
 ])
 def test_la_matiere_de_la_classe(phrase, matiere, niveau):
     requete = analyse.analyser(phrase).requete
@@ -161,3 +165,15 @@ def test_la_matiere_de_la_classe(phrase, matiere, niveau):
 def test_aucun_generateur_encore(phrase):
     """Ni ceux du cycle 2, ni ceux du collège : au CM1 et au CM2, tout va au modèle jusqu'aux lots des matières."""
     assert procedural.aiguiller(analyse.analyser(phrase).requete) is None
+
+
+@pytest.mark.parametrize("phrase, attendu", [
+    ("le passé simple pour mes CM2", "francais.cm2.accord-sujet-verbe.03"),
+    ("les compléments d'objet direct et indirect, CM2", "francais.cm2.phrase-simple.05"),
+    ("le complément du nom, CM2", "francais.cm2.groupe-nominal.02"),
+    ("les synonymes et les antonymes, CM1", "francais.cm1.relations-mots.02"),
+    ("l'accord du participe passé avec être, CM1", "francais.cm1.accord-sujet-verbe.02"),
+])
+def test_l_objectif_du_programme_propose(phrase, attendu):
+    """Le français du CM1 et du CM2 relevé (lot 9, étape 9.1) : l'objectif proposé, à vérifier, comme en 6e."""
+    assert analyse.analyser(phrase).requete["attendu"] == attendu
