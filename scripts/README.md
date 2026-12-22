@@ -32,6 +32,8 @@ servent qu'ici.
 | `extraire_objectifs_musique_c2.py` | l'éducation musicale du cycle 2 (lot 7 : le même PDF que les arts plastiques) : les compétences, les attendus, et les connaissances et compétences associées avec leurs deux sortes de puces, « - » et « » (U+F0A7) | `pypdf` |
 | `construire_referentiel_musique_c2.py` | `education-musicale-cp.yaml`, `-ce1.yaml`, `-ce2.yaml` : les mêmes libellés dans les trois classes (identifiants, colonne, socle, la sorte de puce dans `sous_theme`, champ « qcm ») | `pyyaml` |
 | `verifier_mot_pour_mot_musique_c2.py` | chaque libellé de l'éducation musicale retrouvé dans le texte ordinaire du PDF | `pypdf`, `pyyaml` |
+| `construire_referentiel_francais_c3.py` | le français du CM1 et du CM2 (lot 9) : `francais-cm1.yaml`, `-cm2.yaml`, des brouillons d'`extraire_objectifs.py` (l'annexe de français du cycle 3, la même qu'en 6e) ; les corrections et le champ « qcm » listés dans le script | `pyyaml` |
+| `verifier_mot_pour_mot_francais_c3.py` | chaque libellé du français du CM1 et du CM2 retrouvé dans le texte du PDF | `pyyaml` |
 
 Méthode : `docs/etapes/etape-E2-programmes.md` (6e, 5e) ; `docs/Generateur-Procedural/cycle-2-cp-ce1-ce2.md` §11.4
 (français du cycle 2) ; `docs/Generateur-Procedural/lot-2-questionner-le-monde.md` §11.1 (sciences et
@@ -69,6 +71,16 @@ python -I scripts/programmes/verifier_mot_pour_mot_arts_c2.py annexe1.pdf genera
 python -I scripts/programmes/extraire_objectifs_musique_c2.py annexe1.pdf > musique.json
 python -I scripts/programmes/construire_referentiel_musique_c2.py musique.json generateur/programmes
 python -I scripts/programmes/verifier_mot_pour_mot_musique_c2.py annexe1.pdf generateur/programmes/education-musicale-c*.yaml
+```
+
+Le français du CM1 et du CM2 (lot 9 : l'annexe de français du cycle 3, `cache/francais-c3-sources/bo/`) :
+
+```bash
+python -I scripts/programmes/extraire_pdf.py cache/francais-c3-sources/bo textes/
+python -I scripts/programmes/extraire_objectifs.py textes/<annexe>.txt "Cours moyen première année" scripts/programmes/entetes-francais-c3.json > brouillons/francais-cm1.json
+python -I scripts/programmes/extraire_objectifs.py textes/<annexe>.txt "Cours moyen deuxième année" scripts/programmes/entetes-francais-c3.json > brouillons/francais-cm2.json
+python -I scripts/programmes/construire_referentiel_francais_c3.py brouillons generateur/programmes
+python -I scripts/programmes/verifier_mot_pour_mot_francais_c3.py textes/<annexe>.txt generateur/programmes
 ```
 
 ## `conjugaison/` : les tables de conjugaison (`generateur/procedural/donnees/francais/`)

@@ -1,0 +1,425 @@
+# Référentiel des attendus — français, CM1 (générateur procédural du CM1 et du CM2, lot 9, étape 9.1).
+# Libellés recopiés MOT POUR MOT des « Objectifs d’apprentissage » du programme officiel (source ci-dessous) ;
+# seuls les identifiants et le champ « qcm » (se prête ou non à un QCM : classement du projet, pas du programme)
+# sont ajoutés. Méthode et corrections : scripts/programmes/construire_referentiel_francais_c3.py ;
+# docs/Generateur-Procedural/lot-9-francais-cm1-cm2.md.
+matiere: francais
+niveau: CM1
+cycle: 3
+source:
+  texte: Programmes d’enseignement de français et de mathématiques du cycle de consolidation (cycle 3)
+  arrete: Arrêté du 10 avril 2025 (JO du 16 avril 2025)
+  nor: MENE2504620A
+  bo: BO n° 16 du 17 avril 2025
+  url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+  en_vigueur: au CM1 depuis la rentrée 2025-2026 (article 3 de l’arrêté)
+  extrait: Programme de français pour le cycle 3 (annexe), « Cours moyen première année »
+  releve: '2026-12-22'
+themes:
+- id: francais.cm1.lire-fluidite
+  domaine: Lecture
+  theme: Lire avec fluidité
+  attendus:
+  - id: francais.cm1.lire-fluidite.01
+    libelle: Lire sans effort un texte d’une page silencieusement ou à voix haute
+    qcm: false
+  - id: francais.cm1.lire-fluidite.02
+    libelle: Lire à voix haute un texte court, après préparation, sans confondre les graphèmes, même complexes et en tenant
+      compte des marques de ponctuation
+    qcm: false
+  - id: francais.cm1.lire-fluidite.03
+    libelle: Mémoriser de plus en plus de mots fréquents et irréguliers
+    qcm: false
+  - id: francais.cm1.lire-fluidite.04
+    libelle: Lire correctement en ciblant 110 mots par minute en moyenne
+    qcm: false
+- id: francais.cm1.lire-voix-haute
+  domaine: Lecture
+  theme: Lire à voix haute avec expressivité
+  attendus:
+  - id: francais.cm1.lire-voix-haute.01
+    libelle: Lire à voix haute, avec aisance et expressivité, un texte court travaillé en amont
+    qcm: false
+  - id: francais.cm1.lire-voix-haute.02
+    libelle: Proposer une lecture avec un rythme fluide et régulier qui respecte la ponctuation et les groupes de sens pour
+      faciliter la compréhension de l’auditoire
+    qcm: false
+  - id: francais.cm1.lire-voix-haute.03
+    libelle: Gérer l’intensité de sa voix (volume, débit)
+    qcm: false
+- id: francais.cm1.comprendre-textes
+  domaine: Lecture
+  theme: Lire et comprendre seul des textes, des documents et des images
+  attendus:
+  - id: francais.cm1.comprendre-textes.01
+    libelle: Développer des stratégies de compréhension
+    qcm: false
+  - id: francais.cm1.comprendre-textes.02
+    libelle: Repérer, dans un texte, les informations explicites et pointer des informations implicites
+    qcm: false
+  - id: francais.cm1.comprendre-textes.03
+    libelle: Distinguer, par la mise en page et les caractéristiques d’écriture spécifiques, un extrait de théâtre, un poème,
+      un texte narratif
+    qcm: false
+- id: francais.cm1.comprendre-documents
+  domaine: Lecture
+  theme: Lire et comprendre des textes, des documents et des images pour apprendre dans toutes les disciplines
+  attendus:
+  - id: francais.cm1.comprendre-documents.01
+    libelle: Donner la nature et la source d’un document
+    qcm: false
+  - id: francais.cm1.comprendre-documents.02
+    libelle: Identifier les différents genres représentés et repérer leurs caractéristiques majeures
+    qcm: false
+  - id: francais.cm1.comprendre-documents.03
+    libelle: Trouver dans des documents simples les réponses à des questions
+    qcm: false
+  - id: francais.cm1.comprendre-documents.04
+    libelle: Découvrir des documents composites et y repérer des informations grâce à un questionnement
+    qcm: false
+- id: francais.cm1.lire-oeuvre
+  domaine: Lecture
+  theme: Lire une œuvre et se l’approprier
+  attendus:
+  - id: francais.cm1.lire-oeuvre.01
+    libelle: Mettre en relation le texte lu avec une œuvre lue en classe afin de garder la mémoire des livres lus
+    qcm: false
+  - id: francais.cm1.lire-oeuvre.02
+    libelle: Créer des liens entre le texte lu et ses expériences personnelles, ses connaissances
+    qcm: false
+  - id: francais.cm1.lire-oeuvre.03
+    libelle: Varier les expériences de lecture (genres, formats, thèmes, etc.) afin de développer le plaisir de lire
+    qcm: false
+  - id: francais.cm1.lire-oeuvre.04
+    libelle: S’engager et persévérer dans sa lecture
+    qcm: false
+- id: francais.cm1.ecrire-main
+  domaine: Écriture
+  theme: Écrire à la main de manière fluide et efficace
+  attendus:
+  - id: francais.cm1.ecrire-main.01
+    libelle: Copier et produire des textes
+    qcm: false
+  - id: francais.cm1.ecrire-main.02
+    libelle: Acquérir des stratégies de copie
+    qcm: false
+- id: francais.cm1.ecrire-reflechir
+  domaine: Écriture
+  theme: Écrire pour réfléchir, apprendre et mémoriser
+  attendus:
+  - id: francais.cm1.ecrire-reflechir.01
+    libelle: Écrire pour repérer et trier les informations pertinentes
+    qcm: false
+  - id: francais.cm1.ecrire-reflechir.02
+    libelle: Produire des écrits réflexifs courts pour s’entraîner à expliquer un point de vue
+    qcm: false
+  - id: francais.cm1.ecrire-reflechir.03
+    libelle: Reformuler, avec l’aide du professeur et de ses pairs, l’essentiel d’une leçon ou d’une activité pour se l’approprier
+    qcm: false
+  - id: francais.cm1.ecrire-reflechir.04
+    libelle: Produire des écrits courts pour appliquer une règle de grammaire ou employer et mémoriser le lexique appris
+    qcm: false
+- id: francais.cm1.ecrits-varies
+  domaine: Écriture
+  theme: Produire des écrits variés
+  attendus:
+  - id: francais.cm1.ecrits-varies.01
+    libelle: 'Découvrir et explorer des situations variées d’écriture : raconter, expliquer'
+    qcm: false
+  - id: francais.cm1.ecrits-varies.02
+    libelle: Écrire au quotidien des textes personnels (donner son avis, imaginer une suite de texte, formuler des hypothèses,
+      etc.)
+    qcm: false
+  - id: francais.cm1.ecrits-varies.03
+    libelle: Utiliser le brouillon pour préparer son texte
+    qcm: false
+  - id: francais.cm1.ecrits-varies.04
+    libelle: Exercer sa vigilance quant au respect des codes de l’écrit
+    qcm: false
+  - id: francais.cm1.ecrits-varies.05
+    libelle: Prendre conscience des composantes de la cohérence textuelle
+    qcm: false
+  - id: francais.cm1.ecrits-varies.06
+    libelle: Améliorer tout ou partie de son texte à partir des pistes données par l’enseignant et/ou ses pairs
+    qcm: false
+- id: francais.cm1.ecouter
+  domaine: Oral
+  theme: Écouter pour comprendre
+  attendus:
+  - id: francais.cm1.ecouter.01
+    libelle: Construire sa posture d’auditeur en maintenant une écoute active orientée en fonction du but
+    qcm: false
+  - id: francais.cm1.ecouter.02
+    libelle: Comprendre un message oral provenant d’un tiers ou d’un média (interview, reportage)
+    qcm: false
+  - id: francais.cm1.ecouter.03
+    libelle: Manifester sa compréhension des textes entendus
+    qcm: false
+  - id: francais.cm1.ecouter.04
+    libelle: Identifier les caractéristiques des différents genres de discours
+    qcm: false
+  - id: francais.cm1.ecouter.05
+    libelle: Manifester sa sensibilité à l’écoute d’un texte
+    qcm: false
+- id: francais.cm1.dire
+  domaine: Oral
+  theme: Dire pour être compris dans toutes les disciplines
+  attendus:
+  - id: francais.cm1.dire.01
+    libelle: Réaliser une production orale, individuelle ou collective, claire et organisée pour raconter, expliquer, argumenter,
+      justifier, partager des connaissances
+    qcm: false
+  - id: francais.cm1.dire.02
+    libelle: Faire vivre un texte littéraire, historique ou documentaire par une lecture expressive devant un public
+    qcm: false
+  - id: francais.cm1.dire.03
+    libelle: Utiliser l’oral comme outil réflexif
+    qcm: false
+- id: francais.cm1.echanges
+  domaine: Oral
+  theme: Participer à des échanges verbaux
+  attendus:
+  - id: francais.cm1.echanges.01
+    libelle: Prendre la parole en respectant les codes de la communication
+    qcm: false
+  - id: francais.cm1.echanges.02
+    libelle: Utiliser des structures de langage en fonction du but recherché
+    qcm: false
+  - id: francais.cm1.echanges.03
+    libelle: Construire et ajuster son propos pour présenter de façon claire et ordonnée des explications, des informations,
+      un point de vue
+    qcm: false
+  - id: francais.cm1.echanges.04
+    libelle: Se servir du langage oral pour construire une analyse collective en interaction
+    qcm: false
+  - id: francais.cm1.echanges.05
+    libelle: Adapter son discours en fonction de la situation de communication
+    qcm: false
+  - id: francais.cm1.echanges.06
+    libelle: Porter un regard critique sur l’oral produit
+    qcm: false
+- id: francais.cm1.vocabulaire
+  domaine: Vocabulaire
+  theme: Enrichir son vocabulaire dans toutes les disciplines
+  attendus:
+  - id: francais.cm1.vocabulaire.01
+    libelle: Approfondir, en contexte, le vocabulaire appris au cycle 2
+    qcm: true
+  - id: francais.cm1.vocabulaire.02
+    libelle: Mémoriser des mots et expressions en s’appuyant sur des corpus variés issus de toutes les disciplines
+    qcm: true
+  - id: francais.cm1.vocabulaire.03
+    libelle: Identifier les mots inconnus, lors de ses différentes lectures, et rechercher leur signification en s’appuyant
+      sur la morphologie et sur le contexte
+    qcm: true
+- id: francais.cm1.relations-mots
+  domaine: Vocabulaire
+  theme: Établir des relations entre les mots
+  attendus:
+  - id: francais.cm1.relations-mots.01
+    libelle: Établir des relations morphologiques et sémantiques entre les mots
+    qcm: true
+  - id: francais.cm1.relations-mots.02
+    libelle: Comprendre et utiliser les notions de synonymie et antonymie
+    qcm: true
+- id: francais.cm1.reemployer
+  domaine: Vocabulaire
+  theme: Réemployer le vocabulaire étudié
+  attendus:
+  - id: francais.cm1.reemployer.01
+    libelle: À l’oral et à l’écrit, utiliser à bon escient les mots appris et se les approprier durablement
+    qcm: false
+  - id: francais.cm1.reemployer.02
+    libelle: À l’oral et à l’écrit, utiliser à bon escient les mots polysémiques dans différents contextes disciplinaires
+    qcm: false
+- id: francais.cm1.orthographe-lexicale
+  domaine: Vocabulaire
+  theme: Mémoriser l’orthographe des mots
+  attendus:
+  - id: francais.cm1.orthographe-lexicale.01
+    libelle: Écrire correctement les mots les plus fréquents de la langue en s’appuyant sur les régularités et la formation
+    qcm: true
+  - id: francais.cm1.orthographe-lexicale.02
+    libelle: S’appuyer sur la dimension morphologique des mots rencontrés lors de ses différentes lectures pour les orthographier
+    qcm: true
+- id: francais.cm1.types-phrases
+  domaine: Grammaire et orthographe grammaticale
+  theme: Connaître les trois types de phrases et leurs formes
+  attendus:
+  - id: francais.cm1.types-phrases.01
+    libelle: Identifier les trois types de phrases (déclaratif, interrogatif, impératif ou injonctif) et comprendre leurs
+      effets dans un texte simple
+    qcm: true
+  - id: francais.cm1.types-phrases.02
+    libelle: Identifier les principales formes de phrases (négative, exclamative) et comprendre leurs effets dans un texte
+      simple
+    qcm: true
+  - id: francais.cm1.types-phrases.03
+    libelle: Transformer à l’oral puis à l’écrit des phrases d’un type à un autre, d’une forme à une autre
+    qcm: true
+  - id: francais.cm1.types-phrases.04
+    libelle: Distinguer et produire différentes réalisations du type interrogatif à l’oral comme à l’écrit, en employant le
+      point d’interrogation et en utilisant diverses tournures ou intonations pour exprimer l’interrogation (inversion du
+      sujet, est-ce que, intonation ascendante à l’oral, etc.)
+    qcm: true
+- id: francais.cm1.phrase-simple
+  domaine: Grammaire et orthographe grammaticale
+  theme: Analyser une phrase simple
+  attendus:
+  - id: francais.cm1.phrase-simple.01
+    libelle: Consolider l’identification du verbe conjugué
+    qcm: true
+  - id: francais.cm1.phrase-simple.02
+    libelle: Consolider l’identification du groupe sujet
+    qcm: true
+  - id: francais.cm1.phrase-simple.03
+    libelle: Identifier les différents types de sujets (pronoms personnels, groupes nominaux, plusieurs noms)
+    qcm: true
+  - id: francais.cm1.phrase-simple.04
+    libelle: Distinguer le complément d’objet du complément circonstanciel
+    qcm: true
+  - id: francais.cm1.phrase-simple.05
+    libelle: Après s’être assuré de la capacité à identifier le complément d’objet, différencier complément d’objet direct
+      et complément d’objet indirect dans des phrases prototypiques sans ambigüité
+    qcm: true
+  - id: francais.cm1.phrase-simple.06
+    libelle: Identifier les groupes circonstanciels (sans les distinguer)
+    qcm: true
+  - id: francais.cm1.phrase-simple.07
+    libelle: 'Comprendre et utiliser les manipulations syntaxiques. Elles seront enseignées afin d’en faire des habiletés
+      au service des activités langagières et plus particulièrement pour la production d’écrits et l’étude de la langue :
+      déplacement, suppression (ou effacement), substitution (ou remplacement), addition (ou ajout), encadrement'
+    qcm: false
+- id: francais.cm1.nature-fonction
+  domaine: Grammaire et orthographe grammaticale
+  theme: Distinguer les notions de nature ou classe grammaticale et de fonction
+  attendus:
+  - id: francais.cm1.nature-fonction.01
+    libelle: Se familiariser avec les notions de nature et fonction
+    qcm: true
+- id: francais.cm1.nature-mots
+  domaine: Grammaire et orthographe grammaticale
+  theme: Identifier les mots, un groupe de mots selon leur nature
+  attendus:
+  - id: francais.cm1.nature-mots.01
+    libelle: 'Identifier et nommer les déterminants suivants : articles définis, indéfinis, déterminants possessifs et démonstratifs'
+    qcm: true
+  - id: francais.cm1.nature-mots.02
+    libelle: Identifier et nommer les conjonctions de coordination
+    qcm: true
+  - id: francais.cm1.nature-mots.03
+    libelle: Identifier et nommer les adverbes les plus fréquents — [les catégoriser, les compiler au fur et à mesure des
+      rencontres. Leur caractère invariable est souligné]
+    qcm: true
+  - id: francais.cm1.nature-mots.04
+    libelle: Distinguer les pronoms personnels sujets des pronoms personnels compléments
+    qcm: true
+  - id: francais.cm1.nature-mots.05
+    libelle: Remplacer un groupe nominal sujet par un pronom personnel sujet
+    qcm: true
+  - id: francais.cm1.nature-mots.06
+    libelle: Remplacer un groupe nominal objet par un pronom personnel objet
+    qcm: true
+- id: francais.cm1.groupe-nominal
+  domaine: Grammaire et orthographe grammaticale
+  theme: Analyser le groupe nominal
+  attendus:
+  - id: francais.cm1.groupe-nominal.01
+    libelle: 'Repérer des groupes nominaux dans une phrase simple et nommer les différents éléments qui les constituent :
+      Dét. + Nom ; Dét. + Nom + Adj. ; Dét. + Adj.+ Nom'
+    qcm: true
+  - id: francais.cm1.groupe-nominal.02
+    libelle: Repérer et nommer le nom noyau dans le groupe nominal
+    qcm: true
+  - id: francais.cm1.groupe-nominal.03
+    libelle: Aborder la notion d’épithète
+    qcm: true
+- id: francais.cm1.classes-variables
+  domaine: Grammaire et orthographe grammaticale
+  theme: Identifier les classes de mots subissant des variations
+  attendus:
+  - id: francais.cm1.classes-variables.01
+    libelle: 'Identifier, classer et repérer les critères de variations (genre, nombre, personne, temps) au sein des différentes
+      classes grammaticales : déterminant, nom, adjectif, pronom personnel, verbe'
+    qcm: true
+  - id: francais.cm1.classes-variables.02
+    libelle: 'Retenir et restituer les variations des déterminants : articles, déterminants possessifs et démonstratifs'
+    qcm: true
+  - id: francais.cm1.classes-variables.03
+    libelle: Mobiliser ces connaissances dans les activités d’écriture ou d’entraînement par mémorisation ou par l’utilisation
+      d’outils de référence
+    qcm: false
+- id: francais.cm1.accords-gn
+  domaine: Grammaire et orthographe grammaticale
+  theme: Réaliser la chaîne d’accords au sein du groupe nominal
+  attendus:
+  - id: francais.cm1.accords-gn.01
+    libelle: Consolider la connaissance et la maîtrise des variations les plus régulières en genre et nombre des noms, des
+      adjectifs, des déterminants (les formes irrégulières sont introduites et stabilisées au cours du cycle)
+    qcm: true
+  - id: francais.cm1.accords-gn.02
+    libelle: 'Repérer le donneur d’accord du groupe nominal : le nom noyau'
+    qcm: true
+  - id: francais.cm1.accords-gn.03
+    libelle: Transformer le genre et le nombre de groupes nominaux simples isolés puis inscrits dans des phrases simples,
+      en effectuant toutes les variations nécessaires
+    qcm: true
+  - id: francais.cm1.accords-gn.04
+    libelle: Justifier les variations morphologiques effectuées
+    qcm: false
+  - id: francais.cm1.accords-gn.05
+    libelle: Systématiser la chaîne d’accords dans le groupe nominal
+    qcm: true
+- id: francais.cm1.accord-sujet-verbe
+  domaine: Grammaire et orthographe grammaticale
+  theme: Accorder le sujet et le verbe
+  attendus:
+  - id: francais.cm1.accord-sujet-verbe.01
+    libelle: 'Repérer le sujet du verbe : notamment le nom noyau dans le cas d’un groupe nominal'
+    qcm: true
+  - id: francais.cm1.accord-sujet-verbe.02
+    libelle: Accorder le participe passé avec le sujet dans le cas de l’emploi avec l’auxiliaire être
+    qcm: true
+  - id: francais.cm1.accord-sujet-verbe.03
+    libelle: Transformer à l’écrit et à l’oral des phrases en faisant varier le temps ou le sujet ; respecter toutes les chaînes
+      d’accord
+    qcm: true
+  - id: francais.cm1.accord-sujet-verbe.04
+    libelle: Mémoriser les marques de personne des verbes les plus fréquents aux temps de conjugaison étudiés pour apprendre
+      à accorder sujet et verbe dans tous types de productions écrites
+    qcm: true
+  - id: francais.cm1.accord-sujet-verbe.05
+    libelle: 'Distinguer les variations morphologiques du verbe de celles du nom (ex : il élève / tu élèves / elles élèvent
+      vs une élève / des élèves)'
+    qcm: true
+- id: francais.cm1.conjugaison
+  domaine: Grammaire et orthographe grammaticale
+  theme: Approfondir sa maîtrise de la conjugaison
+  attendus:
+  - id: francais.cm1.conjugaison.01
+    libelle: Connaître la composition du passé composé en deux parties (auxiliaire + participe passé) ; retrouver la forme
+      infinitive du verbe
+    qcm: true
+  - id: francais.cm1.conjugaison.02
+    libelle: Effectuer la transformation à la forme négative d’un verbe au passé composé en insérant les adverbes de négation
+      à leur juste place
+    qcm: true
+  - id: francais.cm1.conjugaison.03
+    libelle: 'Identifier par une première approche la composition de la terminaison des verbes conjugués : la marque de temps
+      et la marque de personne. Les régularités sont mises en évidence et structurées pour aider à la mémorisation et à l’automatisation'
+    qcm: true
+  - id: francais.cm1.conjugaison.04
+    libelle: Connaître les marques de personne pour le présent de l’indicatif, l’imparfait et le futur
+    qcm: true
+  - id: francais.cm1.conjugaison.05
+    libelle: Savoir isoler et connaître les marques de temps de l’imparfait (-ai-, -i-) ; du futur (-r-)
+    qcm: true
+  - id: francais.cm1.conjugaison.06
+    libelle: Mettre en évidence les variations du radical pour certains verbes du premier groupe (verbes dont l’avant-dernière
+      syllabe contient un e muet ou un é, les verbes en -yer, en -eler et -eter, en -cer, -ger)
+    qcm: true
+  - id: francais.cm1.conjugaison.07
+    libelle: 'Conjugaisons à mémoriser et à maîtriser : présent de l’indicatif, imparfait, futur, passé composé des verbes
+      être et avoir, des verbes du premier et du deuxième groupe et des verbes irréguliers du troisième groupe (faire, aller,
+      dire, venir, pouvoir, voir, vouloir, prendre)'
+    qcm: true

@@ -110,3 +110,4 @@
 - **CM1-CM2 — La conception** : d'où l'on part, les textes des programmes, 7 lots proposés, 7 décisions à prendre : 14/11/2027 - 14/11/2027
 - **CM1-CM2 — Les décisions** : les 7 décisions prises, toutes les recommandations : 15/11/2027 - 15/11/2027
 - **Lot 8 — Le CM1 et le CM2 dans l'application (8.1)** : les classes partout (migration 007), l'histoire des arts, l'analyse de la demande : 16/11/2027 - 17/11/2027
+- **Lot 9 — Le français du CM1 et du CM2 relevé (9.0, 9.1)** : 176 libellés mot pour mot (94 au CM1, 82 au CM2), le champ « qcm », l'analyse : 18/11/2027 - 19/11/2027
