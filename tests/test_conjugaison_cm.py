@@ -162,9 +162,10 @@ def test_l_aiguillage(relues, phrase, titres):
     assert procedural.selection(c, requete, requete["niveau"]).titres == titres
 
 
+# l'accord du participe passé : les accords (étape 9.5, tests/test_accords_cm.py) ; le passé simple au CE2 : le modèle
 @pytest.mark.parametrize("phrase", ["l'accord du participe passé avec être, CM1", "le passé simple, CE2"])
 def test_ce_qui_ne_part_pas_a_la_conjugaison(relues, phrase):
-    assert procedural.aiguiller(analyse.analyser(phrase).requete) is None
+    assert procedural.aiguiller(analyse.analyser(phrase).requete) != "conjugaison"
 
 
 @pytest.mark.parametrize("phrase, nombre", [("la conjugaison au CM1", 10), ("le passé simple pour mes CM2", 8),

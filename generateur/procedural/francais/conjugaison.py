@@ -27,7 +27,10 @@ MOTS_CLES = ("conjugaison", "conjuguer", "conjugue", "present de l'indicatif", "
              "marques de temps", "marque de personne", "marques de personne", "temps compose", "temps composes",
              "auxiliaire", "participe passe")
 # l'accord du participe passé : les accords (étape 9.5)
-EXCLUS = ("accord du participe", "accorder le participe", "accord des participes", "accords du participe")
+EXCLUS = ("accord du participe", "accorder le participe", "accord des participes", "accords du participe",
+          "participe passe avec", "participes passes avec", "attribut",
+          # l'accord du sujet et du verbe : les accords (sur un objectif seul, deux générateurs se valaient)
+          "sujet-verbe", "sujet et le verbe", "sujet et verbe", "accord du verbe", "accorder le verbe")
 TABLES = ("conjugaisons", "terminaisons")
 TABLES_CM = ("conjugaisons_cm", "terminaisons_cm", "marques")
 TABLES_PAR_CLASSE = {"CM1": TABLES_CM, "CM2": TABLES_CM}

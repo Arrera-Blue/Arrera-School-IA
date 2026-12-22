@@ -1,0 +1,204 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.5 : le CM1 et le CM2), écrite avec
+# scripts/accords/construire_accords_cm.py, puis comparée (verifier_accords_cm.py).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/participes_avoir --par "…"
+description: 'Des phrases au passé composé avec avoir (CM2) : le COD placé avant le verbe (« que », « les », « l'' » qui le
+  reprennent) : le participe s''accorde avec lui ; placé après : il ne s''accorde pas. Écrites une à une, sans ambiguïté.'
+sources:
+  projet:
+    nom: Phrases écrites pour le projet, une à une, sans ambiguïté (décision 4 du 22/12) ; le participe passé lu dans la table
+      des participes
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-22'
+proprietes:
+  phrase: texte
+  infinitif: texte
+  cod: texte
+  place:
+  - avant
+  - apres
+  genre:
+  - m
+  - f
+  nombre:
+  - s
+  - p
+  reponse: texte
+cle:
+- phrase
+lignes:
+- phrase: Les tartes que nous avons … sont délicieuses.
+  infinitif: faire
+  cod: que (les tartes)
+  place: avant
+  genre: f
+  nombre: p
+  reponse: faites
+  source: projet
+- phrase: La photo que tu as … est très belle.
+  infinitif: prendre
+  cod: que (la photo)
+  place: avant
+  genre: f
+  nombre: s
+  reponse: prise
+  source: projet
+- phrase: Les films que nous avons … étaient drôles.
+  infinitif: voir
+  cod: que (les films)
+  place: avant
+  genre: m
+  nombre: p
+  reponse: vus
+  source: projet
+- phrase: La chanson que la chorale a … était joyeuse.
+  infinitif: chanter
+  cod: que (la chanson)
+  place: avant
+  genre: f
+  nombre: s
+  reponse: chantée
+  source: projet
+- phrase: Les pommes que Tom a … étaient sucrées.
+  infinitif: manger
+  cod: que (les pommes)
+  place: avant
+  genre: f
+  nombre: p
+  reponse: mangées
+  source: projet
+- phrase: Les histoires que nous avons … étaient longues.
+  infinitif: écouter
+  cod: que (les histoires)
+  place: avant
+  genre: f
+  nombre: p
+  reponse: écoutées
+  source: projet
+- phrase: La robe que maman a … est bleue.
+  infinitif: choisir
+  cod: que (la robe)
+  place: avant
+  genre: f
+  nombre: s
+  reponse: choisie
+  source: projet
+- phrase: Les cadeaux que mes parents ont … sont dans le salon.
+  infinitif: acheter
+  cod: que (les cadeaux)
+  place: avant
+  genre: m
+  nombre: p
+  reponse: achetés
+  source: projet
+- phrase: Ces exercices, je les ai … hier.
+  infinitif: finir
+  cod: les (ces exercices)
+  place: avant
+  genre: m
+  nombre: p
+  reponse: finis
+  source: projet
+- phrase: Cette maison, nous l'avons … de loin.
+  infinitif: voir
+  cod: l' (cette maison)
+  place: avant
+  genre: f
+  nombre: s
+  reponse: vue
+  source: projet
+- phrase: Les verres que tu as … sont pleins.
+  infinitif: remplir
+  cod: que (les verres)
+  place: avant
+  genre: m
+  nombre: p
+  reponse: remplis
+  source: projet
+- phrase: Tes amies, je les ai … ce matin.
+  infinitif: appeler
+  cod: les (tes amies)
+  place: avant
+  genre: f
+  nombre: p
+  reponse: appelées
+  source: projet
+- phrase: Nous avons … des tartes aux pommes.
+  infinitif: faire
+  cod: des tartes aux pommes
+  place: apres
+  genre: f
+  nombre: p
+  reponse: fait
+  source: projet
+- phrase: Tu as … une belle photo.
+  infinitif: prendre
+  cod: une belle photo
+  place: apres
+  genre: f
+  nombre: s
+  reponse: pris
+  source: projet
+- phrase: La chorale a … une chanson joyeuse.
+  infinitif: chanter
+  cod: une chanson joyeuse
+  place: apres
+  genre: f
+  nombre: s
+  reponse: chanté
+  source: projet
+- phrase: Tom a … trois pommes.
+  infinitif: manger
+  cod: trois pommes
+  place: apres
+  genre: f
+  nombre: p
+  reponse: mangé
+  source: projet
+- phrase: Maman a … une robe bleue.
+  infinitif: choisir
+  cod: une robe bleue
+  place: apres
+  genre: f
+  nombre: s
+  reponse: choisi
+  source: projet
+- phrase: Mes parents ont … des cadeaux.
+  infinitif: acheter
+  cod: des cadeaux
+  place: apres
+  genre: m
+  nombre: p
+  reponse: acheté
+  source: projet
+- phrase: Léa a … ses amies.
+  infinitif: appeler
+  cod: ses amies
+  place: apres
+  genre: f
+  nombre: p
+  reponse: appelé
+  source: projet
+- phrase: Les enfants ont … leurs verres.
+  infinitif: remplir
+  cod: leurs verres
+  place: apres
+  genre: m
+  nombre: p
+  reponse: rempli
+  source: projet
+- phrase: Elles ont … un film.
+  infinitif: voir
+  cod: un film
+  place: apres
+  genre: m
+  nombre: s
+  reponse: vu
+  source: projet
+- phrase: Les filles ont … la radio.
+  infinitif: écouter
+  cod: la radio
+  place: apres
+  genre: f
+  nombre: s
+  reponse: écouté
+  source: projet

@@ -160,10 +160,11 @@ def test_la_matiere_de_la_classe(phrase, matiere, niveau):
     assert (requete["matiere"], requete["niveau"]) == (matiere, niveau)
 
 
-@pytest.mark.parametrize("phrase", ["la conjugaison du présent, CM1", "les fractions, CM2", "le calcul mental en CM1",
-                                    "les familles d'instruments, CM2", "les symboles de la République, CM1"])
+# la conjugaison est prolongée au CM1 et au CM2 depuis le lot 9 (étape 9.4, tables relues le 22/12) : plus dans cette liste
+@pytest.mark.parametrize("phrase", ["les fractions, CM2", "le calcul mental en CM1", "les familles d'instruments, CM2",
+                                    "les symboles de la République, CM1"])
 def test_aucun_generateur_encore(phrase):
-    """Ni ceux du cycle 2, ni ceux du collège : au CM1 et au CM2, tout va au modèle jusqu'aux lots des matières."""
+    """Ni ceux du cycle 2, ni ceux du collège : au CM1 et au CM2, tout va au modèle jusqu'au lot de la matière."""
     assert procedural.aiguiller(analyse.analyser(phrase).requete) is None
 
 
