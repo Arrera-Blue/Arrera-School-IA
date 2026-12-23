@@ -88,6 +88,10 @@ francais/adjectifs:
   empreinte: 96388706bd77a231ad1362da0c321baa76543dc6eb9eeae158ab571562aadbf7
   le: '2026-11-12'
   par: Lois
+francais/adjectifs_cm:
+  empreinte: 2c830f63b121368a843c5ef9a5cfc09bead1fadad306ce522582aaefb24e7266
+  le: '2026-12-23'
+  par: Lois
 francais/categories:
   empreinte: ba92031e5d3b3e24a54a7acbd9b735b112ab105fe64f35f679bff3d01b089a5b
   le: '2026-11-13'
@@ -103,6 +107,10 @@ francais/conjugaisons_cm:
 francais/contraires:
   empreinte: 7eba34b79b9b9e6ce6eaab292fffc2cb8b3a993745b9909688dab8321eefc185
   le: '2026-11-13'
+  par: Lois
+francais/determinants:
+  empreinte: 89cff1c289331d784710392f7058146f696d2c6d1c35f74bd2e6da923943dee0
+  le: '2026-12-23'
   par: Lois
 francais/familles:
   empreinte: dc43907574a35599d500262bd8027131efbe051558d967c60b19bb1dd9781127
@@ -127,6 +135,14 @@ francais/niveaux_de_langue:
 francais/noms:
   empreinte: e3759c96e673fb53ef92948d831ed430a58793cfc1af7c21c0802308a0b4e25f
   le: '2026-11-12'
+  par: Lois
+francais/participes:
+  empreinte: c60aca1dd130d7198f29e8ba71cd3b7306d3fd4a96223138cb8035eaeb6d8da8
+  le: '2026-12-23'
+  par: Lois
+francais/participes_avoir:
+  empreinte: c9e8e9ee039474c50475323318df80e08fa9ce4ee9e318b65f0d5ab1bd19dffd
+  le: '2026-12-23'
   par: Lois
 francais/phrases:
   empreinte: cdc6fa84a78252cc9da0d27e17cc2ed0a06f737bbbd89fa0cb5ea3e944483995
