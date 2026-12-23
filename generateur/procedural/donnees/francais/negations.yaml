@@ -1,0 +1,147 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.6 : le CM1 et le CM2), écrite avec
+# scripts/phrase/construire_phrases_cm.py, puis comparée (verifier_phrases_cm.py).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/negations --par "…"
+description: 'La forme négative d''une phrase à un temps composé (CM1 : le passé composé ; CM2 : le plus-que-parfait) : «
+  ne » (ou « n'' ») avant l''auxiliaire, « pas » ou « jamais » après ; les erreurs de place de la négation, écrites par la
+  règle.'
+sources:
+  projet:
+    nom: 'Phrases écrites pour le projet ; la nature de chaque mot comparée aux catégories de Lexique 3.83 ; les notions :
+      le programme de français du cycle 3 (BO n° 16 du 17 avril 2025)'
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-23'
+proprietes:
+  affirmative: texte
+  negative: texte
+  erreurs: texte
+  adverbe:
+  - pas
+  - jamais
+  depuis:
+  - CM1
+  - CM2
+cle:
+- affirmative
+lignes:
+- affirmative: Le chat a mangé sa pâtée.
+  negative: Le chat n'a pas mangé sa pâtée.
+  erreurs: Le chat a ne pas mangé sa pâtée. | Le chat n'a mangé pas sa pâtée. | Le chat ne pas a mangé sa pâtée.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Nous avons fini nos devoirs.
+  negative: Nous n'avons pas fini nos devoirs.
+  erreurs: Nous avons ne pas fini nos devoirs. | Nous n'avons fini pas nos devoirs. | Nous ne pas avons fini nos devoirs.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Mon frère a pris le bus.
+  negative: Mon frère n'a pas pris le bus.
+  erreurs: Mon frère a ne pas pris le bus. | Mon frère n'a pris pas le bus. | Mon frère ne pas a pris le bus.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Tu as vu ce film.
+  negative: Tu n'as pas vu ce film.
+  erreurs: Tu as ne pas vu ce film. | Tu n'as vu pas ce film. | Tu ne pas as vu ce film.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Ils ont joué dehors.
+  negative: Ils n'ont pas joué dehors.
+  erreurs: Ils ont ne pas joué dehors. | Ils n'ont joué pas dehors. | Ils ne pas ont joué dehors.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Ma sœur a fait son lit.
+  negative: Ma sœur n'a pas fait son lit.
+  erreurs: Ma sœur a ne pas fait son lit. | Ma sœur n'a fait pas son lit. | Ma sœur ne pas a fait son lit.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Vous avez dit la vérité.
+  negative: Vous n'avez pas dit la vérité.
+  erreurs: Vous avez ne pas dit la vérité. | Vous n'avez dit pas la vérité. | Vous ne pas avez dit la vérité.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Il est venu à la fête.
+  negative: Il n'est pas venu à la fête.
+  erreurs: Il est ne pas venu à la fête. | Il n'est venu pas à la fête. | Il ne pas est venu à la fête.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Les enfants sont allés au parc.
+  negative: Les enfants ne sont pas allés au parc.
+  erreurs: Les enfants sont ne pas allés au parc. | Les enfants ne sont allés pas au parc. | Les enfants ne pas sont allés
+    au parc.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Il a déjà vu la mer.
+  negative: Il n'a jamais vu la mer.
+  erreurs: Il a ne jamais vu la mer. | Il n'a vu jamais la mer. | Il ne jamais a vu la mer.
+  adverbe: jamais
+  depuis: CM1
+  source: projet
+- affirmative: Nous avons déjà pris le train.
+  negative: Nous n'avons jamais pris le train.
+  erreurs: Nous avons ne jamais pris le train. | Nous n'avons pris jamais le train. | Nous ne jamais avons pris le train.
+  adverbe: jamais
+  depuis: CM1
+  source: projet
+- affirmative: La maîtresse a corrigé nos cahiers.
+  negative: La maîtresse n'a pas corrigé nos cahiers.
+  erreurs: La maîtresse a ne pas corrigé nos cahiers. | La maîtresse n'a corrigé pas nos cahiers. | La maîtresse ne pas a
+    corrigé nos cahiers.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Mes amis ont regardé le match.
+  negative: Mes amis n'ont pas regardé le match.
+  erreurs: Mes amis ont ne pas regardé le match. | Mes amis n'ont regardé pas le match. | Mes amis ne pas ont regardé le match.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Tu as déjà visité ce musée.
+  negative: Tu n'as jamais visité ce musée.
+  erreurs: Tu as ne jamais visité ce musée. | Tu n'as visité jamais ce musée. | Tu ne jamais as visité ce musée.
+  adverbe: jamais
+  depuis: CM1
+  source: projet
+- affirmative: Le facteur est passé ce matin.
+  negative: Le facteur n'est pas passé ce matin.
+  erreurs: Le facteur est ne pas passé ce matin. | Le facteur n'est passé pas ce matin. | Le facteur ne pas est passé ce matin.
+  adverbe: pas
+  depuis: CM1
+  source: projet
+- affirmative: Le train était parti.
+  negative: Le train n'était pas parti.
+  erreurs: Le train était ne pas parti. | Le train n'était parti pas. | Le train ne pas était parti.
+  adverbe: pas
+  depuis: CM2
+  source: projet
+- affirmative: Nous avions fini le gâteau.
+  negative: Nous n'avions pas fini le gâteau.
+  erreurs: Nous avions ne pas fini le gâteau. | Nous n'avions fini pas le gâteau. | Nous ne pas avions fini le gâteau.
+  adverbe: pas
+  depuis: CM2
+  source: projet
+- affirmative: Tu avais compris la consigne.
+  negative: Tu n'avais pas compris la consigne.
+  erreurs: Tu avais ne pas compris la consigne. | Tu n'avais compris pas la consigne. | Tu ne pas avais compris la consigne.
+  adverbe: pas
+  depuis: CM2
+  source: projet
+- affirmative: Les invités étaient arrivés.
+  negative: Les invités n'étaient pas arrivés.
+  erreurs: Les invités étaient ne pas arrivés. | Les invités n'étaient arrivés pas. | Les invités ne pas étaient arrivés.
+  adverbe: pas
+  depuis: CM2
+  source: projet
+- affirmative: Elle avait déjà lu ce livre.
+  negative: Elle n'avait jamais lu ce livre.
+  erreurs: Elle avait ne jamais lu ce livre. | Elle n'avait lu jamais ce livre. | Elle ne jamais avait lu ce livre.
+  adverbe: jamais
+  depuis: CM2
+  source: projet

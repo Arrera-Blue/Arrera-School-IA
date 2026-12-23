@@ -30,7 +30,9 @@ MOTS_CLES = ("conjugaison", "conjuguer", "conjugue", "present de l'indicatif", "
 EXCLUS = ("accord du participe", "accorder le participe", "accord des participes", "accords du participe",
           "participe passe avec", "participes passes avec", "attribut",
           # l'accord du sujet et du verbe : les accords (sur un objectif seul, deux générateurs se valaient)
-          "sujet-verbe", "sujet et le verbe", "sujet et verbe", "accord du verbe", "accorder le verbe")
+          "sujet-verbe", "sujet et le verbe", "sujet et verbe", "accord du verbe", "accorder le verbe",
+          # la négation, même d'un temps composé : la phrase (lot 9, étape 9.6)
+          "negation", "forme negative", "phrase negative", "phrases negatives")
 TABLES = ("conjugaisons", "terminaisons")
 TABLES_CM = ("conjugaisons_cm", "terminaisons_cm", "marques")
 TABLES_PAR_CLASSE = {"CM1": TABLES_CM, "CM2": TABLES_CM}

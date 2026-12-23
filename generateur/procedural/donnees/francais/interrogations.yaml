@@ -1,0 +1,93 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.6 : le CM1 et le CM2), écrite avec
+# scripts/phrase/construire_phrases_cm.py, puis comparée (verifier_phrases_cm.py).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/interrogations --par "…"
+description: 'Une phrase déclarative et la même question de trois façons : par l''intonation (le point d''interrogation),
+  avec « est-ce que », avec l''inversion du sujet (CM1 : « différentes réalisations du type interrogatif »).'
+sources:
+  projet:
+    nom: 'Phrases écrites pour le projet ; la nature de chaque mot comparée aux catégories de Lexique 3.83 ; les notions :
+      le programme de français du cycle 3 (BO n° 16 du 17 avril 2025)'
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-23'
+proprietes:
+  declarative: texte
+  intonation: texte
+  est_ce_que: texte
+  inversion: texte
+  depuis:
+  - CM1
+cle:
+- declarative
+lignes:
+- declarative: Tu viens avec nous.
+  intonation: Tu viens avec nous ?
+  est_ce_que: Est-ce que tu viens avec nous ?
+  inversion: Viens-tu avec nous ?
+  depuis: CM1
+  source: projet
+- declarative: Vous aimez le chocolat.
+  intonation: Vous aimez le chocolat ?
+  est_ce_que: Est-ce que vous aimez le chocolat ?
+  inversion: Aimez-vous le chocolat ?
+  depuis: CM1
+  source: projet
+- declarative: Il joue au football.
+  intonation: Il joue au football ?
+  est_ce_que: Est-ce qu'il joue au football ?
+  inversion: Joue-t-il au football ?
+  depuis: CM1
+  source: projet
+- declarative: Elle a fini son dessin.
+  intonation: Elle a fini son dessin ?
+  est_ce_que: Est-ce qu'elle a fini son dessin ?
+  inversion: A-t-elle fini son dessin ?
+  depuis: CM1
+  source: projet
+- declarative: Nous partons demain.
+  intonation: Nous partons demain ?
+  est_ce_que: Est-ce que nous partons demain ?
+  inversion: Partons-nous demain ?
+  depuis: CM1
+  source: projet
+- declarative: Tu as faim.
+  intonation: Tu as faim ?
+  est_ce_que: Est-ce que tu as faim ?
+  inversion: As-tu faim ?
+  depuis: CM1
+  source: projet
+- declarative: Ils habitent ici.
+  intonation: Ils habitent ici ?
+  est_ce_que: Est-ce qu'ils habitent ici ?
+  inversion: Habitent-ils ici ?
+  depuis: CM1
+  source: projet
+- declarative: Elle parle anglais.
+  intonation: Elle parle anglais ?
+  est_ce_que: Est-ce qu'elle parle anglais ?
+  inversion: Parle-t-elle anglais ?
+  depuis: CM1
+  source: projet
+- declarative: Vous avez vu ce film.
+  intonation: Vous avez vu ce film ?
+  est_ce_que: Est-ce que vous avez vu ce film ?
+  inversion: Avez-vous vu ce film ?
+  depuis: CM1
+  source: projet
+- declarative: Il viendra à la fête.
+  intonation: Il viendra à la fête ?
+  est_ce_que: Est-ce qu'il viendra à la fête ?
+  inversion: Viendra-t-il à la fête ?
+  depuis: CM1
+  source: projet
+- declarative: Tu connais la réponse.
+  intonation: Tu connais la réponse ?
+  est_ce_que: Est-ce que tu connais la réponse ?
+  inversion: Connais-tu la réponse ?
+  depuis: CM1
+  source: projet
+- declarative: Elles vont à la piscine.
+  intonation: Elles vont à la piscine ?
+  est_ce_que: Est-ce qu'elles vont à la piscine ?
+  inversion: Vont-elles à la piscine ?
+  depuis: CM1
+  source: projet

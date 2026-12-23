@@ -117,6 +117,9 @@ Méthode : `docs/Generateur-Procedural/lot-1-francais.md` §11.2.
 | `construire_phrases.py` | `phrases.yaml` : 62 phrases, leur type, leurs formes, la nature de chaque mot ; **la source de la table** | `pyyaml` |
 | `verifier_phrases.py` | le second contrôle : la nature de chaque mot parmi les catégories que Lexique 3.83 lui donne | `Lexique383.tsv` (à part) |
 | `page_relecture_phrases.py` | la page de relecture de la table, pour l'enseignant | `pyyaml` |
+| `construire_phrases_cm.py` | le CM1 et le CM2 (lot 9, étape 9.6) : `phrases_cm.yaml`, `negations.yaml`, `interrogations.yaml`, `pronoms.yaml`, à part de la table du cycle 2 | `pyyaml` |
+| `verifier_phrases_cm.py` | leur second contrôle : les natures comparées à Lexique 3.83, les pronoms, les négations | `Lexique383.tsv` (à part) |
+| `page_relecture_phrases_cm.py` | leur page de relecture | `pyyaml` |
 
 Méthode : `docs/Generateur-Procedural/lot-1-francais.md` §11.3.
 

@@ -1,0 +1,249 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.6 : le CM1 et le CM2), écrite avec
+# scripts/phrase/construire_phrases_cm.py, puis comparée (verifier_phrases_cm.py).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/pronoms --par "…"
+description: Un groupe sujet, complément d'objet direct (CM1) ou indirect (CM2), et le pronom personnel qui le remplace, avec
+  la phrase réécrite.
+sources:
+  projet:
+    nom: 'Phrases écrites pour le projet ; la nature de chaque mot comparée aux catégories de Lexique 3.83 ; les notions :
+      le programme de français du cycle 3 (BO n° 16 du 17 avril 2025)'
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-23'
+proprietes:
+  phrase: texte
+  groupe: texte
+  fonction:
+  - sujet
+  - cod
+  - coi
+  genre:
+  - m
+  - f
+  nombre:
+  - s
+  - p
+  pronom: texte
+  avec_le_pronom: texte
+  depuis:
+  - CM1
+  - CM2
+cle:
+- phrase
+- groupe
+lignes:
+- phrase: Les enfants jouent dans la cour.
+  groupe: Les enfants
+  fonction: sujet
+  genre: m
+  nombre: p
+  pronom: ils
+  avec_le_pronom: Ils jouent dans la cour.
+  depuis: CM1
+  source: projet
+- phrase: Ma sœur lit un roman.
+  groupe: Ma sœur
+  fonction: sujet
+  genre: f
+  nombre: s
+  pronom: elle
+  avec_le_pronom: Elle lit un roman.
+  depuis: CM1
+  source: projet
+- phrase: Le facteur apporte le courrier.
+  groupe: Le facteur
+  fonction: sujet
+  genre: m
+  nombre: s
+  pronom: il
+  avec_le_pronom: Il apporte le courrier.
+  depuis: CM1
+  source: projet
+- phrase: Les filles chantent une chanson.
+  groupe: Les filles
+  fonction: sujet
+  genre: f
+  nombre: p
+  pronom: elles
+  avec_le_pronom: Elles chantent une chanson.
+  depuis: CM1
+  source: projet
+- phrase: Mon frère et moi partons demain.
+  groupe: Mon frère et moi
+  fonction: sujet
+  genre: m
+  nombre: p
+  pronom: nous
+  avec_le_pronom: Nous partons demain.
+  depuis: CM1
+  source: projet
+- phrase: Ton ami et toi venez avec nous.
+  groupe: Ton ami et toi
+  fonction: sujet
+  genre: m
+  nombre: p
+  pronom: vous
+  avec_le_pronom: Vous venez avec nous.
+  depuis: CM1
+  source: projet
+- phrase: La voisine et sa fille arrivent.
+  groupe: La voisine et sa fille
+  fonction: sujet
+  genre: f
+  nombre: p
+  pronom: elles
+  avec_le_pronom: Elles arrivent.
+  depuis: CM1
+  source: projet
+- phrase: Le chat et la souris jouent.
+  groupe: Le chat et la souris
+  fonction: sujet
+  genre: m
+  nombre: p
+  pronom: ils
+  avec_le_pronom: Ils jouent.
+  depuis: CM1
+  source: projet
+- phrase: Ma mère regarde le film.
+  groupe: le film
+  fonction: cod
+  genre: m
+  nombre: s
+  pronom: le
+  avec_le_pronom: Ma mère le regarde.
+  depuis: CM1
+  source: projet
+- phrase: Mon père répare la voiture.
+  groupe: la voiture
+  fonction: cod
+  genre: f
+  nombre: s
+  pronom: la
+  avec_le_pronom: Mon père la répare.
+  depuis: CM1
+  source: projet
+- phrase: Nous mangeons les pommes.
+  groupe: les pommes
+  fonction: cod
+  genre: f
+  nombre: p
+  pronom: les
+  avec_le_pronom: Nous les mangeons.
+  depuis: CM1
+  source: projet
+- phrase: Tu ranges tes jouets.
+  groupe: tes jouets
+  fonction: cod
+  genre: m
+  nombre: p
+  pronom: les
+  avec_le_pronom: Tu les ranges.
+  depuis: CM1
+  source: projet
+- phrase: Le maître ferme la fenêtre.
+  groupe: la fenêtre
+  fonction: cod
+  genre: f
+  nombre: s
+  pronom: la
+  avec_le_pronom: Le maître la ferme.
+  depuis: CM1
+  source: projet
+- phrase: Les enfants regardent les oiseaux.
+  groupe: les oiseaux
+  fonction: cod
+  genre: m
+  nombre: p
+  pronom: les
+  avec_le_pronom: Les enfants les regardent.
+  depuis: CM1
+  source: projet
+- phrase: Ma sœur cherche son livre.
+  groupe: son livre
+  fonction: cod
+  genre: m
+  nombre: s
+  pronom: le
+  avec_le_pronom: Ma sœur le cherche.
+  depuis: CM1
+  source: projet
+- phrase: Je lave la table.
+  groupe: la table
+  fonction: cod
+  genre: f
+  nombre: s
+  pronom: la
+  avec_le_pronom: Je la lave.
+  depuis: CM1
+  source: projet
+- phrase: Le maître parle aux élèves.
+  groupe: aux élèves
+  fonction: coi
+  genre: m
+  nombre: p
+  pronom: leur
+  avec_le_pronom: Le maître leur parle.
+  depuis: CM2
+  source: projet
+- phrase: Ma sœur téléphone à sa grand-mère.
+  groupe: à sa grand-mère
+  fonction: coi
+  genre: f
+  nombre: s
+  pronom: lui
+  avec_le_pronom: Ma sœur lui téléphone.
+  depuis: CM2
+  source: projet
+- phrase: Nous écrivons à nos cousins.
+  groupe: à nos cousins
+  fonction: coi
+  genre: m
+  nombre: p
+  pronom: leur
+  avec_le_pronom: Nous leur écrivons.
+  depuis: CM2
+  source: projet
+- phrase: Tu souris à ton voisin.
+  groupe: à ton voisin
+  fonction: coi
+  genre: m
+  nombre: s
+  pronom: lui
+  avec_le_pronom: Tu lui souris.
+  depuis: CM2
+  source: projet
+- phrase: Le facteur donne une lettre à mon père.
+  groupe: à mon père
+  fonction: coi
+  genre: m
+  nombre: s
+  pronom: lui
+  avec_le_pronom: Le facteur lui donne une lettre.
+  depuis: CM2
+  source: projet
+- phrase: Les parents racontent une histoire aux enfants.
+  groupe: aux enfants
+  fonction: coi
+  genre: m
+  nombre: p
+  pronom: leur
+  avec_le_pronom: Les parents leur racontent une histoire.
+  depuis: CM2
+  source: projet
+- phrase: Je réponds à mes parents.
+  groupe: à mes parents
+  fonction: coi
+  genre: m
+  nombre: p
+  pronom: leur
+  avec_le_pronom: Je leur réponds.
+  depuis: CM2
+  source: projet
+- phrase: Il répond à la maîtresse.
+  groupe: à la maîtresse
+  fonction: coi
+  genre: f
+  nombre: s
+  pronom: lui
+  avec_le_pronom: Il lui répond.
+  depuis: CM2
+  source: projet

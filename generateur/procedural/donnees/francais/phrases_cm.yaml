@@ -1,0 +1,615 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.6 : le CM1 et le CM2), écrite avec
+# scripts/phrase/construire_phrases_cm.py, puis comparée (verifier_phrases_cm.py).
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/phrases_cm --par "…"
+description: Des phrases du CM1 et du CM2 et la nature de chacun de leurs mots, plus fine qu'au cycle 2 (les sortes de déterminants,
+  les pronoms sujets et compléments, les conjonctions, les prépositions) ; des mots qui sont un verbe ou un nom selon la phrase.
+sources:
+  projet:
+    nom: 'Phrases écrites pour le projet ; la nature de chaque mot comparée aux catégories de Lexique 3.83 ; les notions :
+      le programme de français du cycle 3 (BO n° 16 du 17 avril 2025)'
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-23'
+proprietes:
+  phrase: texte
+  mots: texte
+  type:
+  - declarative
+  - interrogative
+  - imperative
+  negative:
+  - oui
+  - non
+  exclamative:
+  - oui
+  - non
+  signe_impose:
+  - oui
+  - non
+  depuis:
+  - CM1
+  - CM2
+cle:
+- phrase
+lignes:
+- phrase: Mon frère range ses livres.
+  mots: Mon/determinant_possessif frère/nom range/verbe ses/determinant_possessif livres/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Cette maison est très grande.
+  mots: Cette/determinant_demonstratif maison/nom est/verbe très/adverbe grande/adjectif .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Le chat dort et le chien joue.
+  mots: Le/article_defini chat/nom dort/verbe et/conjonction_coordination le/article_defini chien/nom joue/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Ce garçon court vite mais il tombe souvent.
+  mots: Ce/determinant_demonstratif garçon/nom court/verbe vite/adverbe mais/conjonction_coordination il/pronom_sujet tombe/verbe
+    souvent/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Une fille lit un roman.
+  mots: Une/article_indefini fille/nom lit/verbe un/article_indefini roman/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Ma sœur me regarde.
+  mots: Ma/determinant_possessif sœur/nom me/pronom_complement regarde/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Je le vois.
+  mots: Je/pronom_sujet le/pronom_complement vois/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Les élèves élèvent des lapins.
+  mots: Les/article_defini élèves/nom élèvent/verbe des/article_indefini lapins/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Le maître ferme la porte.
+  mots: Le/article_defini maître/nom ferme/verbe la/article_defini porte/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: La ferme est loin.
+  mots: La/article_defini ferme/nom est/verbe loin/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Mon père porte une valise.
+  mots: Mon/determinant_possessif père/nom porte/verbe une/article_indefini valise/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Nos voisins arrivent ce soir.
+  mots: Nos/determinant_possessif voisins/nom arrivent/verbe ce/determinant_demonstratif soir/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Vous nous aidez toujours.
+  mots: Vous/pronom_sujet nous/pronom_complement aidez/verbe toujours/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Leurs enfants chantent bien.
+  mots: Leurs/determinant_possessif enfants/nom chantent/verbe bien/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Cet arbre perd ses feuilles.
+  mots: Cet/determinant_demonstratif arbre/nom perd/verbe ses/determinant_possessif feuilles/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Le bébé pleure car il a faim.
+  mots: Le/article_defini bébé/nom pleure/verbe car/conjonction_coordination il/pronom_sujet a/verbe faim/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Ces fleurs poussent lentement.
+  mots: Ces/determinant_demonstratif fleurs/nom poussent/verbe lentement/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Ton cousin te téléphone.
+  mots: Ton/determinant_possessif cousin/nom te/pronom_complement téléphone/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Range ta chambre.
+  mots: Range/verbe ta/determinant_possessif chambre/nom .
+  type: imperative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Ne cours pas dans le couloir.
+  mots: Ne/negation cours/verbe pas/negation dans/preposition le/article_defini couloir/nom .
+  type: imperative
+  negative: oui
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Mes amis ne viennent jamais.
+  mots: Mes/determinant_possessif amis/nom ne/negation viennent/verbe jamais/negation .
+  type: declarative
+  negative: oui
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Veux-tu une pomme ou un gâteau ?
+  mots: Veux/verbe -tu/pronom_sujet une/article_indefini pomme/nom ou/conjonction_coordination un/article_indefini gâteau/nom
+    ?
+  type: interrogative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Votre chien aboie souvent.
+  mots: Votre/determinant_possessif chien/nom aboie/verbe souvent/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Ils nous attendent déjà.
+  mots: Ils/pronom_sujet nous/pronom_complement attendent/verbe déjà/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Le soleil brille donc nous sortons.
+  mots: Le/article_defini soleil/nom brille/verbe donc/conjonction_coordination nous/pronom_sujet sortons/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Ma tante chante et danse.
+  mots: Ma/determinant_possessif tante/nom chante/verbe et/conjonction_coordination danse/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Tu peux lire ou dessiner.
+  mots: Tu/pronom_sujet peux/verbe lire/verbe ou/conjonction_coordination dessiner/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Ce livre est court mais difficile.
+  mots: Ce/determinant_demonstratif livre/nom est/verbe court/adjectif mais/conjonction_coordination difficile/adjectif .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Nous restons ici car il neige.
+  mots: Nous/pronom_sujet restons/verbe ici/adverbe car/conjonction_coordination il/pronom_sujet neige/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Une souris entre or le chat dort.
+  mots: Une/article_indefini souris/nom entre/verbe or/conjonction_coordination le/article_defini chat/nom dort/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Mon voisin travaille beaucoup mais il rit souvent.
+  mots: Mon/determinant_possessif voisin/nom travaille/verbe beaucoup/adverbe mais/conjonction_coordination il/pronom_sujet
+    rit/verbe souvent/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Les poules picorent et les canards nagent.
+  mots: Les/article_defini poules/nom picorent/verbe et/conjonction_coordination les/article_defini canards/nom nagent/verbe
+    .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Préfères-tu la mer ou la montagne ?
+  mots: Préfères/verbe -tu/pronom_sujet la/article_defini mer/nom ou/conjonction_coordination la/article_defini montagne/nom
+    ?
+  type: interrogative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Il pleut donc je prends mon parapluie.
+  mots: Il/pronom_sujet pleut/verbe donc/conjonction_coordination je/pronom_sujet prends/verbe mon/determinant_possessif parapluie/nom
+    .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Cette soupe est chaude mais bonne.
+  mots: Cette/determinant_demonstratif soupe/nom est/verbe chaude/adjectif mais/conjonction_coordination bonne/adjectif .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Mon frère joue calmement et sagement.
+  mots: Mon/determinant_possessif frère/nom joue/verbe calmement/adverbe et/conjonction_coordination sagement/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Elle arrive toujours tôt car elle habite près.
+  mots: Elle/pronom_sujet arrive/verbe toujours/adverbe tôt/adverbe car/conjonction_coordination elle/pronom_sujet habite/verbe
+    près/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Un oiseau chante dehors.
+  mots: Un/article_indefini oiseau/nom chante/verbe dehors/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Une voiture passe et un camion suit.
+  mots: Une/article_indefini voiture/nom passe/verbe et/conjonction_coordination un/article_indefini camion/nom suit/verbe
+    .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM1
+  source: projet
+- phrase: Le chat dort sous la table.
+  mots: Le/article_defini chat/nom dort/verbe sous/preposition la/article_defini table/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Nous jouons quand il fait beau.
+  mots: Nous/pronom_sujet jouons/verbe quand/conjonction_subordination il/pronom_sujet fait/verbe beau/adjectif .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Puisque tu es prêt, nous partons.
+  mots: Puisque/conjonction_subordination tu/pronom_sujet es/verbe prêt/adjectif , nous/pronom_sujet partons/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Il lit pendant la récréation.
+  mots: Il/pronom_sujet lit/verbe pendant/preposition la/article_defini récréation/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Mon oncle habite en Bretagne.
+  mots: Mon/determinant_possessif oncle/nom habite/verbe en/preposition Bretagne/nom_propre .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Je viendrai si tu m'invites.
+  mots: Je/pronom_sujet viendrai/verbe si/conjonction_subordination tu/pronom_sujet m'/pronom_complement invites/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Le maître leur parle.
+  mots: Le/article_defini maître/nom leur/pronom_complement parle/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Ma sœur lui offre un cadeau.
+  mots: Ma/determinant_possessif sœur/nom lui/pronom_complement offre/verbe un/article_indefini cadeau/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Ils partent avant la nuit.
+  mots: Ils/pronom_sujet partent/verbe avant/preposition la/article_defini nuit/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Nous attendons depuis une heure.
+  mots: Nous/pronom_sujet attendons/verbe depuis/preposition une/article_indefini heure/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Lorsque la cloche sonne, nous sortons.
+  mots: Lorsque/conjonction_subordination la/article_defini cloche/nom sonne/verbe , nous/pronom_sujet sortons/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Elle nous regarde avec attention.
+  mots: Elle/pronom_sujet nous/pronom_complement regarde/verbe avec/preposition attention/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Vous les trouverez dans le placard.
+  mots: Vous/pronom_sujet les/pronom_complement trouverez/verbe dans/preposition le/article_defini placard/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Comme il pleut, nous restons à la maison.
+  mots: Comme/conjonction_subordination il/pronom_sujet pleut/verbe , nous/pronom_sujet restons/verbe à/preposition la/article_defini
+    maison/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Mon ami arrive après le repas.
+  mots: Mon/determinant_possessif ami/nom arrive/verbe après/preposition le/article_defini repas/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Je lis quand il pleut.
+  mots: Je/pronom_sujet lis/verbe quand/conjonction_subordination il/pronom_sujet pleut/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Nous sortirons si le soleil brille.
+  mots: Nous/pronom_sujet sortirons/verbe si/conjonction_subordination le/article_defini soleil/nom brille/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Lorsque le maître parle, les élèves écoutent.
+  mots: Lorsque/conjonction_subordination le/article_defini maître/nom parle/verbe , les/article_defini élèves/nom écoutent/verbe
+    .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Comme il fait froid, je mets un bonnet.
+  mots: Comme/conjonction_subordination il/pronom_sujet fait/verbe froid/adjectif , je/pronom_sujet mets/verbe un/article_indefini
+    bonnet/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Puisque tu as faim, mange une pomme.
+  mots: Puisque/conjonction_subordination tu/pronom_sujet as/verbe faim/nom , mange/verbe une/article_indefini pomme/nom .
+  type: imperative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Il sourit quand sa mère arrive.
+  mots: Il/pronom_sujet sourit/verbe quand/conjonction_subordination sa/determinant_possessif mère/nom arrive/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Si tu cours, tu tomberas.
+  mots: Si/conjonction_subordination tu/pronom_sujet cours/verbe , tu/pronom_sujet tomberas/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Quand la nuit tombe, les chouettes chassent.
+  mots: Quand/conjonction_subordination la/article_defini nuit/nom tombe/verbe , les/article_defini chouettes/nom chassent/verbe
+    .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Nous chantons lorsque la musique commence.
+  mots: Nous/pronom_sujet chantons/verbe lorsque/conjonction_subordination la/article_defini musique/nom commence/verbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Comme la route est longue, nous partons tôt.
+  mots: Comme/conjonction_subordination la/article_defini route/nom est/verbe longue/adjectif , nous/pronom_sujet partons/verbe
+    tôt/adverbe .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Puisque il neige, nous faisons un bonhomme.
+  mots: Puisque/conjonction_subordination il/pronom_sujet neige/verbe , nous/pronom_sujet faisons/verbe un/article_indefini
+    bonhomme/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Le livre est sur l'étagère.
+  mots: Le/article_defini livre/nom est/verbe sur/preposition l'/article_defini étagère/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Je vais chez ma grand-mère.
+  mots: Je/pronom_sujet vais/verbe chez/preposition ma/determinant_possessif grand-mère/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Le chat saute par la fenêtre.
+  mots: Le/article_defini chat/nom saute/verbe par/preposition la/article_defini fenêtre/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Il marche vers la forêt.
+  mots: Il/pronom_sujet marche/verbe vers/preposition la/article_defini forêt/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Nous jouons entre les arbres.
+  mots: Nous/pronom_sujet jouons/verbe entre/preposition les/article_defini arbres/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet
+- phrase: Elle part sans son sac.
+  mots: Elle/pronom_sujet part/verbe sans/preposition son/determinant_possessif sac/nom .
+  type: declarative
+  negative: non
+  exclamative: non
+  signe_impose: non
+  depuis: CM2
+  source: projet

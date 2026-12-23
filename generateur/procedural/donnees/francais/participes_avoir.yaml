@@ -58,7 +58,7 @@ lignes:
   nombre: s
   reponse: chantée
   source: projet
-- phrase: Les pommes que Tom a … étaient sucrées.
+- phrase: Les pommes que mon frère a … étaient sucrées.
   infinitif: manger
   cod: que (les pommes)
   place: avant
@@ -146,7 +146,7 @@ lignes:
   nombre: s
   reponse: chanté
   source: projet
-- phrase: Tom a … trois pommes.
+- phrase: Mon frère a … trois pommes.
   infinitif: manger
   cod: trois pommes
   place: apres
@@ -170,7 +170,7 @@ lignes:
   nombre: p
   reponse: acheté
   source: projet
-- phrase: Léa a … ses amies.
+- phrase: Ma sœur a … ses amies.
   infinitif: appeler
   cod: ses amies
   place: apres

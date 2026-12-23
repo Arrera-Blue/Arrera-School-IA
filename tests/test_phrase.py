@@ -72,7 +72,9 @@ def test_la_table_des_phrases_est_coherente():
 
 # --- chaque genre, juste par construction -------------------------------------------------------------
 
-@pytest.mark.parametrize("genre, niveau", [(g, n) for g in ph.GENRES for n in ph.CLASSES_DU_GENRE[g.__name__]],
+# du CP au CE2 (le CM1 et le CM2 : tests/test_phrase_cm.py)
+@pytest.mark.parametrize("genre, niveau", [(g, n) for g in ph.GENRES for n in ph.CLASSES_DU_GENRE[g.__name__]
+                                           if n in ("CP", "CE1", "CE2")],
                          ids=lambda x: getattr(x, "__name__", x))
 def test_chaque_genre_est_juste_par_construction(genre, niveau):
     par_phrase = {p["phrase"]: p for p in lignes()}
