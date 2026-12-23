@@ -115,3 +115,4 @@
 - **Lot 9 — Les décisions du français du CM1 et du CM2 (9.3)** : les 9 décisions prises, toutes les recommandations : 21/11/2027 - 21/11/2027
 - **Lot 9 — La conjugaison prolongée au CM1 et au CM2 (9.4)** : le 2e groupe, les radicaux qui changent, le passé simple et le plus-que-parfait, 3 tables à relire : 22/11/2027 - 24/11/2027
 - **Lot 9 — Les accords prolongés au CM1 et au CM2 (9.5)** : les déterminants, les participes passés avec être et avec avoir, l'attribut du sujet, 4 tables à relire : 25/11/2027 - 27/11/2027
+- **Lot 9 — La phrase prolongée au CM1 et au CM2 (9.6)** : les natures plus fines, la négation des temps composés, l'interrogation, les pronoms, 4 tables à relire : 28/11/2027 - 30/11/2027

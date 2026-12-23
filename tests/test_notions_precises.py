@@ -56,7 +56,9 @@ def test_chaque_notion_precise_se_reconnait_a_son_titre(module):
 # (11 phrases au signe imposé, comme pour son objectif) ; la phrase exclamative (9 formulations)
 AU_PLUS = {("conjugaison", "le verbe être", "CP"): 8, ("conjugaison", "le verbe avoir", "CP"): 8,
            ("phrase", "la ponctuation", "CE2"): 10,
-           **{("phrase", "la phrase exclamative", n): 9 for n in ("CP", "CE1", "CE2")}}
+           **{("phrase", "la phrase exclamative", n): 9 for n in ("CP", "CE1", "CE2", "CM1", "CM2")},
+           # les adverbes au CE2 : ceux de la table du cycle 2 (9 ; lot 9, étape 9.6 : la notion précise est nouvelle)
+           ("phrase", "les adverbes", "CE2"): 9}
 
 
 def test_chaque_notion_precise_donne_15_questions_differentes():

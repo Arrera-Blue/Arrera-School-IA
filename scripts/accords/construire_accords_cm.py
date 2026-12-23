@@ -11,7 +11,8 @@
   conjuguent avec lui (décision 3 : le sujet dit toujours son genre et son nombre) ;
 - `francais/participes_avoir` (CM2, « Accorder le participe passé avec le COD pour les verbes étudiés et conjugués avec
   l'auxiliaire avoir », décision 4) : des phrases sûres, écrites une à une, le COD avant le verbe (« Les tartes que nous
-  avons faites ») ou après (« Nous avons fait des tartes »).
+  avons faites ») ou après (« Nous avons fait des tartes ») ; aucun prénom (il pourrait être celui d'un élève), comme au
+  cycle 2.
 
 Usage : python -I construire_accords_cm.py <dossier generateur/procedural/donnees>
 Puis : verifier_accords_cm.py (les participes comparés à Verbiste ; les adjectifs et les déterminants à Lexique 3.83)."""
@@ -87,7 +88,7 @@ PHRASES_AVOIR = [
     ("La photo que tu as … est très belle.", "prendre", "que (la photo)", "avant", "f", "s"),
     ("Les films que nous avons … étaient drôles.", "voir", "que (les films)", "avant", "m", "p"),
     ("La chanson que la chorale a … était joyeuse.", "chanter", "que (la chanson)", "avant", "f", "s"),
-    ("Les pommes que Tom a … étaient sucrées.", "manger", "que (les pommes)", "avant", "f", "p"),
+    ("Les pommes que mon frère a … étaient sucrées.", "manger", "que (les pommes)", "avant", "f", "p"),
     ("Les histoires que nous avons … étaient longues.", "écouter", "que (les histoires)", "avant", "f", "p"),
     ("La robe que maman a … est bleue.", "choisir", "que (la robe)", "avant", "f", "s"),
     ("Les cadeaux que mes parents ont … sont dans le salon.", "acheter", "que (les cadeaux)", "avant", "m", "p"),
@@ -98,10 +99,10 @@ PHRASES_AVOIR = [
     ("Nous avons … des tartes aux pommes.", "faire", "des tartes aux pommes", "apres", "f", "p"),
     ("Tu as … une belle photo.", "prendre", "une belle photo", "apres", "f", "s"),
     ("La chorale a … une chanson joyeuse.", "chanter", "une chanson joyeuse", "apres", "f", "s"),
-    ("Tom a … trois pommes.", "manger", "trois pommes", "apres", "f", "p"),
+    ("Mon frère a … trois pommes.", "manger", "trois pommes", "apres", "f", "p"),
     ("Maman a … une robe bleue.", "choisir", "une robe bleue", "apres", "f", "s"),
     ("Mes parents ont … des cadeaux.", "acheter", "des cadeaux", "apres", "m", "p"),
-    ("Léa a … ses amies.", "appeler", "ses amies", "apres", "f", "p"),
+    ("Ma sœur a … ses amies.", "appeler", "ses amies", "apres", "f", "p"),
     ("Les enfants ont … leurs verres.", "remplir", "leurs verres", "apres", "m", "p"),
     ("Elles ont … un film.", "voir", "un film", "apres", "m", "s"),
     ("Les filles ont … la radio.", "écouter", "la radio", "apres", "f", "s"),

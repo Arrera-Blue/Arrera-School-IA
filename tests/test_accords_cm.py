@@ -142,8 +142,8 @@ def test_transformer_le_groupe_nominal(graine):
 # --- l'aiguillage, et un exercice de bout en bout ------------------------------------------------------
 
 def test_le_cm_attend_ses_tables_et_le_cycle_2_non():
-    if tables.relues("francais", a.TABLES_PAR_CLASSE["CM2"]):
-        pytest.skip("les tables du CM sont déjà relues dans le dépôt")
+    if tables.relues("francais", a.TABLES_PAR_CLASSE["CM1"]):  # celles que lit le CM1
+        pytest.skip("les tables du CM1 sont déjà relues dans le dépôt")
     assert procedural.aiguiller(analyse.analyser("les accords au CM1").requete) is None
     if tables.relues("francais", a.TABLES):
         assert procedural.aiguiller(analyse.analyser("l'accord dans le groupe nominal, CE2").requete) == "accords"
