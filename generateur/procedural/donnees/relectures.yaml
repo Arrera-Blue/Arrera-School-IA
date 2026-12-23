@@ -120,6 +120,10 @@ francais/feminins:
   empreinte: 5a57e512b3225a661139b3159f56449eb16fb4869ba378bb0bf79a03fdf69fd5
   le: '2026-11-12'
   par: Lois
+francais/interrogations:
+  empreinte: 7ff0f7c94f59c030978126253ba4ffbcc2b37c598bc631839d5524df000332d8
+  le: '2026-12-23'
+  par: Lois
 francais/lettres_muettes:
   empreinte: 69e47ec5794c00ea566929662310c0dfd1bfc51426893a55da80b4b7bab70312
   le: '2026-11-13'
@@ -127,6 +131,10 @@ francais/lettres_muettes:
 francais/marques:
   empreinte: 5f72e8e2762e6dd9bbf9ea0da54f24f15116d5e551533bb6469b8bcce3aa94a8
   le: '2026-12-22'
+  par: Lois
+francais/negations:
+  empreinte: b11a6062873d194b28c9c5966fd6a0568f8e4f02477023620bb88a8c24f4b237
+  le: '2026-12-23'
   par: Lois
 francais/niveaux_de_langue:
   empreinte: ee3d322560af3a1d9e2a5f81582e6f9a804da2ce8c4a44cf32191e1f5b056a8d
@@ -141,12 +149,16 @@ francais/participes:
   le: '2026-12-23'
   par: Lois
 francais/participes_avoir:
-  empreinte: c9e8e9ee039474c50475323318df80e08fa9ce4ee9e318b65f0d5ab1bd19dffd
+  empreinte: d743281f8c0907e3612d76c2f42f075159ba961ece2ec148e103a6dad95be820
   le: '2026-12-23'
   par: Lois
 francais/phrases:
   empreinte: cdc6fa84a78252cc9da0d27e17cc2ed0a06f737bbbd89fa0cb5ea3e944483995
   le: '2026-11-12'
+  par: Lois
+francais/phrases_cm:
+  empreinte: 2e58b6e497d62f684cc269466fcddf2f52126ad460dbf611683ef43c81ecbabd
+  le: '2026-12-23'
   par: Lois
 francais/pluriels_irreguliers:
   empreinte: eec51829da6f38356aa32bfb4ef71a29815a1a6e9fc3d409f9641e48405ea5e7
@@ -155,6 +167,10 @@ francais/pluriels_irreguliers:
 francais/prefixes:
   empreinte: 3e2496308944a742329ec2a47e82117a402b7b6df5d6f8015994b01cd9cb17c8
   le: '2026-11-13'
+  par: Lois
+francais/pronoms:
+  empreinte: 14de0b5ea85b0d724df9a54295eec73f4b48fba81132c814c14daa34eb9eca75
+  le: '2026-12-23'
   par: Lois
 francais/terminaisons:
   empreinte: 179b277b037a920948a486ece30232879ce8db68f07136bcbfae689c561e7d9b
