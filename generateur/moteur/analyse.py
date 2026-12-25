@@ -155,6 +155,8 @@ MOTS_DES_MATIERES = {
                 # la grammaire du CM1 et du CM2 (lot 9, étape 9.1 : le programme du cycle 3)
                 r"prepositions?|attributs? du sujet|polysemi|conjonctions?\b|phrases? (?:simples?|complexes?)|"
                 r"epithetes?|nom noyau|groupes? nomina(?:l|ux)|"
+                # les fonctions (lot 9, étape 9.7)
+                r"\bcod\b|\bcoi\b|complements? d'objet|complements? circonstanciels?|sujets? inverses?|fonctions? dans la phrase|"
                 r"propositions? (?:relative|subordonnee|independante)|adjectif|adverbe|pronom|determinant|"
                 r"participe|indicatif|dictee|litterature|fable|moliere|contes?\b|lecture|ponctuation|"
                 r"synonyme|antonyme|champ lexical|discours|narrat|theatre|"

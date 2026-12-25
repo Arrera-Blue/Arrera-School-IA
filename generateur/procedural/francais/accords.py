@@ -28,9 +28,13 @@ MOTS_CLES = ("accord", "accorder", "masculin", "feminin", "singulier", "pluriel"
              "groupe nominal", "determinant", "sujet et le verbe", "sujet-verbe", "sujet et verbe",
              # le CM1 et le CM2
              "accord du participe", "accorder le participe", "accord des participes", "accords du participe",
-             "participe passe avec", "participes passes avec", "attribut du sujet", "possessif", "demonstratif",
+             "participe passe avec", "participes passes avec", "accord de l'attribut", "accorder l'attribut",
+             "accords de l'attribut", "possessif", "demonstratif",
              "criteres de variation", "genre et nombre", "genre et le nombre")
 TABLES = ("noms", "adjectifs", "pluriels_irreguliers", "feminins", "conjugaisons", "terminaisons")
+# la construction du groupe nominal, son noyau, l'épithète, le complément du nom : les fonctions (étape 9.7)
+EXCLUS = ("nom noyau", "epithete", "complement du nom", "expansion", "structure du groupe", "constituants du groupe",
+          "analyser le groupe", "construction du groupe")
 _TABLES_CM = ("determinants", "adjectifs_cm", "participes", "conjugaisons_cm", "terminaisons_cm")
 TABLES_PAR_CLASSE = {"CM1": _TABLES_CM, "CM2": (*_TABLES_CM, "participes_avoir")}
 # les notions précises, de la plus précise à la plus générale (« les pluriels en -aux » n'est pas « le pluriel »)

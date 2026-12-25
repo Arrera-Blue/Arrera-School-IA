@@ -1,0 +1,286 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.7 : les fonctions, CM1 et CM2), écrite
+# avec scripts/fonctions/construire_fonctions.py.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/groupes_nominaux --par "…"
+description: Des groupes nominaux, leur construction (Dét. + Nom ; Dét. + Nom + Adj. ; Dét. + Adj. + Nom ; au CM2, Dét. +
+  Nom + complément du nom), leur nom noyau, leur épithète ou leur complément du nom.
+sources:
+  projet:
+    nom: 'Phrases et groupes écrits pour le projet, prototypiques et sans ambiguïté (décision 5 du 22/12) ; les fonctions
+      et la terminologie : le programme de français du cycle 3 (BO n° 16 du 17 avril 2025)'
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-24'
+proprietes:
+  groupe: texte
+  construction:
+  - det_nom
+  - det_nom_adj
+  - det_adj_nom
+  - det_nom_cdn
+  noyau: texte
+  epithete: texte
+  complement_du_nom: texte
+  depuis:
+  - CM1
+  - CM2
+cle:
+- groupe
+lignes:
+- groupe: le chat
+  construction: det_nom
+  noyau: chat
+  epithete: —
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: une maison
+  construction: det_nom
+  noyau: maison
+  epithete: —
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: mon vélo
+  construction: det_nom
+  noyau: vélo
+  epithete: —
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: ces fleurs
+  construction: det_nom
+  noyau: fleurs
+  epithete: —
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: un chat noir
+  construction: det_nom_adj
+  noyau: chat
+  epithete: noir
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: la robe rouge
+  construction: det_nom_adj
+  noyau: robe
+  epithete: rouge
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: des chaussures neuves
+  construction: det_nom_adj
+  noyau: chaussures
+  epithete: neuves
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: ma voiture bleue
+  construction: det_nom_adj
+  noyau: voiture
+  epithete: bleue
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: un ciel gris
+  construction: det_nom_adj
+  noyau: ciel
+  epithete: gris
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: une table ronde
+  construction: det_nom_adj
+  noyau: table
+  epithete: ronde
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: un petit chien
+  construction: det_adj_nom
+  noyau: chien
+  epithete: petit
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: une grande maison
+  construction: det_adj_nom
+  noyau: maison
+  epithete: grande
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: un joli dessin
+  construction: det_adj_nom
+  noyau: dessin
+  epithete: joli
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: la belle fleur
+  construction: det_adj_nom
+  noyau: fleur
+  epithete: belle
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: un gros gâteau
+  construction: det_adj_nom
+  noyau: gâteau
+  epithete: gros
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: une longue route
+  construction: det_adj_nom
+  noyau: route
+  epithete: longue
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: un jeune garçon
+  construction: det_adj_nom
+  noyau: garçon
+  epithete: jeune
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: ce bon repas
+  construction: det_adj_nom
+  noyau: repas
+  epithete: bon
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: un vieux château
+  construction: det_adj_nom
+  noyau: château
+  epithete: vieux
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: une petite souris
+  construction: det_adj_nom
+  noyau: souris
+  epithete: petite
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: une soupe chaude
+  construction: det_nom_adj
+  noyau: soupe
+  epithete: chaude
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: les yeux bleus
+  construction: det_nom_adj
+  noyau: yeux
+  epithete: bleus
+  complement_du_nom: —
+  depuis: CM1
+  source: projet
+- groupe: la maison de ma tante
+  construction: det_nom_cdn
+  noyau: maison
+  epithete: —
+  complement_du_nom: de ma tante
+  depuis: CM2
+  source: projet
+- groupe: un verre d'eau
+  construction: det_nom_cdn
+  noyau: verre
+  epithete: —
+  complement_du_nom: d'eau
+  depuis: CM2
+  source: projet
+- groupe: le livre de mon frère
+  construction: det_nom_cdn
+  noyau: livre
+  epithete: —
+  complement_du_nom: de mon frère
+  depuis: CM2
+  source: projet
+- groupe: une tarte aux pommes
+  construction: det_nom_cdn
+  noyau: tarte
+  epithete: —
+  complement_du_nom: aux pommes
+  depuis: CM2
+  source: projet
+- groupe: la porte du garage
+  construction: det_nom_cdn
+  noyau: porte
+  epithete: —
+  complement_du_nom: du garage
+  depuis: CM2
+  source: projet
+- groupe: un sac à dos
+  construction: det_nom_cdn
+  noyau: sac
+  epithete: —
+  complement_du_nom: à dos
+  depuis: CM2
+  source: projet
+- groupe: le chat de la voisine
+  construction: det_nom_cdn
+  noyau: chat
+  epithete: —
+  complement_du_nom: de la voisine
+  depuis: CM2
+  source: projet
+- groupe: une robe en laine
+  construction: det_nom_cdn
+  noyau: robe
+  epithete: —
+  complement_du_nom: en laine
+  depuis: CM2
+  source: projet
+- groupe: le bord de la mer
+  construction: det_nom_cdn
+  noyau: bord
+  epithete: —
+  complement_du_nom: de la mer
+  depuis: CM2
+  source: projet
+- groupe: un pot de confiture
+  construction: det_nom_cdn
+  noyau: pot
+  epithete: —
+  complement_du_nom: de confiture
+  depuis: CM2
+  source: projet
+- groupe: une boîte de crayons
+  construction: det_nom_cdn
+  noyau: boîte
+  epithete: —
+  complement_du_nom: de crayons
+  depuis: CM2
+  source: projet
+- groupe: le toit de la maison
+  construction: det_nom_cdn
+  noyau: toit
+  epithete: —
+  complement_du_nom: de la maison
+  depuis: CM2
+  source: projet
+- groupe: un gâteau au chocolat
+  construction: det_nom_cdn
+  noyau: gâteau
+  epithete: —
+  complement_du_nom: au chocolat
+  depuis: CM2
+  source: projet
+- groupe: la fin du film
+  construction: det_nom_cdn
+  noyau: fin
+  epithete: —
+  complement_du_nom: du film
+  depuis: CM2
+  source: projet
+- groupe: une tasse de thé
+  construction: det_nom_cdn
+  noyau: tasse
+  epithete: —
+  complement_du_nom: de thé
+  depuis: CM2
+  source: projet

@@ -1,0 +1,350 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.7 : les fonctions, CM1 et CM2), écrite
+# avec scripts/fonctions/construire_fonctions.py.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/fonctions --par "…"
+description: Des phrases simples du CM1 et du CM2, découpées en groupes, chacun avec sa fonction (sujet, verbe, COD, COI,
+  compléments circonstanciels ; au CM2, l'attribut du sujet, le sujet inversé, les compléments circonstanciels de temps, de
+  lieu, de cause) ; le nom noyau du sujet et sa sorte. Prototypiques et sans ambiguïté.
+sources:
+  projet:
+    nom: 'Phrases et groupes écrits pour le projet, prototypiques et sans ambiguïté (décision 5 du 22/12) ; les fonctions
+      et la terminologie : le programme de français du cycle 3 (BO n° 16 du 17 avril 2025)'
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-24'
+proprietes:
+  phrase: texte
+  groupes: texte
+  noyau_sujet: texte
+  sorte_sujet:
+  - pronom
+  - groupe_nominal
+  - plusieurs_noms
+  depuis:
+  - CM1
+  - CM2
+cle:
+- phrase
+lignes:
+- phrase: Le chat mange la souris.
+  groupes: Le chat/sujet | mange/verbe | la souris/cod
+  noyau_sujet: chat
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Les enfants jouent dans la cour.
+  groupes: Les enfants/sujet | jouent/verbe | dans la cour/cc_lieu
+  noyau_sujet: enfants
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Ma sœur téléphone à sa grand-mère.
+  groupes: Ma sœur/sujet | téléphone/verbe | à sa grand-mère/coi
+  noyau_sujet: sœur
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Le petit chien de ma voisine aboie toute la nuit.
+  groupes: Le petit chien de ma voisine/sujet | aboie/verbe | toute la nuit/cc_temps
+  noyau_sujet: chien
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Nous regardons un film.
+  groupes: Nous/sujet | regardons/verbe | un film/cod
+  noyau_sujet: nous
+  sorte_sujet: pronom
+  depuis: CM1
+  source: projet
+- phrase: Mon frère et ma cousine préparent un gâteau.
+  groupes: Mon frère et ma cousine/sujet | préparent/verbe | un gâteau/cod
+  noyau_sujet: frère, cousine
+  sorte_sujet: plusieurs_noms
+  depuis: CM1
+  source: projet
+- phrase: Le facteur parle au boulanger.
+  groupes: Le facteur/sujet | parle/verbe | au boulanger/coi
+  noyau_sujet: facteur
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Les oiseaux chantent le matin.
+  groupes: Les oiseaux/sujet | chantent/verbe | le matin/cc_temps
+  noyau_sujet: oiseaux
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Elle range ses livres dans son sac.
+  groupes: Elle/sujet | range/verbe | ses livres/cod | dans son sac/cc_lieu
+  noyau_sujet: elle
+  sorte_sujet: pronom
+  depuis: CM1
+  source: projet
+- phrase: Les filles pensent à leurs vacances.
+  groupes: Les filles/sujet | pensent/verbe | à leurs vacances/coi
+  noyau_sujet: filles
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Ce garçon lit un roman.
+  groupes: Ce garçon/sujet | lit/verbe | un roman/cod
+  noyau_sujet: garçon
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Ils partent demain.
+  groupes: Ils/sujet | partent/verbe | demain/cc_temps
+  noyau_sujet: ils
+  sorte_sujet: pronom
+  depuis: CM1
+  source: projet
+- phrase: La voisine arrose ses fleurs.
+  groupes: La voisine/sujet | arrose/verbe | ses fleurs/cod
+  noyau_sujet: voisine
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Le chat et le chien dorment près du feu.
+  groupes: Le chat et le chien/sujet | dorment/verbe | près du feu/cc_lieu
+  noyau_sujet: chat, chien
+  sorte_sujet: plusieurs_noms
+  depuis: CM1
+  source: projet
+- phrase: Tu parles à ton voisin.
+  groupes: Tu/sujet | parles/verbe | à ton voisin/coi
+  noyau_sujet: tu
+  sorte_sujet: pronom
+  depuis: CM1
+  source: projet
+- phrase: Le soleil brille dans le ciel.
+  groupes: Le soleil/sujet | brille/verbe | dans le ciel/cc_lieu
+  noyau_sujet: soleil
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Les élèves écoutent la maîtresse.
+  groupes: Les élèves/sujet | écoutent/verbe | la maîtresse/cod
+  noyau_sujet: élèves
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Mes parents travaillent pendant la semaine.
+  groupes: Mes parents/sujet | travaillent/verbe | pendant la semaine/cc_temps
+  noyau_sujet: parents
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Le bébé de nos voisins pleure pendant la nuit.
+  groupes: Le bébé de nos voisins/sujet | pleure/verbe | pendant la nuit/cc_temps
+  noyau_sujet: bébé
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Je mange une pomme.
+  groupes: Je/sujet | mange/verbe | une pomme/cod
+  noyau_sujet: je
+  sorte_sujet: pronom
+  depuis: CM1
+  source: projet
+- phrase: Les vaches broutent dans le pré.
+  groupes: Les vaches/sujet | broutent/verbe | dans le pré/cc_lieu
+  noyau_sujet: vaches
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Le pompier sauve un enfant.
+  groupes: Le pompier/sujet | sauve/verbe | un enfant/cod
+  noyau_sujet: pompier
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Mon oncle obéit à son médecin.
+  groupes: Mon oncle/sujet | obéit/verbe | à son médecin/coi
+  noyau_sujet: oncle
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: La neige tombe en hiver.
+  groupes: La neige/sujet | tombe/verbe | en hiver/cc_temps
+  noyau_sujet: neige
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Le maître répond aux parents.
+  groupes: Le maître/sujet | répond/verbe | aux parents/coi
+  noyau_sujet: maître
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: La chienne et ses chiots jouent dans le jardin.
+  groupes: La chienne et ses chiots/sujet | jouent/verbe | dans le jardin/cc_lieu
+  noyau_sujet: chienne, chiots
+  sorte_sujet: plusieurs_noms
+  depuis: CM1
+  source: projet
+- phrase: Les poissons nagent dans la rivière.
+  groupes: Les poissons/sujet | nagent/verbe | dans la rivière/cc_lieu
+  noyau_sujet: poissons
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Le marché ouvre à huit heures.
+  groupes: Le marché/sujet | ouvre/verbe | à huit heures/cc_temps
+  noyau_sujet: marché
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Nous dînons dans la cuisine.
+  groupes: Nous/sujet | dînons/verbe | dans la cuisine/cc_lieu
+  noyau_sujet: nous
+  sorte_sujet: pronom
+  depuis: CM1
+  source: projet
+- phrase: Le chat dort sur le canapé.
+  groupes: Le chat/sujet | dort/verbe | sur le canapé/cc_lieu
+  noyau_sujet: chat
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Les hirondelles reviennent au printemps.
+  groupes: Les hirondelles/sujet | reviennent/verbe | au printemps/cc_temps
+  noyau_sujet: hirondelles
+  sorte_sujet: groupe_nominal
+  depuis: CM1
+  source: projet
+- phrase: Vous chantez le dimanche.
+  groupes: Vous/sujet | chantez/verbe | le dimanche/cc_temps
+  noyau_sujet: vous
+  sorte_sujet: pronom
+  depuis: CM1
+  source: projet
+- phrase: Le ciel est bleu.
+  groupes: Le ciel/sujet | est/verbe | bleu/attribut
+  noyau_sujet: ciel
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Ma tante semble fatiguée.
+  groupes: Ma tante/sujet | semble/verbe | fatiguée/attribut
+  noyau_sujet: tante
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Les enfants restent calmes.
+  groupes: Les enfants/sujet | restent/verbe | calmes/attribut
+  noyau_sujet: enfants
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Ce fruit devient mûr.
+  groupes: Ce fruit/sujet | devient/verbe | mûr/attribut
+  noyau_sujet: fruit
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Ces gâteaux sont délicieux.
+  groupes: Ces gâteaux/sujet | sont/verbe | délicieux/attribut
+  noyau_sujet: gâteaux
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Le chat de ma grand-mère est affectueux.
+  groupes: Le chat de ma grand-mère/sujet | est/verbe | affectueux/attribut
+  noyau_sujet: chat
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: La soupe est chaude.
+  groupes: La soupe/sujet | est/verbe | chaude/attribut
+  noyau_sujet: soupe
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Mes amies paraissent contentes.
+  groupes: Mes amies/sujet | paraissent/verbe | contentes/attribut
+  noyau_sujet: amies
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Le chemin devient étroit.
+  groupes: Le chemin/sujet | devient/verbe | étroit/attribut
+  noyau_sujet: chemin
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Ces pommes sont sucrées.
+  groupes: Ces pommes/sujet | sont/verbe | sucrées/attribut
+  noyau_sujet: pommes
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Le lion reste immobile.
+  groupes: Le lion/sujet | reste/verbe | immobile/attribut
+  noyau_sujet: lion
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Dans la cour jouent les enfants.
+  groupes: Dans la cour/cc_lieu | jouent/verbe | les enfants/sujet
+  noyau_sujet: enfants
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Sur la branche chante un oiseau.
+  groupes: Sur la branche/cc_lieu | chante/verbe | un oiseau/sujet
+  noyau_sujet: oiseau
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Au loin passe un train.
+  groupes: Au loin/cc_lieu | passe/verbe | un train/sujet
+  noyau_sujet: train
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Les routes sont glissantes à cause du verglas.
+  groupes: Les routes/sujet | sont/verbe | glissantes/attribut | à cause du verglas/cc_cause
+  noyau_sujet: routes
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Il tremble à cause du froid.
+  groupes: Il/sujet | tremble/verbe | à cause du froid/cc_cause
+  noyau_sujet: il
+  sorte_sujet: pronom
+  depuis: CM2
+  source: projet
+- phrase: Grâce à son travail, mon frère réussit.
+  groupes: Grâce à son travail/cc_cause | mon frère/sujet | réussit/verbe
+  noyau_sujet: frère
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Les fleurs ont fané à cause de la chaleur.
+  groupes: Les fleurs/sujet | ont fané/verbe | à cause de la chaleur/cc_cause
+  noyau_sujet: fleurs
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Le lundi, nous nageons à la piscine.
+  groupes: Le lundi/cc_temps | nous/sujet | nageons/verbe | à la piscine/cc_lieu
+  noyau_sujet: nous
+  sorte_sujet: pronom
+  depuis: CM2
+  source: projet
+- phrase: Pendant la nuit, la chouette chasse les souris.
+  groupes: Pendant la nuit/cc_temps | la chouette/sujet | chasse/verbe | les souris/cod
+  noyau_sujet: chouette
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Mon cousin écrit à ses grands-parents.
+  groupes: Mon cousin/sujet | écrit/verbe | à ses grands-parents/coi
+  noyau_sujet: cousin
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet
+- phrase: Les feuilles tombent en automne.
+  groupes: Les feuilles/sujet | tombent/verbe | en automne/cc_temps
+  noyau_sujet: feuilles
+  sorte_sujet: groupe_nominal
+  depuis: CM2
+  source: projet

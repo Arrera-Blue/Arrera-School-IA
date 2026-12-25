@@ -153,7 +153,7 @@ def test_le_cm_attend_ses_tables_et_le_cycle_2_non():
     ("l'accord du participe passé avec être, CM1", ["le participe passé avec être"]),
     ("le participe passé avec avoir, CM2", ["le participe passé avec avoir"]),
     ("l'accord du participe passé, CM2", ["l'accord du participe passé"]),
-    ("l'attribut du sujet, CM2", ["l'attribut du sujet"]),
+    ("l'accord de l'attribut du sujet, CM2", ["l'attribut du sujet"]),  # « l'attribut du sujet » seul : les fonctions
     ("les déterminants possessifs et démonstratifs, CM1", ["les déterminants possessifs et démonstratifs"]),
     ("les critères de variation : genre, nombre, personne, temps, CM1", ["les critères de variation"]),
     ("l'accord sujet-verbe au CM2", ["l'accord du sujet et du verbe"]),
@@ -170,7 +170,7 @@ def test_l_accord_du_participe_au_ce2_part_au_modele(relues):
 
 
 @pytest.mark.parametrize("phrase, nombre", [("les accords au CM1", 10), ("l'accord du participe passé, CM2", 8),
-                                            ("l'attribut du sujet, CM2", 6)])
+                                            ("l'accord de l'attribut du sujet, CM2", 6)])
 def test_un_exercice_de_bout_en_bout(relues, dossiers, phrase, nombre):
     demande = {**analyse.analyser(phrase).requete, "nb_questions": nombre}
     instance = generation.generer(demande, "qcm", "maquette", mode="procedural", graine=6)
