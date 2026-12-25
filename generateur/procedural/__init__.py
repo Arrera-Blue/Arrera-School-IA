@@ -222,6 +222,8 @@ class Selection:
     genres: list
     criteres: dict[str, dict]
     titres: list[str]
+    # l'objectif deviné écarté : seuls des générateurs que la demande exclut le travaillent (`objectif_ecarte`)
+    sans_attendu: bool = False
 
 
 def _utilisable(genre: Genre, niveau: str | None, criteres: dict) -> bool:
@@ -239,13 +241,36 @@ def _utilisable(genre: Genre, niveau: str | None, criteres: dict) -> bool:
     return False
 
 
+def objectif_ecarte(demande: dict) -> bool:
+    """L'objectif deviné ne vaut pas pour cette demande : les générateurs qui le travaillent sont tous exclus par ses mots
+    (« le sujet et le verbe conjugué » : l'objectif deviné, « accorder sujet et verbe », n'est travaillé que par la
+    conjugaison, qui exclut « le sujet et le verbe » ; critère de fin du lot 9). Les mots de l'enseignant l'emportent :
+    l'exercice est rattaché aux objectifs que ses questions travaillent, pourvu qu'un autre générateur fasse une notion
+    que la demande nomme. Un objectif qu'aucun générateur ne travaille est gardé (« la devise de la République » pour en
+    juger : au modèle), comme celui dont l'exclusion veut dire « au modèle » (« le bien commun »)."""
+    cible, niveau = demande.get("attendu"), demande.get("niveau")
+    if not cible:
+        return False
+    texte = texte_de(demande)
+    exclu = lambda m: any(x in texte for x in getattr(m, "EXCLUS", ()))
+    modules = candidats(demande).values()
+    qui = [m for m in modules if genres_pour(m, cible, niveau)]
+    if not qui or not all(exclu(m) for m in qui):
+        return False
+    # et un autre générateur, non exclu, fait une notion que la demande nomme dans cette classe : sinon l'exclusion veut
+    # dire « au modèle » (« le bien commun » : un jugement, décision 2 du lot 4)
+    return any(not exclu(m) and any(set(p.genres) & {g.__name__ for g in m.GENRES if niveau in classes_du_genre(m, g)}
+                                    for p in preciser(m, demande)) for m in modules if m not in qui)
+
+
 def selection(module, demande: dict, niveau: str | None) -> Selection:
     """Les genres de la classe ; ceux de l'attendu du programme, s'il y en a un ; ceux des notions précises nommées
     (« les contraires »), s'il y en a. Vide : le générateur ne sait pas faire cette demande (« la ponctuation » au CP :
     la demande part au modèle)."""
     genres = [g for g in module.GENRES if niveau is None or niveau in classes_du_genre(module, g)]
     precisions = preciser(module, demande)
-    if cible := demande.get("attendu"):
+    sans_attendu = objectif_ecarte(demande)
+    if (cible := demande.get("attendu")) and not sans_attendu:
         du_programme = genres_pour(module, cible, niveau)
         # un objectif qui écarte une notion nommée tout entière (« les jours de la semaine et les mois » : l'objectif
         # deviné ne parle que des mois) : son thème, s'il les couvre toutes (critère de fin du lot 2). Un objectif qui
@@ -274,7 +299,7 @@ def selection(module, demande: dict, niveau: str | None) -> Selection:
     titres = [p.titre for i, p in enumerate(precisions)
               if p.criteres or not p.genres or not any(set(p.genres) <= set(q.genres) for q in precisions[:i])]
     return Selection(genres, {n: c for n, c in criteres.items() if n in {g.__name__ for g in genres}},
-                     list(dict.fromkeys(titres)))
+                     list(dict.fromkeys(titres)), sans_attendu)
 
 
 def titre(module, titres: list[str]) -> str:
@@ -475,5 +500,22 @@ def question(squelette: Squelette, enonce: str, rng: random.Random) -> dict:
 def assembler(notion: str, niveau: str, squelettes: list[Squelette], enonces: list[str],
               rng: random.Random, titres: list[str] | None = None) -> dict:
     module = notions()[notion]
+    questions = [question(s, e, rng) for s, e in zip(squelettes, enonces)]
+    varier_les_positions(questions, squelettes)
     return {"type": "qcm", "titre": titre(module, titres or []), "matiere": module.MATIERE, "niveau": niveau, "notion": module.NOTION,
-            "questions": [question(s, e, rng) for s, e in zip(squelettes, enonces)]}
+            "questions": questions}
+
+
+def varier_les_positions(questions: list[dict], squelettes: list[Squelette]) -> None:
+    """La bonne réponse toujours à la même place (N3 : « le signe d'un exercice peu travaillé ») : un hasard du mélange
+    (4 tirages sur 1 000 pour 5 questions ; critère de fin du lot 9). La dernière question au mélange libre voit sa bonne
+    réponse avancer d'une place, sans nouveau tirage : les autres exercices d'une graine ne changent pas."""
+    if len(questions) < 3 or len({q["index_correct"] for q in questions}) > 1:
+        return
+    for q, s in zip(reversed(questions), reversed(squelettes)):
+        if not s.ordre and len(q["propositions"]) > 1:
+            i = q["index_correct"]
+            j = (i + 1) % len(q["propositions"])
+            q["propositions"][i], q["propositions"][j] = q["propositions"][j], q["propositions"][i]
+            q["index_correct"] = j
+            return

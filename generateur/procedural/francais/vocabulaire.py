@@ -32,6 +32,9 @@ MOTS_CLES = ("vocabulaire", "ordre alphabetique", "dictionnaire", "contraire", "
              "synonyme", "synonymes", "synonymie", "antonymie", "polysemie", "polysemique", "plusieurs sens", "suffixe",
              "suffixes", "mots frequents", "mot frequent", "mots invariables", "mots inconnus", "mot inconnu", "formation des mots",
              "relations entre les mots", "orthographe lexicale", "orthographe d'usage", "derivation", "mots derives")
+# le vocabulaire d'un thème (« le vocabulaire des émotions », « le champ lexical de la mer ») : un vocabulaire ouvert, sans
+# liste fermée à tenir, au modèle (décision 7 du lot 9 ; critère de fin du lot 9)
+EXCLUS = ("vocabulaire des ", "vocabulaire du ", "vocabulaire de la ", "vocabulaire de l'", "champ lexical", "champs lexicaux")
 TABLES = ("noms", "contraires", "prefixes", "familles", "lettres_muettes", "categories", "niveaux_de_langue")
 _TABLES_CM = ("synonymes", "suffixes", "mots_frequents")
 TABLES_PAR_CLASSE = {"CM1": _TABLES_CM, "CM2": (*_TABLES_CM, "polysemie")}
