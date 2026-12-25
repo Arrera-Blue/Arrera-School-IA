@@ -140,6 +140,10 @@ francais/marques:
   empreinte: 5f72e8e2762e6dd9bbf9ea0da54f24f15116d5e551533bb6469b8bcce3aa94a8
   le: '2026-12-22'
   par: Lois
+francais/mots_frequents:
+  empreinte: 3958adb77080915816cf82fa05bbef524239ce623e88472894bbac5277f18d91
+  le: '2026-12-25'
+  par: lois
 francais/negations:
   empreinte: b11a6062873d194b28c9c5966fd6a0568f8e4f02477023620bb88a8c24f4b237
   le: '2026-12-23'
@@ -176,6 +180,10 @@ francais/pluriels_irreguliers:
   empreinte: eec51829da6f38356aa32bfb4ef71a29815a1a6e9fc3d409f9641e48405ea5e7
   le: '2026-11-12'
   par: Lois
+francais/polysemie:
+  empreinte: 061eb89ae0d6fe01a221d55b07ea1b85d7cb22fe5530055bd36bfb51aeffc208
+  le: '2026-12-25'
+  par: lois
 francais/prefixes:
   empreinte: 3e2496308944a742329ec2a47e82117a402b7b6df5d6f8015994b01cd9cb17c8
   le: '2026-11-13'
@@ -184,6 +192,14 @@ francais/pronoms:
   empreinte: 14de0b5ea85b0d724df9a54295eec73f4b48fba81132c814c14daa34eb9eca75
   le: '2026-12-23'
   par: Lois
+francais/suffixes:
+  empreinte: 3add57976353fa32ad157e9168ea3969c045b9546aa72de90fa0714a34363ff8
+  le: '2026-12-25'
+  par: lois
+francais/synonymes:
+  empreinte: 40ec8fafabd76c020fbc8dbc16713c59a45d9f4ce744596f9d32ab3ee176be0d
+  le: '2026-12-25'
+  par: lois
 francais/terminaisons:
   empreinte: 179b277b037a920948a486ece30232879ce8db68f07136bcbfae689c561e7d9b
   le: '2026-11-11'
