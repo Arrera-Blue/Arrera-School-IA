@@ -1,0 +1,178 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.8 : le vocabulaire, CM1 et CM2), écrite
+# avec scripts/vocabulaire/construire_vocabulaire_cm.py.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/mots_frequents --par "…"
+description: Des mots fréquents à l'orthographe difficile, une phrase où il manque, trois orthographes fausses (absentes de
+  Lexique 3.83) et la régularité ou la formation qui aide à l'écrire.
+sources:
+  lexique:
+    nom: Lexique 3.83 (fréquences ; les orthographes fausses en sont absentes)
+    url: http://www.lexique.org
+    consulte: '2026-12-25'
+  projet:
+    nom: 'Les phrases et les régularités : écrites pour le projet ; le programme de français du cycle 3 (BO n° 16 du 17 avril
+      2025)'
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-24'
+proprietes:
+  mot: texte
+  phrase: texte
+  pieges: texte
+  regle: texte
+cle:
+- mot
+lignes:
+- mot: beaucoup
+  phrase: Il y a … de monde dans la rue.
+  pieges: baucoup | beaucou | boucoup
+  regle: « eau » comme dans « beau », et un p muet à la fin
+  source: lexique
+- mot: longtemps
+  phrase: Nous avons attendu … le bus.
+  pieges: lontemps | longtemp | longtant
+  regle: 'long + temps : le g de « long » et le ps de « temps »'
+  source: lexique
+- mot: toujours
+  phrase: Le soleil se lève … à l'est.
+  pieges: toujour | toujoure | toujourt
+  regle: 'tous + jours : un s à la fin, comme dans « jours »'
+  source: lexique
+- mot: aujourd'hui
+  phrase: …, nous allons à la piscine.
+  pieges: aujourdhui | aujourdui | aujour d'hui
+  regle: 'au + jour + d''hui : une apostrophe entre le d et « hui »'
+  source: lexique
+- mot: maintenant
+  phrase: Range ta chambre … !
+  pieges: maintenent | maintnant | maintenan
+  regle: il finit par -ant, comme « pendant »
+  source: lexique
+- mot: souvent
+  phrase: Il pleut … en automne.
+  pieges: souvant | souvend | souven
+  regle: il finit par -ent, comme « vent »
+  source: lexique
+- mot: pendant
+  phrase: Le chat dort … la nuit.
+  pieges: pandant | pendan | pandan
+  regle: il finit par -ant, comme « avant »
+  source: lexique
+- mot: quelquefois
+  phrase: Nous allons … au cinéma.
+  pieges: quelquesfois | quelquefoit | kelquefois
+  regle: quelque + fois, en un seul mot
+  source: lexique
+- mot: parfois
+  phrase: Mon chien aboie … la nuit.
+  pieges: parfoi | parfoit | parfoix
+  regle: 'par + fois : un s à la fin, comme dans « fois »'
+  source: lexique
+- mot: bientôt
+  phrase: Les vacances arrivent … .
+  pieges: bientot | biento | bientôs
+  regle: 'bien + tôt : l''accent circonflexe et le t de « tôt »'
+  source: lexique
+- mot: déjà
+  phrase: Il est … huit heures !
+  pieges: deja | déja | dèjà
+  regle: 'deux accents : é au début, à à la fin'
+  source: lexique
+- mot: après
+  phrase: … le repas, nous jouons dehors.
+  pieges: aprés | apret | aprè
+  regle: un accent grave sur le e, et un s muet à la fin
+  source: lexique
+- mot: très
+  phrase: Ce gâteau est … bon.
+  pieges: trés | trè | trèz
+  regle: un accent grave sur le e, et un s muet à la fin
+  source: lexique
+- mot: assez
+  phrase: Nous avons … de pain pour ce soir.
+  pieges: asez | assé | assès
+  regle: deux s, et -ez à la fin, comme « nez »
+  source: lexique
+- mot: dehors
+  phrase: Les enfants jouent … .
+  pieges: dehor | déhors | dehort
+  regle: 'de + hors : un h au milieu, un s muet à la fin'
+  source: lexique
+- mot: ailleurs
+  phrase: Cherche ton livre … !
+  pieges: ailleur | ailleure | aïeurs
+  regle: il finit par -eurs, avec un s
+  source: lexique
+- mot: plusieurs
+  phrase: J'ai lu … livres cet été.
+  pieges: plusieur | pluzieurs | plusieures
+  regle: toujours un s à la fin, et jamais de e
+  source: lexique
+- mot: chaque
+  phrase: … élève a un cahier.
+  pieges: chaques | chak | chacque
+  regle: « chaque » ne prend jamais de s
+  source: lexique
+- mot: pourquoi
+  phrase: … pleures-tu ?
+  pieges: pourquoit | pourkoi | pourquois
+  regle: pour + quoi, en un seul mot
+  source: lexique
+- mot: combien
+  phrase: … coûte ce livre ?
+  pieges: conbien | combiein | combient
+  regle: un m devant le b
+  source: lexique
+- mot: ensemble
+  phrase: Nous chantons … .
+  pieges: ansemble | ensenble | emsemble
+  regle: en- au début, et un m devant le b
+  source: lexique
+- mot: demain
+  phrase: …, nous partirons en vacances.
+  pieges: demin | demein | deumain
+  regle: il finit par -ain, comme « main »
+  source: lexique
+- mot: encore
+  phrase: Il reste … un peu de soupe.
+  pieges: ancore | encorre | enkore
+  regle: en- au début, un seul r
+  source: lexique
+- mot: jamais
+  phrase: Mon frère ne mange … de légumes.
+  pieges: jamai | jamès | jamait
+  regle: il finit par -ais, avec un s muet
+  source: lexique
+- mot: depuis
+  phrase: J'habite ici … deux ans.
+  pieges: depui | depuit | deppuis
+  regle: un s muet à la fin
+  source: lexique
+- mot: ensuite
+  phrase: Lave-toi les mains, … viens manger.
+  pieges: ansuite | ensuitte | emsuite
+  regle: 'en + suite : en- au début, un seul t'
+  source: lexique
+- mot: d'abord
+  phrase: …, je fais mes devoirs.
+  pieges: dabord | d'abort | d'abors
+  regle: 'de + abord : une apostrophe, et un d muet à la fin'
+  source: lexique
+- mot: tard
+  phrase: Je me couche … le samedi.
+  pieges: tar | tart | tars
+  regle: 'un d muet à la fin : on l''entend dans « tarder »'
+  source: lexique
+- mot: tôt
+  phrase: Je me lève … le matin.
+  pieges: tot | tôs | tho
+  regle: un accent circonflexe sur le o, et un t muet à la fin
+  source: lexique
+- mot: aussi
+  phrase: Mon frère vient … .
+  pieges: ausi | aussit | ossi
+  regle: deux s, et « au » au début
+  source: lexique
+- mot: alors
+  phrase: Il pleut, … nous restons à la maison.
+  pieges: alor | allors | alort
+  regle: un seul l, et un s muet à la fin
+  source: lexique

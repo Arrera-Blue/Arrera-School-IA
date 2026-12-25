@@ -1,0 +1,184 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.8 : le vocabulaire, CM1 et CM2), écrite
+# avec scripts/vocabulaire/construire_vocabulaire_cm.py.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/polysemie --par "…"
+description: 'Des mots de plusieurs sens (CM2 : la polysémie), chaque sens avec une phrase sans ambiguïté ; chaque sens retrouvé
+  dans une définition du Wiktionnaire (l''indice : un mot de la définition).'
+sources:
+  wiktionnaire:
+    nom: Wiktionnaire, le dictionnaire libre (définitions et étymologies)
+    url: https://fr.wiktionary.org
+    consulte: '2026-12-25'
+proprietes:
+  mot: texte
+  sens: texte
+  phrase: texte
+  indice: texte
+cle:
+- mot
+- sens
+lignes:
+- mot: feuille
+  sens: une partie d'une plante
+  phrase: Les feuilles du chêne tombent en automne.
+  indice: végéta
+  source: wiktionnaire
+- mot: feuille
+  sens: un morceau de papier
+  phrase: J'écris mon nom en haut de la feuille.
+  indice: papier
+  source: wiktionnaire
+- mot: feuille
+  sens: une plaque très mince de métal
+  phrase: Le doreur pose une feuille d'or sur le cadre.
+  indice: mince
+  source: wiktionnaire
+- mot: carte
+  sens: un dessin qui représente un pays ou une région
+  phrase: Sur la carte, la Loire traverse la France.
+  indice: représent
+  source: wiktionnaire
+- mot: carte
+  sens: un carton pour jouer
+  phrase: Il distribue les cartes du jeu de bataille.
+  indice: cartes à jouer
+  source: wiktionnaire
+- mot: carte
+  sens: la liste des plats d'un restaurant
+  phrase: Le serveur nous apporte la carte du restaurant.
+  indice: restaurant
+  source: wiktionnaire
+- mot: glace
+  sens: de l'eau gelée
+  phrase: Le lac est couvert de glace en hiver.
+  indice: eau
+  source: wiktionnaire
+- mot: glace
+  sens: un dessert froid
+  phrase: Je mange une glace à la vanille au goûter.
+  indice: crème
+  source: wiktionnaire
+- mot: glace
+  sens: un miroir
+  phrase: Elle se coiffe devant la glace de la salle de bains.
+  indice: miroir
+  source: wiktionnaire
+- mot: glace
+  sens: la vitre d'une voiture
+  phrase: Le conducteur baisse la glace de sa portière.
+  indice: vitrage
+  source: wiktionnaire
+- mot: pièce
+  sens: une partie d'un logement
+  phrase: Notre appartement a quatre pièces.
+  indice: logement
+  source: wiktionnaire
+- mot: pièce
+  sens: un morceau de métal qui sert de monnaie
+  phrase: J'ai une pièce de deux euros dans ma poche.
+  indice: monnaie
+  source: wiktionnaire
+- mot: pièce
+  sens: une histoire jouée au théâtre
+  phrase: Les élèves jouent une pièce de théâtre.
+  indice: théâtr
+  source: wiktionnaire
+- mot: pièce
+  sens: un morceau d'un puzzle
+  phrase: Il manque une pièce à mon puzzle.
+  indice: élément
+  source: wiktionnaire
+- mot: bouton
+  sens: une petite pièce pour fermer un vêtement
+  phrase: Il ferme le bouton de sa veste.
+  indice: vêtement
+  source: wiktionnaire
+- mot: bouton
+  sens: une petite boule sur la peau
+  phrase: J'ai un bouton sur le nez.
+  indice: peau
+  source: wiktionnaire
+- mot: bouton
+  sens: une fleur qui n'est pas encore ouverte
+  phrase: Les boutons de rose vont bientôt s'ouvrir.
+  indice: fleur
+  source: wiktionnaire
+- mot: bouton
+  sens: ce sur quoi on appuie pour faire marcher un appareil
+  phrase: Appuie sur le bouton pour allumer la radio.
+  indice: appareil
+  source: wiktionnaire
+- mot: verre
+  sens: une matière dure et transparente
+  phrase: La fenêtre est en verre.
+  indice: transparent
+  source: wiktionnaire
+- mot: verre
+  sens: un récipient pour boire
+  phrase: Je pose mon verre sur la table.
+  indice: récipient
+  source: wiktionnaire
+- mot: verre
+  sens: ce qui, dans les lunettes, aide à mieux voir
+  phrase: Les verres de ses lunettes sont sales.
+  indice: lunettes
+  source: wiktionnaire
+- mot: bureau
+  sens: une table pour écrire ou travailler
+  phrase: Je range mes cahiers dans le tiroir de mon bureau.
+  indice: table
+  source: wiktionnaire
+- mot: bureau
+  sens: la pièce où l'on travaille
+  phrase: La directrice reçoit les parents dans son bureau.
+  indice: endroit
+  source: wiktionnaire
+- mot: bureau
+  sens: un lieu ouvert au public pour un service
+  phrase: Nous allons au bureau de poste.
+  indice: public
+  source: wiktionnaire
+- mot: note
+  sens: un son de musique
+  phrase: Le do est la première note de la gamme.
+  indice: son
+  source: wiktionnaire
+- mot: note
+  sens: ce qui dit si un travail est réussi
+  phrase: J'ai eu une bonne note en dictée.
+  indice: appréciation
+  source: wiktionnaire
+- mot: note
+  sens: quelques mots écrits pour ne pas oublier
+  phrase: Il écrit une note pour ne pas oublier le pain.
+  indice: écri
+  source: wiktionnaire
+- mot: pied
+  sens: la partie du corps au bout de la jambe
+  phrase: Il a mal au pied droit.
+  indice: jambe
+  source: wiktionnaire
+- mot: pied
+  sens: ce qui soutient un meuble ou un objet
+  phrase: Le pied de la table est cassé.
+  indice: soutenant
+  source: wiktionnaire
+- mot: pied
+  sens: le bas d'une montagne
+  phrase: Le village est au pied de la montagne.
+  indice: bas
+  source: wiktionnaire
+- mot: marche
+  sens: l'action de marcher
+  phrase: Après le repas, nous faisons une marche dans la forêt.
+  indice: marcher
+  source: wiktionnaire
+- mot: marche
+  sens: une partie d'un escalier
+  phrase: Attention à la dernière marche de l'escalier !
+  indice: escalier
+  source: wiktionnaire
+- mot: marche
+  sens: le fait de fonctionner
+  phrase: La machine à laver est en marche.
+  indice: fonctionne
+  source: wiktionnaire

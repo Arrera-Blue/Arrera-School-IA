@@ -117,3 +117,4 @@
 - **Lot 9 — Les accords prolongés au CM1 et au CM2 (9.5)** : les déterminants, les participes passés avec être et avec avoir, l'attribut du sujet, 4 tables à relire : 25/11/2027 - 27/11/2027
 - **Lot 9 — La phrase prolongée au CM1 et au CM2 (9.6)** : les natures plus fines, la négation des temps composés, l'interrogation, les pronoms, 4 tables à relire : 28/11/2027 - 30/11/2027
 - **Lot 9 — Les fonctions au CM1 et au CM2 (9.7)** : un générateur nouveau, le sujet, le COD et le COI, les compléments circonstanciels, l'attribut du sujet, le groupe nominal, la phrase complexe, 3 tables à relire : 01/12/2027 - 03/12/2027
+- **Lot 9 — Le vocabulaire prolongé au CM1 et au CM2 (9.8)** : les synonymes, la polysémie, les suffixes, l'orthographe des mots fréquents, contrôlés avec le Wiktionnaire, le CNRTL et Lexique, 4 tables à relire : 04/12/2027 - 06/12/2027

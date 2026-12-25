@@ -68,7 +68,9 @@ def test_la_cle_alphabetique():
 
 # --- chaque genre, juste par construction -------------------------------------------------------------
 
-@pytest.mark.parametrize("genre, niveau", [(g, n) for g in v.GENRES for n in v.CLASSES_DU_GENRE[g.__name__]],
+# le cycle 2 seulement : le CM1 et le CM2 ont leurs tests (test_vocabulaire_cm.py, lot 9, étape 9.8)
+@pytest.mark.parametrize("genre, niveau", [(g, n) for g in v.GENRES for n in v.CLASSES_DU_GENRE[g.__name__]
+                                           if n in ("CP", "CE1", "CE2")],
                          ids=lambda x: getattr(x, "__name__", x))
 def test_chaque_genre_est_juste_par_construction(genre, niveau):
     contraires = {m: (l, autre) for l in table("contraires")

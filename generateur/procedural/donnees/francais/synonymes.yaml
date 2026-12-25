@@ -1,0 +1,165 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.8 : le vocabulaire, CM1 et CM2), écrite
+# avec scripts/vocabulaire/construire_vocabulaire_cm.py.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/synonymes --par "…"
+description: Des paires de synonymes du CM1 et du CM2 et, pour chacune, trois pièges de la même classe et d'un autre sens
+  ; jamais deux synonymes parmi les propositions (décision 6 du 22/12).
+sources:
+  wiktionnaire:
+    nom: Wiktionnaire, le dictionnaire libre (rubriques « Synonymes »)
+    url: https://fr.wiktionary.org
+    consulte: '2026-12-25'
+  cnrtl:
+    nom: CNRTL, dictionnaire des synonymes (d'après le dictionnaire électronique des synonymes du CRISCO)
+    url: https://www.cnrtl.fr/synonymie/
+    consulte: '2026-12-25'
+proprietes:
+  mot: texte
+  synonyme: texte
+  classe:
+  - adjectif
+  - nom
+  - verbe
+  pieges: texte
+cle:
+- mot
+lignes:
+- mot: content
+  synonyme: heureux
+  classe: adjectif
+  pieges: fatigué pressé mouillé
+  source: wiktionnaire
+- mot: triste
+  synonyme: malheureux
+  classe: adjectif
+  pieges: pointu sucré bruyant
+  source: wiktionnaire
+- mot: peureux
+  synonyme: craintif
+  classe: adjectif
+  pieges: salé carré rapide
+  source: wiktionnaire
+- mot: joli
+  synonyme: beau
+  classe: adjectif
+  pieges: lent froid vide
+  source: wiktionnaire
+- mot: énorme
+  synonyme: gigantesque
+  classe: adjectif
+  pieges: tiède poli humide
+  source: wiktionnaire
+- mot: calme
+  synonyme: tranquille
+  classe: adjectif
+  pieges: sucré rond mouillé
+  source: wiktionnaire
+- mot: drôle
+  synonyme: amusant
+  classe: adjectif
+  pieges: lourd étroit sec
+  source: wiktionnaire
+- mot: facile
+  synonyme: simple
+  classe: adjectif
+  pieges: bruyant humide pointu
+  source: wiktionnaire
+- mot: fatigué
+  synonyme: épuisé
+  classe: adjectif
+  pieges: carré salé propre
+  source: wiktionnaire
+- mot: malin
+  synonyme: rusé
+  classe: adjectif
+  pieges: tiède liquide rond
+  source: wiktionnaire
+- mot: gentil
+  synonyme: aimable
+  classe: adjectif
+  pieges: pointu mouillé lourd
+  source: wiktionnaire
+- mot: sale
+  synonyme: malpropre
+  classe: adjectif
+  pieges: sucré froid carré
+  source: wiktionnaire
+- mot: peur
+  synonyme: frayeur
+  classe: nom
+  pieges: chaise nuage route
+  source: wiktionnaire
+- mot: chemin
+  synonyme: sentier
+  classe: nom
+  pieges: cuillère nuage colère
+  source: wiktionnaire
+- mot: cadeau
+  synonyme: présent
+  classe: nom
+  pieges: trottoir genou orage
+  source: wiktionnaire
+- mot: bateau
+  synonyme: navire
+  classe: nom
+  pieges: fourchette colline rire
+  source: wiktionnaire
+- mot: début
+  synonyme: commencement
+  classe: nom
+  pieges: assiette forêt voisin
+  source: wiktionnaire
+- mot: erreur
+  synonyme: faute
+  classe: nom
+  pieges: montagne oreiller fleur
+  source: wiktionnaire
+- mot: colère
+  synonyme: fureur
+  classe: nom
+  pieges: bouteille jardin sable
+  source: wiktionnaire
+- mot: bruit
+  synonyme: vacarme
+  classe: nom
+  pieges: crayon nuage fromage
+  source: wiktionnaire
+- mot: commencer
+  synonyme: débuter
+  classe: verbe
+  pieges: dormir nager cuire
+  source: wiktionnaire
+- mot: finir
+  synonyme: terminer
+  classe: verbe
+  pieges: chanter pleuvoir boire
+  source: wiktionnaire
+- mot: regarder
+  synonyme: observer
+  classe: verbe
+  pieges: courir manger coudre
+  source: wiktionnaire
+- mot: crier
+  synonyme: hurler
+  classe: verbe
+  pieges: planter dormir laver
+  source: wiktionnaire
+- mot: construire
+  synonyme: bâtir
+  classe: verbe
+  pieges: dormir boire nager
+  source: wiktionnaire
+- mot: casser
+  synonyme: briser
+  classe: verbe
+  pieges: chanter nager dormir
+  source: wiktionnaire
+- mot: effrayer
+  synonyme: épouvanter
+  classe: verbe
+  pieges: arroser coudre nager
+  source: wiktionnaire
+- mot: aider
+  synonyme: secourir
+  classe: verbe
+  pieges: éternuer cuire tricoter
+  source: wiktionnaire

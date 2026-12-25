@@ -1,0 +1,304 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.8 : le vocabulaire, CM1 et CM2), écrite
+# avec scripts/vocabulaire/construire_vocabulaire_cm.py.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/suffixes --par "…"
+description: Des mots dérivés par un suffixe, leur base, leur sens et les sens faux que donneraient d'autres suffixes à la
+  même base ; les suffixes pièges ont un autre sens que le suffixe du mot.
+sources:
+  wiktionnaire:
+    nom: Wiktionnaire, le dictionnaire libre (définitions et étymologies)
+    url: https://fr.wiktionary.org
+    consulte: '2026-12-25'
+proprietes:
+  mot: texte
+  base: texte
+  suffixe: texte
+  sorte:
+  - verbe
+  - adjectif
+  - nom
+  sens: texte
+  faux_sens: texte
+  pieges: texte
+cle:
+- mot
+lignes:
+- mot: lavable
+  base: laver
+  suffixe: -able
+  sorte: verbe
+  sens: qu'on peut laver
+  faux_sens: celui qui lave | l'action de laver | laver de nouveau
+  pieges: -eur -euse -age -ment
+  source: wiktionnaire
+- mot: mangeable
+  base: manger
+  suffixe: -able
+  sorte: verbe
+  sens: qu'on peut manger
+  faux_sens: celui qui mange | l'action de manger | manger de nouveau
+  pieges: -eur -euse -age -ment
+  source: wiktionnaire
+- mot: jetable
+  base: jeter
+  suffixe: -able
+  sorte: verbe
+  sens: qu'on peut jeter
+  faux_sens: celui qui jette | l'action de jeter | jeter de nouveau
+  pieges: -eur -euse -age -ment
+  source: wiktionnaire
+- mot: lisible
+  base: lire
+  suffixe: -ible
+  sorte: verbe
+  sens: qu'on peut lire
+  faux_sens: celui qui lit | l'action de lire | lire de nouveau
+  pieges: -eur -euse -age -ment
+  source: wiktionnaire
+- mot: nageur
+  base: nager
+  suffixe: -eur
+  sorte: verbe
+  sens: celui qui nage
+  faux_sens: qu'on peut nager | l'action de nager | nager de nouveau
+  pieges: -able -ible -age -ment
+  source: wiktionnaire
+- mot: chanteur
+  base: chanter
+  suffixe: -eur
+  sorte: verbe
+  sens: celui qui chante
+  faux_sens: qu'on peut chanter | l'action de chanter | chanter de nouveau
+  pieges: -able -ible -age -ment
+  source: wiktionnaire
+- mot: danseur
+  base: danser
+  suffixe: -eur
+  sorte: verbe
+  sens: celui qui danse
+  faux_sens: qu'on peut danser | l'action de danser | danser de nouveau
+  pieges: -able -ible -age -ment
+  source: wiktionnaire
+- mot: coureur
+  base: courir
+  suffixe: -eur
+  sorte: verbe
+  sens: celui qui court
+  faux_sens: qu'on peut courir | l'action de courir | courir de nouveau
+  pieges: -able -ible -age -ment
+  source: wiktionnaire
+- mot: lavage
+  base: laver
+  suffixe: -age
+  sorte: verbe
+  sens: l'action de laver
+  faux_sens: qu'on peut laver | celui qui lave | laver de nouveau
+  pieges: -able -ible -eur -euse
+  source: wiktionnaire
+- mot: arrosage
+  base: arroser
+  suffixe: -age
+  sorte: verbe
+  sens: l'action de arroser
+  faux_sens: qu'on peut arroser | celui qui arrose | arroser de nouveau
+  pieges: -able -ible -eur -euse
+  source: wiktionnaire
+- mot: lancement
+  base: lancer
+  suffixe: -ment
+  sorte: verbe
+  sens: l'action de lancer
+  faux_sens: qu'on peut lancer | celui qui lance | lancer de nouveau
+  pieges: -able -ible -eur -euse
+  source: wiktionnaire
+- mot: rangement
+  base: ranger
+  suffixe: -ment
+  sorte: verbe
+  sens: l'action de ranger
+  faux_sens: qu'on peut ranger | celui qui range | ranger de nouveau
+  pieges: -able -ible -eur -euse
+  source: wiktionnaire
+- mot: nettoyage
+  base: nettoyer
+  suffixe: -age
+  sorte: verbe
+  sens: l'action de nettoyer
+  faux_sens: qu'on peut nettoyer | celui qui nettoie | nettoyer de nouveau
+  pieges: -able -ible -eur -euse
+  source: wiktionnaire
+- mot: lentement
+  base: lent
+  suffixe: -ment
+  sorte: adjectif
+  sens: de façon lente
+  faux_sens: le fait d'être lent | devenir lent | un peu lent
+  pieges: -eur -esse -té -ir -âtre
+  source: wiktionnaire
+- mot: doucement
+  base: doux
+  suffixe: -ment
+  sorte: adjectif
+  sens: de façon douce
+  faux_sens: le fait d'être doux | devenir doux | un peu doux
+  pieges: -eur -esse -té -ir -âtre
+  source: wiktionnaire
+- mot: rapidement
+  base: rapide
+  suffixe: -ment
+  sorte: adjectif
+  sens: de façon rapide
+  faux_sens: le fait d'être rapide | devenir rapide | un peu rapide
+  pieges: -eur -esse -té -ir -âtre
+  source: wiktionnaire
+- mot: faiblesse
+  base: faible
+  suffixe: -esse
+  sorte: adjectif
+  sens: le fait d'être faible
+  faux_sens: de façon faible | devenir faible | un peu faible
+  pieges: -ment -ir -âtre
+  source: wiktionnaire
+- mot: gentillesse
+  base: gentil
+  suffixe: -esse
+  sorte: adjectif
+  sens: le fait d'être gentil
+  faux_sens: de façon gentille | devenir gentil | un peu gentil
+  pieges: -ment -ir -âtre
+  source: wiktionnaire
+- mot: douceur
+  base: doux
+  suffixe: -eur
+  sorte: adjectif
+  sens: le fait d'être doux
+  faux_sens: de façon douce | devenir doux | un peu doux
+  pieges: -ment -ir -âtre
+  source: wiktionnaire
+- mot: propreté
+  base: propre
+  suffixe: -té
+  sorte: adjectif
+  sens: le fait d'être propre
+  faux_sens: de façon propre | devenir propre | un peu propre
+  pieges: -ment -ir -âtre
+  source: wiktionnaire
+- mot: grandir
+  base: grand
+  suffixe: -ir
+  sorte: adjectif
+  sens: devenir grand
+  faux_sens: de façon grande | le fait d'être grand | un peu grand
+  pieges: -ment -eur -esse -té -âtre
+  source: wiktionnaire
+- mot: rougir
+  base: rouge
+  suffixe: -ir
+  sorte: adjectif
+  sens: devenir rouge
+  faux_sens: de façon rouge | le fait d'être rouge | un peu rouge
+  pieges: -ment -eur -esse -té -âtre
+  source: wiktionnaire
+- mot: verdâtre
+  base: vert
+  suffixe: -âtre
+  sorte: adjectif
+  sens: un peu vert
+  faux_sens: de façon verte | le fait d'être vert | devenir vert
+  pieges: -ment -eur -esse -té -ir
+  source: wiktionnaire
+- mot: maisonnette
+  base: maison
+  suffixe: -ette
+  sorte: nom
+  sens: une petite maison
+  faux_sens: une grande maison | celui qui construit des maisons | l'ensemble des maisons d'un village
+  pieges: -ier -iste -ée
+  source: wiktionnaire
+- mot: jardinet
+  base: jardin
+  suffixe: -et
+  sorte: nom
+  sens: un petit jardin
+  faux_sens: un grand jardin | celui qui s'occupe des jardins | l'arbre qui pousse dans un jardin
+  pieges: -ier -iste -ée
+  source: wiktionnaire
+- mot: camionnette
+  base: camion
+  suffixe: -ette
+  sorte: nom
+  sens: un petit camion
+  faux_sens: un gros camion | celui qui conduit un camion | ce que contient un camion
+  pieges: -ier -iste -ée
+  source: wiktionnaire
+- mot: tartelette
+  base: tarte
+  suffixe: -ette
+  sorte: nom
+  sens: une petite tarte
+  faux_sens: une grande tarte | celui qui vend des tartes | ce que contient une tarte
+  pieges: -ier -iste -ée
+  source: wiktionnaire
+- mot: chaton
+  base: chat
+  suffixe: -on
+  sorte: nom
+  sens: un petit chat
+  faux_sens: un gros chat | un chat sauvage | celui qui s'occupe des chats
+  pieges: -ier -iste -ée
+  source: wiktionnaire
+- mot: pommier
+  base: pomme
+  suffixe: -ier
+  sorte: nom
+  sens: l'arbre qui donne des pommes
+  faux_sens: une petite pomme | celui qui vend des pommes | un jus de pommes
+  pieges: -ette -et -on -iste -ée
+  source: wiktionnaire
+- mot: cerisier
+  base: cerise
+  suffixe: -ier
+  sorte: nom
+  sens: l'arbre qui donne des cerises
+  faux_sens: une petite cerise | celui qui vend des cerises | une confiture de cerises
+  pieges: -ette -et -on -iste -ée
+  source: wiktionnaire
+- mot: abricotier
+  base: abricot
+  suffixe: -ier
+  sorte: nom
+  sens: l'arbre qui donne des abricots
+  faux_sens: un petit abricot | celui qui vend des abricots | une confiture d'abricots
+  pieges: -ette -et -on -iste -ée
+  source: wiktionnaire
+- mot: poissonnier
+  base: poisson
+  suffixe: -ier
+  sorte: nom
+  sens: celui qui vend des poissons
+  faux_sens: un petit poisson | l'endroit où vivent les poissons | un grand poisson
+  pieges: -ette -et -on -ée
+  source: wiktionnaire
+- mot: fleuriste
+  base: fleur
+  suffixe: -iste
+  sorte: nom
+  sens: celui qui vend des fleurs
+  faux_sens: une petite fleur | l'endroit où poussent les fleurs | un bouquet de fleurs
+  pieges: -ette -et -on -ée
+  source: wiktionnaire
+- mot: cuillerée
+  base: cuillère
+  suffixe: -ée
+  sorte: nom
+  sens: ce que contient une cuillère
+  faux_sens: une petite cuillère | celui qui fabrique des cuillères | une grande cuillère
+  pieges: -ette -et -on -ier -iste
+  source: wiktionnaire
+- mot: assiettée
+  base: assiette
+  suffixe: -ée
+  sorte: nom
+  sens: ce que contient une assiette
+  faux_sens: une petite assiette | celui qui fabrique des assiettes | une pile d'assiettes
+  pieges: -ette -et -on -ier -iste
+  source: wiktionnaire
