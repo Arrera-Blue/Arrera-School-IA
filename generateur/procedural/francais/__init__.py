@@ -18,7 +18,9 @@ CYCLE_2 = ("CP", "CE1", "CE2")
 ECOLE = CYCLE_2 + ("CM1", "CM2")
 
 # les notions de français qu'aucun générateur ne couvre : une demande qui en cite une part au modèle (sans accents,
-# en début de mot) ; les synonymes : pas de générateur (décision 6 du lot 1 : un piège pourrait être juste)
+# en début de mot) ; les synonymes : pas de générateur au cycle 2 (décision 6 du lot 1 : un piège pourrait être juste) ;
+# au CM1 et au CM2, le vocabulaire les a (lot 9, étape 9.8), comme les suffixes et la polysémie : une notion que les
+# mots-clés d'un générateur nomment ne l'exclut pas
 AUTRES_NOTIONS = re.compile(r"\b(?:homophone|passe simple|subjonctif|conditionnel|imperatif|plus-que-parfait|"
                             r"futur anterieur|participe passe|2e groupe|deuxieme groupe|lecture|comprehension|"
                             r"poesie|poeme|conte|dictee|redaction|production d'ecrit|oral|discours rapporte|"

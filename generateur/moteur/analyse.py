@@ -160,6 +160,9 @@ MOTS_DES_MATIERES = {
                 r"propositions? (?:relative|subordonnee|independante)|adjectif|adverbe|pronom|determinant|"
                 r"participe|indicatif|dictee|litterature|fable|moliere|contes?\b|lecture|ponctuation|"
                 r"synonyme|antonyme|champ lexical|discours|narrat|theatre|"
+                # le vocabulaire du CM1 et du CM2 (lot 9, étape 9.8)
+                r"suffixes?|mots? (?:les plus )?frequents?|mots? invariables?|orthographe lexicale|mots? inconnus?|"
+                r"formation des mots|derivation|"
                 r"masculin|feminin|singulier|pluriel|ordre alphabetique|syllabe|lettres? muettes?|"
                 # le cycle 2 (critère de fin du lot 1, 13/11 : la matière n'était pas trouvée)
                 r"types? de phrases?|formes? (?:negative|affirmative|exclamative)|"

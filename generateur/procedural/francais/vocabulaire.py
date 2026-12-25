@@ -1,4 +1,5 @@
-"""Le vocabulaire, du CP au CE2 (lot 1, étape 1.4 : docs/Generateur-Procedural/lot-1-francais.md §6).
+"""Le vocabulaire, du CP au CM2 (lot 1, étape 1.4 : docs/Generateur-Procedural/lot-1-francais.md §6 ; le CM1 et le CM2 :
+lot 9, étape 9.8, docs/Generateur-Procedural/lot-9-francais-cm1-cm2.md §6.6).
 
 Ce que le programme demande : l'ordre alphabétique (CP vocabulaire.03) ; synonymes et antonymes (CP relations-mots.03 :
 les contraires seulement, décision 6) ; les familles de mots et les dérivés par préfixe (CP relations-mots.01, CE1 .04,
@@ -6,23 +7,48 @@ CE2 .05) ; les termes génériques (CP .02, CE1 .01, CE2 .02) ; les niveaux de l
 relations-mots.02, CE2 .03) ; la lettre muette finale par un mot de la même famille (CP et CE1 orthographe-lexicale.04).
 L'ordre alphabétique se calcule (sur les noms déjà relus) ; tout le reste se lit dans des tables relues par
 l'enseignant, dont les pièges ont été choisis pour n'être jamais justes (Lexique 3, scripts/vocabulaire/).
+
+Au CM1 et au CM2 (le programme du cycle 3) : les synonymes et les contraires (CM1 relations-mots.02), les relations entre
+les mots et la formation des mots par un suffixe (CM1 relations-mots.01, vocabulaire.03 ; CM2 relations-mots.02,
+vocabulaire.02), la polysémie (CM2 relations-mots.01), l'orthographe des mots fréquents (CM1 et CM2
+orthographe-lexicale.01) ; les contraires, les familles, les préfixes et les lettres muettes du cycle 2 servent aussi.
+Les tables du CM sont à part (`synonymes`, `suffixes`, `mots_frequents`, `polysemie`) : celles du cycle 2 ne changent
+pas. Jamais deux synonymes parmi les propositions (décision 6 du 22/12) : vérifié avec le Wiktionnaire et le CNRTL.
 """
 
 import random
 import unicodedata
 
 from generateur.procedural import Precision, Retirer, Squelette, distracteurs, tables
-from generateur.procedural.francais import CYCLE_2, avant_ou_egale
+from generateur.procedural.francais import CYCLE_2, ECOLE, avant_ou_egale, une
 
 NOM, TITRE, NOTION, NIVEAU = "vocabulaire", "Le vocabulaire", "vocabulaire", "CE1"
-MATIERE, NIVEAUX = "francais", CYCLE_2  # NIVEAU : la classe par défaut ; NIVEAUX : celles où il s'applique
+MATIERE, NIVEAUX = "francais", ECOLE  # NIVEAU : la classe par défaut ; NIVEAUX : celles où il s'applique
 MOTS_CLES = ("vocabulaire", "ordre alphabetique", "dictionnaire", "contraire", "antonyme", "famille de mots",
              "familles de mots", "meme famille", "generique", "categorie", "niveau de langue", "niveaux de langue",
              "langage familier", "langage soutenu", "familier", "soutenu", "lettre muette", "lettres muettes",
-             "prefixe")
+             "prefixe",
+             # le CM1 et le CM2 (lot 9, étape 9.8)
+             "synonyme", "synonymes", "synonymie", "antonymie", "polysemie", "polysemique", "plusieurs sens", "suffixe",
+             "suffixes", "mots frequents", "mot frequent", "mots invariables", "mots inconnus", "mot inconnu", "formation des mots",
+             "relations entre les mots", "orthographe lexicale", "orthographe d'usage", "derivation", "mots derives")
 TABLES = ("noms", "contraires", "prefixes", "familles", "lettres_muettes", "categories", "niveaux_de_langue")
+_TABLES_CM = ("synonymes", "suffixes", "mots_frequents")
+TABLES_PAR_CLASSE = {"CM1": _TABLES_CM, "CM2": (*_TABLES_CM, "polysemie")}
 # les notions précises, de la plus précise à la plus générale (« les contraires avec un préfixe » : les préfixes seuls)
 PRECISIONS = (
+    # le CM1 et le CM2 (lot 9, étape 9.8)
+    Precision(r"synonym\w* et (?:les |l'|de l')?(?:contraires?|antonym\w*)|(?:contraires?|antonym\w*) et (?:les |la )?synonym\w*",
+              "les synonymes et les contraires", ("synonyme", "contraire", "relation")),
+    Precision(r"synonym\w*", "les synonymes", ("synonyme",)),
+    Precision(r"polysemi\w*|(?:mots? (?:a|de) )?plusieurs sens", "la polysémie", ("polysemie",)),
+    Precision(r"suffixes?", "les suffixes", ("suffixe", "suffixe_choix")),
+    Precision(r"mots? (?:les plus )?frequents?|mots? invariables?|orthographe (?:lexicale|d'usage|des mots)",
+              "l'orthographe des mots fréquents", ("mot_frequent",)),
+    Precision(r"mots? inconnus?|formation des mots|derivation|mots? derives?", "la formation des mots",
+              ("suffixe", "suffixe_choix", "contraire_prefixe")),
+    Precision(r"relations? (?:entre (?:les )?mots|semantiques?|morphologiques?)", "les relations entre les mots",
+              ("relation", "synonyme", "contraire", "famille")),
     Precision(r"ordre alphabetique|dictionnaire", "l'ordre alphabétique", ("ordre_alphabetique",)),
     Precision(r"lettres? muettes?|lettres? finales?", "les lettres muettes", ("lettre_muette",)),
     Precision(r"contraires? (?:avec|par|grace a) (?:un |des |les )?prefixes?|prefixes?", "les préfixes",
@@ -221,10 +247,124 @@ def lettre_muette(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     )
 
 
-GENRES = (ordre_alphabetique, contraire, contraire_prefixe, famille, generique, niveau_de_langue, lettre_muette)
-CLASSES_DU_GENRE = {"ordre_alphabetique": CYCLE_2, "contraire": CYCLE_2, "contraire_prefixe": ("CE1", "CE2"),
-                    "famille": CYCLE_2, "generique": CYCLE_2, "niveau_de_langue": CYCLE_2,
-                    "lettre_muette": ("CP", "CE1")}
+# --- le CM1 et le CM2 (lot 9, étape 9.8) -------------------------------------------------------------------
+
+def synonyme(rng: random.Random, niveau: str = "CM1") -> Squelette:
+    """« Quel mot est un synonyme de « content » ? » → heureux (et dans l'autre sens) ; les pièges : trois mots de la même
+    classe, d'un autre sens, qu'aucune source (le Wiktionnaire, le CNRTL) ne range parmi les synonymes d'un autre mot de
+    la question."""
+    l = une(rng, _table("synonymes").lignes)
+    mot, bon = (l["mot"], l["synonyme"]) if rng.random() < 0.5 else (l["synonyme"], l["mot"])
+    return Squelette(
+        genre=f"{NOM}.synonyme",
+        enonce=f"Quel mot est un synonyme de « {mot} » ?",
+        reponse=bon, distracteurs=tuple(l["pieges"].split()),
+        explication=(f"« {bon} » veut dire presque la même chose que « {mot} » : ce sont des synonymes. Les autres mots ont "
+                     "un tout autre sens."),
+        cle=("synonyme", mot),
+        sujet=("synonyme", l["mot"]),  # « content » puis « heureux » : la même paire
+    )
+
+
+RELATIONS = ("des synonymes", "des contraires", "des mots de la même famille")
+
+
+def relation(rng: random.Random, niveau: str = "CM1") -> Squelette:
+    """« « content » et « heureux » sont : » → des synonymes ; des contraires (« allumer » et « éteindre ») ; des mots de
+    la même famille (« dent » et « dentiste ») : les paires des tables relues."""
+    paires = ([(l["mot"], l["synonyme"], 0) for l in _table("synonymes").lignes]
+              + [(l["mot"], l["contraire"], 1) for l in _table("contraires").lignes]
+              + [(l["mot"], l["parent"], 2) for l in _de_la_classe("familles", niveau)])
+    a, b, sorte = une(rng, paires)
+    if rng.random() < 0.5:
+        a, b = b, a
+    pourquoi = ("ils veulent dire presque la même chose", "ils ont des sens opposés",
+                "ils ont un radical commun et un sens lié")[sorte]
+    return Squelette(
+        genre=f"{NOM}.relation",
+        enonce=f"« {a} » et « {b} » sont :",
+        reponse=RELATIONS[sorte], distracteurs=tuple(r for r in RELATIONS if r != RELATIONS[sorte]),
+        explication=f"« {a} » et « {b} » : {pourquoi} ; ce sont {RELATIONS[sorte]}.",
+        cle=("relation", *sorted((a, b))),
+    )
+
+
+def suffixe(rng: random.Random, niveau: str = "CM1") -> Squelette:
+    """« Que veut dire « lavable » ? » → qu'on peut laver ; les mauvaises réponses : les sens que d'autres suffixes
+    donneraient à la même base (celui qui lave, l'action de laver), jamais justes pour ce mot (le programme : comprendre
+    un mot inconnu par sa morphologie)."""
+    l = une(rng, _table("suffixes").lignes)
+    return Squelette(
+        genre=f"{NOM}.suffixe",
+        enonce=f"Que veut dire « {l['mot']} » ?",
+        reponse=l["sens"], distracteurs=tuple(l["faux_sens"].split(" | ")),
+        explication=(f"« {l['mot']} » est formé de « {l['base']} » et du suffixe {l['suffixe']} : il veut dire "
+                     f"« {l['sens']} »."),
+        cle=("suffixe", l["mot"]),
+        sujet=("suffixe", l["mot"]),
+    )
+
+
+def suffixe_choix(rng: random.Random, niveau: str = "CM1") -> Squelette:
+    """« Quel suffixe ajouter à « laver » pour former un mot qui veut dire « qu'on peut laver » ? » → -able ; les suffixes
+    pièges ont un autre sens (-eur, -age) : aucun ne donne ce sens à la base."""
+    l = une(rng, _table("suffixes").lignes)
+    return Squelette(
+        genre=f"{NOM}.suffixe_choix",
+        enonce=f"Quel suffixe ajouter à « {l['base']} » pour former un mot qui veut dire « {l['sens']} » ?",
+        reponse=l["suffixe"], distracteurs=distracteurs(l["suffixe"], l["pieges"].split()),
+        explication=f"{l['base']} + {l['suffixe']} = {l['mot']} : « {l['sens']} ».",
+        cle=("suffixe_choix", l["mot"]),
+        sujet=("suffixe", l["mot"]),
+    )
+
+
+def polysemie(rng: random.Random, niveau: str = "CM2") -> Squelette:
+    """Deux questions sur un mot de plusieurs sens (CM2 : la polysémie) :
+    - « Dans « J'écris mon nom en haut de la feuille. », que veut dire « feuille » ? » → un morceau de papier ; les
+      mauvaises réponses : ses autres sens ;
+    - « Dans quelle phrase le mot « feuille » veut-il dire « un morceau de papier » ? » → la phrase de ce sens ; les
+      mauvaises réponses : les phrases de ses autres sens."""
+    lignes = _table("polysemie").lignes
+    l = une(rng, lignes)
+    autres = [x for x in lignes if x["mot"] == l["mot"] and x["sens"] != l["sens"]]
+    explication = (f"Le mot « {l['mot']} » a plusieurs sens : " + " ; ".join(f"« {x['sens']} »" for x in [l, *autres])
+                   + f". Dans « {l['phrase']} », il veut dire « {l['sens']} ».")
+    if rng.random() < 0.5:
+        return Squelette(
+            genre=f"{NOM}.polysemie",
+            enonce=f"Dans « {l['phrase']} », que veut dire « {l['mot']} » ?",
+            reponse=l["sens"], distracteurs=distracteurs(l["sens"], [x["sens"] for x in autres]),
+            explication=explication, cle=("polysemie", l["phrase"]), sujet=("polysemie", l["mot"]),
+        )
+    return Squelette(
+        genre=f"{NOM}.polysemie",
+        enonce=f"Dans quelle phrase le mot « {l['mot']} » veut-il dire « {l['sens']} » ?",
+        reponse=l["phrase"], distracteurs=distracteurs(l["phrase"], [x["phrase"] for x in autres]),
+        explication=explication, cle=("polysemie_phrase", l["mot"], l["sens"]), sujet=("polysemie", l["mot"]),
+    )
+
+
+def mot_frequent(rng: random.Random, niveau: str = "CM1") -> Squelette:
+    """« Quelle est la bonne orthographe du mot qui manque : « Il y a … de monde dans la rue. » ? » → beaucoup ; les
+    orthographes fausses sont absentes de Lexique 3.83 ; l'explication donne la régularité ou la formation du mot."""
+    l = une(rng, _table("mots_frequents").lignes)
+    return Squelette(
+        genre=f"{NOM}.mot_frequent",
+        enonce=f"Quelle est la bonne orthographe du mot qui manque : « {l['phrase']} » ?",
+        reponse=l["mot"], distracteurs=tuple(l["pieges"].split(" | ")),
+        explication=f"On écrit « {l['mot']} » : {l['regle']}.",
+        cle=("mot_frequent", l["mot"]),
+    )
+
+
+CM = ("CM1", "CM2")
+GENRES = (ordre_alphabetique, contraire, contraire_prefixe, famille, generique, niveau_de_langue, lettre_muette,
+          synonyme, relation, suffixe, suffixe_choix, polysemie, mot_frequent)
+CLASSES_DU_GENRE = {"ordre_alphabetique": CYCLE_2, "contraire": ECOLE, "contraire_prefixe": ("CE1", "CE2", *CM),
+                    "famille": ECOLE, "generique": CYCLE_2, "niveau_de_langue": CYCLE_2,
+                    "lettre_muette": ("CP", "CE1", "CM1"), "synonyme": CM, "relation": CM, "suffixe": CM,
+                    "suffixe_choix": CM, "polysemie": ("CM2",), "mot_frequent": CM}
 ATTENDUS = {
     "ordre_alphabetique": {"CP": ("francais.cp.vocabulaire.03",)},
     "contraire": {"CP": ("francais.cp.relations-mots.03",)},
@@ -237,3 +377,19 @@ ATTENDUS = {
                          "CE2": ("francais.ce2.relations-mots.03", "francais.ce2.reemployer.03")},
     "lettre_muette": {"CP": ("francais.cp.orthographe-lexicale.04",), "CE1": ("francais.ce1.orthographe-lexicale.04",)},
 }
+_CM_ATTENDUS = {
+    "contraire": {"CM1": ("relations-mots.02",), "CM2": ("relations-mots.02",)},
+    "contraire_prefixe": {"CM1": ("vocabulaire.03", "relations-mots.01"), "CM2": ("vocabulaire.02", "relations-mots.02")},
+    "famille": {"CM1": ("relations-mots.01",), "CM2": ("relations-mots.02",)},
+    "lettre_muette": {"CM1": ("orthographe-lexicale.02",)},
+    "synonyme": {"CM1": ("relations-mots.02",), "CM2": ("relations-mots.02",)},
+    "relation": {"CM1": ("relations-mots.01", "relations-mots.02"), "CM2": ("relations-mots.02",)},
+    "suffixe": {"CM1": ("vocabulaire.03", "relations-mots.01", "orthographe-lexicale.02"),
+                "CM2": ("vocabulaire.02", "relations-mots.02")},
+    "suffixe_choix": {"CM1": ("relations-mots.01", "orthographe-lexicale.02"), "CM2": ("relations-mots.02",)},
+    "polysemie": {"CM2": ("relations-mots.01", "vocabulaire.02")},
+    "mot_frequent": {"CM1": ("orthographe-lexicale.01",), "CM2": ("orthographe-lexicale.01",)},
+}
+for _genre, _classes in _CM_ATTENDUS.items():
+    ATTENDUS.setdefault(_genre, {}).update({c: tuple(f"francais.{c.lower()}.{o}" for o in objectifs)
+                                            for c, objectifs in _classes.items()})
