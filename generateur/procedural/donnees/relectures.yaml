@@ -120,6 +120,14 @@ francais/feminins:
   empreinte: 5a57e512b3225a661139b3159f56449eb16fb4869ba378bb0bf79a03fdf69fd5
   le: '2026-11-12'
   par: Lois
+francais/fonctions:
+  empreinte: 6f6e674d1c4124f744a69c86adc8cd95b19b6fdacac2a8a903fb52adcc19566f
+  le: '2026-12-25'
+  par: Lois
+francais/groupes_nominaux:
+  empreinte: 44c03b6dd749f1ddffc01e38ef814d80e618d8f0eb9f040522d6cf4a8c3e92d6
+  le: '2026-12-25'
+  par: Lois
 francais/interrogations:
   empreinte: 7ff0f7c94f59c030978126253ba4ffbcc2b37c598bc631839d5524df000332d8
   le: '2026-12-23'
@@ -159,6 +167,10 @@ francais/phrases:
 francais/phrases_cm:
   empreinte: 2e58b6e497d62f684cc269466fcddf2f52126ad460dbf611683ef43c81ecbabd
   le: '2026-12-23'
+  par: Lois
+francais/phrases_complexes:
+  empreinte: ccf3de22e86f247ba256493ff74a89054d11e7dda6de90f8300fdd108204fe46
+  le: '2026-12-25'
   par: Lois
 francais/pluriels_irreguliers:
   empreinte: eec51829da6f38356aa32bfb4ef71a29815a1a6e9fc3d409f9641e48405ea5e7
