@@ -34,7 +34,9 @@ MOTS_CLES = ("accord", "accorder", "masculin", "feminin", "singulier", "pluriel"
 TABLES = ("noms", "adjectifs", "pluriels_irreguliers", "feminins", "conjugaisons", "terminaisons")
 # la construction du groupe nominal, son noyau, l'épithète, le complément du nom : les fonctions (étape 9.7)
 EXCLUS = ("nom noyau", "epithete", "complement du nom", "expansion", "structure du groupe", "constituants du groupe",
-          "analyser le groupe", "construction du groupe")
+          "analyser le groupe", "construction du groupe",
+          # identifier le sujet et le verbe, sans les accorder : les fonctions (critère de fin du lot 9)
+          "et le verbe conjugue", "identifier le sujet", "reperer le sujet", "trouver le sujet")
 _TABLES_CM = ("determinants", "adjectifs_cm", "participes", "conjugaisons_cm", "terminaisons_cm")
 TABLES_PAR_CLASSE = {"CM1": _TABLES_CM, "CM2": (*_TABLES_CM, "participes_avoir")}
 # les notions précises, de la plus précise à la plus générale (« les pluriels en -aux » n'est pas « le pluriel »)
