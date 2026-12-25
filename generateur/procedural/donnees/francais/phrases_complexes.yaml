@@ -1,0 +1,85 @@
+# Table de référence (générateur procédural du français, lot 9, étape 9.7 : les fonctions, CM1 et CM2), écrite
+# avec scripts/fonctions/construire_fonctions.py.
+# À relire par l'utilisateur : python -m generateur.procedural.tables relire francais/phrases_complexes --par "…"
+description: 'Des phrases simples (un verbe conjugué) et complexes (plusieurs), et leurs verbes conjugués (CM2 : « Distinguer
+  phrase simple et phrase complexe à partir du repérage des verbes conjugués ») ; un infinitif n''est pas un verbe conjugué
+  (« veulent jouer »).'
+sources:
+  projet:
+    nom: 'Phrases et groupes écrits pour le projet, prototypiques et sans ambiguïté (décision 5 du 22/12) ; les fonctions
+      et la terminologie : le programme de français du cycle 3 (BO n° 16 du 17 avril 2025)'
+    url: https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A
+    consulte: '2026-12-24'
+proprietes:
+  phrase: texte
+  verbes_conjugues: texte
+  sorte:
+  - simple
+  - complexe
+cle:
+- phrase
+lignes:
+- phrase: Le chat dort et le chien joue.
+  verbes_conjugues: dort | joue
+  sorte: complexe
+  source: projet
+- phrase: Quand il pleut, nous jouons à l'intérieur.
+  verbes_conjugues: pleut | jouons
+  sorte: complexe
+  source: projet
+- phrase: Elle lit pendant que son frère dessine.
+  verbes_conjugues: lit | dessine
+  sorte: complexe
+  source: projet
+- phrase: Le bus arrive et les enfants montent.
+  verbes_conjugues: arrive | montent
+  sorte: complexe
+  source: projet
+- phrase: Si tu viens, nous jouerons ensemble.
+  verbes_conjugues: viens | jouerons
+  sorte: complexe
+  source: projet
+- phrase: Il mange parce qu'il a faim.
+  verbes_conjugues: mange | a
+  sorte: complexe
+  source: projet
+- phrase: Les oiseaux chantent quand le soleil brille.
+  verbes_conjugues: chantent | brille
+  sorte: complexe
+  source: projet
+- phrase: Nous rentrons car la nuit tombe.
+  verbes_conjugues: rentrons | tombe
+  sorte: complexe
+  source: projet
+- phrase: Le chat dort sur le canapé.
+  verbes_conjugues: dort
+  sorte: simple
+  source: projet
+- phrase: Nous jouons dans la cour.
+  verbes_conjugues: jouons
+  sorte: simple
+  source: projet
+- phrase: Ma sœur lit un roman passionnant.
+  verbes_conjugues: lit
+  sorte: simple
+  source: projet
+- phrase: Les enfants veulent jouer dehors.
+  verbes_conjugues: veulent
+  sorte: simple
+  source: projet
+- phrase: Tu peux venir avec nous.
+  verbes_conjugues: peux
+  sorte: simple
+  source: projet
+- phrase: Le chien aboie très fort.
+  verbes_conjugues: aboie
+  sorte: simple
+  source: projet
+- phrase: Mon frère aime dessiner des chevaux.
+  verbes_conjugues: aime
+  sorte: simple
+  source: projet
+- phrase: Le train part à huit heures.
+  verbes_conjugues: part
+  sorte: simple
+  source: projet

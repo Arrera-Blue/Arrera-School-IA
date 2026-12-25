@@ -313,6 +313,11 @@ def aiguiller(demande: dict) -> str | None:
         if not modules:
             return None
         scores = []
+        # un seul générateur dont les mots-clés sont dans la demande, et qui travaille l'objectif : lui (« le sujet du
+        # verbe » : l'objectif deviné est le thème entier, que travaillent aussi la phrase et les accords ; lot 9, 9.7)
+        nommes = [nom for nom, m in modules.items() if any(x in texte for x in m.MOTS_CLES)]
+        if len(nommes) == 1 and selection(modules[nommes[0]], demande, niveau).genres:
+            return nommes[0]
         for nom, module in modules.items():
             genres = selection(module, demande, niveau).genres
             distincts = {a for g in genres for a in attendus_du_genre(module, g.__name__, niveau)}

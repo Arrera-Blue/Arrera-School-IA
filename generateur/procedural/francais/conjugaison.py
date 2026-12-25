@@ -32,7 +32,9 @@ EXCLUS = ("accord du participe", "accorder le participe", "accord des participes
           # l'accord du sujet et du verbe : les accords (sur un objectif seul, deux générateurs se valaient)
           "sujet-verbe", "sujet et le verbe", "sujet et verbe", "accord du verbe", "accorder le verbe",
           # la négation, même d'un temps composé : la phrase (lot 9, étape 9.6)
-          "negation", "forme negative", "phrase negative", "phrases negatives")
+          "negation", "forme negative", "phrase negative", "phrases negatives",
+          # repérer le verbe conjugué dans une phrase : les fonctions (étape 9.7)
+          "identifier le verbe", "reperer le verbe", "trouver le verbe")
 TABLES = ("conjugaisons", "terminaisons")
 TABLES_CM = ("conjugaisons_cm", "terminaisons_cm", "marques")
 TABLES_PAR_CLASSE = {"CM1": TABLES_CM, "CM2": TABLES_CM}

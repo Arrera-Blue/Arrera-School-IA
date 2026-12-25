@@ -123,6 +123,16 @@ Méthode : `docs/Generateur-Procedural/lot-1-francais.md` §11.2.
 
 Méthode : `docs/Generateur-Procedural/lot-1-francais.md` §11.3.
 
+## `fonctions/` : les tables des fonctions du CM1 et du CM2 (`generateur/procedural/donnees/francais/`)
+
+| Script | Rôle | Demande |
+|---|---|---|
+| `construire_fonctions.py` | `fonctions.yaml` (des phrases découpées en groupes et leur fonction), `groupes_nominaux.yaml`, `phrases_complexes.yaml` (lot 9, étape 9.7) ; **la source de ces tables** | `pyyaml` |
+| `verifier_fonctions.py` | leur second contrôle : chaque mot, le verbe, le nom noyau, l'épithète et l'attribut comparés à Lexique 3.83 | `Lexique383.tsv` (à part) |
+| `page_relecture_fonctions.py` | leur page de relecture, pour l'enseignant | `pyyaml` |
+
+Méthode : `docs/Generateur-Procedural/lot-9-francais-cm1-cm2.md` §6.5.
+
 ## `vocabulaire/` : les tables du vocabulaire (`generateur/procedural/donnees/francais/`)
 
 | Script | Rôle | Demande |

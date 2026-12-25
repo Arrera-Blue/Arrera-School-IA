@@ -27,8 +27,8 @@ AUTRES_NOTIONS = re.compile(r"\b(?:homophone|passe simple|subjonctif|conditionne
 
 def generateurs() -> tuple:
     """Les modules de la matière. Import local : le paquet reste léger à charger."""
-    from generateur.procedural.francais import accords, conjugaison, phrase, vocabulaire
-    return (conjugaison, accords, phrase, vocabulaire)
+    from generateur.procedural.francais import accords, conjugaison, fonctions, phrase, vocabulaire
+    return (conjugaison, accords, phrase, vocabulaire, fonctions)
 
 
 def respecte(ligne: dict, criteres: dict | None) -> bool:
