@@ -98,7 +98,7 @@ lignes:
   base: arroser
   suffixe: -age
   sorte: verbe
-  sens: l'action de arroser
+  sens: l'action d'arroser
   faux_sens: qu'on peut arroser | celui qui arrose | arroser de nouveau
   pieges: -able -ible -eur -euse
   source: wiktionnaire

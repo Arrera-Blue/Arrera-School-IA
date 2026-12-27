@@ -133,7 +133,7 @@ PHRASES = [
      "declarative", "non", "CM2"),
     ("Comme/conjonction_subordination la/article_defini route/nom est/verbe longue/adjectif , nous/pronom_sujet "
      "partons/verbe tôt/adverbe .", "declarative", "non", "CM2"),
-    ("Puisque/conjonction_subordination il/pronom_sujet neige/verbe , nous/pronom_sujet faisons/verbe un/article_indefini "
+    ("Puisqu'/conjonction_subordination il/pronom_sujet neige/verbe , nous/pronom_sujet faisons/verbe un/article_indefini "
      "bonhomme/nom .", "declarative", "non", "CM2"),
     ("Le/article_defini livre/nom est/verbe sur/preposition l'/article_defini étagère/nom .", "declarative", "non", "CM2"),
     ("Je/pronom_sujet vais/verbe chez/preposition ma/determinant_possessif grand-mère/nom .", "declarative", "non", "CM2"),

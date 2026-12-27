@@ -58,7 +58,9 @@ AU_PLUS = {("conjugaison", "le verbe être", "CP"): 8, ("conjugaison", "le verbe
            ("phrase", "la ponctuation", "CE2"): 10,
            **{("phrase", "la phrase exclamative", n): 9 for n in ("CP", "CE1", "CE2", "CM1", "CM2")},
            # les adverbes au CE2 : ceux de la table du cycle 2 (9 ; lot 9, étape 9.6 : la notion précise est nouvelle)
-           ("phrase", "les adverbes", "CE2"): 9}
+           ("phrase", "les adverbes", "CE2"): 9,
+           # les pronoms compléments au CM1 : les COD de la table (8 ; le COI vient au CM2 ; critère de fin du lot 9)
+           ("phrase", "les pronoms compléments", "CM1"): 8}
 
 
 def test_chaque_notion_precise_donne_15_questions_differentes():

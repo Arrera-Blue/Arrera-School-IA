@@ -556,8 +556,8 @@ lignes:
   signe_impose: non
   depuis: CM2
   source: projet
-- phrase: Puisque il neige, nous faisons un bonhomme.
-  mots: Puisque/conjonction_subordination il/pronom_sujet neige/verbe , nous/pronom_sujet faisons/verbe un/article_indefini
+- phrase: Puisqu'il neige, nous faisons un bonhomme.
+  mots: Puisqu'/conjonction_subordination il/pronom_sujet neige/verbe , nous/pronom_sujet faisons/verbe un/article_indefini
     bonhomme/nom .
   type: declarative
   negative: non
