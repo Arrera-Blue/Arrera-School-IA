@@ -18,6 +18,7 @@ préfixes, les lettres muettes, déjà relus) :
 Aucun prénom (il pourrait être celui d'un élève).
 
 Usage : python -I construire_vocabulaire_cm.py <generateur/procedural/donnees>"""
+import re
 import sys
 from pathlib import Path
 
@@ -230,7 +231,16 @@ SOURCE_LEXIQUE = {"lexique": {"nom": "Lexique 3.83 (fréquences ; les orthograph
                              "url": "https://www.education.gouv.fr/bo/2025/Hebdo16/MENE2504620A", "consulte": "2026-12-24"}}
 
 
+def eliser(texte: str) -> str:
+    """« l'action de arroser » → « l'action d'arroser » (critère de fin du lot 9)."""
+    return re.sub(r"\bde (?=[aeiouyéèêàâîïôû])", "d'", texte)
+
+
 def sens_du_suffixe(sorte: str, base: tuple, sens: str) -> str:
+    return eliser(_sens_du_suffixe(sorte, base, sens))
+
+
+def _sens_du_suffixe(sorte: str, base: tuple, sens: str) -> str:
     if sorte == "verbe":
         return SENS[sorte][sens].format(inf=base[0], il=base[1])
     if sorte == "adjectif":

@@ -105,6 +105,22 @@ def _au_plus_trois(bonne: str, candidats: list[str]) -> tuple[str, ...]:
 
 # --- les genres --------------------------------------------------------------------------------------------
 
+TONIQUES = {"je": "moi", "tu": "toi", "il": "lui", "elle": "elle", "nous": "nous", "vous": "vous", "ils": "eux",
+            "elles": "elles"}
+
+
+def encadrement(phrase: dict, sujet: str, verbe: str) -> str:
+    """« Ce sont les élèves qui écoutent », « C'est moi qui mange », « C'est le ciel qui est bleu » : le sujet encadré par
+    « c'est … qui » (critère de fin du lot 9 : « Qui est-ce qui écoutent ? » recopiait le verbe pluriel)."""
+    if phrase["sorte_sujet"] == "pronom":
+        groupe = TONIQUES[sujet.lower()]
+    else:
+        groupe = sujet[0].lower() + sujet[1:]
+    pluriel = verbe.split()[0].endswith("nt") and groupe not in ("nous", "vous")
+    attribut = [t for t, f in groupes_de(phrase) if f == "attribut"]
+    return f"{'Ce sont' if pluriel else 'C’est'} {groupe} qui {' '.join([verbe, *attribut])}".replace("’", "'")
+
+
 def sujet(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
     """« Quel est le sujet du verbe « aboie » dans « Le petit chien de ma voisine aboie le soir. » ? » → Le petit chien de
     ma voisine ; les mauvaises réponses : les autres groupes de la phrase et le verbe (jamais une partie du sujet, « ma
@@ -122,7 +138,7 @@ def sujet(rng: random.Random, niveau: str = NIVEAU) -> Squelette:
         enonce=f"Quel est le sujet du verbe « {verbe} » dans « {p['phrase']} » ?",
         reponse=bon,
         distracteurs=_au_plus_trois(bon, autres + [verbe]),
-        explication=(f"Qui est-ce qui {verbe} ? « {bon} » : c'est le sujet ({sorte}"
+        explication=(f"On peut l'encadrer : « {encadrement(p, bon, verbe)} ». « {bon} » est le sujet ({sorte}"
                      + (f", son nom noyau : {p['noyau_sujet']}" if p["sorte_sujet"] == "groupe_nominal" else "")
                      + (") ; il est placé après le verbe : c'est un sujet inversé." if inverse else ").")),
         cle=("sujet", p["phrase"]),

@@ -23,7 +23,7 @@ PERMISES = {
     "pronom_sujet": {"PRO:per"}, "pronom_complement": {"PRO:per"}, "adverbe": {"ADV"}, "negation": {"ADV"},
     "conjonction_coordination": {"CON"}, "conjonction_subordination": {"CON"}, "preposition": {"PRE"},
 }
-ELISIONS = {"l'": ("le", "la"), "m'": ("me",), "t'": ("te",), "n'": ("ne",)}
+ELISIONS = {"l'": ("le", "la"), "m'": ("me",), "t'": ("te",), "n'": ("ne",), "puisqu'": ("puisque",), "qu'": ("que",)}
 charger = lambda nom: yaml.safe_load((donnees / "francais" / f"{nom}.yaml").read_text(encoding="utf-8"))["lignes"]
 ecarts, n = [], 0
 for p in charger("phrases_cm"):

@@ -51,6 +51,9 @@ PRECISIONS = (
     Precision(r"\barticles? (?:definis?|indefinis?)(?: et (?:les )?(?:definis?|indefinis?))?|\barticles?\b", "les articles",
               ("nature",), (("nature", ("article_defini", "article_indefini")),)),
     Precision(r"verbe ou (?:un )?nom|nom ou (?:un )?verbe", "un verbe ou un nom", ("nature",), (("nature", ("verbe", "nom")),)),
+    # « les pronoms personnels COD et COI » : les compléments seuls (critère de fin du lot 9)
+    Precision(r"pronoms? (?:personnels? )?(?:complements?(?: d'objet)?|cod|coi)\b(?:,? (?:et|ou) (?:cod|coi)\b)?",
+              "les pronoms compléments", ("pronom",), (("fonction", ("cod", "coi")),)),
     Precision(r"pronoms? personnels?|\bpronoms?\b", "les pronoms personnels", ("pronom",)),
     Precision(r"forme interrogative|\binterrogation|est-ce que|inversion du sujet|poser une question", "l'interrogation",
               ("interrogation",)),
@@ -314,11 +317,13 @@ GENRE_NOMBRE = {("m", "s"): "masculin singulier", ("f", "s"): "féminin singulie
                 ("f", "p"): "féminin pluriel"}
 
 
-def pronom(rng: random.Random, niveau: str = "CM1") -> Squelette:
+def pronom(rng: random.Random, niveau: str = "CM1", criteres: dict | None = None) -> Squelette:
     """« Quel pronom peut remplacer « les pommes » dans « Nous mangeons les pommes. » ? » → les ; le sujet et le complément
     d'objet direct au CM1, le complément d'objet indirect en plus au CM2. Les mauvaises réponses : d'autres pronoms
     personnels, d'un autre genre, d'un autre nombre ou d'une autre fonction."""
-    ligne = rng.choice([l for l in tables.charger(MATIERE, "pronoms").lignes if avant_ou_egale(niveau, l["depuis"])])
+    fonctions = (criteres or {}).get("fonction")
+    ligne = une(rng, [l for l in tables.charger(MATIERE, "pronoms").lignes if avant_ou_egale(niveau, l["depuis"])
+                      and (not fonctions or l["fonction"] in fonctions)])
     autres = [x for x in PRONOMS_DE[ligne["fonction"]] if x != ligne["pronom"]]
     rng.shuffle(autres)
     return Squelette(

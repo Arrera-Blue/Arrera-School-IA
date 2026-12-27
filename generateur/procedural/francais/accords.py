@@ -373,6 +373,9 @@ def determinant_cm(rng: random.Random, niveau: str = "CM1") -> Squelette:
         genre=f"{NOM}.determinant_cm", enonce=enonce, reponse=bonne,
         distracteurs=distracteurs(bonne, memes + autres),
         explication=raison, cle=("determinant_cm", sorte, personne, forme_nom),
+        # « les déterminants possessifs et démonstratifs » : les deux sortes, à parts égales (critère de fin du lot 9 :
+        # 5 possessifs sur 5)
+        equilibre=(sorte, ("demonstratif", "possessif")),
     )
 
 
@@ -507,7 +510,8 @@ def attribut(rng: random.Random, niveau: str = "CM2") -> Squelette:
     bonne = adjectif[FORME[(nom["genre"], nombre)]]
     return Squelette(
         genre=f"{NOM}.attribut",
-        enonce=f"Complète {TEMPS[temps]} : {groupe} {etre} … ({adjectif['ms']})",
+        # le temps n'est pas ce qu'on complète : le verbe est donné (critère de fin du lot 9)
+        enonce=f"Accorde l'adjectif ({adjectif['ms']}) : {groupe} {etre} …",
         reponse=bonne,
         distracteurs=tuple(adjectif[c] for c in ("ms", "fs", "mp", "fp") if adjectif[c] != bonne),
         explication=(f"« {adjectif['ms']} » est l'attribut du sujet : il s'accorde avec le sujet « {groupe} » "

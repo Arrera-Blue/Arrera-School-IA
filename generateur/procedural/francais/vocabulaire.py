@@ -327,7 +327,9 @@ def polysemie(rng: random.Random, niveau: str = "CM2") -> Squelette:
     - « Dans « J'écris mon nom en haut de la feuille. », que veut dire « feuille » ? » → un morceau de papier ; les
       mauvaises réponses : ses autres sens ;
     - « Dans quelle phrase le mot « feuille » veut-il dire « un morceau de papier » ? » → la phrase de ce sens ; les
-      mauvaises réponses : les phrases de ses autres sens."""
+      mauvaises réponses : les phrases de ses autres sens.
+    Un mot de trois sens donne trois propositions (critère de fin du lot 9 : en demandant trois mauvaises réponses, seuls
+    les mots de quatre sens sortaient, et un exercice de 6 questions en avait trois sur « pièce »)."""
     lignes = _table("polysemie").lignes
     l = une(rng, lignes)
     autres = [x for x in lignes if x["mot"] == l["mot"] and x["sens"] != l["sens"]]
@@ -337,13 +339,13 @@ def polysemie(rng: random.Random, niveau: str = "CM2") -> Squelette:
         return Squelette(
             genre=f"{NOM}.polysemie",
             enonce=f"Dans « {l['phrase']} », que veut dire « {l['mot']} » ?",
-            reponse=l["sens"], distracteurs=distracteurs(l["sens"], [x["sens"] for x in autres]),
+            reponse=l["sens"], distracteurs=distracteurs(l["sens"], [x["sens"] for x in autres], min(3, len(autres))),
             explication=explication, cle=("polysemie", l["phrase"]), sujet=("polysemie", l["mot"]),
         )
     return Squelette(
         genre=f"{NOM}.polysemie",
         enonce=f"Dans quelle phrase le mot « {l['mot']} » veut-il dire « {l['sens']} » ?",
-        reponse=l["phrase"], distracteurs=distracteurs(l["phrase"], [x["phrase"] for x in autres]),
+        reponse=l["phrase"], distracteurs=distracteurs(l["phrase"], [x["phrase"] for x in autres], min(3, len(autres))),
         explication=explication, cle=("polysemie_phrase", l["mot"], l["sens"]), sujet=("polysemie", l["mot"]),
     )
 

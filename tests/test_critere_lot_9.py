@@ -27,7 +27,7 @@ ATTENDU = [("conjugaison", ["les verbes du 2e groupe", "le passé composé"]), (
            ("vocabulaire", ["les synonymes et les contraires"]), ("vocabulaire", ["l'orthographe des mots fréquents"]),
            ("conjugaison", ["le passé simple"]), ("conjugaison", ["le plus-que-parfait"]),
            ("accords", ["le participe passé avec avoir"]), ("accords", ["l'attribut du sujet"]),
-           ("phrase", ["les conjonctions de subordination", "les prépositions"]), ("phrase", ["les pronoms personnels"]),
+           ("phrase", ["les conjonctions de subordination", "les prépositions"]), ("phrase", ["les pronoms compléments"]),
            ("fonctions", ["les compléments circonstanciels"]), ("fonctions", ["la phrase complexe"]),
            ("vocabulaire", ["la polysémie"]), ("vocabulaire", ["les suffixes"])]
 AU_MODELE = ["un texte à lire avec des questions de compréhension, CM1", "écrire la suite d'un récit, CM1",
@@ -114,3 +114,65 @@ def test_la_bonne_reponse_n_est_jamais_toujours_a_la_meme_place():
         instance = procedural.assembler("fonctions", "CM2", squelettes, [s.enonce for s in squelettes], rng)
         assert len({q["index_correct"] for q in instance["questions"]}) > 1, graine
         assert all(q["propositions"][q["index_correct"]] == s.reponse for q, s in zip(instance["questions"], squelettes))
+
+
+# --- ce que la relecture a trouvé (27/12) ---------------------------------------------------------------------
+
+def test_la_polysemie_prend_aussi_les_mots_de_trois_sens():
+    """Avec trois mauvaises réponses exigées, seuls glace, pièce et bouton (quatre sens) sortaient : 6 questions, dont
+    trois sur « pièce »."""
+    module = procedural.notions()["vocabulaire"]
+    choix = procedural.selection(module, {"notion": "la polysémie"}, "CM2")
+    squelettes = procedural.tirer("vocabulaire", 6, random.Random(9019), choix.genres, "CM2", choix.criteres)
+    mots = [s.sujet[1] for s in squelettes]
+    assert len(set(mots)) == 6
+    tous = {s.sujet[1] for g in range(60) for s in procedural.tirer("vocabulaire", 6, random.Random(g), choix.genres,
+                                                                         "CM2", choix.criteres)}
+    assert {"feuille", "verre", "bureau", "note", "pied", "marche"} <= tous
+
+
+def test_le_sujet_s_encadre_sans_faute_d_accord():
+    from generateur.procedural.francais import fonctions
+    rng = random.Random(1)
+    vus = set()
+    for _ in range(300):
+        s = fonctions.sujet(rng, "CM2")
+        assert "Qui est-ce qui" not in s.explication
+        vus.add(s.explication.split("« ")[1].split(" »")[0])
+    assert {"Ce sont les élèves qui écoutent", "C'est moi qui mange", "Ce sont eux qui partent",
+            "C'est le ciel qui est bleu"} <= vus
+
+
+def test_les_pronoms_cod_et_coi_ne_donnent_que_des_complements():
+    requete = analyse.analyser("les pronoms personnels COD et COI, CM2").requete
+    module = procedural.notions()["phrase"]
+    choix = procedural.selection(module, requete, "CM2")
+    assert choix.titres == ["les pronoms compléments"]
+    for s in procedural.tirer("phrase", 15, random.Random(2), choix.genres, "CM2", choix.criteres):
+        ligne = next(l for l in tables.charger("francais", "pronoms").lignes if l["phrase"] == s.cle[1])
+        assert ligne["fonction"] in ("cod", "coi")
+    assert suivre("les pronoms personnels, CM1") == ("phrase", ["les pronoms personnels"])
+
+
+def test_l_attribut_et_les_determinants():
+    from generateur.procedural.francais import accords
+    rng = random.Random(3)
+    assert all(accords.attribut(rng, "CM2").enonce.startswith("Accorde l'adjectif (") for _ in range(30))
+    module = procedural.notions()["accords"]
+    choix = procedural.selection(module, {"notion": "les déterminants possessifs et démonstratifs"}, "CM1")
+    for graine in range(30):
+        sortes = [s.cle[1] for s in procedural.tirer("accords", 6, random.Random(graine), choix.genres, "CM1",
+                                                      choix.criteres) if s.cle[0] == "determinant_cm"]
+        assert abs(sortes.count("possessif") - sortes.count("demonstratif")) <= 1, graine
+
+
+def test_les_elisions_des_tables():
+    """« Puisque il neige », « l'action de arroser » : jamais plus."""
+    import re
+    motif = re.compile(r"\b(?:que|lorsque|puisque|de|le|la|ce|je|ne)\s+(?=[aeiouyéèêàâîïôû])", re.I)
+    for nom in ("phrases_cm", "suffixes", "fonctions", "polysemie", "mots_frequents", "synonymes", "pronoms", "negations"):
+        for ligne in tables.charger("francais", nom).lignes:
+            for valeur in ligne.values():
+                if isinstance(valeur, str):
+                    # le nom d'une lettre ne s'élide pas : « un accent grave sur le e »
+                    assert not [m for m in motif.finditer(valeur) if not re.match(r"[a-zé]\b", valeur[m.end():])], valeur
