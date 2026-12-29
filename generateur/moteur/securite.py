@@ -1,4 +1,4 @@
-"""Sécuriser l'IA (plan IA, IA1 : docs/plan-ia.md §2).
+"""Sécuriser l'IA (plan IA, IA1 : docs/plans/plan-ia.md §2).
 
 - **Entrée** (IA1.1) : tout texte venu de l'enseignant (sa phrase, la notion, le motif d'une régénération) est
   nettoyé (Unicode normalisé, caractères invisibles et de contrôle retirés, jetons spéciaux du modèle neutralisés :
