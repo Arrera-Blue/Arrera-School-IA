@@ -100,7 +100,7 @@ import traceback
 import webbrowser
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
@@ -170,6 +170,10 @@ class Demande(BaseModel):
     demande_enseignant: str | None = Field(None, max_length=1000)
     # un attendu (« maths.6e.fractions.09 ») ou un thème (« maths.6e.fractions ») du programme officiel (E2)
     attendu: str | None = Field(None, max_length=80, pattern=r"^[a-z0-9.-]+$")
+    # le générateur choisi dans les listes de la demande (lot A1), avec sa notion précise dans « notion »
+    generateur: str | None = Field(None, max_length=40, pattern=r"^[a-z_]+$")
+    # ses notions précises choisies (une ou plusieurs) ; [] : toutes ses notions
+    precisions: list[Annotated[str, Field(max_length=120)]] | None = Field(None, max_length=8)
     mode: Literal["auto", "ia", "procedural"] = "auto"
     fournisseur: Literal["llamacpp", "ollama", "maquette"] | None = None
     # plan IA, IA2.5 : « M'appuyer sur mes cours » ; tous ses cours, ou ceux-ci seulement
@@ -350,9 +354,12 @@ def _verifier(corps: Demande) -> dict:
         notion = notion or programmes.notion_de(corps.attendu)
     if not (notion or phrase):
         raise HTTPException(422, "indiquer la notion, ou la demande de l'enseignant")
+    if corps.generateur and corps.generateur not in procedural.notions():
+        raise HTTPException(422, f"générateur inconnu : {corps.generateur}")
     demande = {"type": corps.type, "matiere": matiere, "niveau": niveau, "notion": notion,
                "nb_questions": corps.nb_questions, "difficulte": corps.difficulte, "demande_enseignant": phrase,
-               "attendu": corps.attendu}
+               "attendu": corps.attendu, "generateur": corps.generateur,
+               "precisions": corps.precisions if corps.generateur else None}
     return {k: v for k, v in demande.items() if v is not None}
 
 
@@ -953,6 +960,12 @@ def creer_application(file: File | None = None, base: Base | None = None, entrai
         if aveugle:  # l'objectif : tout relire ; ni jeu de données, ni pré-relecture ici
             resultat |= {"aveugle": True, "objectif_relus": resultat["lot"]}
         return resultat
+
+    @app.get("/api/notions")
+    def notions_des_generateurs(matiere: str, niveau: str):
+        """Les notions que les générateurs savent faire dans cette matière à cette classe (lot A1 : la liste « Notion »
+        de la demande), chacune avec les objectifs du programme qu'elle travaille."""
+        return {"matiere": matiere, "niveau": niveau, "notions": procedural.notions_de(matiere, niveau)}
 
     @app.get("/api/programmes")
     def programmes_officiels(matiere: str, niveau: str, tous: bool = False):

@@ -130,6 +130,8 @@ def _chiffres(niveau: str, maximum: int) -> int:
 def _tirer(rng: random.Random, chiffres: int, maximum: int, distincts: bool = False, sans_zero: bool = False) -> int:
     """Un nombre de `chiffres` chiffres, au plus `maximum` ; chiffres tous différents, ou sans zéro, si demandé."""
     bas, haut = 10 ** (chiffres - 1) if chiffres > 1 else 1, min(10 ** chiffres - 1, maximum)
+    if haut < bas:  # « jusqu'à 20 » au CE2 : un nombre de deux chiffres au plus 0 (la liste des notions du lot A1)
+        raise Retirer("aucun nombre de ce nombre de chiffres sous le maximum")
     for _ in range(100):
         n = rng.randint(bas, haut)
         texte = str(n)
@@ -363,7 +365,8 @@ def suite(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = None
             cle=("compter", depart, pas))
     # un passage de dizaine, de centaine ou de millier, le plus souvent : 39 → 40, 399 → 400, 300 → 299
     n = _tirer(rng, k, maximum - 1)
-    if rng.random() < 0.7:
+    # un nombre d'un chiffre n'a pas de passage de dizaine (randrange(1, 1) : la liste des notions du lot A1 l'a montré)
+    if rng.random() < 0.7 and k > 1:
         pas = 10 ** rng.randrange(1, k)
         n = n // pas * pas + (pas - 1 if forme == "apres" else 0)
         if not 1 < n < maximum:
@@ -433,8 +436,12 @@ def parite(rng: random.Random, niveau: str = NIVEAU, criteres: dict | None = Non
     k = _chiffres(niveau, maximum)
     pair = rng.random() < 0.5
     nombres = set()
-    while len(nombres) < 4:
+    for _ in range(200):  # « jusqu'à 10 » au CE1 : un seul nombre de deux chiffres (10), la boucle ne finissait pas
+        if len(nombres) == 4:
+            break
         nombres.add(_tirer(rng, max(k, 2), maximum))
+    else:
+        raise Retirer("pas quatre nombres différents dans le champ")
     nombres = list(nombres)
     juste = nombres[0]
     if (juste % 2 == 0) != pair:
