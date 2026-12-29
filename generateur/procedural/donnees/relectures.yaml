@@ -169,9 +169,9 @@ francais/phrases:
   le: '2026-11-12'
   par: Lois
 francais/phrases_cm:
-  empreinte: 2e58b6e497d62f684cc269466fcddf2f52126ad460dbf611683ef43c81ecbabd
-  le: '2026-12-23'
-  par: Lois
+  empreinte: 2d161079b1c72fdd81e7aa0050c2bd8d4328f1ab5421265cdd801be8ebb244e6
+  le: '2026-12-29'
+  par: lois
 francais/phrases_complexes:
   empreinte: ccf3de22e86f247ba256493ff74a89054d11e7dda6de90f8300fdd108204fe46
   le: '2026-12-25'
@@ -193,8 +193,8 @@ francais/pronoms:
   le: '2026-12-23'
   par: Lois
 francais/suffixes:
-  empreinte: 3add57976353fa32ad157e9168ea3969c045b9546aa72de90fa0714a34363ff8
-  le: '2026-12-25'
+  empreinte: b9296626b01046ef81b8196150005fb8d55187e028d311a2c07b4ba6f1937e4a
+  le: '2026-12-29'
   par: lois
 francais/synonymes:
   empreinte: 40ec8fafabd76c020fbc8dbc16713c59a45d9f4ce744596f9d32ab3ee176be0d
