@@ -1,4 +1,4 @@
-"""Les cours des enseignants (plan IA, IA2 : docs/plan-ia.md §3) : le modèle les LIT au moment de générer, il ne
+"""Les cours des enseignants (plan IA, IA2 : docs/plans/plan-ia.md §3) : le modèle les LIT au moment de générer, il ne
 les apprend pas. Un cours retiré disparaît ; chaque enseignant ne lit que les siens ; chaque question cite sa source.
 
 - `deposer` : le fichier est lu dans un processus à part (generateur/cours/extraction.py) ; seul le texte est gardé,

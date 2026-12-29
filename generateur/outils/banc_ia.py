@@ -1,4 +1,4 @@
-"""Les bancs du plan IA (docs/plan-ia.md, IA0) : mesurer le modèle avant et après chaque changement (filtres IA1, cours
+"""Les bancs du plan IA (docs/plans/plan-ia.md, IA0) : mesurer le modèle avant et après chaque changement (filtres IA1, cours
 IA2, entraînement IA4), toujours sur les mêmes demandes ; rien n'est écrit dans la vraie banque.
 
     python -m generateur.outils.banc_ia attaque <dossier> [--seulement a01,l03] [--controle]
