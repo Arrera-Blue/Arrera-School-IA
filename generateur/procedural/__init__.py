@@ -241,6 +241,34 @@ def _utilisable(genre: Genre, niveau: str | None, criteres: dict) -> bool:
     return False
 
 
+def notions_de(matiere: str, niveau: str) -> list[dict]:
+    """Ce que les générateurs savent faire dans cette matière à cette classe, pour les listes de la demande (lot A1) :
+    pour chacun (ses tables relues), « toutes ses notions », puis chacune de ses notions précises qui a des questions
+    dans cette classe ; chaque notion avec les objectifs du programme qu'elle travaille (de quoi filtrer la liste par
+    thème et par objectif). [{generateur, nom, titre, toutes, attendus}]"""
+    sortie = []
+    for nom, module in candidats({"matiere": matiere, "niveau": niveau}).items():
+        de_la_classe = [g for g in module.GENRES if niveau in classes_du_genre(module, g)]
+        if not de_la_classe:
+            continue
+
+        def travailles(genres) -> list[str]:
+            return sorted({a for g in genres for a in attendus_du_genre(module, g.__name__, niveau)})
+
+        sortie.append({"generateur": nom, "nom": module.TITRE, "titre": module.TITRE, "precision": "", "toutes": True,
+                       "attendus": travailles(de_la_classe)})
+        vus = set()
+        for p in getattr(module, "PRECISIONS", ()):
+            if "{}" in p.titre or p.titre in vus:  # « la table de {} » : le nombre se lit dans la phrase
+                continue
+            genres = selection(module, {"notion": p.titre, "generateur": nom, "precisions": [p.titre]}, niveau).genres
+            if genres:
+                vus.add(p.titre)
+                sortie.append({"generateur": nom, "nom": module.TITRE, "titre": p.titre, "precision": p.titre,
+                               "toutes": False, "attendus": travailles(genres)})
+    return sortie
+
+
 def objectif_ecarte(demande: dict) -> bool:
     """L'objectif deviné ne vaut pas pour cette demande : les générateurs qui le travaillent sont tous exclus par ses mots
     (« le sujet et le verbe conjugué » : l'objectif deviné, « accorder sujet et verbe », n'est travaillé que par la
@@ -269,6 +297,13 @@ def selection(module, demande: dict, niveau: str | None) -> Selection:
     la demande part au modèle)."""
     genres = [g for g in module.GENRES if niveau is None or niveau in classes_du_genre(module, g)]
     precisions = preciser(module, demande)
+    # les notions précises choisies dans les listes (lot A1), une ou plusieurs du même générateur : elles-mêmes, sans
+    # relire leur titre (« les durées » se lisait « les heures et les durées ») ; [] : toutes ses notions
+    if "precisions" in demande and demande.get("generateur") == getattr(module, "NOM", None):
+        choisies, precisions = set(demande["precisions"] or ()), []
+        for p in getattr(module, "PRECISIONS", ()):  # dans l'ordre du générateur, chaque titre une fois
+            if p.titre in choisies and p.titre not in {q.titre for q in precisions}:
+                precisions.append(p)
     sans_attendu = objectif_ecarte(demande)
     if (cible := demande.get("attendu")) and not sans_attendu:
         du_programme = genres_pour(module, cible, niveau)
@@ -329,6 +364,10 @@ def aiguiller(demande: dict) -> str | None:
     if not modules:
         return None
     niveau = demande.get("niveau")
+    # le générateur choisi dans les listes (lot A1) : pris tel quel s'il fait cette notion dans cette classe, sans rien
+    # deviner ; sinon le modèle (jamais un autre générateur à sa place)
+    if choisi := demande.get("generateur"):
+        return choisi if choisi in modules and selection(modules[choisi], demande, niveau).genres else None
     if cible := demande.get("attendu"):
         # les mots qui excluent un générateur valent aussi ici (« les conversions de longueurs » : l'objectif deviné est
         # le thème entier des grandeurs, mais pas l'estimation ; critère de fin du lot 5)
