@@ -114,13 +114,17 @@ try {
   await jusqua(`document.querySelector("#type").options.length > 0`);
   await saisir("#phrase", "un QCM de 5 questions de calcul mental pour des 6e");
   await js(`document.querySelector("#btn-analyser").click()`);
-  await jusqua(`!document.querySelector("#form-requete").hidden`);
+  await jusqua(`document.querySelector("#analyse-etat").textContent.startsWith("Analyse terminée")`);
   verifier("analyse : formulaire pré-rempli", await js(`document.querySelector("#matiere").value === "maths" &&
     document.querySelector("#niveau").value === "6e" && document.querySelector("#nb_questions").value === "5"`));
-  // lot 2 du cycle 2 (16/11) : « questionner le monde » est devenu « sciences et technologie » et « histoire-géographie »
-  verifier("formulaire : « Sciences et technologie » proposé, plus « Questionner le monde »", await js(`(() => {
+  // lot A1 : l'analyse remplit les listes ; la notion de la phrase est celle de son générateur, dans la liste
+  await jusqua(`document.querySelector("#notion-choix").value !== ""`);
+  verifier("analyse : la notion choisie dans la liste, le chemin annoncé", await js(`document.querySelector("#notion-choix").value === "calcul_mental|"
+    && document.querySelector("#chemin").textContent.startsWith("Calculs faits par le programme")`),
+    await js(`document.querySelector("#notion-choix").value`));
+  verifier("listes : les matières de la 6e", await js(`(() => {
     const valeurs = [...document.querySelector("#matiere").options].map((o) => o.value);
-    return valeurs.includes("sciences-et-technologie") && valeurs.includes("histoire-geo")
+    return valeurs.includes("svt") && valeurs.includes("histoire-des-arts") && !valeurs.includes("sciences-et-technologie")
       && !valeurs.includes("questionner-le-monde"); })()`));
   // une nouvelle demande, d'une autre classe ; l'analyse et le programme de la classe ralentis ici : tant que le formulaire
   // n'est pas complet, « Générer » ne peut pas produire la demande d'avant, ni son attendu (répétition de l'essai, phase 7)
@@ -138,6 +142,13 @@ try {
   verifier("analyse finie : le programme de la nouvelle classe chargé, puis « Générer » de nouveau actif", await js(`
     document.querySelector("#niveau").value === "CE1" && window.__programmes === 0 && !document.querySelector("#btn-generer").disabled`),
     await js(`JSON.stringify({ niveau: document.querySelector("#niveau").value, programmes: window.__programmes })`));
+  verifier("analyse finie : la conjugaison dans la liste des notions", await js(`document.querySelector("#notion-choix").value.startsWith("conjugaison|")`),
+    await js(`document.querySelector("#notion-choix").value`));
+  // lot 2 du cycle 2 (16/11) : « questionner le monde » est devenu « sciences et technologie » et « histoire-géographie »
+  verifier("listes : les matières du CE1 (« Sciences et technologie », plus « Questionner le monde »)", await js(`(() => {
+    const valeurs = [...document.querySelector("#matiere").options].map((o) => o.value);
+    return valeurs.includes("sciences-et-technologie") && valeurs.includes("histoire-geo") && !valeurs.includes("questionner-le-monde")
+      && !valeurs.includes("svt") && !valeurs.includes("histoire-des-arts"); })()`));
   await saisir("#phrase", "un QCM de 5 questions de calcul mental pour des 6e");
   await js(`document.querySelector("#btn-analyser").click()`);
   await jusqua(`document.querySelector("#analyse-etat").textContent.startsWith("Analyse terminée")`);
@@ -235,18 +246,24 @@ try {
     e.value = ${JSON.stringify(valeur)}; e.dispatchEvent(new Event("change", { bubbles: true })); })()`);
   await aller("#/generer");
   await jusqua(`document.querySelector("#type").options.length > 0`);
-  await cliquer("#btn-a-la-main");
   await choisir("#matiere", "maths");
   await choisir("#niveau", "6e");
   await jusqua(`!document.querySelector("#attendu").disabled && document.querySelector("#attendu").options.length > 50`);
   verifier("programme : attendus de maths 6e proposés, groupés par thème", await js(`[...document.querySelectorAll("#attendu optgroup")]
     .some((g) => g.label === "Les fractions") && document.querySelector("#attendu-note").textContent.includes("BO n° 16 du 17 avril 2025")`));
+  await saisir("#notion", ""); // sans notion écrite (l'analyse d'avant en avait laissé une)
   await saisir("#filtre-attendu", "comparer");
   verifier("programme : la liste se filtre", await js(`(() => { const v = [...document.querySelectorAll("#attendu option")]
     .filter((o) => !o.hidden && o.value); return v.length > 0 && v.length < 10 && v.some((o) => o.value === "maths.6e.fractions.09"); })()`));
   await choisir("#attendu", "maths.6e.fractions.09");
-  verifier("programme : sans notion écrite, le libellé de l'attendu en tient lieu",
+  verifier("programme : le thème de l'objectif choisi avec lui", await js(`document.querySelector("#theme").value === "maths.6e.fractions"`));
+  verifier("programme : sans notion écrite, le libellé de l'objectif en tient lieu (« Autre notion… »)",
     await js(`document.querySelector("#notion").value === "Comparer et encadrer des fractions"`));
+  verifier("programme : l'objectif filtre les notions (les fractions seulement)", await js(`(() => {
+    const v = [...document.querySelectorAll("#notion-choix option")].map((o) => o.value).filter(Boolean);
+    return v.includes("fractions|") && v.includes("autre") && !v.some((x) => x.startsWith("calcul_mental|")); })()`),
+    await js(`[...document.querySelectorAll("#notion-choix option")].map((o) => o.value).join(" ; ")`));
+  await choisir("#notion-choix", "fractions|");
   await js(`document.querySelector("#btn-generer").click()`);
   await jusqua(`location.hash.startsWith("#/exercice/") && location.hash !== "#/exercice/${ident}" &&
     document.querySelectorAll("#ex-questions .question").length === 5 &&
@@ -259,10 +276,12 @@ try {
   await capture("5-programme");
   await aller("#/generer");
   await saisir("#phrase", "un QCM sur les fractions pour des 6e");
+  await js(`document.querySelector("#analyse-etat").textContent = ""`);
   await cliquer("#btn-analyser");
-  await jusqua(`document.querySelector("#attendu").value === "maths.6e.fractions"`);
-  verifier("programme : l'analyse propose le thème, à vérifier", await js(`document.querySelector('[data-champ="attendu"]')
-    .classList.contains("a-verifier")`));
+  await jusqua(`document.querySelector("#analyse-etat").textContent.startsWith("Analyse terminée")
+    && document.querySelector("#theme").value === "maths.6e.fractions"`);
+  verifier("programme : l'analyse propose le thème, à vérifier", await js(`document.querySelector('[data-champ="theme"]')
+    .classList.contains("a-verifier") && document.querySelector("#attendu").value === ""`));
   await aller("#/banque");
   await choisir("#filtre-matiere", "maths");
   await choisir("#filtre-niveau", "6e");
@@ -527,7 +546,6 @@ try {
     && document.querySelector("#ct-passages").textContent.includes("louve")`));
   await aller("#/generer");
   await jusqua(`document.querySelector("#type").options.length > 0`);
-  await cliquer("#btn-a-la-main");
   await choisir("#matiere", "histoire-geo");
   await choisir("#niveau", "6e");
   await jusqua(`[...document.querySelectorAll("#quel-cours option")].some((o) => o.textContent === "rome-6e.txt")`);
@@ -588,13 +606,79 @@ open(sys.argv[1], "w", encoding="utf-8").write(json.dumps(ex, ensure_ascii=False
   verifier("cours : retiré après confirmation, la liste est vide", await js(`document.querySelector("#cours-message").textContent
     .includes("est retiré")`));
 
+  // 5 quater. la demande par sélections (lot A1) : la classe, puis ses matières ; les notions des générateurs, regroupées,
+  // filtrées par le thème ; plusieurs notions d'un même générateur, transmises telles quelles ; « Autre notion… » ; une
+  // classe sans générateur ; le dernier choix gardé
+  await aller("#/generer");
+  await jusqua(`document.querySelector("#type").options.length > 0`);
+  await choisir("#niveau", "CM2");
+  verifier("listes : les matières du CM2, l'histoire des arts comprise", await js(`(() => {
+    const v = [...document.querySelector("#matiere").options].map((o) => o.value);
+    return v.includes("francais") && v.includes("histoire-des-arts") && v.includes("sciences-et-technologie") && !v.includes("svt"); })()`));
+  await choisir("#matiere", "francais");
+  await jusqua(`document.querySelectorAll("#notion-choix optgroup").length === 5`);
+  verifier("listes : les notions des générateurs, regroupées, puis « Autre notion… »", await js(`(() => {
+    const groupes = [...document.querySelectorAll("#notion-choix optgroup")].map((g) => g.label);
+    const options = [...document.querySelectorAll("#notion-choix option")];
+    return ["La conjugaison", "Les accords", "La phrase", "Le vocabulaire", "Les fonctions"].every((g) => groupes.includes(g))
+      && options.at(-1).value === "autre" && options.some((o) => o.value === "conjugaison|le passé simple")
+      && options.some((o) => o.value === "conjugaison|" && o.textContent === "La conjugaison : toutes les notions"); })()`),
+    await js(`[...document.querySelectorAll("#notion-choix optgroup")].map((g) => g.label).join(", ")`));
+  await choisir("#theme", "francais.cm2.conjugaison");
+  verifier("listes : le thème filtre les objectifs et les notions", await js(`(() => {
+    const groupes = [...document.querySelectorAll("#notion-choix optgroup")].map((g) => g.label);
+    return groupes.includes("La conjugaison") && !groupes.includes("Le vocabulaire") && !groupes.includes("Les fonctions")
+      && [...document.querySelectorAll("#attendu option")].filter((o) => o.value).every((o) => o.value.startsWith("francais.cm2.conjugaison.")); })()`));
+  await choisir("#theme", "");
+  await choisir("#notion-choix", "conjugaison|le passé composé");
+  verifier("listes : d'autres notions du même générateur, à ajouter", await js(`!document.querySelector("#bloc-en-plus").hidden
+    && [...document.querySelectorAll("#notions-en-plus input")].some((c) => c.value === "les verbes du 2e groupe")
+    && ![...document.querySelectorAll("#notions-en-plus input")].some((c) => c.value === "le passé composé")`));
+  await js(`(() => { const c = [...document.querySelectorAll("#notions-en-plus input")].find((c) => c.value === "les verbes du 2e groupe");
+    c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+  verifier("listes : le chemin annoncé, le générateur et ses deux notions", await js(`(() => { const t = document.querySelector("#chemin").textContent;
+    return t.includes("(La conjugaison : le passé composé, les verbes du 2e groupe)") && t.includes("tables que vous avez relues"); })()`),
+    await js(`document.querySelector("#chemin").textContent`));
+  await js(`(() => { const f = window.fetch; window.__demande = null;
+    window.fetch = (u, o) => { if (String(u) === "/api/generations" && o && o.method === "POST") window.__demande = JSON.parse(o.body); return f(u, o); }; })()`);
+  await cliquer("#btn-generer");
+  await jusqua(`location.hash.startsWith("#/exercice/") && document.querySelectorAll("#ex-questions .question").length === 5
+    && document.querySelector("#ex-titre").textContent.includes("passé composé")`, 60000);
+  verifier("listes : le générateur et ses notions transmis tels quels", await js(`(() => { const d = window.__demande;
+    return d.generateur === "conjugaison" && JSON.stringify(d.precisions) === JSON.stringify(["le passé composé", "les verbes du 2e groupe"])
+      && d.niveau === "CM2" && d.matiere === "francais" && !("attendu" in d && d.attendu); })()`), await js(`JSON.stringify(window.__demande)`));
+  verifier("listes : l'exercice de ces deux notions", await js(`(() => { const t = document.querySelector("#ex-titre").textContent;
+    return t.startsWith("La conjugaison") && t.includes("les verbes du 2e groupe"); })()`), await js(`document.querySelector("#ex-titre").textContent`));
+  await capture("5-quater-listes");
+  await aller("#/generer");
+  await jusqua(`!document.querySelector("#vue-generer").hidden`);
+  await choisir("#notion-choix", "autre");
+  await saisir("#notion", "");
+  verifier("listes : « Autre notion… » ouvre le texte libre", await js(`!document.querySelector("#notion").hidden
+    && document.querySelector("#notion").required && document.querySelector("#bloc-en-plus").hidden`));
+  await cliquer("#btn-generer");
+  verifier("listes : « Autre notion… » sans texte refusée", await js(`document.querySelector("#requete-erreur").textContent === "À compléter : Votre notion."`),
+    await js(`document.querySelector("#requete-erreur").textContent`));
+  await choisir("#niveau", "CM1");
+  await choisir("#matiere", "maths");
+  await jusqua(`!document.querySelector("#notion-choix optgroup") && document.querySelector("#notion-choix").value === "autre"`);
+  verifier("listes : pas encore de générateur (les maths du CM1) : le texte libre d'emblée", await js(`
+    !document.querySelector("#notion-choix optgroup") && !document.querySelector("#notion").hidden`));
+  await cdp("Page.reload");
+  await attendre(500);
+  await jusqua(`!document.querySelector("#vue-generer").hidden && document.querySelector("#niveau").options.length > 1`);
+  await jusqua(`document.querySelector("#notion-choix").value === "autre"`);
+  verifier("listes : la classe et la matière de la dernière fois, gardées", await js(`document.querySelector("#niveau").value === "CM1"
+    && document.querySelector("#matiere").value === "maths"`));
+
   // 6. (option) annuler une vraie génération par le modèle, pendant qu'il écrit
   if (AVEC_MODELE) {
     await aller("#/generer");
     await jusqua(`document.querySelector("#type").options.length > 0`);
-    await js(`document.querySelector("#btn-a-la-main").click()`);
-    await js(`(() => { const choisir = (id, v) => { const e = document.querySelector(id); e.value = v; };
-      choisir("#matiere", "francais"); choisir("#niveau", "5e"); choisir("#notion", "le passé composé"); })()`);
+    await choisir("#niveau", "5e");
+    await choisir("#matiere", "francais");
+    await jusqua(`document.querySelector("#notion-choix").value === "autre"`); // aucun générateur du français en 5e
+    await saisir("#notion", "le passé composé");
     await js(`document.querySelector("#btn-generer").click()`);
     await jusqua(`!document.querySelector("#btn-annuler-generation").hidden`);
     await jusqua(`document.querySelector("#prog-message").textContent.includes("écriture")`, 60000);

@@ -255,6 +255,25 @@ def segment(niveau: str) -> str:
     return niveau.lower()
 
 
+# les matières de chaque classe (docs/plans/matieres-cp-3e.md), pour la liste « Matière » de la demande (lot A1) : à
+# l'école, celles de 2026 (« sciences et technologie », « histoire-géographie ») et l'histoire des arts au CM1 et au CM2 ;
+# au collège, les SVT, la physique-chimie et la technologie, comme l'analyse de la phrase (la 6e ne change pas). Sans
+# l'EPS, hors du QCM, ni « questionner le monde » (2020), gardé pour les exercices déjà faits.
+_DE_L_ECOLE = ("francais", "maths", "sciences-et-technologie", "histoire-geo", "anglais", "emc", "arts-plastiques",
+               "education-musicale")
+_DU_COLLEGE = ("francais", "maths", "svt", "physique-chimie", "technologie", "histoire-geo", "anglais", "emc",
+               "arts-plastiques", "education-musicale", "histoire-des-arts")
+
+
+def matieres_de(niveau: str) -> tuple[str, ...]:
+    """Les matières enseignées dans cette classe, dans l'ordre de la liste ; () pour une classe inconnue."""
+    if niveau not in NIVEAUX:
+        return ()
+    if niveau in ECOLE:
+        return _DE_L_ECOLE + (("histoire-des-arts",) if cycle(niveau) == 3 else ())
+    return _DU_COLLEGE
+
+
 # --- contrôle du référentiel ---------------------------------------------------------------------
 
 def verifier() -> list[str]:

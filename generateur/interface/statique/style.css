@@ -217,7 +217,19 @@ button.icone:hover { color: var(--texte); background: var(--surface); }
 }
 .a-faire a:hover { background: linear-gradient(90deg, var(--surface), transparent); }
 .a-faire svg { color: var(--doux); width: 20px; height: 20px; }
-#form-requete, #progression { border-top: 1px solid var(--filet); padding-top: 2.5rem; margin-top: 3rem; }
+#progression { border-top: 1px solid var(--filet); padding-top: 2.5rem; margin-top: 3rem; }
+/* la demande par sélections (lot A1) : la notion, ses notions en plus, la notion libre ; la phrase repliée dessous */
+.en-plus { margin: .5rem 0 0; }
+.en-plus summary { cursor: pointer; color: var(--doux); font-size: .92rem; }
+.cases-en-plus {
+  border: 0; margin: .4rem 0 0; padding: .2rem 0; min-width: 0; max-height: 13rem; overflow-y: auto;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .3rem 1rem;
+}
+.cases-en-plus .case { font-size: .95rem; }
+.sous-libelle { margin: .8rem 0 .35rem; }
+.par-phrase { margin: 0 0 1rem; }
+.par-phrase summary { cursor: pointer; color: var(--doux); font-size: .98rem; margin-bottom: .8rem; }
+.par-phrase[open] summary { color: var(--texte); }
 .prog-message { font-weight: 700; }
 progress { width: 100%; height: 4px; appearance: none; border: 0; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
 progress::-webkit-progress-bar { background: var(--surface-2); }

@@ -124,7 +124,7 @@ try {
     // affiché, et « Générer » actif (un enseignant pressé générerait l'ancienne demande)
     await jusqua(`/^Analyse (terminée|impossible)/.test(document.querySelector("#analyse-etat").textContent)`, GENERATION_MAX);
     const analyse = Date.now() - debut;
-    if (await js(`document.querySelector("#form-requete").hidden`)) {
+    if (await js(`document.querySelector("#analyse-etat").textContent.startsWith("Analyse impossible")`)) {
       verifier(`tâche 1, demande ${i + 1} : l'analyse aboutit`, false, await js(`document.querySelector("#analyse-etat").textContent`));
       continue;
     }

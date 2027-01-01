@@ -51,7 +51,9 @@
   const etat = { compte: null, programmes: {}, classe: null, listeLue: null, cartes: null, tableau: null, fiche: null,
     masquer: false, types: [], suivi: null, generation: null, exercice: null, regeneration: null, origine: "banque",
     statut: null, valide: true, occupe: false, donnees: null, recherche: null, annonce: null, cours: null, coursOuvert: null,
-    entrainement: false, aveugle: false, lot: null, passes: new Set(), annonceLot: null, filtreLot: false };
+    entrainement: false, aveugle: false, lot: null, passes: new Set(), annonceLot: null, filtreLot: false,
+    matieresParNiveau: {}, notions: {}, notionsDeLaClasse: [], notionsVues: new Map(), notionAnalysee: null,
+    cheminAnalyse: null, notionAuto: "" };
   const $ = (selecteur) => document.querySelector(selecteur);
 
   // --- outils -----------------------------------------------------------------------------------
@@ -242,9 +244,11 @@
   }
 
   async function chargerTypes() {
-    const { types } = await api("/api/types");
+    const { types, matieres_par_niveau: parNiveau } = await api("/api/types");
     etat.types = types;
+    etat.matieresParNiveau = parNiveau || {};
     remplirSelect($("#type"), types.map((t) => t.nom), Object.fromEntries(types.map((t) => [t.nom, t.titre])));
+    $('[data-champ="type"]').hidden = types.length < 2;
     choisirType();
     const premier = types[0] || { matieres: [], niveaux: [] };
     remplirSelect($("#filtre-matiere"), premier.matieres, MATIERES, "Toutes");
@@ -267,6 +271,7 @@
     }
     try {
       if (!etat.types.length) await chargerTypes();
+      if (!etat.entrainement) preparerDemande(); // l'interface du lot ne sert qu'à relire (ni demande ni cours)
     } catch (e) {
       $("#analyse-etat").textContent = `Le serveur ne répond pas : ${e.message}`;
     }
@@ -1087,6 +1092,7 @@
       remarques: [`Préparé depuis le suivi de ${t.classe.nom}${bouton.dataset.pour ? ` (${bouton.dataset.pour})` : ""} : ` +
         "vérifiez la demande, puis générez."],
     });
+    etat.cheminAnalyse = null; // le générateur se décide à la génération, d'après l'objectif
     $("#chemin").hidden = true;
   }
 
@@ -1363,7 +1369,357 @@
       el("p", { class: "carte-pied", texte: "Garde-le pour toi : ne le montre à personne." }))));
   }
 
-  // --- 1. analyser la demande -------------------------------------------------------------------
+  // --- 1. la demande par sélections (lot A1) -----------------------------------------------------------------------
+  //
+  // L'enseignant choisit son exercice dans des listes : la classe, puis la matière (celles de la classe), le thème et
+  // l'objectif du programme (facultatifs), la notion (celles que les générateurs savent faire dans cette classe,
+  // GET /api/notions, regroupées par générateur et filtrées par le thème et l'objectif ; « Autre notion… » : un texte
+  // libre, aiguillé comme avant). La phrase, facultative, est repliée sous les listes : l'analyse les remplit, et la
+  // demande part comme avant tant que l'enseignant ne change pas la notion (l'ancien chemin, mêmes résultats).
+
+  const AUTRE = "autre";
+  const MAX_NOTIONS = 8; // une notion et jusqu'à 7 autres du même générateur (ce que la demande accepte)
+  const cleNotion = (n) => `${n.generateur}|${n.precision}`;
+
+  // la classe et la matière choisies la dernière fois, gardées dans ce navigateur (un réglage, aucune donnée d'élève)
+  const cleDuChoix = () => `demande:${(etat.compte && etat.compte.id) || ""}`;
+  function dernierChoix() {
+    try { return JSON.parse(localStorage.getItem(cleDuChoix()) || "{}") || {}; } catch (_) { return {}; }
+  }
+  function retenirChoix() {
+    const choix = dernierChoix();
+    for (const champ of ["niveau", "matiere"]) if ($(`#${champ}`).value) choix[champ] = $(`#${champ}`).value;
+    try {
+      localStorage.setItem(cleDuChoix(), JSON.stringify(choix));
+    } catch (_) { /* stockage indisponible : le choix vaut pour cette page */ }
+  }
+
+  // à l'ouverture : la classe et la matière de la dernière fois, puis leurs listes
+  function preparerDemande() {
+    const { niveau, matiere } = dernierChoix();
+    if ([...$("#niveau").options].some((o) => o.value === niveau)) $("#niveau").value = niveau;
+    remplirMatieres();
+    if ([...$("#matiere").options].some((o) => o.value === matiere)) $("#matiere").value = matiere;
+    remplirListes();
+    choixDesCours();
+  }
+
+  function typeChoisi() {
+    return etat.types.find((t) => t.nom === $("#type").value) || etat.types[0];
+  }
+
+  function choisirType() {
+    const type = typeChoisi();
+    if (!type) return;
+    const niveau = $("#niveau").value;
+    remplirSelect($("#niveau"), type.niveaux, {}, "— choisir —");
+    $("#niveau").value = type.niveaux.includes(niveau) ? niveau : "";
+    remplirMatieres();
+    $("#nb_questions").min = type.questions_min;
+    $("#nb_questions").max = type.questions_max;
+  }
+
+  // les matières de la classe (toutes, sans classe) ; `montrer` : celle de l'analyse, gardée même hors de la classe
+  function remplirMatieres(montrer = null) {
+    const type = typeChoisi();
+    if (!type) return;
+    const niveau = $("#niveau").value;
+    const avant = montrer || $("#matiere").value;
+    const deLaClasse = niveau && etat.matieresParNiveau[niveau]
+      ? etat.matieresParNiveau[niveau].filter((m) => type.matieres.includes(m))
+      : type.matieres.filter((m) => !ANCIENNES.includes(m));
+    const liste = montrer && type.matieres.includes(montrer) && !deLaClasse.includes(montrer) ? [...deLaClasse, montrer] : deLaClasse;
+    remplirSelect($("#matiere"), liste, MATIERES, "— choisir —");
+    $("#matiere").value = liste.includes(avant) ? avant : "";
+  }
+
+  // une autre classe ou une autre matière : un autre programme, d'autres notions ; ce qui était choisi ne vaut plus
+  function changerDeClasseOuDeMatiere() {
+    retenirChoix();
+    $("#filtre-attendu").value = "";
+    etat.notionAnalysee = null;
+    etat.cheminAnalyse = null;
+    remplirListes();
+    choixDesCours();
+  }
+
+  async function chargerNotions(matiere, niveau) {
+    if (!matiere || !niveau) return [];
+    const cle = `${matiere}|${niveau}`;
+    if (!etat.notions[cle]) {
+      etat.notions[cle] = (await api(`/api/notions?${new URLSearchParams({ matiere, niveau })}`)).notions;
+    }
+    return etat.notions[cle];
+  }
+
+  // le programme (thèmes, objectifs) et les notions des générateurs ; `choix` : { attendu, notion } à montrer (l'analyse,
+  // le suivi d'une classe)
+  async function remplirListes(choix = {}) {
+    const matiere = $("#matiere").value, niveau = $("#niveau").value;
+    const [programme, notions] = await Promise.all([
+      chargerProgramme(matiere, niveau).catch((e) => ({ erreur: e.message })),
+      chargerNotions(matiere, niveau).catch((e) => ({ erreur: e.message })),
+    ]);
+    // la matière ou la classe a changé pendant le chargement : d'autres listes sont en route
+    if ($("#matiere").value !== matiere || $("#niveau").value !== niveau) return;
+    remplirProgramme(programme, choix.attendu || "");
+    etat.notionsDeLaClasse = Array.isArray(notions) ? notions : [];
+    afficherNotions(choix.notion || null);
+    if (notions && notions.erreur) {
+      $('[data-champ="notion"] .source').textContent = `Notions des générateurs illisibles : ${notions.erreur}`;
+    }
+  }
+
+  // --- le programme officiel (E2) : les thèmes et les objectifs de la matière à cette classe ------------------------
+
+  async function chargerProgramme(matiere, niveau) {
+    if (!matiere || !niveau) return null;
+    const cle = `${matiere}|${niveau}`;
+    if (!etat.programmes[cle]) {
+      etat.programmes[cle] = await api(`/api/programmes?${new URLSearchParams({ matiere, niveau })}`);
+    }
+    return etat.programmes[cle];
+  }
+
+  const programmeChoisi = () => etat.programmes[`${$("#matiere").value}|${$("#niveau").value}`] || null;
+
+  // des groupes par thème : « Tout le thème », puis ses attendus ; `vide` : la première option (le filtre de la banque)
+  function optionsDuProgramme(select, programme, vide) {
+    select.replaceChildren(el("option", { value: "", texte: vide }));
+    for (const t of programme.themes) {
+      select.append(el("optgroup", { label: t.theme },
+        el("option", { value: t.id, texte: `Tout le thème : ${t.theme}`, "data-cherche": sansAccents(t.theme) }),
+        ...t.attendus.map((a) => el("option", { value: a.id, texte: a.libelle,
+          "data-cherche": sansAccents(`${t.theme} ${a.sous_theme || ""} ${a.libelle}`) }))));
+    }
+  }
+
+  // `choisi` : un thème (« maths.6e.fractions ») ou un objectif (« maths.6e.fractions.09 ») ; son thème est choisi avec lui
+  function remplirProgramme(programme, choisi = "") {
+    const couvert = Boolean(programme && programme.couvert);
+    const themes = couvert ? programme.themes : [];
+    const duTheme = themes.find((t) => t.id === choisi || t.attendus.some((a) => a.id === choisi));
+    remplirSelect($("#theme"), themes.map((t) => t.id), Object.fromEntries(themes.map((t) => [t.id, t.theme])),
+      couvert ? "Tout le programme" : "Pas de référentiel");
+    $("#theme").value = duTheme ? duTheme.id : "";
+    $("#theme").disabled = !couvert;
+    remplirObjectifs(duTheme && duTheme.id !== choisi ? choisi : "");
+    if (programme && programme.erreur) $("#attendu-note").textContent = `Programme illisible : ${programme.erreur}`;
+  }
+
+  // les objectifs du thème choisi ; sans thème, tous ceux du programme, groupés par thème
+  function remplirObjectifs(choisi = $("#attendu").value) {
+    const select = $("#attendu");
+    const programme = programmeChoisi();
+    const couvert = Boolean(programme && programme.couvert);
+    const theme = $("#theme").value;
+    select.replaceChildren(el("option", { value: "", texte: !couvert ? "Pas de référentiel" : theme ? "Tout le thème" : "Aucun en particulier" }));
+    const option = (t, a) => el("option", { value: a.id, texte: a.libelle,
+      "data-cherche": sansAccents(`${t.theme} ${a.sous_theme || ""} ${a.libelle}`) });
+    for (const t of couvert ? programme.themes : []) {
+      if (theme && t.id !== theme) continue;
+      if (theme) select.append(...t.attendus.map((a) => option(t, a)));
+      else select.append(el("optgroup", { label: t.theme }, ...t.attendus.map((a) => option(t, a))));
+    }
+    select.disabled = !couvert;
+    $("#filtre-attendu").disabled = !couvert;
+    select.value = [...select.options].some((o) => o.value === choisi) ? choisi : "";
+    filtrerAttendus();
+    noterAttendu(programme);
+  }
+
+  function filtrerAttendus() {
+    const filtre = sansAccents($("#filtre-attendu").value.trim());
+    const select = $("#attendu");
+    for (const option of select.querySelectorAll("option[data-cherche]")) {
+      // l'objectif choisi reste toujours visible
+      option.hidden = Boolean(filtre) && !option.dataset.cherche.includes(filtre) && option.value !== select.value;
+    }
+    for (const groupe of select.querySelectorAll("optgroup")) groupe.hidden = !groupe.querySelector("option:not([hidden])");
+  }
+
+  function noterAttendu(programme = programmeChoisi()) {
+    const note = $("#attendu-note");
+    const select = $("#attendu"), theme = $("#theme");
+    if (!$("#matiere").value || !$("#niveau").value) {
+      note.textContent = "Choisissez la classe et la matière pour voir le programme.";
+    } else if (!programme || !programme.couvert) {
+      note.textContent = "Pas encore de référentiel pour cette matière à cette classe : l'exercice ne sera rattaché à aucun objectif.";
+    } else if (select.value) {
+      note.textContent = `${select.selectedOptions[0].textContent} — ${programme.source.bo}.`;
+    } else if (theme.value) {
+      note.textContent = `Tout le thème « ${theme.selectedOptions[0].textContent} » — ${programme.source.bo}.`;
+    } else {
+      note.textContent = `Hors référentiel : l'exercice ne sera rattaché à aucun objectif du programme (${programme.source.bo}).`;
+    }
+  }
+
+  function choisirTheme() {
+    $("#filtre-attendu").value = "";
+    remplirObjectifs();
+    choisirObjectif();
+  }
+
+  function choisirObjectif() {
+    // un objectif choisi dans tout le programme : son thème avec lui
+    const objectif = $("#attendu").value;
+    const programme = programmeChoisi();
+    const theme = objectif && programme && programme.themes.find((t) => t.attendus.some((a) => a.id === objectif));
+    if (theme && $("#theme").value !== theme.id) {
+      $("#theme").value = theme.id;
+      remplirObjectifs(objectif);
+    }
+    noterAttendu();
+    preremplirNotionLibre();
+    afficherNotions();
+  }
+
+  // sans notion écrite, le libellé de l'objectif (ou du thème) en tient lieu, dans le texte libre d'« Autre notion… »
+  function preremplirNotionLibre() {
+    const libre = $("#notion");
+    if (libre.value.trim() && libre.value !== etat.notionAuto) return; // écrite par l'enseignant : elle reste
+    const choisi = $("#attendu").value ? $("#attendu") : $("#theme").value ? $("#theme") : null;
+    etat.notionAuto = choisi ? tronquer(choisi.selectedOptions[0].textContent, 120) : "";
+    libre.value = etat.notionAuto;
+  }
+
+  // --- la notion : celles des générateurs de la classe, puis « Autre notion… » ---------------------------------------
+
+  // la notion travaille-t-elle l'objectif, ou le thème, choisi ? (sans choix : oui)
+  function travaille(n) {
+    const objectif = $("#attendu").value, theme = $("#theme").value;
+    if (objectif) return n.attendus.includes(objectif);
+    if (theme) return n.attendus.some((a) => a.startsWith(`${theme}.`));
+    return true;
+  }
+
+  // la notion choisie : { generateur, precisions } (précisions vides : toutes ses notions), { libre: true }, ou null
+  function choixDeNotion() {
+    const valeur = $("#notion-choix").value;
+    if (valeur === AUTRE) return { libre: true };
+    const n = etat.notionsVues.get(valeur);
+    if (!n) return null;
+    return { generateur: n.generateur, precisions: n.toutes ? [] : [n.precision, ...notionsCochees()] };
+  }
+
+  const notionsCochees = () => [...$("#notions-en-plus").querySelectorAll("input:checked")].map((c) => c.value);
+
+  // la liste « Notion » : pour chaque générateur, « toutes ses notions », puis celles qui travaillent le thème ou l'objectif
+  // choisi ; `choix` : celui à montrer (par défaut, l'actuel, s'il est encore dans la liste)
+  function afficherNotions(choix = choixDeNotion()) {
+    const select = $("#notion-choix");
+    const pret = Boolean($("#matiere").value && $("#niveau").value);
+    // la notion de l'analyse reste visible tant qu'on n'y touche pas : elle part comme avant (son texte)
+    const analysee = (n) => etat.notionAnalysee !== null && choix && choix.generateur === n.generateur
+      && (n.toutes ? !choix.precisions.length : choix.precisions.includes(n.precision));
+    etat.notionsVues = new Map();
+    select.replaceChildren(el("option", { value: "", texte: pret ? "— choisir —" : "Choisissez la classe et la matière" }));
+    const groupes = new Map();
+    for (const n of pret ? etat.notionsDeLaClasse : []) {
+      if (!travaille(n) && !analysee(n)) continue;
+      etat.notionsVues.set(cleNotion(n), n);
+      if (!groupes.has(n.generateur)) {
+        groupes.set(n.generateur, el("optgroup", { label: n.nom }));
+        select.append(groupes.get(n.generateur));
+      }
+      groupes.get(n.generateur).append(el("option", { value: cleNotion(n), texte: n.toutes ? `${n.nom} : toutes les notions` : n.titre }));
+    }
+    if (pret) select.append(el("option", { value: AUTRE, texte: "Autre notion…" }));
+    select.disabled = !pret;
+    let valeur = "";
+    if (choix && choix.libre) valeur = pret ? AUTRE : "";
+    else if (choix && choix.generateur) {
+      const principale = `${choix.generateur}|${choix.precisions[0] || ""}`;
+      if (etat.notionsVues.has(principale)) valeur = principale;
+    }
+    // aucun générateur pour cette demande : le texte libre d'emblée
+    if (!valeur && pret && !etat.notionsVues.size) valeur = AUTRE;
+    select.value = valeur;
+    if (!etat.notionsVues.has(valeur)) etat.notionAnalysee = null;
+    afficherNotionsEnPlus(valeur && choix && choix.generateur ? choix.precisions.slice(1) : []);
+    montrerNotionLibre();
+    noterChemin();
+  }
+
+  // d'autres notions du même générateur, avec celle choisie (« le passé composé » et « les verbes du 2e groupe »)
+  function afficherNotionsEnPlus(cochees = notionsCochees()) {
+    const n = etat.notionsVues.get($("#notion-choix").value);
+    const autres = n && !n.toutes
+      ? [...etat.notionsVues.values()].filter((m) => m.generateur === n.generateur && !m.toutes && m.precision !== n.precision)
+      : [];
+    $("#notions-en-plus").replaceChildren(el("legend", { class: "visuellement-cache", texte: n ? `D'autres notions : ${n.nom}` : "" }),
+      ...autres.map((m) => el("label", { class: "case" },
+        el("input", { type: "checkbox", value: m.precision, checked: cochees.includes(m.precision) }), m.titre)));
+    const bloc = $("#bloc-en-plus");
+    bloc.hidden = !autres.length;
+    if (notionsCochees().length) bloc.open = true;
+    noterNotionsEnPlus();
+  }
+
+  function noterNotionsEnPlus() {
+    const n = etat.notionsVues.get($("#notion-choix").value);
+    const cochees = notionsCochees().length;
+    $("#en-plus-titre").textContent = n ? `Avec d'autres notions de « ${n.nom} »${cochees ? ` (${cochees} en plus)` : ""}` : "";
+    const plein = cochees >= MAX_NOTIONS - 1;
+    for (const c of $("#notions-en-plus").querySelectorAll("input")) c.disabled = plein && !c.checked;
+  }
+
+  function montrerNotionLibre() {
+    const libre = $("#notion-choix").value === AUTRE;
+    $("#notion").hidden = !libre;
+    $("#notion-libre-titre").hidden = !libre;
+    $("#notion").required = libre;
+  }
+
+  // l'enseignant change de notion : la demande part par les listes (le générateur choisi, ses notions)
+  function choisirNotion() {
+    etat.notionAnalysee = null;
+    etat.cheminAnalyse = null;
+    afficherNotionsEnPlus([]);
+    montrerNotionLibre();
+    noterChemin();
+    if ($("#notion-choix").value === AUTRE && !$("#notion").value.trim()) $("#notion").focus();
+  }
+
+  function choisirNotionsEnPlus() {
+    etat.notionAnalysee = null;
+    etat.cheminAnalyse = null;
+    noterNotionsEnPlus();
+    noterChemin();
+  }
+
+  // « La conjugaison : le passé simple, le futur » ; « La conjugaison » pour toutes ses notions
+  function titreDuChoix() {
+    const n = etat.notionsVues.get($("#notion-choix").value);
+    const choix = choixDeNotion();
+    return n.toutes ? n.nom : `${n.nom} : ${choix.precisions.join(", ")}`;
+  }
+
+  function texteDuChemin(procedural) {
+    if (procedural && procedural.tables) {
+      return `Questions tirées par le programme (${procedural.notion}), réponses lues dans des tables que vous avez ` +
+        "relues : justes par construction. Aucun énoncé n'est écrit par le modèle.";
+    }
+    if (procedural) {
+      return `Calculs faits par le programme (${procedural.notion}) : réponses justes par construction. Le modèle ne ` +
+        "fait que réécrire certains énoncés.";
+    }
+    return "Exercice rédigé par le modèle, puis contrôlé automatiquement (N1 → N4). Hors mathématiques, le fond reste " +
+      "à relire par vous.";
+  }
+
+  // le chemin annoncé : celui du générateur choisi dans les listes ; celui de l'analyse, tant que la demande analysée n'a
+  // pas changé ; sinon rien (le texte libre est aiguillé à la génération : un générateur s'il le reconnaît, sinon le modèle)
+  function noterChemin() {
+    const chemin = $("#chemin");
+    const n = etat.notionAnalysee === null ? etat.notionsVues.get($("#notion-choix").value) : null;
+    const texte = n ? texteDuChemin({ notion: titreDuChoix(), tables: n.tables })
+      : etat.cheminAnalyse ? texteDuChemin(etat.cheminAnalyse.procedural) : "";
+    chemin.textContent = texte;
+    chemin.hidden = !texte;
+  }
+
+  // --- la phrase, facultative : l'analyse remplit les listes -------------------------------------------------------
 
   async function analyser(evenement) {
     evenement.preventDefault();
@@ -1375,9 +1731,9 @@
       return;
     }
     $("#btn-analyser").disabled = true;
-    // pendant l'analyse, le formulaire de la demande d'avant reste affiché : « Générer » le produirait (répétition de
-    // l'essai, phase 7) ; il redevient actif le formulaire complet (attendus de la nouvelle classe compris), sauf si une
-    // génération tourne encore
+    // pendant l'analyse, les listes de la demande d'avant restent affichées : « Générer » la produirait (répétition de
+    // l'essai, phase 7) ; il redevient actif les listes remplies (le programme de la nouvelle classe compris), sauf si
+    // une génération tourne encore
     const generer = $("#btn-generer"), occupeAvant = generer.disabled;
     generer.disabled = true;
     message.textContent = "Analyse en cours…";
@@ -1395,159 +1751,66 @@
     }
   }
 
+  // les listes remplies d'après une demande (l'analyse de la phrase, le suivi d'une classe) ; la notion de l'analyse :
+  // son générateur et ses notions dans la liste, si elles y sont ; sinon le texte libre. La demande part comme avant
+  // (la notion écrite de la phrase) ; si l'analyse n'a pas écrit de notion, par les listes : le générateur et les
+  // notions qu'elle y a mis (sans notion, le serveur prendrait le libellé de l'objectif, qui peut aiguiller ailleurs ;
+  // critère du lot A1 : « le passé composé des verbes du 2e groupe »)
   function remplirFormulaire(resultat) {
     const r = resultat.requete;
     $("#type").value = r.type || "qcm";
     choisirType();
-    $("#matiere").value = r.matiere || "";
-    $("#niveau").value = r.niveau || "";
-    $("#notion").value = r.notion || "";
+    $("#niveau").value = [...$("#niveau").options].some((o) => o.value === r.niveau) ? r.niveau : "";
+    $("#matiere").value = "";
+    remplirMatieres(r.matiere || null);
     $("#nb_questions").value = r.nb_questions || 5;
     $("#difficulte").value = r.difficulte || "";
     $("#precisions").value = r.demande_enseignant || "";
     $("#filtre-attendu").value = "";
-    const attendus = remplirAttendus(r.attendu || ""); // le programme de la classe, chargé s'il ne l'est pas encore
-    for (const champ of document.querySelectorAll("#form-requete .champ")) {
-      const nom = champ.dataset.champ;
-      const source = champ.querySelector(".source");
-      const aVerifier = (resultat.a_verifier || []).includes(nom);
-      champ.classList.toggle("a-verifier", aVerifier);
-      const manque = nom === "notion" ? "à écrire" : "à choisir";
-      const texte = nom === "attendu" ? "proposé d'après la notion : à vérifier" : SOURCES[resultat.sources[nom]];
-      if (source) source.textContent = aVerifier ? (texte || manque) : "";
-    }
-    const remarques = $("#remarques");
-    remarques.replaceChildren(...(resultat.remarques || []).map((t) => el("li", { texte: t })));
-    const chemin = $("#chemin");
-    if (resultat.procedural && resultat.procedural.tables) {
-      chemin.textContent = `Questions tirées par le programme (${resultat.procedural.notion}), réponses lues dans des ` +
-        "tables que vous avez relues : justes par construction. Aucun énoncé n'est écrit par le modèle.";
-    } else if (resultat.procedural) {
-      chemin.textContent = `Calculs faits par le programme (${resultat.procedural.notion}) : réponses justes par ` +
-        "construction. Le modèle ne fait que réécrire certains énoncés.";
-    } else {
-      chemin.textContent = "Exercice rédigé par le modèle, puis contrôlé automatiquement (N1 → N4). " +
-        "Hors mathématiques, le fond reste à relire par vous.";
-    }
-    chemin.hidden = false;
+    $("#notion").value = r.notion || "";
+    etat.notionAuto = "";
+    const p = resultat.procedural;
+    etat.cheminAnalyse = { procedural: p };
+    etat.notionAnalysee = p && r.notion ? r.notion : null;
+    const choix = p ? { generateur: p.nom, precisions: p.precisions || [] } : r.notion ? { libre: true } : null;
+    marquerSources(resultat);
+    retenirChoix();
+    $("#remarques").replaceChildren(...(resultat.remarques || []).map((t) => el("li", { texte: t })));
+    const listes = remplirListes({ attendu: r.attendu || "", notion: choix }).then(() => {
+      // le générateur de l'analyse n'est pas dans les listes (« la table de 7 ») : le texte libre, aiguillé comme avant ;
+      // sans notion écrite, celles que le générateur tirerait (« les tables de 2, 3, 4 et 5 »)
+      if (p && !$("#notion-choix").value && !$("#notion-choix").disabled) {
+        $("#notion-choix").value = AUTRE;
+        if (!$("#notion").value.trim() && (p.precisions || []).length) $("#notion").value = tronquer(p.precisions.join(", "), 120);
+        etat.notionAnalysee = null;
+        montrerNotionLibre();
+        noterChemin();
+      }
+    });
     montrerFormulaire();
-    return attendus; // l'analyse l'attend avant de rendre « Générer »
+    return listes; // l'analyse l'attend avant de rendre « Générer »
   }
 
-  function remplirALaMain() {
-    remplirFormulaire({
-      requete: { type: "qcm", nb_questions: 5, demande_enseignant: $("#phrase").value.trim() || null },
-      sources: {}, a_verifier: [], remarques: [], procedural: null,
-    });
-    $("#chemin").hidden = true;
-    $("#matiere").focus();
+  // ce que l'analyse a deviné ou laissé au modèle : à vérifier ; l'objectif deviné, sur le thème ou sur l'objectif
+  function marquerSources(resultat) {
+    const r = resultat.requete;
+    const aVerifier = new Set(resultat.a_verifier || []);
+    const champDeLAttendu = r.attendu && !/\.\d{2}$/.test(r.attendu) ? "theme" : "attendu";
+    for (const champ of document.querySelectorAll("#form-requete .champ")) {
+      let nom = champ.dataset.champ;
+      if (nom === "theme" || nom === "attendu") nom = nom === champDeLAttendu ? "attendu" : null;
+      const marque = nom !== null && aVerifier.has(nom);
+      champ.classList.toggle("a-verifier", marque);
+      const source = champ.querySelector(".source");
+      const texte = nom === "attendu" ? "proposé d'après la notion : à vérifier" : SOURCES[(resultat.sources || {})[nom]];
+      if (source) source.textContent = marque ? texte || "à choisir" : "";
+    }
   }
 
   function montrerFormulaire() {
-    const formulaire = $("#form-requete");
-    formulaire.hidden = false;
     choixDesCours();
     $("#requete-erreur").hidden = true;
-    formulaire.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function choisirType() {
-    const type = etat.types.find((t) => t.nom === $("#type").value) || etat.types[0];
-    if (!type) return;
-    const matiere = $("#matiere").value;
-    const niveau = $("#niveau").value;
-    remplirSelect($("#matiere"), type.matieres.filter((m) => !ANCIENNES.includes(m) || m === matiere), MATIERES,
-      "— choisir —");
-    remplirSelect($("#niveau"), type.niveaux, {}, "— choisir —");
-    $("#matiere").value = matiere;
-    $("#niveau").value = niveau;
-    $("#nb_questions").min = type.questions_min;
-    $("#nb_questions").max = type.questions_max;
-  }
-
-  // --- le programme officiel (E2) : la liste des attendus pour la matière et la classe ------------------
-
-  async function chargerProgramme(matiere, niveau) {
-    if (!matiere || !niveau) return null;
-    const cle = `${matiere}|${niveau}`;
-    if (!etat.programmes[cle]) {
-      etat.programmes[cle] = await api(`/api/programmes?${new URLSearchParams({ matiere, niveau })}`);
-    }
-    return etat.programmes[cle];
-  }
-
-  // des groupes par thème : « Tout le thème », puis ses attendus ; `vide` : la première option
-  function optionsDuProgramme(select, programme, vide) {
-    select.replaceChildren(el("option", { value: "", texte: vide }));
-    for (const t of programme.themes) {
-      select.append(el("optgroup", { label: t.theme },
-        el("option", { value: t.id, texte: `Tout le thème : ${t.theme}`, "data-cherche": sansAccents(t.theme) }),
-        ...t.attendus.map((a) => el("option", { value: a.id, texte: a.libelle,
-          "data-cherche": sansAccents(`${t.theme} ${a.sous_theme || ""} ${a.libelle}`) }))));
-    }
-  }
-
-  async function remplirAttendus(choisi = "") {
-    const select = $("#attendu");
-    const matiere = $("#matiere").value;
-    const niveau = $("#niveau").value;
-    let programme = null;
-    try {
-      programme = await chargerProgramme(matiere, niveau);
-    } catch (e) {
-      $("#attendu-note").textContent = `Programme illisible : ${e.message}`;
-    }
-    // la matière ou la classe a changé pendant le chargement : une autre liste est en route
-    if ($("#matiere").value !== matiere || $("#niveau").value !== niveau) return;
-    const couvert = Boolean(programme && programme.couvert);
-    if (couvert) optionsDuProgramme(select, programme, "Hors référentiel (notion libre)");
-    else select.replaceChildren(el("option", { value: "", texte: "Hors référentiel (notion libre)" }));
-    select.disabled = !couvert;
-    $("#filtre-attendu").disabled = !couvert;
-    select.value = [...select.options].some((o) => o.value === choisi) ? choisi : "";
-    filtrerAttendus();
-    noterAttendu(programme);
-  }
-
-  function filtrerAttendus() {
-    const filtre = sansAccents($("#filtre-attendu").value.trim());
-    const select = $("#attendu");
-    for (const groupe of select.querySelectorAll("optgroup")) {
-      let visibles = 0;
-      for (const option of groupe.querySelectorAll("option")) {
-        // l'attendu choisi reste toujours visible
-        option.hidden = Boolean(filtre) && !option.dataset.cherche.includes(filtre) && option.value !== select.value;
-        if (!option.hidden) visibles += 1;
-      }
-      groupe.hidden = visibles === 0;
-    }
-  }
-
-  function noterAttendu(programme = etat.programmes[`${$("#matiere").value}|${$("#niveau").value}`]) {
-    const note = $("#attendu-note");
-    const select = $("#attendu");
-    if (!$("#matiere").value || !$("#niveau").value) {
-      note.textContent = "Choisissez la matière et la classe pour voir les attendus du programme.";
-    } else if (!programme || !programme.couvert) {
-      note.textContent = "Pas encore de référentiel pour cette matière à cette classe : la notion reste libre.";
-    } else if (select.value) {
-      note.textContent = `${select.selectedOptions[0].textContent} — ${programme.source.bo}.`;
-    } else {
-      note.textContent = `Hors référentiel : l'exercice ne sera rattaché à aucun attendu du programme (${programme.source.bo}).`;
-    }
-  }
-
-  function choisirAttendu() {
-    const select = $("#attendu");
-    // sans notion écrite, le libellé de l'attendu en tient lieu
-    if (select.value && !$("#notion").value.trim()) {
-      const texte = select.selectedOptions[0].textContent.replace(/^Tout le thème : /, "");
-      $("#notion").value = texte.length <= 120 ? texte : `${texte.slice(0, 117).replace(/\s+\S*$/, "")}…`;
-    }
-    const champ = select.closest(".champ");
-    champ.classList.remove("a-verifier");
-    champ.querySelector(".source").textContent = "";
-    noterAttendu();
+    $("#form-requete").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // --- 2. générer -------------------------------------------------------------------------------
@@ -1566,15 +1829,26 @@
     }
     erreur.hidden = true;
     const nombre = parseInt($("#nb_questions").value, 10);
+    // la notion : le générateur et ses notions choisis dans les listes, transmis tels quels (lot A1) ; la notion de la
+    // phrase analysée, tant que l'enseignant n'y a pas touché (l'ancien chemin) ; le texte libre d'« Autre notion… »
+    const choix = choixDeNotion();
+    let notion = null, generateur = null, precisions = null;
+    if (!choix || choix.libre) notion = $("#notion").value.trim() || null;
+    else if (etat.notionAnalysee !== null) notion = etat.notionAnalysee || null;
+    else {
+      ({ generateur, precisions } = choix);
+      notion = tronquer(precisions.join(", ") || etat.notionsVues.get($("#notion-choix").value).nom, 120);
+    }
     const corps = {
       type: $("#type").value,
       matiere: $("#matiere").value || null,
       niveau: $("#niveau").value || null,
-      notion: $("#notion").value.trim() || null,
+      notion,
       nb_questions: Number.isNaN(nombre) ? null : nombre,
       difficulte: $("#difficulte").value || null,
       demande_enseignant: $("#precisions").value.trim() || null,
-      attendu: $("#attendu").value || null,
+      attendu: $("#attendu").value || $("#theme").value || null,
+      ...(generateur ? { generateur, precisions } : {}),
       cours: $("#avec-cours").checked,
       cours_ids: $("#avec-cours").checked && $("#quel-cours").value ? [parseInt($("#quel-cours").value, 10)] : null,
     };
@@ -2637,20 +2911,28 @@
     });
     $("#table-tentatives").addEventListener("click", agirSurTentative);
     $("#form-phrase").addEventListener("submit", analyser);
-    $("#btn-a-la-main").addEventListener("click", remplirALaMain);
     $("#form-requete").addEventListener("submit", generer);
-    $("#type").addEventListener("change", choisirType);
-    for (const id of ["#matiere", "#niveau"]) {
-      // une autre matière ou une autre classe : un autre programme, l'attendu choisi ne vaut plus
-      $(id).addEventListener("change", () => { $("#filtre-attendu").value = ""; remplirAttendus(""); choixDesCours(); });
-    }
+    $("#type").addEventListener("change", () => { choisirType(); changerDeClasseOuDeMatiere(); });
+    // la demande par sélections (lot A1) : chaque liste dépend des précédentes
+    $("#niveau").addEventListener("change", () => { remplirMatieres(); changerDeClasseOuDeMatiere(); });
+    $("#matiere").addEventListener("change", changerDeClasseOuDeMatiere);
+    $("#theme").addEventListener("change", choisirTheme);
     $("#filtre-attendu").addEventListener("input", filtrerAttendus);
-    $("#attendu").addEventListener("change", choisirAttendu);
-    for (const id of ["#filtre-matiere", "#filtre-niveau"]) $(id).addEventListener("change", remplirFiltreProgramme);
-    for (const id of ["#notion", "#matiere", "#precisions", "#attendu"]) {
-      // le chemin annoncé (programme ou modèle) dépend de la demande : il n'est plus sûr si elle change
-      $(id).addEventListener("input", () => { $("#chemin").hidden = true; });
+    $("#attendu").addEventListener("change", choisirObjectif);
+    $("#notion-choix").addEventListener("change", choisirNotion);
+    $("#notions-en-plus").addEventListener("change", choisirNotionsEnPlus);
+    for (const id of ["#notion", "#precisions"]) {
+      // le chemin annoncé par l'analyse (programme ou modèle) dépend de ses mots : il n'est plus sûr s'ils changent
+      $(id).addEventListener("input", () => { etat.cheminAnalyse = null; noterChemin(); });
     }
+    // ce que l'enseignant change n'est plus « à vérifier »
+    $("#form-requete").addEventListener("change", (e) => {
+      const champ = e.target.closest(".champ");
+      if (!champ) return;
+      champ.classList.remove("a-verifier");
+      if (champ.dataset.champ !== "notion") champ.querySelector(".source")?.replaceChildren();
+    });
+    for (const id of ["#filtre-matiere", "#filtre-niveau"]) $(id).addEventListener("change", remplirFiltreProgramme);
     $("#filtres").addEventListener("change", chargerBanque);
     $("#filtres").addEventListener("submit", (e) => { e.preventDefault(); chargerBanque(); });
     $("#filtre-recherche").addEventListener("input", () => {

@@ -245,7 +245,8 @@ def notions_de(matiere: str, niveau: str) -> list[dict]:
     """Ce que les générateurs savent faire dans cette matière à cette classe, pour les listes de la demande (lot A1) :
     pour chacun (ses tables relues), « toutes ses notions », puis chacune de ses notions précises qui a des questions
     dans cette classe ; chaque notion avec les objectifs du programme qu'elle travaille (de quoi filtrer la liste par
-    thème et par objectif). [{generateur, nom, titre, toutes, attendus}]"""
+    thème et par objectif) ; `tables` : ses réponses sont lues dans des tables relues (sinon, calculées).
+    [{generateur, nom, titre, precision, toutes, tables, attendus}]"""
     sortie = []
     for nom, module in candidats({"matiere": matiere, "niveau": niveau}).items():
         de_la_classe = [g for g in module.GENRES if niveau in classes_du_genre(module, g)]
@@ -255,8 +256,9 @@ def notions_de(matiere: str, niveau: str) -> list[dict]:
         def travailles(genres) -> list[str]:
             return sorted({a for g in genres for a in attendus_du_genre(module, g.__name__, niveau)})
 
+        avec_tables = bool(getattr(module, "TABLES", ()))
         sortie.append({"generateur": nom, "nom": module.TITRE, "titre": module.TITRE, "precision": "", "toutes": True,
-                       "attendus": travailles(de_la_classe)})
+                       "tables": avec_tables, "attendus": travailles(de_la_classe)})
         vus = set()
         for p in getattr(module, "PRECISIONS", ()):
             if "{}" in p.titre or p.titre in vus:  # « la table de {} » : le nombre se lit dans la phrase
@@ -265,7 +267,7 @@ def notions_de(matiere: str, niveau: str) -> list[dict]:
             if genres:
                 vus.add(p.titre)
                 sortie.append({"generateur": nom, "nom": module.TITRE, "titre": p.titre, "precision": p.titre,
-                               "toutes": False, "attendus": travailles(genres)})
+                               "toutes": False, "tables": avec_tables, "attendus": travailles(genres)})
     return sortie
 
 
