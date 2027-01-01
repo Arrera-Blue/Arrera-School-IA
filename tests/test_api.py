@@ -142,7 +142,8 @@ def test_analyser(client):
     resultat = client.post("/api/analyser", json={"phrase": "un QCM sur les pourcentages pour des 5e"}).json()
     assert resultat["requete"]["matiere"] == "maths" and resultat["procedural"] == {"nom": "pourcentages",
                                                                                      "notion": "pourcentages",
-                                                                                     "tables": False}
+                                                                                     "tables": False,
+                                                                                     "precisions": []}
     complete = client.post("/api/analyser", json={"phrase": "un QCM sur le cycle de l'eau pour des 5e"}).json()
     assert complete["requete"]["matiere"] == "svt" and complete["sources"]["matiere"] == "modele"
 

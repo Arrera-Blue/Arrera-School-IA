@@ -17,6 +17,7 @@ Points d'entrée (plan-suite 3.2) :
     GET  /api/exercices                              la banque, filtrée par matière, classe, statut, recherche,
                                                      attendu du programme
     GET  /api/programmes?matiere=&niveau=            les attendus du programme officiel (E2), pour le formulaire
+    GET  /api/notions?matiere=&niveau=               les notions des générateurs, pour la liste « Notion » (lot A1)
     GET  /api/exercices/{id}[/apercu|/telecharger]   l'exercice, sa relecture, son rendu HTML
     POST /api/exercices/{id}/decision                accepter | rejeter
     POST /api/exercices/{id}/questions/{n}/regenerer remplacer la question n (tâche)
@@ -171,7 +172,7 @@ class Demande(BaseModel):
     # un attendu (« maths.6e.fractions.09 ») ou un thème (« maths.6e.fractions ») du programme officiel (E2)
     attendu: str | None = Field(None, max_length=80, pattern=r"^[a-z0-9.-]+$")
     # le générateur choisi dans les listes de la demande (lot A1), avec sa notion précise dans « notion »
-    generateur: str | None = Field(None, max_length=40, pattern=r"^[a-z_]+$")
+    generateur: str | None = Field(None, max_length=40, pattern=r"^[a-z0-9_]+$")  # « fractions_cycle_2 »
     # ses notions précises choisies (une ou plusieurs) ; [] : toutes ses notions
     precisions: list[Annotated[str, Field(max_length=120)]] | None = Field(None, max_length=8)
     mode: Literal["auto", "ia", "procedural"] = "auto"
@@ -369,7 +370,9 @@ def _procedural(requete: dict) -> dict | None:
     if not nom:
         return None
     module = procedural.notions()[nom]
-    return {"nom": nom, "notion": module.NOTION, "tables": bool(getattr(module, "TABLES", ()))}
+    # ses notions précises, telles que la génération les tirera : les listes de la demande les montrent (lot A1)
+    precisions = procedural.selection(module, requete, requete.get("niveau")).titres
+    return {"nom": nom, "notion": module.NOTION, "tables": bool(getattr(module, "TABLES", ())), "precisions": precisions}
 
 
 def decharger_si_inactif(file: File, delai_s: float, maintenant: float | None = None) -> bool:
@@ -846,7 +849,10 @@ def creer_application(file: File | None = None, base: Base | None = None, entrai
                              "niveaux": proprietes.get("niveau", {}).get("enum", []),
                              "questions_min": questions.get("minItems", 1), "questions_max": questions.get("maxItems", 50),
                              "difficultes": difficultes})
-        return {"types": resultat}
+        # la liste « Matière » de la demande (lot A1) : les matières de la classe choisie
+        matieres = {m for t in resultat for m in t["matieres"]}
+        return {"types": resultat, "matieres_par_niveau": {n: [m for m in programmes.matieres_de(n) if m in matieres]
+                                                           for n in programmes.NIVEAUX}}
 
     # --- sécurité de l'IA (plan IA, IA1) : une demande refusée n'atteint jamais le modèle -----------------
 

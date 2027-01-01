@@ -15,6 +15,9 @@ sans serveur de classe (celui de la première interface tourne déjà).
 
 Avec --aveugle (plan IA, IA4.3) : la relecture à l'aveugle, sur la même copie (même base), avec 2 exercices mélangés
 dans <dossier>/aveugle/ (rangés comme le fait `aveugle.melanger` : rien ne dit quel modèle les a écrits).
+
+Avec --maquette (le critère du lot A1, critere_a1.mjs) : les conditions des tests des critères de fin, le modèle factice
+(« maquette » : ni habillage, ni modèle chargé) et l'analyse de la phrase par les règles seules.
 """
 
 import contextlib
@@ -31,6 +34,7 @@ from generateur.moteur import config  # noqa: E402
 arguments = [a for a in sys.argv[1:] if not a.startswith("--")]
 ENTRAINEMENT = "--entrainement" in sys.argv
 AVEUGLE = "--aveugle" in sys.argv
+MAQUETTE = "--maquette" in sys.argv
 copie = Path(arguments[0]).resolve()
 port = int(arguments[1]) if len(arguments) > 1 else 8012
 if (RACINE / "banque").is_dir() and not ENTRAINEMENT and not AVEUGLE:  # le lot : la copie est déjà faite, par la première interface
@@ -45,6 +49,15 @@ if AVEUGLE:  # les dossiers de la banque sont ceux de la comparaison, comme `ave
     COPIES |= {"banque": "aveugle/banque/instances", "rejets": "aveugle/banque/rejets",
                "supprimes": "aveugle/banque/supprimes", "sortie": "aveugle/sortie"}
 config.chemin = lambda nom: copie / COPIES[nom] if nom in COPIES else vrai_chemin(nom)
+if MAQUETTE:
+    vrai_charger = config.charger
+
+    def charger_maquette() -> dict:
+        reglages = vrai_charger()
+        reglages["fournisseurs"]["ordre"] = ["maquette"]
+        reglages["interface"]["analyse_par_modele"] = False
+        return reglages
+    config.charger = charger_maquette
 
 
 def semer_le_lot(dossier: Path) -> None:

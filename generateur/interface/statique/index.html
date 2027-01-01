@@ -166,52 +166,48 @@
     <section id="vue-generer" class="vue" aria-labelledby="titre-generer" hidden>
       <h1 id="titre-generer">Créer un exercice</h1>
 
-      <form id="form-phrase" class="carte" novalidate>
-        <div class="demande">
-          <label for="phrase" class="visuellement-cache">Décrivez l'exercice comme vous le diriez à un collègue</label>
-          <textarea id="phrase" rows="3" maxlength="1000" required
-                    placeholder="Décrivez l'exercice comme à un collègue : un QCM de 8 questions sur le théorème de Pythagore pour des 4e, plutôt facile…"></textarea>
-          <div class="actions">
-            <button type="submit" id="btn-analyser">Analyser la demande</button>
-            <button type="button" id="btn-a-la-main" class="lien">Remplir à la main</button>
-          </div>
-        </div>
-        <p class="local">Le modèle tourne sur cet ordinateur : rien n'est envoyé en ligne.</p>
-        <p id="analyse-etat" class="etat" role="status"></p>
-      </form>
-
-      <form id="form-requete" class="carte" novalidate hidden>
-        <h2>Vérifiez avant de générer</h2>
+      <!-- lot A1 : la demande par sélections ; la phrase, facultative, est repliée sous les listes -->
+      <form id="form-requete" class="carte" novalidate>
+        <h2>Créer un exercice</h2>
         <ul id="remarques" class="remarques"></ul>
-        <p id="chemin" class="note" hidden></p>
         <div class="grille">
-          <div class="champ" data-champ="type">
-            <label for="type">Type d'exercice</label>
-            <select id="type" required></select>
+          <div class="champ" data-champ="niveau">
+            <label for="niveau">Classe</label>
+            <select id="niveau" required></select>
+            <p class="source"></p>
           </div>
           <div class="champ" data-champ="matiere">
             <label for="matiere">Matière</label>
             <select id="matiere" required></select>
             <p class="source"></p>
           </div>
-          <div class="champ" data-champ="niveau">
-            <label for="niveau">Classe</label>
-            <select id="niveau" required></select>
-            <p class="source"></p>
-          </div>
-          <div class="champ champ-large" data-champ="notion">
-            <label for="notion">Notion travaillée</label>
-            <input id="notion" type="text" maxlength="120" required>
+          <div class="champ champ-large" data-champ="theme">
+            <label for="theme">Thème du programme <span class="facultatif">(facultatif)</span></label>
+            <select id="theme"></select>
             <p class="source"></p>
           </div>
           <div class="champ champ-pleine" data-champ="attendu">
-            <label for="attendu">Attendu du programme officiel
-              <span class="facultatif">(maths et français, 6e et 5e)</span></label>
+            <label for="attendu">Objectif du programme <span class="facultatif">(facultatif)</span></label>
             <input id="filtre-attendu" type="search" maxlength="80" autocomplete="off" aria-controls="attendu"
-                   aria-label="Filtrer les attendus du programme" placeholder="filtrer la liste : fraction, accord…">
+                   aria-label="Filtrer les objectifs du programme" placeholder="filtrer la liste : fraction, accord…">
             <select id="attendu"></select>
             <p class="source"></p>
             <p id="attendu-note" class="note"></p>
+          </div>
+          <div class="champ champ-pleine" data-champ="notion">
+            <label for="notion-choix">Notion</label>
+            <select id="notion-choix" required></select>
+            <details id="bloc-en-plus" class="en-plus" hidden>
+              <summary id="en-plus-titre"></summary>
+              <fieldset id="notions-en-plus" class="cases-en-plus">
+                <legend class="visuellement-cache">Autres notions du même générateur</legend>
+              </fieldset>
+            </details>
+            <label for="notion" id="notion-libre-titre" class="sous-libelle" hidden>Votre notion</label>
+            <input id="notion" type="text" maxlength="120" hidden
+                   placeholder="en quelques mots ; rédigée par le modèle, sauf si un générateur la reconnaît">
+            <p class="source"></p>
+            <p id="chemin" class="note" hidden></p>
           </div>
           <div class="champ" data-champ="nb_questions">
             <label for="nb_questions">Nombre de questions</label>
@@ -225,6 +221,11 @@
               <option value="moyen">Moyen</option>
               <option value="difficile">Difficile</option>
             </select>
+          </div>
+          <!-- un seul type d'exercice (le QCM) : la liste est cachée tant qu'il n'y en a pas d'autre -->
+          <div class="champ" data-champ="type" hidden>
+            <label for="type">Type d'exercice</label>
+            <select id="type" required></select>
           </div>
         </div>
         <!-- plan IA, IA2 : le modèle lit les passages de vos cours les plus proches de la demande -->
@@ -240,14 +241,30 @@
           <p class="aide" id="sans-cours" hidden>Déposez d'abord un cours, dans la rubrique <a href="#/cours">Mes cours</a>.</p>
         </fieldset>
         <label for="precisions">Précisions transmises au modèle <span class="facultatif">(facultatif)</span></label>
-        <textarea id="precisions" rows="2" maxlength="1000"></textarea>
-        <p class="aide">Votre phrase est transmise au modèle pour préciser la demande. Si elle contredit les champs
-          ci-dessus (autre notion, autre classe…), ce sont les champs qui l'emportent.</p>
+        <textarea id="precisions" rows="2" maxlength="1000" placeholder="avec des animaux, pour réviser…"></textarea>
+        <p class="aide">Elles précisent la demande (le contexte, le vocabulaire) ; si elles contredisent les listes (autre
+          notion, autre classe…), ce sont les listes qui l'emportent.</p>
         <div class="actions">
           <button type="submit" id="btn-generer">Générer l'exercice</button>
         </div>
         <p id="requete-erreur" class="erreur" role="alert" hidden></p>
       </form>
+
+      <details id="par-phrase" class="carte par-phrase">
+        <summary>Ou décrivez l'exercice en une phrase <span class="facultatif">(l'analyse remplit les listes)</span></summary>
+        <form id="form-phrase" novalidate>
+          <div class="demande">
+            <label for="phrase" class="visuellement-cache">Décrivez l'exercice comme vous le diriez à un collègue</label>
+            <textarea id="phrase" rows="3" maxlength="1000" required
+                      placeholder="Décrivez l'exercice comme à un collègue : un QCM de 8 questions sur le théorème de Pythagore pour des 4e, plutôt facile…"></textarea>
+            <div class="actions">
+              <button type="submit" id="btn-analyser">Analyser la demande</button>
+            </div>
+          </div>
+          <p id="analyse-etat" class="etat" role="status"></p>
+        </form>
+      </details>
+      <p class="local">Le modèle tourne sur cet ordinateur : rien n'est envoyé en ligne.</p>
 
       <section id="progression" class="carte" aria-labelledby="titre-progression" hidden>
         <h2 id="titre-progression">Génération</h2>
